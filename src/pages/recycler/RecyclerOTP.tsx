@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, RefreshCw, Recycle } from 'lucide-react';
 import { recyclerAuthService } from '../../services/recyclerAuth';
+import { API_BASE_URL } from '../../services/config';
 
 const RecyclerOTP: React.FC = () => {
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
@@ -88,7 +89,7 @@ const RecyclerOTP: React.FC = () => {
     setError('');
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/auth/recycler/verify-otp`, {
+      const response = await fetch(`${API_BASE_URL}/auth/recycler/verify-otp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -131,7 +132,7 @@ const RecyclerOTP: React.FC = () => {
     setError('');
     
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/auth/recycler/send-otp`, {
+      const response = await fetch(`${API_BASE_URL}/auth/recycler/send-otp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

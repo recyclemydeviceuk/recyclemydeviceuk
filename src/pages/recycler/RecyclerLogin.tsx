@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Mail, Recycle } from 'lucide-react';
+import { API_BASE_URL } from '../../services/config';
 
 const RecyclerLogin: React.FC = () => {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ const RecyclerLogin: React.FC = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/auth/recycler/send-otp`, {
+      const response = await fetch(`${API_BASE_URL}/auth/recycler/send-otp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -32,6 +32,7 @@ export default function Hero() {
   const [showResults, setShowResults] = useState(false);
   const [featuredDevice, setFeaturedDevice] = useState<Device | null>(null);
   const [featuredPrices, setFeaturedPrices] = useState<PricingOffer[]>([]);
+  const [isLoadingPrices, setIsLoadingPrices] = useState(true);
   const [searchPlaceholder, setSearchPlaceholder] = useState('Search e.g. iPhone 14, Samsung S23...');
   const sectionRef = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
@@ -168,8 +169,8 @@ export default function Hero() {
         }
       } catch (error) {
         console.error('Error fetching featured device:', error);
-        // Set empty state so it doesn't show loading forever
-        setFeaturedPrices([]);
+      } finally {
+        setIsLoadingPrices(false);
       }
     };
 
@@ -359,12 +360,13 @@ export default function Hero() {
                     </div>
                   )}
                 </>
-              ) : (
-                // Fallback when no pricing data
+              ) : isLoadingPrices ? (
                 <div className="text-center py-3 sm:py-4">
                   <Loader2 className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 animate-spin mx-auto" />
                   <p className="text-[10px] sm:text-xs text-gray-500 mt-1.5 sm:mt-2">Loading prices...</p>
                 </div>
+              ) : (
+                <p className="text-center py-3 sm:py-4 text-[10px] sm:text-xs text-gray-500">No prices available right now</p>
               )}
             </div>
 

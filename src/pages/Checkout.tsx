@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Trash2, Check, Loader2, Printer, Package } from 'lucide-react';
+import { Banknote, Landmark, Loader2, Package, Printer, ShieldCheck, Trash2, Truck } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { FALLBACK_DEVICE_IMAGE } from '../components/DeviceCard';
 import { useCart } from '../contexts/CartContext';
 import { orderAPI } from '../services/api';
+import { ApiResult } from '../services/apiTypes';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -63,7 +65,10 @@ export default function Checkout() {
       };
 
       // Submit order to backend
-      const response = await orderAPI.createOrder(orderData);
+      const response = (await orderAPI.createOrder(orderData)) as unknown as ApiResult<{
+        orderNumber: string;
+        orderId: string;
+      }>;
       
       console.log('Order API Response:', response);
 
@@ -72,8 +77,8 @@ export default function Checkout() {
         setOrderCompleted(true);
         
         const navigationState = {
-          orderNumber: response.data.orderNumber,
-          orderId: response.data.orderId,
+          orderNumber: response.data?.orderNumber,
+          orderId: response.data?.orderId,
           deviceName: cartItem.deviceName,
           deviceImage: cartItem.deviceImage,
           recyclerName: cartItem.recyclerName,
@@ -125,379 +130,275 @@ export default function Checkout() {
     return null;
   }
 
+  const textField = (
+    name: keyof typeof formData,
+    label: string,
+    options: { type?: string; placeholder?: string; maxLength?: number; autoComplete?: string; inputMode?: 'numeric' } = {},
+  ) => (
+    <div>
+      <label htmlFor={`checkout-${name}`} className="field-label">
+        {label}
+      </label>
+      <input
+        id={`checkout-${name}`}
+        type={options.type || 'text'}
+        name={name}
+        value={formData[name]}
+        onChange={handleChange}
+        placeholder={options.placeholder}
+        maxLength={options.maxLength}
+        autoComplete={options.autoComplete}
+        inputMode={options.inputMode}
+        required
+        className="field h-12"
+      />
+    </div>
+  );
+
+  const sectionHeading = (step: number, title: string, subtitle?: string) => (
+    <div className="mb-5">
+      <h2 className="flex items-center gap-3 text-xl font-bold text-ink-1000">
+        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-ink-1000 text-sm font-semibold text-white">
+          {step}
+        </span>
+        {title}
+      </h2>
+      {subtitle && <p className="ml-11 mt-1 text-sm text-ink-600">{subtitle}</p>}
+    </div>
+  );
+
+  const postageChoices = [
+    {
+      value: 'print_label' as const,
+      icon: Printer,
+      title: 'Print our label',
+      text: "We'll email you a free prepaid label to print at home",
+    },
+    {
+      value: 'send_pack' as const,
+      icon: Package,
+      title: 'Send me a postage pack',
+      text: "We'll post you a free prepaid packaging kit",
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header />
+    <div className="min-h-screen bg-white">
+      <Header variant="minimal" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Checkout</h1>
+      <div className="site-container pt-8 sm:pt-12">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl">Checkout</h1>
+            <p className="mt-2 text-ink-600">A few details and your free postage is on its way.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate(`/phone/${cartItem.deviceId}`)}
+            className="link-underline text-sm"
+          >
+            ← Back to offers
+          </button>
+        </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Left - Forms */}
-          <div className="lg:col-span-2 space-y-6">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr),400px] lg:gap-12">
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="order-2 space-y-10 lg:order-1">
             {error && (
-              <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+              <div className="rounded-2xl border border-red-200 bg-red-50 p-4">
                 <p className="text-sm text-red-600">{error}</p>
               </div>
             )}
-          
-            {/* Postage Option */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
-                Postage Option
-              </h2>
-              <p className="text-sm text-gray-500 mb-4">How would you like to send your device?</p>
-              <div className="space-y-3">
-                {/* Print Label */}
-                <button
-                  type="button"
-                  onClick={() => setPostageOption('print_label')}
-                  className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all duration-200 ${
-                    postageOption === 'print_label'
-                      ? 'border-[#1b981b] bg-[#f0fdf0]'
-                      : 'border-gray-200 bg-white hover:border-gray-300'
-                  }`}
-                >
-                  <div className="flex items-center gap-4">
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                      postageOption === 'print_label' ? 'bg-[#1b981b]' : 'bg-gray-100'
-                    }`}>
-                      <Printer className={`w-5 h-5 ${postageOption === 'print_label' ? 'text-white' : 'text-gray-500'}`} />
-                    </div>
-                    <div className="text-left">
-                      <p className={`font-semibold ${
-                        postageOption === 'print_label' ? 'text-[#1b981b]' : 'text-gray-900'
-                      }`}>Print Our Label</p>
-                      <p className="text-sm text-gray-500">We'll email you a free prepaid label to print at home</p>
-                    </div>
-                  </div>
-                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                    postageOption === 'print_label' ? 'border-[#1b981b] bg-[#1b981b]' : 'border-gray-300 bg-white'
-                  }`}>
-                    {postageOption === 'print_label' && <div className="w-2 h-2 rounded-full bg-white" />}
-                  </div>
-                </button>
 
-                {/* Send a Pack */}
-                <button
-                  type="button"
-                  onClick={() => setPostageOption('send_pack')}
-                  className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all duration-200 ${
-                    postageOption === 'send_pack'
-                      ? 'border-[#1b981b] bg-[#f0fdf0]'
-                      : 'border-gray-200 bg-white hover:border-gray-300'
-                  }`}
-                >
-                  <div className="flex items-center gap-4">
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                      postageOption === 'send_pack' ? 'bg-[#1b981b]' : 'bg-gray-100'
-                    }`}>
-                      <Package className={`w-5 h-5 ${postageOption === 'send_pack' ? 'text-white' : 'text-gray-500'}`} />
-                    </div>
-                    <div className="text-left">
-                      <p className={`font-semibold ${
-                        postageOption === 'send_pack' ? 'text-[#1b981b]' : 'text-gray-900'
-                      }`}>Send a Pack From Us</p>
-                      <p className="text-sm text-gray-500">We'll post you a free prepaid packaging kit</p>
-                    </div>
-                  </div>
-                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                    postageOption === 'send_pack' ? 'border-[#1b981b] bg-[#1b981b]' : 'border-gray-300 bg-white'
-                  }`}>
-                    {postageOption === 'send_pack' && <div className="w-2 h-2 rounded-full bg-white" />}
-                  </div>
-                </button>
+            <section>
+              {sectionHeading(1, 'Enter your details')}
+              <div className="grid gap-4 sm:grid-cols-2">
+                {textField('firstName', 'First name', { autoComplete: 'given-name' })}
+                {textField('lastName', 'Last name', { autoComplete: 'family-name' })}
+                {textField('email', 'Email', { type: 'email', autoComplete: 'email' })}
+                {textField('phoneNumber', 'Phone number', { type: 'tel', autoComplete: 'tel' })}
               </div>
-            </div>
+            </section>
 
-            {/* Your Devices */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">
-                Your Devices (1)
-              </h2>
-              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                <div className="flex items-center space-x-4">
-                  <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center p-2">
-                    <img 
-                      src={cartItem.deviceImage || 'https://storage.googleapis.com/atomjuice-product-images/apple/iphone-16-pro/default.png'} 
+            <section className="border-t border-ink-200 pt-10">
+              {sectionHeading(2, 'Enter your address', 'Where we should send your postage label or pack.')}
+              <div className="grid gap-4">
+                {textField('streetAddress', 'Street address', { autoComplete: 'street-address' })}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {textField('city', 'City', { autoComplete: 'address-level2' })}
+                  {textField('postcode', 'Postcode', { autoComplete: 'postal-code' })}
+                </div>
+              </div>
+            </section>
+
+            <section className="border-t border-ink-200 pt-10">
+              {sectionHeading(3, 'Payment', "We'll send your payment directly to your UK bank account.")}
+              <div className="mb-4 flex items-center justify-between rounded-2xl border-2 border-ink-1000 bg-white p-4">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                    <Landmark className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p className="font-semibold text-ink-1000">Bank transfer</p>
+                    <p className="text-sm text-ink-500">Paid straight into your account</p>
+                  </div>
+                </div>
+                <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-ink-1000 bg-ink-1000">
+                  <span className="h-2 w-2 rounded-full bg-white" />
+                </span>
+              </div>
+              <div className="grid gap-4">
+                {textField('accountHolderName', 'Account holder name', {
+                  placeholder: 'Name as shown on your bank account',
+                  autoComplete: 'name',
+                })}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {textField('sortCode', 'Sort code', { placeholder: '00-00-00', maxLength: 8, inputMode: 'numeric' })}
+                  {textField('accountNumber', 'Account number', {
+                    placeholder: '8-digit account number',
+                    maxLength: 8,
+                    inputMode: 'numeric',
+                  })}
+                </div>
+              </div>
+            </section>
+
+            <section className="border-t border-ink-200 pt-10">
+              {sectionHeading(4, 'Postage', 'How would you like to send your device?')}
+              <div className="grid gap-3 sm:grid-cols-2">
+                {postageChoices.map(({ value, icon: Icon, title, text }) => {
+                  const selected = postageOption === value;
+                  return (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => setPostageOption(value)}
+                      className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition-colors ${
+                        selected ? 'border-ink-1000 bg-white' : 'border-ink-200 bg-white hover:border-ink-400'
+                      }`}
+                      aria-pressed={selected}
+                    >
+                      <span
+                        className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${
+                          selected ? 'bg-accent-700 text-ink-1000' : 'bg-ink-100 text-ink-600'
+                        }`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold text-ink-1000">{title}</span>
+                        <span className="mt-0.5 block text-sm text-ink-500">{text}</span>
+                      </span>
+                      <span
+                        className={`mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 ${
+                          selected ? 'border-ink-1000 bg-ink-1000' : 'border-ink-300 bg-white'
+                        }`}
+                      >
+                        {selected && <span className="h-2 w-2 rounded-full bg-white" />}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            <div className="border-t border-ink-200 pt-8">
+              <button type="submit" disabled={submitting} className="btn-dark h-14 w-full text-base">
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    Processing order...
+                  </>
+                ) : (
+                  <>Complete Your Order · £{Math.round(cartItem.price)}</>
+                )}
+              </button>
+            </div>
+          </form>
+
+          {/* Summary */}
+          <aside className="order-1 lg:order-2">
+            <div className="space-y-4 lg:sticky lg:top-6">
+              <div className="rounded-3xl bg-ink-100 p-5 sm:p-6">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-bold text-ink-1000">Device details</h2>
+                  <button
+                    type="button"
+                    onClick={handleRemoveDevice}
+                    className="inline-flex items-center gap-1 text-sm font-medium text-ink-500 transition-colors hover:text-red-600"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Remove
+                  </button>
+                </div>
+
+                <div className="mt-4 flex items-center gap-4">
+                  <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-2xl bg-white p-2">
+                    <img
+                      src={cartItem.deviceImage || FALLBACK_DEVICE_IMAGE}
                       alt={cartItem.deviceName}
-                      className="w-full h-full object-contain"
+                      className="h-full w-full object-contain"
                       onError={(e) => {
-                        e.currentTarget.src = 'https://storage.googleapis.com/atomjuice-product-images/apple/iphone-16-pro/default.png';
+                        e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
                       }}
                     />
                   </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-gray-900">{cartItem.deviceName}</h3>
-                    <p className="text-sm text-gray-600">{cartItem.storage} • {cartItem.condition} • {cartItem.network}</p>
-                    <p className="text-sm text-gray-600 mt-1">Selling to: {cartItem.recyclerName}</p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <span className="text-2xl font-bold text-primary">£{Math.round(cartItem.price)}</span>
-                  <button
-                    onClick={handleRemoveDevice}
-                    className="text-red-500 hover:text-red-700 flex items-center space-x-1"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                    <span className="text-sm">Remove</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Your Details */}
-            <div className="bg-white rounded-xl border border-gray-200 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">
-                Your Details
-              </h2>
-              <form onSubmit={handleSubmit}>
-                <div className="grid md:grid-cols-2 gap-4 mb-4">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      First Name
-                    </label>
-                    <input
-                      type="text"
-                      name="firstName"
-                      value={formData.firstName}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Last Name
-                    </label>
-                    <input
-                      type="text"
-                      name="lastName"
-                      value={formData.lastName}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                    />
-                  </div>
+                  <p className="font-bold leading-snug text-ink-1000">{cartItem.deviceName}</p>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-4 mb-6">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      name="phoneNumber"
-                      value={formData.phoneNumber}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                    />
-                  </div>
-                </div>
-
-                {/* Collection Address */}
-                <div className="border-t pt-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-4">
-                    Collection Address
-                  </h3>
-                  <div className="space-y-4 mb-6">
-                    <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">
-                        Street Address
-                      </label>
-                      <input
-                        type="text"
-                        name="streetAddress"
-                        value={formData.streetAddress}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                      />
+                <dl className="mt-5 space-y-2.5 border-t border-ink-200 pt-5 text-sm">
+                  {[
+                    ['Storage', cartItem.storage],
+                    ['Condition', cartItem.condition],
+                    ['Network', cartItem.network],
+                    ['Postage', 'Free'],
+                  ].map(([label, value]) => (
+                    <div key={label} className="flex justify-between gap-4">
+                      <dt className="text-ink-500">{label}</dt>
+                      <dd className="font-medium text-ink-1000">{value}</dd>
                     </div>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
-                          City
-                        </label>
-                        <input
-                          type="text"
-                          name="city"
-                          value={formData.city}
-                          onChange={handleChange}
-                          required
-                          className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
-                          Postcode
-                        </label>
-                        <input
-                          type="text"
-                          name="postcode"
-                          value={formData.postcode}
-                          onChange={handleChange}
-                          required
-                          className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  ))}
+                </dl>
 
-
-                {/* Bank Details */}
-                <div className="border-t pt-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">
-                    Bank Details
-                  </h3>
-                  <p className="text-sm text-primary mb-4">
-                    We'll send your payment directly to your UK bank account.
-                  </p>
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">
-                        Account Holder Name
-                      </label>
-                      <input
-                        type="text"
-                        name="accountHolderName"
-                        value={formData.accountHolderName}
-                        onChange={handleChange}
-                        placeholder="Name as shown on your bank account"
-                        required
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                      />
-                    </div>
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
-                          Sort Code
-                        </label>
-                        <input
-                          type="text"
-                          name="sortCode"
-                          value={formData.sortCode}
-                          onChange={handleChange}
-                          placeholder="00-00-00"
-                          required
-                          maxLength={8}
-                          className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
-                          Account Number
-                        </label>
-                        <input
-                          type="text"
-                          name="accountNumber"
-                          value={formData.accountNumber}
-                          onChange={handleChange}
-                          placeholder="8-digit account number"
-                          required
-                          maxLength={8}
-                          className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full bg-[#1b981b] text-white py-4 rounded-lg font-semibold hover:bg-[#158515] transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-6"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                      Processing Order...
-                    </>
-                  ) : (
-                    'Complete Order'
-                  )}
-                </button>
-              </form>
-            </div>
-          </div>
-
-          {/* Right - Order Summary */}
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl border border-gray-200 p-6 sticky top-24">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">
-                Order Summary
-              </h2>
-
-              {/* Device Info */}
-              <div className="mb-6">
-                <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
-                  <div className="flex items-center space-x-2 mb-2">
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink-200 pt-5">
+                  <span className="text-sm text-ink-500">Selling to</span>
+                  <span className="flex min-w-0 items-center gap-2">
                     {cartItem.recyclerLogo && (
-                      <div className="w-8 h-8 bg-white rounded flex items-center justify-center overflow-hidden">
-                        <img src={cartItem.recyclerLogo} alt={cartItem.recyclerName} className="w-full h-full object-cover" />
-                      </div>
+                      <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink-200 bg-white">
+                        <img src={cartItem.recyclerLogo} alt="" className="h-full w-full object-contain" />
+                      </span>
                     )}
-                    <span className="font-bold text-gray-900">{cartItem.recyclerName}</span>
-                  </div>
-                  <p className="text-xs text-gray-600">Secure online payment</p>
+                    <span className="truncate font-semibold text-ink-1000">{cartItem.recyclerName}</span>
+                  </span>
                 </div>
-                <div>
-                  <p className="font-bold text-gray-900">{cartItem.deviceName}</p>
-                  <p className="text-sm text-gray-600">{cartItem.storage} • {cartItem.condition} • {cartItem.network}</p>
+
+                <div className="mt-5 flex items-end justify-between rounded-2xl bg-white p-4">
+                  <span className="text-sm font-medium text-ink-600">Offered price</span>
+                  <span className="text-3xl font-bold tracking-tight text-ink-1000">
+                    £{Number(cartItem.price).toFixed(2)}
+                  </span>
                 </div>
               </div>
 
-              {/* Price Breakdown */}
-              <div className="border-t border-b py-4 mb-4 space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Device Value</span>
-                  <span className="font-semibold text-gray-900">£{Math.round(cartItem.price)}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Postage</span>
-                  <span className="font-semibold text-primary">FREE</span>
-                </div>
-              </div>
-
-              {/* Total */}
-              <div className="flex justify-between items-center mb-6">
-                <span className="text-lg font-bold text-gray-900">You'll Receive</span>
-                <span className="text-3xl font-bold text-primary">£{Number(cartItem.price).toFixed(2)}</span>
-              </div>
-
-              {/* Benefits */}
-              <div className="space-y-2">
-                <div className="flex items-center space-x-2 text-sm text-gray-600">
-                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                  <span>Free postage included</span>
-                </div>
-                <div className="flex items-center space-x-2 text-sm text-gray-600">
-                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                  <span>Payment within 24 hours</span>
-                </div>
-                <div className="flex items-center space-x-2 text-sm text-gray-600">
-                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                  <span>Data securely wiped</span>
-                </div>
-              </div>
+              <ul className="hidden space-y-3 rounded-3xl border border-ink-200 p-5 sm:block sm:p-6">
+                {[
+                  { icon: Truck, title: 'Free postage included', text: 'Tracked and prepaid' },
+                  { icon: Banknote, title: 'Payment within 24 hours', text: 'Once your device is checked' },
+                  { icon: ShieldCheck, title: 'Data securely wiped', text: 'To industry standards' },
+                ].map(({ icon: Icon, title, text }) => (
+                  <li key={title} className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-semibold text-ink-1000">{title}</span>
+                      <span className="block text-xs text-ink-500">{text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
 

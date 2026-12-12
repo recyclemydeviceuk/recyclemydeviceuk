@@ -140,10 +140,10 @@ const CounterOffer: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
+      <div className="flex min-h-screen items-center justify-center bg-white p-4">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600 font-semibold">Loading counter offer...</p>
+          <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-ink-1000 border-t-transparent"></div>
+          <p className="font-medium text-ink-600">Loading counter offer...</p>
         </div>
       </div>
     );
@@ -151,17 +151,14 @@ const CounterOffer: React.FC = () => {
 
   if (error && !counterOffer) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
-        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-md w-full">
-          <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <AlertCircle className="w-8 h-8 text-red-600" />
+      <div className="flex min-h-screen items-center justify-center bg-white p-4">
+        <div className="card w-full max-w-md p-8 text-center">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-red-50">
+            <AlertCircle className="h-8 w-8 text-red-600" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 text-center mb-2">Counter Offer Not Found</h2>
-          <p className="text-gray-600 text-center mb-6">{error}</p>
-          <button
-            onClick={() => navigate('/')}
-            className="w-full px-6 py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-xl font-bold transition-colors"
-          >
+          <h2 className="mb-2 text-2xl font-bold tracking-tight text-ink-1000">Counter Offer Not Found</h2>
+          <p className="mb-6 text-ink-600">{error}</p>
+          <button onClick={() => navigate('/')} className="btn-dark w-full">
             Go to Home
           </button>
         </div>
@@ -176,196 +173,222 @@ const CounterOffer: React.FC = () => {
   const isExpired = counterOffer.status === 'expired' || (new Date(counterOffer.expiresAt) < new Date() && counterOffer.status === 'pending');
   const isAlreadyActioned = counterOffer.status === 'accepted' || counterOffer.status === 'declined';
   const canTakeAction = counterOffer.status === 'pending' && !isExpired;
+  const isAccepted = counterOffer.status === 'accepted';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4">
-      <div className="max-w-4xl mx-auto">
+    <div className="min-h-screen bg-white">
+      <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#1b981b] to-[#157a15] rounded-3xl shadow-2xl p-8 mb-6 text-white">
-          <div className="flex items-center justify-between mb-4">
-            <h1 className="text-3xl font-bold">Counter Offer Received</h1>
+        <header className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-ink-600">
+              Order <span className="select-all font-mono font-semibold text-ink-1000">#{counterOffer.orderNumber}</span>
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl">Counter Offer Received</h1>
+          </div>
+          <div className="flex flex-wrap gap-2">
             {counterOffer.status === 'accepted' && (
-              <div className="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-xl flex items-center gap-2">
-                <Check className="w-5 h-5" />
-                <span className="font-semibold">Accepted</span>
-              </div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-success-200 px-4 py-2 text-sm font-semibold text-success-700">
+                <Check className="h-4 w-4" />
+                Accepted
+              </span>
             )}
             {counterOffer.status === 'declined' && (
-              <div className="bg-red-500/80 backdrop-blur-sm px-4 py-2 rounded-xl flex items-center gap-2">
-                <X className="w-5 h-5" />
-                <span className="font-semibold">Declined</span>
-              </div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-700">
+                <X className="h-4 w-4" />
+                Declined
+              </span>
             )}
             {isExpired && (
-              <div className="bg-gray-700/80 backdrop-blur-sm px-4 py-2 rounded-xl flex items-center gap-2">
-                <AlertCircle className="w-5 h-5" />
-                <span className="font-semibold">Expired</span>
-              </div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-ink-100 px-4 py-2 text-sm font-semibold text-ink-700">
+                <AlertCircle className="h-4 w-4" />
+                Expired
+              </span>
             )}
           </div>
-          <p className="text-green-100">Order #{counterOffer.orderNumber}</p>
-        </div>
+        </header>
 
         {/* Alert Messages */}
         {error && (
-          <div className="bg-red-50 border-2 border-red-200 rounded-xl p-4 mb-6 flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
-            <p className="text-red-700 text-sm">{error}</p>
+          <div className="mb-6 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4">
+            <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-600" />
+            <p className="text-sm text-red-700">{error}</p>
           </div>
         )}
 
         {isAlreadyActioned && (
-          <div className={`${counterOffer.status === 'accepted' ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'} border-2 rounded-xl p-6 mb-6`}>
-            <h3 className={`font-bold text-lg mb-2 ${counterOffer.status === 'accepted' ? 'text-green-800' : 'text-red-800'}`}>
-              {counterOffer.status === 'accepted' ? '✓ Counter Offer Accepted' : '✗ Counter Offer Declined'}
-            </h3>
-            <p className={`${counterOffer.status === 'accepted' ? 'text-green-700' : 'text-red-700'}`}>
-              You {counterOffer.status} this counter offer on {new Date(counterOffer.respondedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.
-            </p>
-            {counterOffer.customerNotes && (
-              <div className="mt-4 pt-4 border-t border-gray-200">
-                <p className="text-sm font-semibold text-gray-700 mb-1">Your feedback:</p>
-                <p className="text-sm text-gray-600 italic">"{counterOffer.customerNotes}"</p>
+          <div
+            className={`mb-6 rounded-2xl border p-5 sm:p-6 ${
+              isAccepted ? 'border-success-200 bg-success-100' : 'border-red-200 bg-red-50'
+            }`}
+          >
+            <div className="flex items-start gap-4">
+              <div
+                className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${
+                  isAccepted ? 'bg-success-200 text-success-700' : 'bg-red-100 text-red-700'
+                }`}
+              >
+                {isAccepted ? <Check className="h-5 w-5" strokeWidth={3} /> : <X className="h-5 w-5" strokeWidth={3} />}
               </div>
-            )}
+              <div className="min-w-0 flex-1">
+                <h3 className={`text-lg font-bold ${isAccepted ? 'text-ink-1000' : 'text-red-800'}`}>
+                  {isAccepted ? 'Counter Offer Accepted' : 'Counter Offer Declined'}
+                </h3>
+                <p className={`mt-1 ${isAccepted ? 'text-ink-700' : 'text-red-700'}`}>
+                  You {counterOffer.status} this counter offer on {new Date(counterOffer.respondedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.
+                </p>
+                {counterOffer.customerNotes && (
+                  <div className={`mt-4 border-t pt-4 ${isAccepted ? 'border-success-200' : 'border-red-200'}`}>
+                    <p className="mb-1 text-sm font-semibold text-ink-800">Your feedback:</p>
+                    <p className="text-sm italic text-ink-600 [overflow-wrap:anywhere]">"{counterOffer.customerNotes}"</p>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         )}
 
         {isExpired && !isAlreadyActioned && (
-          <div className="bg-gray-50 border-2 border-gray-200 rounded-xl p-6 mb-6">
-            <h3 className="font-bold text-lg mb-2 text-gray-800">Counter Offer Expired</h3>
-            <p className="text-gray-700">This counter offer expired on {new Date(counterOffer.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
-            <p className="text-gray-600 mt-2">Please contact us if you'd like to discuss this order further.</p>
+          <div className="card-muted mb-6 p-5 sm:p-6">
+            <h3 className="mb-2 text-lg font-bold text-ink-1000">Counter Offer Expired</h3>
+            <p className="text-ink-700">This counter offer expired on {new Date(counterOffer.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+            <p className="mt-2 text-ink-600">Please contact us if you'd like to discuss this order further.</p>
           </div>
         )}
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-5">
+          <div className="space-y-6 lg:col-span-3">
+            {/* Price Comparison */}
+            <section className="card-muted p-5 sm:p-8">
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-600">Price Adjustment</h2>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
+                <div>
+                  <p className="text-sm text-ink-600">Original Offer</p>
+                  <p className="mt-1 text-xl font-semibold text-ink-500 line-through decoration-2 sm:text-2xl">
+                    £{counterOffer.originalPrice.toFixed(2)}
+                  </p>
+                </div>
+                <ArrowRight className="h-5 w-5 flex-shrink-0 rotate-90 text-ink-400 sm:h-6 sm:w-6 sm:rotate-0" />
+                <div className="min-w-0">
+                  <p className="text-sm text-ink-600">Revised Offer</p>
+                  <p className="mt-1 text-4xl font-bold tracking-tight text-ink-1000 sm:text-5xl">
+                    £{counterOffer.amendedPrice.toFixed(2)}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Reason */}
+            <section className="card p-5 sm:p-6">
+              <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-ink-1000">
+                <FileText className="h-5 w-5" />
+                Reason for Adjustment
+              </h2>
+              <p className="leading-relaxed text-ink-600 [overflow-wrap:anywhere]">{counterOffer.reason}</p>
+            </section>
+          </div>
+
           {/* Order Details */}
-          <div className="bg-white rounded-2xl shadow-lg p-6">
-            <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-              <Package className="w-5 h-5 text-[#1b981b]" />
+          <section className="card h-fit p-5 sm:p-6 lg:col-span-2">
+            <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-ink-1000">
+              <Package className="h-5 w-5" />
               Order Details
             </h2>
-            <div className="space-y-3">
-              <div>
-                <p className="text-sm text-gray-600">Customer</p>
-                <p className="font-semibold text-gray-900">{counterOffer.customerName}</p>
+            <dl className="divide-y divide-ink-200">
+              <div className="pb-3">
+                <dt className="text-sm text-ink-500">Customer</dt>
+                <dd className="mt-0.5 font-semibold text-ink-1000 [overflow-wrap:anywhere]">{counterOffer.customerName}</dd>
               </div>
-              <div>
-                <p className="text-sm text-gray-600">Email</p>
-                <p className="font-semibold text-gray-900">{counterOffer.customerEmail}</p>
+              <div className="py-3">
+                <dt className="text-sm text-ink-500">Email</dt>
+                <dd className="mt-0.5 font-semibold text-ink-1000 [overflow-wrap:anywhere]">{counterOffer.customerEmail}</dd>
               </div>
               {counterOffer.orderId?.deviceName && (
-                <div>
-                  <p className="text-sm text-gray-600">Device</p>
-                  <p className="font-semibold text-gray-900">{counterOffer.orderId.deviceName}</p>
+                <div className="py-3">
+                  <dt className="text-sm text-ink-500">Device</dt>
+                  <dd className="mt-0.5 font-semibold text-ink-1000">{counterOffer.orderId.deviceName}</dd>
                   {counterOffer.orderId.deviceCondition && (
-                    <p className="text-sm text-gray-600">Condition: {counterOffer.orderId.deviceCondition}</p>
+                    <dd className="text-sm text-ink-600">Condition: {counterOffer.orderId.deviceCondition}</dd>
                   )}
                 </div>
               )}
-              <div>
-                <p className="text-sm text-gray-600">Created By</p>
-                <p className="font-semibold text-gray-900">{counterOffer.createdByName || 'Recycler'}</p>
+              <div className="pt-3">
+                <dt className="text-sm text-ink-500">Created By</dt>
+                <dd className="mt-0.5 font-semibold text-ink-1000">{counterOffer.createdByName || 'Recycler'}</dd>
               </div>
-            </div>
-          </div>
-
-          {/* Price Comparison */}
-          <div className="bg-white rounded-2xl shadow-lg p-6">
-            <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-              <span className="text-xl font-bold text-[#1b981b]">£</span>
-              Price Adjustment
-            </h2>
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
-              <div>
-                <p className="text-sm text-gray-600">Original Offer</p>
-                <p className="text-2xl font-bold text-gray-900">£{counterOffer.originalPrice.toFixed(2)}</p>
-              </div>
-              <ArrowRight className="w-6 h-6 text-gray-400" />
-              <div>
-                <p className="text-sm text-gray-600">Revised Offer</p>
-                <p className="text-2xl font-bold text-[#1b981b]">£{counterOffer.amendedPrice.toFixed(2)}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Reason */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
-          <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-            <FileText className="w-5 h-5 text-[#1b981b]" />
-            Reason for Adjustment
-          </h2>
-          <p className="text-gray-700 leading-relaxed">{counterOffer.reason}</p>
+            </dl>
+          </section>
         </div>
 
         {/* Images */}
         {counterOffer.images && counterOffer.images.length > 0 && (
-          <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
-            <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-              <Package className="w-5 h-5 text-[#1b981b]" />
+          <section className="card mb-6 p-5 sm:p-6">
+            <h2 className="flex items-center gap-2 text-lg font-bold text-ink-1000">
+              <Package className="h-5 w-5" />
               Device Images ({counterOffer.images.length})
             </h2>
-            <p className="text-sm text-gray-600 mb-4">Click on any image to view in full size</p>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <p className="mb-4 mt-1 text-sm text-ink-600">Click on any image to view in full size</p>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
               {counterOffer.images.map((image: any, index: number) => (
-                <div
+                <button
+                  type="button"
                   key={index}
                   onClick={() => openImageModal(index)}
-                  className="relative group cursor-pointer overflow-hidden rounded-xl border-2 border-gray-200 hover:border-[#1b981b] transition-all"
+                  aria-label={`View device image ${index + 1}`}
+                  className="group relative block overflow-hidden rounded-xl border border-ink-200 transition-colors hover:border-ink-1000 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink-300"
                 >
                   <img
                     src={image.url}
                     alt={`Device image ${index + 1}`}
-                    className="w-full h-48 object-cover transition-transform group-hover:scale-110"
+                    className="h-36 w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-48"
                   />
-                  <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                      <ZoomIn className="w-8 h-8 text-white" />
-                    </div>
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/40">
+                    <ZoomIn className="h-8 w-8 text-white opacity-0 transition-opacity group-hover:opacity-100" />
                   </div>
-                  <div className="absolute bottom-2 right-2 bg-black bg-opacity-60 text-white text-xs px-2 py-1 rounded-lg">
+                  <div className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white">
                     {index + 1}/{counterOffer.images.length}
                   </div>
-                </div>
+                </button>
               ))}
             </div>
-          </div>
+          </section>
         )}
 
         {/* Image Lightbox Modal */}
         {selectedImageIndex !== null && counterOffer.images && (
-          <div className="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4" onClick={closeImageModal}>
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4" onClick={closeImageModal}>
             <button
               onClick={closeImageModal}
-              className="absolute top-4 right-4 w-12 h-12 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full flex items-center justify-center transition-all z-10"
+              aria-label="Close image"
+              className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/20 transition-colors hover:bg-white/30"
             >
-              <X className="w-6 h-6 text-white" />
+              <X className="h-6 w-6 text-white" />
             </button>
 
             {/* Image Counter */}
-            <div className="absolute top-4 left-4 bg-white bg-opacity-20 backdrop-blur-sm text-white px-4 py-2 rounded-xl font-semibold z-10">
+            <div className="absolute left-4 top-4 z-10 rounded-full bg-white/20 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm">
               {selectedImageIndex + 1} / {counterOffer.images.length}
             </div>
 
             {/* Zoom Controls */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-white bg-opacity-20 backdrop-blur-sm rounded-xl px-4 py-3 z-10">
+            <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 rounded-full bg-white/20 px-3 py-2 backdrop-blur-sm">
               <button
                 onClick={(e) => { e.stopPropagation(); zoomOut(); }}
-                className="w-10 h-10 bg-white bg-opacity-30 hover:bg-opacity-50 rounded-lg flex items-center justify-center transition-all"
+                aria-label="Zoom out"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/30 transition-colors hover:bg-white/50 disabled:opacity-40"
                 disabled={zoomLevel <= 0.5}
               >
-                <ZoomOut className="w-5 h-5 text-white" />
+                <ZoomOut className="h-5 w-5 text-white" />
               </button>
-              <span className="text-white font-semibold min-w-[60px] text-center">{Math.round(zoomLevel * 100)}%</span>
+              <span className="min-w-[60px] text-center text-sm font-semibold text-white">{Math.round(zoomLevel * 100)}%</span>
               <button
                 onClick={(e) => { e.stopPropagation(); zoomIn(); }}
-                className="w-10 h-10 bg-white bg-opacity-30 hover:bg-opacity-50 rounded-lg flex items-center justify-center transition-all"
+                aria-label="Zoom in"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/30 transition-colors hover:bg-white/50 disabled:opacity-40"
                 disabled={zoomLevel >= 3}
               >
-                <ZoomIn className="w-5 h-5 text-white" />
+                <ZoomIn className="h-5 w-5 text-white" />
               </button>
             </div>
 
@@ -374,25 +397,27 @@ const CounterOffer: React.FC = () => {
               <>
                 <button
                   onClick={(e) => { e.stopPropagation(); prevImage(); }}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full flex items-center justify-center transition-all"
+                  aria-label="Previous image"
+                  className="absolute left-4 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 transition-colors hover:bg-white/30"
                 >
-                  <ChevronLeft className="w-6 h-6 text-white" />
+                  <ChevronLeft className="h-6 w-6 text-white" />
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); nextImage(); }}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full flex items-center justify-center transition-all"
+                  aria-label="Next image"
+                  className="absolute right-4 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 transition-colors hover:bg-white/30"
                 >
-                  <ChevronRight className="w-6 h-6 text-white" />
+                  <ChevronRight className="h-6 w-6 text-white" />
                 </button>
               </>
             )}
 
             {/* Image */}
-            <div className="max-w-6xl max-h-[90vh] overflow-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="max-h-[90vh] max-w-6xl overflow-auto" onClick={(e) => e.stopPropagation()}>
               <img
                 src={counterOffer.images[selectedImageIndex].url}
                 alt={`Device image ${selectedImageIndex + 1}`}
-                className="max-w-full h-auto transition-transform duration-200"
+                className="h-auto max-w-full transition-transform duration-200"
                 style={{ transform: `scale(${zoomLevel})` }}
               />
             </div>
@@ -401,123 +426,122 @@ const CounterOffer: React.FC = () => {
 
         {/* Expiry Date */}
         {canTakeAction && (
-          <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 mb-6">
-            <div className="flex items-center gap-2 text-blue-800">
-              <Calendar className="w-5 h-5" />
-              <p className="font-semibold">
-                This offer expires on {new Date(counterOffer.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-              </p>
-            </div>
+          <div className="mb-6 flex items-start gap-3 rounded-2xl border border-accent-500 bg-accent-200 p-4">
+            <Calendar className="mt-0.5 h-5 w-5 flex-shrink-0 text-ink-1000" />
+            <p className="font-semibold text-ink-1000">
+              This offer expires on {new Date(counterOffer.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+            </p>
           </div>
         )}
 
         {/* Notes Input (shown when user clicks decline) */}
         {showNotesInput && actionType === 'decline' && (
-          <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
-            <h3 className="text-lg font-bold text-gray-800 mb-3">
+          <section className="card mb-6 p-5 sm:p-6">
+            <h3 className="mb-2 text-lg font-bold text-ink-1000">
               Declining Counter Offer
             </h3>
-            <p className="text-gray-600 mb-4 text-sm">
+            <label htmlFor="decline-notes" className="mb-4 block text-sm text-ink-600">
               Please let us know why you are declining this offer (optional).
-            </p>
+            </label>
             <textarea
+              id="decline-notes"
               value={customerNotes}
               onChange={(e) => setCustomerNotes(e.target.value)}
               rows={3}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-transparent resize-none mb-4"
+              className="field mb-4 resize-none"
               placeholder="Your feedback (optional)..."
             />
-            <div className="flex gap-3">
+            <div className="flex flex-col-reverse gap-3 sm:flex-row">
               <button
                 onClick={cancelAction}
                 disabled={isProcessing}
-                className="flex-1 px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold transition-colors disabled:opacity-50"
+                className="btn-outline flex-1"
               >
                 Cancel
               </button>
               <button
                 onClick={confirmAction}
                 disabled={isProcessing}
-                className="flex-1 px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-red-200 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isProcessing ? (
                   <>
-                    <Loader className="w-5 h-5 animate-spin" />
+                    <Loader className="h-4 w-4 animate-spin" />
                     Processing...
                   </>
                 ) : (
                   <>
-                    <X className="w-5 h-5" />
+                    <X className="h-4 w-4" />
                     Confirm Decline
                   </>
                 )}
               </button>
             </div>
-          </div>
+          </section>
         )}
 
         {/* Accept Confirmation (shown when user clicks accept) */}
         {showNotesInput && actionType === 'accept' && (
-          <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
-            <h3 className="text-lg font-bold text-gray-800 mb-3">
+          <section className="card mb-6 p-5 sm:p-6">
+            <h3 className="mb-2 text-lg font-bold text-ink-1000">
               Accepting Counter Offer
             </h3>
-            <p className="text-gray-600 mb-4 text-sm">
+            <p className="mb-4 text-sm text-ink-600">
               Are you sure you want to accept this counter offer? This action cannot be undone.
             </p>
-            <div className="flex gap-3">
+            <div className="flex flex-col-reverse gap-3 sm:flex-row">
               <button
                 onClick={cancelAction}
                 disabled={isProcessing}
-                className="flex-1 px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold transition-colors disabled:opacity-50"
+                className="btn-outline flex-1"
               >
                 Cancel
               </button>
               <button
                 onClick={confirmAcceptAction}
                 disabled={isProcessing}
-                className="flex-1 px-6 py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-xl font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                className="btn-dark flex-1"
               >
                 {isProcessing ? (
                   <>
-                    <Loader className="w-5 h-5 animate-spin" />
+                    <Loader className="h-4 w-4 animate-spin" />
                     Processing...
                   </>
                 ) : (
                   <>
-                    <Check className="w-5 h-5" />
+                    <Check className="h-4 w-4" />
                     Confirm Accept
                   </>
                 )}
               </button>
             </div>
-          </div>
+          </section>
         )}
 
         {/* Action Buttons */}
         {canTakeAction && !showNotesInput && (
-          <div className="bg-white rounded-2xl shadow-lg p-6">
-            <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">Your Decision</h2>
-            <p className="text-gray-600 text-center mb-6">Please review the counter offer and make your decision</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <section className="card p-5 sm:p-8">
+            <h2 className="text-center text-xl font-bold tracking-tight text-ink-1000 sm:text-2xl">Your Decision</h2>
+            <p className="mb-6 mt-2 text-center text-ink-600">Please review the counter offer and make your decision</p>
+            <div className="flex flex-col-reverse gap-3 sm:flex-row">
               <button
                 onClick={handleDecline}
-                className="px-8 py-4 bg-white border-2 border-red-300 hover:bg-red-50 text-red-700 rounded-xl font-bold transition-all flex items-center justify-center gap-2 hover:shadow-lg"
+                className="btn-outline flex-1 py-3.5"
               >
-                <X className="w-5 h-5" />
+                <X className="h-4 w-4" />
                 Decline Offer
               </button>
               <button
                 onClick={handleAccept}
-                className="px-8 py-4 bg-gradient-to-r from-[#1b981b] to-[#157a15] hover:from-[#157a15] hover:to-[#1b981b] text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
+                className="btn-dark flex-1 py-3.5"
               >
-                <Check className="w-5 h-5" />
+                <Check className="h-4 w-4" />
                 Accept Offer
               </button>
             </div>
-          </div>
+          </section>
         )}
-      </div>
+      </main>
     </div>
   );
 };

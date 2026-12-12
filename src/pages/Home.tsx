@@ -1,33 +1,40 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
 import HowItWorks from '../components/HowItWorks';
+import BrandShowcase from '../components/BrandShowcase';
 import PopularDevices from '../components/PopularDevices';
 import WhySellWithUs from '../components/WhySellWithUs';
+import WhatSetsUsApart from '../components/WhatSetsUsApart';
+import LatestArticles from '../components/LatestArticles';
 import Footer from '../components/Footer';
 import { brandAPI } from '../services/api';
+import { ApiResult } from '../services/apiTypes';
 
 interface Brand {
   _id: string;
   name: string;
 }
 
+const FALLBACK_BRANDS = ['Apple', 'Samsung', 'Google', 'OnePlus'];
+
 export default function Home() {
-  const [topBrands, setTopBrands] = useState<string[]>([]);
+  const [brands, setBrands] = useState<string[]>([]);
+  const showcaseBrands = useMemo(() => brands.slice(0, 4), [brands]);
 
   useEffect(() => {
     const fetchBrands = async () => {
       try {
-        const response = await brandAPI.getAllBrands();
-        if (response.success && response.data) {
-          // Get top 4 brands
-          const brandNames = response.data.slice(0, 4).map((brand: Brand) => brand.name);
-          setTopBrands(brandNames);
+        const response = (await brandAPI.getAllBrands()) as unknown as ApiResult<Brand[]>;
+        if (response.success && Array.isArray(response.data) && response.data.length > 0) {
+          setBrands(response.data.slice(0, 6).map((brand: Brand) => brand.name));
+          return;
         }
+        setBrands(FALLBACK_BRANDS);
       } catch (error) {
         console.error('Error fetching brands:', error);
-        // Fallback to default brands if API fails
-        setTopBrands(['Apple', 'Samsung', 'Google', 'OnePlus']);
+        setBrands(FALLBACK_BRANDS);
       }
     };
 
@@ -39,10 +46,36 @@ export default function Home() {
       <Header />
       <Hero />
       <HowItWorks />
-      {topBrands.map((brandName, index) => (
-        <PopularDevices key={brandName} brandName={brandName} />
-      ))}
+      <BrandShowcase brands={showcaseBrands} />
+      <PopularDevices brands={brands} />
       <WhySellWithUs />
+      <WhatSetsUsApart />
+      <LatestArticles />
+
+      {/* Closing call to action */}
+      <section className="site-container pt-6">
+        <div className="relative overflow-hidden rounded-4xl bg-ink-1000 px-6 py-12 text-center sm:px-12 sm:py-16">
+          <div
+            aria-hidden="true"
+            className="absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-accent-700/25 blur-3xl"
+          />
+          <h2 className="relative text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Ready to sell your old phone?
+          </h2>
+          <p className="relative mx-auto mt-3 max-w-xl text-ink-300">
+            Find your model, compare offers and send it off for free today.
+          </p>
+          <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link to="/sell-your-phone" className="btn-accent">
+              Get my quote
+            </Link>
+            <Link to="/how-it-works" className="btn-outline border-ink-700 bg-transparent text-white hover:border-white">
+              How it works
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

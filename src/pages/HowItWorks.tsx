@@ -1,4 +1,4 @@
-import { Search, BarChart3, Send, Wallet, Shield, Zap, Award, Package, CheckCircle, User, Smartphone, FileText, Box, Receipt } from 'lucide-react';
+import { Search, BarChart3, Send, Wallet, Shield, Zap, Award, Package, CheckCircle, User, Smartphone, FileText, Box, Receipt, ChevronRight, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -88,156 +88,141 @@ export default function HowItWorks() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       <Header />
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-green-50 to-white py-8 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">
-            How It Works
-          </h1>
-          <p className="text-sm sm:text-base md:text-lg text-gray-600 mb-6 sm:mb-8 max-w-2xl mx-auto">
-            Selling your old phone has never been easier. Compare prices, choose your buyer, and get paid fast - all in 4 simple steps.
-          </p>
-          <Link
-            to="/sell-your-phone"
-            className="inline-block bg-primary text-white px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base rounded-lg font-semibold hover:bg-primary-dark transition-colors shadow-md"
-          >
-            Get Started Now
-          </Link>
-        </div>
-      </section>
+      <main>
+        {/* Intro banner */}
+        <section className="site-container pt-6">
+          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+            <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
+              <ol className="-my-2 flex flex-wrap items-center gap-1">
+                <li>
+                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true">
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </li>
+                <li aria-current="page" className="font-medium text-ink-1000">
+                  How It Works
+                </li>
+              </ol>
+            </nav>
 
-      {/* Steps Section */}
-      <section className="py-10 sm:py-14 md:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+            <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
+              How it works{' '}
+              <span className="block text-ink-800">in 4 simple steps</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
+              Selling your old phone has never been easier. Compare prices, choose your buyer, and get paid fast.
+            </p>
+            <Link to="/sell-your-phone" className="btn-accent mt-8">
+              Get Started Now
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+
+        {/* Steps */}
+        <section className="site-container py-12 sm:py-16" aria-labelledby="steps-heading">
+          <h2 id="steps-heading" className="sr-only">
+            The 4 steps
+          </h2>
+          <ol className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {steps.map((step) => {
               const Icon = step.icon;
               return (
-                <div
-                  key={step.number}
-                  className="bg-white rounded-xl sm:rounded-2xl border border-gray-200 p-5 sm:p-6 md:p-8 hover:shadow-xl hover:border-primary/30 transition-all duration-300"
-                >
-                  <div className="flex items-start space-x-4 sm:space-x-5">
-                    <div className="flex-shrink-0">
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-primary rounded-full flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-lg">
-                        {step.number}
-                      </div>
-                    </div>
-                    <div className="flex-1 pt-0.5 sm:pt-1">
-                      <div className="flex items-center space-x-2 mb-2 sm:mb-3">
-                        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-                        <h3 className="text-base sm:text-lg md:text-xl font-bold text-gray-900">{step.title}</h3>
-                      </div>
-                      <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                        {step.description}
-                      </p>
-                    </div>
+                <li key={step.number} className="card flex flex-col p-6 sm:p-7">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink-1000 text-base font-bold text-white">
+                      {step.number}
+                    </span>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                      <Icon className="h-5 w-5" />
+                    </span>
                   </div>
-                </div>
+                  <h3 className="mt-6 text-lg font-bold tracking-tight text-ink-1000">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-600">{step.description}</p>
+                </li>
               );
             })}
-          </div>
-        </div>
-      </section>
+          </ol>
+        </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-10 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-8 sm:mb-10 md:mb-12">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-2 sm:mb-3">
-              Why Choose Us?
-            </h2>
-            <p className="text-sm sm:text-base text-gray-600">
+        {/* Why Choose Us */}
+        <section className="site-container py-12 sm:py-16">
+          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
+            <h2 className="section-title">Why choose us?</h2>
+            <p className="mt-3 text-base text-ink-600 sm:text-lg">
               We make selling your phone simple, safe, and rewarding.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
+          <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
-                <div
-                  key={index}
-                  className="bg-gray-50 rounded-lg sm:rounded-xl p-5 sm:p-6 text-center hover:shadow-lg transition-all hover:-translate-y-1 border border-gray-100"
-                >
-                  <div className="w-14 h-14 sm:w-16 sm:h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 shadow-md">
-                    <Icon className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
-                  </div>
-                  <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1.5 sm:mb-2">
-                    {feature.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                    {feature.description}
-                  </p>
+                <div key={index} className="card-muted p-6 sm:p-7">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-5 text-lg font-bold tracking-tight text-ink-1000">{feature.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-600">{feature.description}</p>
                 </div>
               );
             })}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Before You Send Section */}
-      <section className="py-10 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-8 sm:mb-10 md:mb-12">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-2 sm:mb-3">
-              Before You Send Your Device
+        {/* Before You Send */}
+        <section className="site-container py-12 sm:py-16">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <h2 className="section-title">Before you send your device</h2>
+                <p className="mt-3 text-base text-ink-600 sm:text-lg">
+                  Follow these tips to ensure a smooth sale and get the best price.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:col-span-8">
+              {tips.map((tip, index) => {
+                const Icon = tip.icon;
+                return (
+                  <div key={index} className="card flex gap-4 p-5 sm:p-6">
+                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">{tip.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-600">{tip.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="site-container pt-12 sm:pt-16">
+          <div className="rounded-4xl bg-ink-1000 px-6 py-12 text-center sm:px-12 sm:py-16">
+            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
+              Ready to sell your phone?
             </h2>
-            <p className="text-sm sm:text-base text-gray-600">
-              Follow these tips to ensure a smooth sale and get the best price.
+            <p className="mx-auto mt-3 max-w-xl text-base text-ink-300 sm:text-lg">
+              Get an instant quote and see how much your device is worth today.
             </p>
+            <Link to="/sell-your-phone" className="btn-accent mt-8">
+              Get Your Quote
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-
-          <div className="grid sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6">
-            {tips.map((tip, index) => {
-              const Icon = tip.icon;
-              return (
-                <div
-                  key={index}
-                  className="bg-white rounded-lg sm:rounded-xl border border-gray-200 p-4 sm:p-5 md:p-6 hover:shadow-lg transition-all hover:border-primary/20"
-                >
-                  <div className="flex items-start space-x-3 sm:space-x-4">
-                    <div className="flex-shrink-0">
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-50 rounded-full flex items-center justify-center">
-                        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-                      </div>
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1.5 sm:mb-2">
-                        {tip.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                        {tip.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA Section */}
-      <section className="py-10 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">
-            Ready to Sell Your Phone?
-          </h2>
-          <p className="text-sm sm:text-base md:text-lg text-gray-600 mb-6 sm:mb-8">
-            Get an instant quote and see how much your device is worth today.
-          </p>
-          <Link
-            to="/sell-your-phone"
-            className="inline-block bg-primary text-white px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base rounded-lg font-semibold hover:bg-primary-dark transition-colors shadow-md"
-          >
-            Get Your Quote
-          </Link>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </div>

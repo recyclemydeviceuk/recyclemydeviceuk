@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ChevronDown, HelpCircle, MessageCircle, Loader2, AlertCircle } from 'lucide-react';
+import { Plus, MessageCircle, Loader2, AlertCircle, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -13,6 +13,44 @@ interface FAQ {
 interface FAQCategory {
   title: string;
   faqs: FAQ[];
+}
+
+// The API client's response interceptor unwraps `response.data`, so the
+// resolved value is the backend payload rather than an AxiosResponse.
+interface FAQResponse {
+  success?: boolean;
+  data?: Array<{ category: string; question: string; answer: string }>;
+}
+
+function FAQIntro() {
+  return (
+    <section className="site-container pt-6">
+      <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+        <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
+          <ol className="-my-2 flex flex-wrap items-center gap-1">
+            <li>
+              <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true">
+              <ChevronRight className="h-3.5 w-3.5" />
+            </li>
+            <li aria-current="page" className="font-medium text-ink-1000">
+              FAQs
+            </li>
+          </ol>
+        </nav>
+
+        <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
+          Frequently asked <span className="text-ink-800">questions</span>
+        </h1>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
+          Everything you need to know about selling your phone with Recycle My Device.
+        </p>
+      </div>
+    </section>
+  );
 }
 
 export default function FAQs() {
@@ -30,13 +68,13 @@ export default function FAQs() {
       try {
         setLoading(true);
         setError(null);
-        const response = await faqAPI.getAll();
+        const response = (await faqAPI.getAll()) as unknown as FAQResponse;
         
         if (response.success && response.data) {
           // Group FAQs by category
           const groupedFAQs: { [key: string]: FAQ[] } = {};
           
-          response.data.forEach((faq: any) => {
+          response.data.forEach((faq) => {
             if (!groupedFAQs[faq.category]) {
               groupedFAQs[faq.category] = [];
             }
@@ -70,14 +108,17 @@ export default function FAQs() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-white">
         <Header />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col items-center justify-center min-h-[400px]">
-            <Loader2 className="w-12 h-12 text-primary animate-spin mb-4" />
-            <p className="text-gray-600">Loading FAQs...</p>
-          </div>
-        </div>
+        <main>
+          <FAQIntro />
+          <section className="site-container py-12 sm:py-16">
+            <div role="status" className="flex min-h-[320px] flex-col items-center justify-center text-center">
+              <Loader2 className="mb-4 h-10 w-10 animate-spin text-ink-1000" />
+              <p className="text-ink-600">Loading FAQs...</p>
+            </div>
+          </section>
+        </main>
         <Footer />
       </div>
     );
@@ -86,21 +127,21 @@ export default function FAQs() {
   // Error state
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-white">
         <Header />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col items-center justify-center min-h-[400px]">
-            <AlertCircle className="w-12 h-12 text-red-500 mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Failed to Load FAQs</h2>
-            <p className="text-gray-600 mb-6">{error}</p>
-            <button
-              onClick={() => window.location.reload()}
-              className="bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors"
-            >
-              Retry
-            </button>
-          </div>
-        </div>
+        <main>
+          <FAQIntro />
+          <section className="site-container py-12 sm:py-16">
+            <div className="card mx-auto flex max-w-lg flex-col items-center px-6 py-10 text-center sm:px-10">
+              <AlertCircle className="mb-4 h-10 w-10 text-red-500" />
+              <h2 className="text-2xl font-bold tracking-tight text-ink-1000">Failed to Load FAQs</h2>
+              <p className="mt-2 text-ink-600">{error}</p>
+              <button type="button" onClick={() => window.location.reload()} className="btn-dark mt-6">
+                Retry
+              </button>
+            </div>
+          </section>
+        </main>
         <Footer />
       </div>
     );
@@ -243,99 +284,121 @@ export default function FAQs() {
   const displayCategories = faqCategories.length > 0 ? faqCategories : mockCategories;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       <Header />
 
-      {/* Hero Section */}
-      <section className="bg-white py-16 px-4 sm:px-6 lg:px-8 border-b">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
-            <HelpCircle className="w-8 h-8 text-primary" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Everything you need to know about selling your phone with Recycle My Device.
-          </p>
-        </div>
-      </section>
+      <main>
+        <FAQIntro />
 
-      {/* FAQ Sections */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto space-y-8">
-          {displayCategories.map((category, categoryIndex) => (
-            <div key={categoryIndex}>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                {category.title}
-              </h2>
-              <div className="space-y-3">
-                {category.faqs.map((faq, faqIndex) => {
-                  const indexKey = `${categoryIndex}-${faqIndex}`;
-                  const isOpen = openIndex === indexKey;
-
-                  return (
-                    <div
-                      key={faqIndex}
-                      className="bg-white rounded-lg border border-gray-200 overflow-hidden"
-                    >
-                      <button
-                        onClick={() => toggleFAQ(indexKey)}
-                        className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+        {/* FAQ Sections */}
+        <section className="site-container pt-12 sm:pt-16">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Topic jump list */}
+            <aside className="lg:col-span-4 xl:col-span-3">
+              <nav aria-label="FAQ topics" className="lg:sticky lg:top-28">
+                <p className="mb-3 text-sm font-semibold text-ink-1000">Jump to a topic</p>
+                <ul className="flex flex-wrap gap-2 lg:flex-col">
+                  {displayCategories.map((category, categoryIndex) => (
+                    <li key={categoryIndex}>
+                      <a
+                        href={`#faq-topic-${categoryIndex}`}
+                        className="pill pill-off min-h-10 text-left lg:w-full lg:justify-start"
                       >
-                        <span className="text-base font-semibold text-gray-900 pr-4">
-                          {faq.question}
-                        </span>
-                        <ChevronDown
-                          className={`w-5 h-5 text-gray-500 flex-shrink-0 transition-transform duration-200 ${
-                            isOpen ? 'transform rotate-180' : ''
-                          }`}
-                        />
-                      </button>
-                      {isOpen && (
-                        <div className="px-6 pb-4 pt-2">
-                          <p className="text-sm text-gray-600 leading-relaxed">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+                        {category.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
 
-      {/* Still Have Questions CTA */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white border-t">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
-            <MessageCircle className="w-8 h-8 text-primary" />
+            <div className="space-y-10 sm:space-y-12 lg:col-span-8 xl:col-span-9">
+              {displayCategories.map((category, categoryIndex) => (
+                <div key={categoryIndex} id={`faq-topic-${categoryIndex}`} className="scroll-mt-28">
+                  <h2 className="mb-4 text-xl font-bold tracking-tight text-ink-1000 sm:text-2xl">
+                    {category.title}
+                  </h2>
+                  <div className="space-y-3">
+                    {category.faqs.map((faq, faqIndex) => {
+                      const indexKey = `${categoryIndex}-${faqIndex}`;
+                      const isOpen = openIndex === indexKey;
+                      const buttonId = `faq-question-${indexKey}`;
+                      const panelId = `faq-answer-${indexKey}`;
+
+                      return (
+                        <div
+                          key={faqIndex}
+                          className={`card overflow-hidden transition-colors ${
+                            isOpen ? 'border-ink-100 bg-ink-100' : 'hover:border-ink-300'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            id={buttonId}
+                            onClick={() => toggleFAQ(indexKey)}
+                            aria-expanded={isOpen}
+                            aria-controls={panelId}
+                            className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
+                          >
+                            <span className="text-base font-semibold text-ink-1000">
+                              {faq.question}
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full transition-colors ${
+                                isOpen ? 'bg-ink-1000 text-white' : 'bg-ink-100 text-ink-1000'
+                              }`}
+                            >
+                              <Plus
+                                className={`h-4 w-4 transition-transform duration-200 ${
+                                  isOpen ? 'rotate-45' : ''
+                                }`}
+                              />
+                            </span>
+                          </button>
+                          {isOpen && (
+                            <div
+                              id={panelId}
+                              role="region"
+                              aria-labelledby={buttonId}
+                              className="px-5 pb-5 sm:px-6 sm:pb-6"
+                            >
+                              <p className="text-sm leading-relaxed text-ink-600 sm:text-base">
+                                {faq.answer}
+                              </p>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Still Have Questions?
-          </h2>
-          <p className="text-lg text-gray-600 mb-8">
-            Can't find what you're looking for? We're always happy to help.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/contact"
-              className="inline-block bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors shadow-md"
-            >
-              Contact Us
-            </Link>
-            <Link
-              to="/sell-your-phone"
-              className="inline-block bg-white text-primary border-2 border-primary px-8 py-3 rounded-lg font-semibold hover:bg-green-50 transition-colors"
-            >
-              Start Selling
-            </Link>
+        </section>
+
+        {/* Still Have Questions CTA */}
+        <section className="site-container pt-12 sm:pt-16">
+          <div className="flex flex-col items-center rounded-4xl bg-ink-100 px-6 py-12 text-center sm:px-12 sm:py-16">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+              <MessageCircle className="h-7 w-7" />
+            </span>
+            <h2 className="section-title mt-6">Still have questions?</h2>
+            <p className="mt-3 max-w-xl text-base text-ink-600 sm:text-lg">
+              Can't find what you're looking for? We're always happy to help.
+            </p>
+            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <Link to="/contact" className="btn-accent">
+                Contact Us
+              </Link>
+              <Link to="/sell-your-phone" className="btn-outline">
+                Start Selling
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </div>

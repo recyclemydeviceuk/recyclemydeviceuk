@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { Phone, Mail, Clock, HelpCircle, FileText, Package, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Phone, Mail, Clock, HelpCircle, FileText, Package, CheckCircle, AlertCircle, Loader2, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { customerAPI } from '../services/api';
+
+const quickLinkClass =
+  'flex min-h-11 items-center gap-3 rounded-full border border-transparent bg-white px-4 text-sm font-medium text-ink-1000 transition-colors hover:border-ink-1000';
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({
@@ -81,48 +84,65 @@ export default function ContactUs() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       <Header />
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-green-50 to-white py-8 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">
-            Contact Us
-          </h1>
-          <p className="text-sm sm:text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
-            Have a question about your order or need help? We're here to assist you.
-          </p>
-        </div>
-      </section>
+      <main>
+        {/* Intro banner */}
+        <section className="site-container pt-6">
+          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+            <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
+              <ol className="-my-2 flex flex-wrap items-center gap-1">
+                <li>
+                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true">
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </li>
+                <li aria-current="page" className="font-medium text-ink-1000">
+                  Contact Us
+                </li>
+              </ol>
+            </nav>
 
-      {/* Success/Error Message */}
-      {submitStatus.type && (
-        <div className="px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
-          <div className="max-w-6xl mx-auto">
+            <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
+              Contact <span className="text-ink-800">us</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
+              Have a question about your order or need help? We're here to assist you.
+            </p>
+          </div>
+        </section>
+
+        {/* Success/Error Message */}
+        {submitStatus.type && (
+          <div className="site-container pt-6">
             <div
-              className={`rounded-lg sm:rounded-xl border p-3 sm:p-4 flex items-start space-x-2 sm:space-x-3 ${
+              role={submitStatus.type === 'success' ? 'status' : 'alert'}
+              className={`flex items-start gap-3 rounded-2xl border p-4 sm:p-5 ${
                 submitStatus.type === 'success'
-                  ? 'bg-green-50 border-green-200'
-                  : 'bg-red-50 border-red-200'
+                  ? 'border-success-200 bg-success-200 text-success-700'
+                  : 'border-red-200 bg-red-50 text-red-700'
               }`}
             >
               {submitStatus.type === 'success' ? (
-                <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 text-green-600 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
               ) : (
-                <AlertCircle className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 flex-shrink-0 mt-0.5" />
+                <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-600" />
               )}
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <p
-                  className={`text-sm sm:text-base font-semibold ${
-                    submitStatus.type === 'success' ? 'text-green-900' : 'text-red-900'
+                  className={`text-sm font-semibold sm:text-base ${
+                    submitStatus.type === 'success' ? 'text-success-700' : 'text-red-900'
                   }`}
                 >
                   {submitStatus.type === 'success' ? 'Success!' : 'Error'}
                 </p>
                 <p
-                  className={`text-xs sm:text-sm mt-1 ${
-                    submitStatus.type === 'success' ? 'text-green-700' : 'text-red-700'
+                  className={`mt-1 text-sm ${
+                    submitStatus.type === 'success' ? 'text-ink-800' : 'text-red-700'
                   }`}
                 >
                   {submitStatus.message}
@@ -130,118 +150,113 @@ export default function ContactUs() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Main Content */}
-      <section className="py-8 sm:py-10 md:py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
-            {/* Left Sidebar - Contact Info */}
-            <div className="lg:col-span-1 space-y-4 sm:space-y-5 md:space-y-6">
-              {/* Phone Support Card */}
-              <div className="bg-white rounded-lg sm:rounded-xl border border-gray-200 p-4 sm:p-5 md:p-6">
-                <div className="flex items-start space-x-3 sm:space-x-4">
-                  <div className="flex-shrink-0">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-50 rounded-full flex items-center justify-center">
-                      <Phone className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-                    </div>
+        {/* Main Content */}
+        <section className="site-container py-12 sm:py-16">
+          <div className="grid gap-6 lg:grid-cols-5 lg:gap-8">
+            {/* Contact info */}
+            <div className="grid content-start gap-4 md:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
+              {/* Phone Support */}
+              <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                  <Phone className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Phone Support</h2>
+                  <a
+                    href="tel:03301234567"
+                    className="inline-block py-2.5 text-base font-semibold text-ink-1000 underline-offset-4 hover:underline"
+                  >
+                    0330 123 4567
+                  </a>
+                  <p className="text-sm text-ink-600">Mon-Fri: 9am - 6pm</p>
+                </div>
+              </div>
+
+              {/* Email Us */}
+              <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                  <Mail className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Email Us</h2>
+                  <a
+                    href="mailto:support@recyclemydevice.co.uk"
+                    className="inline-block break-words py-2.5 text-sm font-semibold text-ink-1000 underline-offset-4 hover:underline"
+                  >
+                    support@recyclemydevice.co.uk
+                  </a>
+                  <p className="text-sm text-ink-600">We reply within 24 hours</p>
+                </div>
+              </div>
+
+              {/* Business Hours */}
+              <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                  <Clock className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Business Hours</h2>
+                  <div className="mt-2 space-y-1 text-sm text-ink-600">
+                    <p>Mon-Fri: 9am-6pm</p>
+                    <p>Sat: 10am-4pm</p>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1">
-                      Phone Support
-                    </h3>
-                    <a href="tel:03301234567" className="text-sm sm:text-base text-primary font-semibold hover:underline block mb-1">
-                      0330 123 4567
+                </div>
+              </div>
+
+              {/* Quick Help */}
+              <div className="card-muted p-5 sm:p-6">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                    <HelpCircle className="h-5 w-5" />
+                  </span>
+                  <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Quick Help</h2>
+                </div>
+                <ul className="mt-4 space-y-2">
+                  <li>
+                    <Link to="/faqs" className={quickLinkClass}>
+                      <HelpCircle className="h-4 w-4 flex-shrink-0 text-ink-600" />
+                      <span className="flex-1">Frequently Asked Questions</span>
+                      <ChevronRight className="h-4 w-4 flex-shrink-0 text-ink-400" />
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/how-it-works" className={quickLinkClass}>
+                      <FileText className="h-4 w-4 flex-shrink-0 text-ink-600" />
+                      <span className="flex-1">How It Works</span>
+                      <ChevronRight className="h-4 w-4 flex-shrink-0 text-ink-400" />
+                    </Link>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.royalmail.com/track-your-item"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={quickLinkClass}
+                    >
+                      <Package className="h-4 w-4 flex-shrink-0 text-ink-600" />
+                      <span className="flex-1">Track Your Order</span>
+                      <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-ink-400" />
                     </a>
-                    <p className="text-xs sm:text-sm text-gray-600">Mon-Fri: 9am - 6pm</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Email Us Card */}
-              <div className="bg-white rounded-lg sm:rounded-xl border border-gray-200 p-4 sm:p-5 md:p-6">
-                <div className="flex items-start space-x-3 sm:space-x-4">
-                  <div className="flex-shrink-0">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-50 rounded-full flex items-center justify-center">
-                      <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-                    </div>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1">
-                      Email Us
-                    </h3>
-                    <a href="mailto:support@recyclemydevice.co.uk" className="text-primary text-xs sm:text-sm font-semibold hover:underline block mb-1 break-all">
-                      support@recyclemydevice.co.uk
-                    </a>
-                    <p className="text-xs sm:text-sm text-gray-600">We reply within 24 hours</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Business Hours Card */}
-              <div className="bg-white rounded-lg sm:rounded-xl border border-gray-200 p-4 sm:p-5 md:p-6">
-                <div className="flex items-start space-x-3 sm:space-x-4">
-                  <div className="flex-shrink-0">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-50 rounded-full flex items-center justify-center">
-                      <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-                    </div>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1.5 sm:mb-2">
-                      Business Hours
-                    </h3>
-                    <div className="space-y-1 text-xs sm:text-sm text-gray-600">
-                      <p>Mon-Fri: 9am-6pm</p>
-                      <p>Sat: 10am-4pm</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Quick Help Card */}
-              <div className="bg-white rounded-lg sm:rounded-xl border border-gray-200 p-4 sm:p-5 md:p-6">
-                <div className="flex items-start space-x-3 sm:space-x-4">
-                  <div className="flex-shrink-0">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-50 rounded-full flex items-center justify-center">
-                      <HelpCircle className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-                    </div>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2 sm:mb-3">
-                      Quick Help
-                    </h3>
-                    <div className="space-y-2">
-                      <Link to="/faqs" className="flex items-center space-x-2 text-xs sm:text-sm text-gray-600 hover:text-primary transition-colors">
-                        <HelpCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                        <span>Frequently Asked Questions</span>
-                      </Link>
-                      <Link to="/how-it-works" className="flex items-center space-x-2 text-xs sm:text-sm text-gray-600 hover:text-primary transition-colors">
-                        <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                        <span>How It Works</span>
-                      </Link>
-                      <a href="https://www.royalmail.com/track-your-item" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 text-xs sm:text-sm text-gray-600 hover:text-primary transition-colors">
-                        <Package className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                        <span>Track Your Order</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
+                  </li>
+                </ul>
               </div>
             </div>
 
-            {/* Right Side - Contact Form */}
-            <div className="lg:col-span-2">
-              <div className="bg-white rounded-lg sm:rounded-xl border border-gray-200 p-5 sm:p-6 md:p-8">
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-5 md:mb-6">
-                  Send Us a Message
-                </h2>
+            {/* Contact Form */}
+            <div className="lg:col-span-3">
+              <div className="card p-6 sm:p-8 lg:p-10">
+                <h2 className="text-2xl font-bold tracking-tight text-ink-1000">Send us a message</h2>
+                <p className="mt-2 text-sm text-ink-600">
+                  Fields marked <span className="text-red-500">*</span> are required.
+                </p>
 
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5 md:space-y-6">
+                <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                   {/* Full Name and Email */}
-                  <div className="grid sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6">
+                  <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="fullName" className="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
+                      <label htmlFor="fullName" className="field-label">
                         Full Name <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -252,11 +267,11 @@ export default function ContactUs() {
                         onChange={handleChange}
                         placeholder="John Smith"
                         required
-                        className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                        className="field text-base sm:text-sm"
                       />
                     </div>
                     <div>
-                      <label htmlFor="email" className="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
+                      <label htmlFor="email" className="field-label">
                         Email Address <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -267,15 +282,15 @@ export default function ContactUs() {
                         onChange={handleChange}
                         placeholder="john@example.com"
                         required
-                        className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                        className="field text-base sm:text-sm"
                       />
                     </div>
                   </div>
 
                   {/* Order Number and Subject */}
-                  <div className="grid sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6">
+                  <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="orderNumber" className="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
+                      <label htmlFor="orderNumber" className="field-label">
                         Order Number (Optional)
                       </label>
                       <input
@@ -285,11 +300,11 @@ export default function ContactUs() {
                         value={formData.orderNumber}
                         onChange={handleChange}
                         placeholder="RM1001"
-                        className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                        className="field text-base sm:text-sm"
                       />
                     </div>
                     <div>
-                      <label htmlFor="subject" className="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
+                      <label htmlFor="subject" className="field-label">
                         Subject <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -300,14 +315,14 @@ export default function ContactUs() {
                         onChange={handleChange}
                         placeholder="How can we help?"
                         required
-                        className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                        className="field text-base sm:text-sm"
                       />
                     </div>
                   </div>
 
                   {/* Message */}
                   <div>
-                    <label htmlFor="message" className="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
+                    <label htmlFor="message" className="field-label">
                       Message <span className="text-red-500">*</span>
                     </label>
                     <textarea
@@ -318,7 +333,7 @@ export default function ContactUs() {
                       placeholder="Please describe your enquiry in detail..."
                       required
                       rows={6}
-                      className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none"
+                      className="field resize-none text-base sm:text-sm"
                     />
                   </div>
 
@@ -326,15 +341,11 @@ export default function ContactUs() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`w-full bg-primary text-white py-3 sm:py-3.5 md:py-4 rounded-lg font-semibold text-base sm:text-lg transition-all shadow-md flex items-center justify-center space-x-2 ${
-                      isSubmitting
-                        ? 'opacity-70 cursor-not-allowed'
-                        : 'hover:bg-primary-dark hover:shadow-lg'
-                    }`}
+                    className="btn-dark w-full py-3.5 sm:w-auto sm:min-w-[200px]"
                   >
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />
+                        <Loader2 className="h-4 w-4 animate-spin" />
                         <span>Sending...</span>
                       </>
                     ) : (
@@ -345,8 +356,8 @@ export default function ContactUs() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </div>

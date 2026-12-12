@@ -1,101 +1,105 @@
-import { ChevronRight, Loader2 } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { deviceAPI } from '../services/api';
-
-interface Device {
-  _id: string;
-  name: string;
-  brand: {
-    _id: string;
-    name: string;
-  };
-  image: string;
-  storageOptions?: string[];
-}
+import { ApiResult } from '../services/apiTypes';
+import DeviceCard, { DeviceCardData } from './DeviceCard';
 
 interface PopularDevicesProps {
-  brandName: string;
+  brands: string[];
 }
 
-export default function PopularDevices({ brandName }: PopularDevicesProps) {
-  const [devices, setDevices] = useState<Device[]>([]);
+const DEVICES_SHOWN = 10;
+
+/** Popular phones with brand pill tabs (one section instead of one per brand). */
+export default function PopularDevices({ brands }: PopularDevicesProps) {
+  const [activeBrand, setActiveBrand] = useState<string>('');
+  const [devices, setDevices] = useState<DeviceCardData[]>([]);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
+
+  // Default to the first brand once the list arrives.
+  useEffect(() => {
+    if (brands.length > 0 && !brands.includes(activeBrand)) {
+      setActiveBrand(brands[0]);
+    }
+  }, [brands, activeBrand]);
 
   useEffect(() => {
+    if (!activeBrand) return;
+    let cancelled = false;
+
     const fetchDevices = async () => {
       try {
         setLoading(true);
-        const response = await deviceAPI.getAllDevices({ brand: brandName });
-        if (response.success && response.data) {
-          setDevices(response.data.slice(0, 12)); // Max 12 devices
+        const response = (await deviceAPI.getAllDevices({ brand: activeBrand, limit: DEVICES_SHOWN })) as unknown as ApiResult<
+          DeviceCardData[]
+        >;
+        if (!cancelled && response.success && response.data) {
+          setDevices(response.data.slice(0, DEVICES_SHOWN));
         }
       } catch (error) {
-        console.error(`Error fetching ${brandName} devices:`, error);
+        console.error(`Error fetching ${activeBrand} devices:`, error);
+        if (!cancelled) setDevices([]);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchDevices();
-  }, [brandName]);
-  if (loading) {
-    return (
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-center py-12">
-            <Loader2 className="w-8 h-8 text-primary animate-spin" />
-          </div>
-        </div>
-      </section>
-    );
-  }
+    return () => {
+      cancelled = true;
+    };
+  }, [activeBrand]);
 
-  if (devices.length === 0) {
-    return null; // Don't show section if no devices
-  }
+  if (brands.length === 0) return null;
 
   return (
-    <section className="py-8 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-6 sm:mb-8">
-          <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Popular {brandName} Devices</h2>
-          <button 
-            onClick={() => navigate(`/sell-your-phone?brand=${encodeURIComponent(brandName)}`)}
-            className="flex items-center space-x-1 text-primary hover:text-primary-dark text-sm sm:text-base font-semibold transition-colors whitespace-nowrap"
-          >
-            <span className="hidden sm:inline">View All</span>
-            <span className="sm:hidden">All</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
+    <section className="site-container pb-14 sm:pb-20" aria-labelledby="popular-phones">
+      <div className="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h2 id="popular-phones" className="section-title">
+            Popular Phones
+          </h2>
+          <p className="mt-2 text-ink-600">The models people are selling right now.</p>
         </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
-          {devices.map((device) => (
-            <Link
-              key={device._id}
-              to={`/phone/${device._id}`}
-              className="bg-white rounded-lg p-3 sm:p-4 hover:shadow-lg transition-all duration-200 cursor-pointer border border-gray-200 hover:border-primary block"
-            >
-              <div className="aspect-square bg-gray-100 rounded-lg mb-2 sm:mb-3 flex items-center justify-center">
-                <img 
-                  src={device.image || 'https://storage.googleapis.com/atomjuice-product-images/apple/iphone-16-pro/default.png'} 
-                  alt={device.name} 
-                  className="w-full h-full object-contain p-2 sm:p-4"
-                  onError={(e) => {
-                    e.currentTarget.src = 'https://storage.googleapis.com/atomjuice-product-images/apple/iphone-16-pro/default.png';
-                  }}
-                />
-              </div>
-              <h3 className="text-xs sm:text-sm font-semibold text-gray-800 mb-1 text-center line-clamp-2 min-h-[2.5rem] sm:min-h-[2rem] flex items-center justify-center">
-                {device.name}
-              </h3>
-              <p className="text-[10px] sm:text-xs text-primary text-center font-semibold">Get Quote</p>
-            </Link>
-          ))}
+        <div className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <div className="flex min-w-max gap-2">
+            {brands.map((brand) => (
+              <button
+                key={brand}
+                type="button"
+                onClick={() => setActiveBrand(brand)}
+                className={`pill ${activeBrand === brand ? 'pill-on' : 'pill-off'}`}
+                aria-pressed={activeBrand === brand}
+              >
+                {brand}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
+
+      {loading ? (
+        <div className="flex items-center justify-center rounded-2xl border border-ink-200 py-20">
+          <Loader2 className="h-7 w-7 animate-spin text-ink-400" />
+        </div>
+      ) : devices.length === 0 ? (
+        <div className="rounded-2xl bg-ink-100 py-16 text-center text-ink-600">No {activeBrand} devices yet.</div>
+      ) : (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+          {devices.map((device) => (
+            <DeviceCard key={device._id} device={device} />
+          ))}
+        </div>
+      )}
+
+      {activeBrand && (
+        <div className="mt-8 flex justify-center">
+          <Link to={`/sell-your-phone?brand=${encodeURIComponent(activeBrand)}`} className="btn-outline">
+            View all {activeBrand} phones
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

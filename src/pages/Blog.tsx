@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, Clock, ArrowRight, Loader } from 'lucide-react';
+import { Calendar, Clock, ArrowUpRight, ChevronRight, Loader } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -30,7 +30,7 @@ export default function Blog() {
     const fetchBlogs = async () => {
       setIsLoading(true);
       setError(null);
-      
+
       try {
         const params = selectedCategory !== 'All' ? { category: selectedCategory } : {};
         const response: any = await blogAPI.getAll(params);
@@ -74,7 +74,7 @@ export default function Blog() {
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!email.trim()) {
       setSubscribeMessage({ type: 'error', text: 'Please enter your email address' });
       return;
@@ -85,15 +85,15 @@ export default function Blog() {
 
     try {
       await customerAPI.contact.subscribeNewsletter(email);
-      setSubscribeMessage({ 
-        type: 'success', 
-        text: 'Successfully subscribed! Check your email for confirmation.' 
+      setSubscribeMessage({
+        type: 'success',
+        text: 'Successfully subscribed! Check your email for confirmation.'
       });
       setEmail('');
     } catch (error: any) {
-      setSubscribeMessage({ 
-        type: 'error', 
-        text: error?.message || 'Failed to subscribe. Please try again.' 
+      setSubscribeMessage({
+        type: 'error',
+        text: error?.message || 'Failed to subscribe. Please try again.'
       });
     } finally {
       setIsSubscribing(false);
@@ -101,213 +101,227 @@ export default function Blog() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       <Header />
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-green-50 to-white py-8 sm:py-10 md:py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">
-            Recycle My Device Blog
-          </h1>
-          <p className="text-sm sm:text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
-            Tips, guides, and insights on phone recycling, selling your devices, and sustainability.
-          </p>
-        </div>
-      </section>
-
-      {/* Category Filters */}
-      <section className="bg-white border-b sticky top-16 z-10 shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
-          <div className="flex items-center gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-4 sm:px-5 md:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
-                  selectedCategory === category
-                    ? 'bg-primary text-white shadow-md'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 md:py-12">
-        {/* Loading State */}
-        {isLoading && (
-          <div className="flex justify-center items-center py-12 sm:py-16 md:py-20">
-            <Loader className="w-6 h-6 sm:w-8 sm:h-8 animate-spin text-primary" />
-          </div>
-        )}
-
-        {/* Error State */}
-        {error && (
-          <div className="bg-red-50 border border-red-200 rounded-lg sm:rounded-xl p-4 sm:p-6 text-center">
-            <p className="text-sm sm:text-base text-red-800">{error}</p>
-          </div>
-        )}
-
-        {/* Featured Article */}
-        {!isLoading && !error && featuredPost && selectedCategory === 'All' && (
-          <div className="bg-white rounded-xl sm:rounded-2xl border border-gray-200 overflow-hidden mb-8 sm:mb-10 md:mb-12 hover:shadow-xl transition-shadow">
-            <div className="grid md:grid-cols-2 gap-0">
-              {/* Image */}
-              <div className="h-56 sm:h-64 md:h-auto overflow-hidden">
-                <img 
-                  src={featuredPost.image} 
-                  alt={featuredPost.title}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-
-              {/* Content */}
-              <div className="p-5 sm:p-6 md:p-8 lg:p-12 flex flex-col justify-center">
-                <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-                  <span className="bg-green-100 text-primary px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">
-                    Featured
-                  </span>
-                  <span className="text-primary text-xs sm:text-sm font-semibold">
-                    {featuredPost.category}
-                  </span>
-                </div>
-                
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 leading-tight">
-                  {featuredPost.title}
-                </h2>
-                
-                <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
-                  {featuredPost.excerpt}
-                </p>
-
-                <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-gray-500 mb-4 sm:mb-6">
-                  <div className="flex items-center space-x-1">
-                    <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    <span className="hidden sm:inline">{formatDate(featuredPost.publishedAt)}</span>
-                    <span className="sm:hidden">{new Date(featuredPost.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    <span>{featuredPost.readTime} min</span>
-                  </div>
-                </div>
-
-                <Link
-                  to={`/blog/${featuredPost.slug || featuredPost._id}`}
-                  className="inline-flex items-center space-x-2 text-sm sm:text-base text-primary font-semibold hover:underline"
-                >
-                  <span>Read Article</span>
-                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Latest Articles */}
-        {!isLoading && !error && (
-          <div className="mb-8 sm:mb-10 md:mb-12">
-            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6 sm:mb-8">Latest Articles</h2>
-            
-            {blogPosts.length === 0 ? (
-              <div className="text-center py-8 sm:py-12 bg-white rounded-lg sm:rounded-xl border border-gray-200">
-                <p className="text-sm sm:text-base text-gray-500">No blog posts found.</p>
-              </div>
-            ) : (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
-                {(selectedCategory === 'All' ? latestPosts : blogPosts).map((post: BlogPost) => (
-                  <Link
-                    key={post._id}
-                    to={`/blog/${post.slug || post._id}`}
-                    className="bg-white rounded-lg sm:rounded-xl border border-gray-200 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all group"
-                  >
-                    {/* Image */}
-                    <div className="h-40 sm:h-48 overflow-hidden">
-                      <img 
-                        src={post.image} 
-                        alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-4 sm:p-5 md:p-6">
-                      <span className="bg-green-100 text-primary px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold">
-                        {post.category}
-                      </span>
-
-                      <h3 className="text-base sm:text-lg font-bold text-gray-900 mt-2.5 sm:mt-3 mb-1.5 sm:mb-2 line-clamp-2 group-hover:text-primary transition-colors">
-                        {post.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4 line-clamp-2">
-                        {post.excerpt}
-                      </p>
-
-                      <div className="flex items-center justify-between text-[10px] sm:text-xs text-gray-500">
-                        <div className="flex items-center space-x-1">
-                          <Calendar className="w-3 h-3" />
-                          <span className="hidden sm:inline">{formatDate(post.publishedAt)}</span>
-                          <span className="sm:hidden">{new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
-                        </div>
-                        <div className="flex items-center space-x-1">
-                          <Clock className="w-3 h-3" />
-                          <span>{post.readTime} min</span>
-                        </div>
-                      </div>
-                    </div>
+      <main>
+        {/* Intro */}
+        <section className="site-container pt-6">
+          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+            <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
+              <ol className="flex flex-wrap items-center gap-1">
+                <li>
+                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                    Home
                   </Link>
-                ))}
+                </li>
+                <li aria-hidden="true">
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </li>
+                <li aria-current="page" className="font-medium text-ink-1000">
+                  Blog
+                </li>
+              </ol>
+            </nav>
+
+            <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
+              Recycle My Device <span className="text-ink-800">Blog</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-base text-ink-600 sm:text-lg">
+              Tips, guides, and insights on phone recycling, selling your devices, and sustainability.
+            </p>
+          </div>
+        </section>
+
+        <section className="site-container py-12 sm:py-16">
+          {/* Category filters */}
+          <div
+            role="group"
+            aria-label="Filter articles by category"
+            className="scrollbar-hide -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          >
+            {categories.map((category) => {
+              const isActive = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  aria-pressed={isActive}
+                  className={`pill min-h-10 flex-shrink-0 whitespace-nowrap ${isActive ? 'pill-on' : 'pill-off'}`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-10 sm:mt-12">
+            {/* Loading State */}
+            {isLoading && (
+              <div className="flex items-center justify-center py-20">
+                <Loader className="h-8 w-8 animate-spin text-ink-1000" aria-label="Loading articles" />
+              </div>
+            )}
+
+            {/* Error State */}
+            {error && (
+              <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
+                <p className="text-sm text-red-800 sm:text-base">{error}</p>
+              </div>
+            )}
+
+            {/* Featured Article */}
+            {!isLoading && !error && featuredPost && selectedCategory === 'All' && (
+              <Link
+                to={`/blog/${featuredPost.slug || featuredPost._id}`}
+                className="card group mb-12 grid gap-6 p-4 transition-colors hover:border-ink-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400 sm:mb-16 sm:p-5 md:grid-cols-2 md:gap-10"
+              >
+                <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 md:aspect-auto md:min-h-[360px]">
+                  <img
+                    src={featuredPost.image}
+                    alt={featuredPost.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+
+                <div className="flex flex-col justify-center px-1 pb-2 sm:px-2 md:py-6 md:pr-6">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center rounded-full bg-ink-1000 px-3 py-1 text-xs font-semibold text-white">
+                      Featured
+                    </span>
+                    <span className="tag">{featuredPost.category}</span>
+                  </div>
+
+                  <h2 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-ink-1000 sm:text-3xl lg:text-4xl">
+                    {featuredPost.title}
+                  </h2>
+
+                  <p className="mt-4 text-base leading-relaxed text-ink-600">{featuredPost.excerpt}</p>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-500">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-4 w-4" />
+                      {formatDate(featuredPost.publishedAt)}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="h-4 w-4" />
+                      {featuredPost.readTime} min read
+                    </span>
+                  </div>
+
+                  <span className="link-underline mt-6 inline-flex min-h-10 items-center gap-1.5 self-start">
+                    Read article
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
+            )}
+
+            {/* Latest Articles */}
+            {!isLoading && !error && (
+              <div>
+                <h2 className="section-title">Latest articles</h2>
+
+                {blogPosts.length === 0 ? (
+                  <div className="card-muted mt-8 px-6 py-12 text-center">
+                    <p className="text-sm text-ink-600 sm:text-base">No blog posts found.</p>
+                  </div>
+                ) : (
+                  <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                    {(selectedCategory === 'All' ? latestPosts : blogPosts).map((post: BlogPost) => (
+                      <Link
+                        key={post._id}
+                        to={`/blog/${post.slug || post._id}`}
+                        className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400 focus-visible:ring-offset-4"
+                      >
+                        <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-soft">
+                          <img
+                            src={post.image}
+                            alt={post.title}
+                            className="h-full w-full object-cover"
+                            loading="lazy"
+                          />
+                        </div>
+
+                        <div className="mt-4 flex flex-1 flex-col">
+                          <span className="tag self-start">{post.category}</span>
+
+                          <h3 className="mt-3 flex items-start justify-between gap-3 text-lg font-bold leading-snug tracking-tight text-ink-1000">
+                            <span className="line-clamp-2">{post.title}</span>
+                            <ArrowUpRight className="mt-0.5 h-5 w-5 flex-shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                          </h3>
+
+                          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-600">{post.excerpt}</p>
+
+                          <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-4 text-xs text-ink-500">
+                            <span className="inline-flex items-center gap-1.5">
+                              <Calendar className="h-3.5 w-3.5" />
+                              {formatDate(post.publishedAt)}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                              <Clock className="h-3.5 w-3.5" />
+                              {post.readTime} min read
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
-        )}
+        </section>
 
         {/* Newsletter Section */}
-        <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl sm:rounded-2xl p-6 sm:p-8 md:p-12 text-center">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">Stay Updated</h2>
-          <p className="text-sm sm:text-base text-gray-600 mb-5 sm:mb-6 max-w-2xl mx-auto">
-            Subscribe to our newsletter for the latest tips, market insights, and recycling news delivered to your inbox.
-          </p>
-
-          <form onSubmit={handleSubscribe} className="max-w-md mx-auto">
-            <div className="flex flex-col sm:flex-row gap-3">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                required
-                disabled={isSubscribing}
-                className="flex-1 px-4 py-2.5 sm:py-3 text-sm sm:text-base bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
-              />
-              <button
-                type="submit"
-                disabled={isSubscribing}
-                className="bg-primary text-white px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base rounded-lg font-semibold hover:bg-primary-dark transition-colors shadow-md whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubscribing ? 'Subscribing...' : 'Subscribe'}
-              </button>
-            </div>
-            
-            {subscribeMessage && (
-              <div 
-                className={`mt-3 sm:mt-4 p-2.5 sm:p-3 rounded-lg text-xs sm:text-sm ${
-                  subscribeMessage.type === 'success' 
-                    ? 'bg-green-100 text-green-800 border border-green-200' 
-                    : 'bg-red-100 text-red-800 border border-red-200'
-                }`}
-              >
-                {subscribeMessage.text}
+        <section className="site-container pb-12 sm:pb-16">
+          <div className="rounded-4xl bg-ink-1000 px-6 py-12 text-white sm:px-12 sm:py-16">
+            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">Stay updated</h2>
+                <p className="mt-3 max-w-xl text-sm text-ink-300 sm:text-base">
+                  Subscribe to our newsletter for the latest tips, market insights, and recycling news delivered to your inbox.
+                </p>
               </div>
-            )}
-          </form>
-        </div>
-      </div>
+
+              <form onSubmit={handleSubscribe} className="w-full">
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <label htmlFor="newsletter-email" className="sr-only">
+                    Email address
+                  </label>
+                  <input
+                    id="newsletter-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email"
+                    required
+                    disabled={isSubscribing}
+                    className="min-h-12 w-full min-w-0 flex-1 rounded-full border-0 bg-white px-5 text-sm text-ink-1000 placeholder:text-ink-400 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400 disabled:cursor-not-allowed disabled:opacity-60"
+                  />
+                  <button type="submit" disabled={isSubscribing} className="btn-accent min-h-12 whitespace-nowrap px-8">
+                    {isSubscribing ? 'Subscribing...' : 'Subscribe'}
+                  </button>
+                </div>
+
+                {subscribeMessage && (
+                  <div
+                    role="status"
+                    className={`mt-4 rounded-2xl px-4 py-3 text-sm ${
+                      subscribeMessage.type === 'success'
+                        ? 'bg-success-200 text-success-700'
+                        : 'bg-red-100 text-red-800'
+                    }`}
+                  >
+                    {subscribeMessage.text}
+                  </div>
+                )}
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </div>

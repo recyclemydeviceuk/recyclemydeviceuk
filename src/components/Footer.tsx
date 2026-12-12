@@ -1,35 +1,35 @@
-import { Phone, Mail, MapPin, ChevronDown } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { customerAPI } from '../services/api';
+import { ApiResult } from '../services/apiTypes';
+
+const LOGO_URL =
+  'https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png';
 
 interface Brand {
   _id: string;
   name: string;
 }
 
+const QUICK_LINKS = [
+  { to: '/sell-your-phone', label: 'Sell Your Phone' },
+  { to: '/how-it-works', label: 'How It Works' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/faqs', label: 'FAQs' },
+  { to: '/contact', label: 'Contact Us' },
+  { to: '/become-a-seller', label: 'Become a Seller' },
+];
+
 export default function Footer() {
   const [topBrands, setTopBrands] = useState<Brand[]>([]);
-  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    quickLinks: false,
-    popularBrands: false,
-    contactUs: false
-  });
-
-  const toggleSection = (section: string) => {
-    setOpenSections(prev => ({
-      ...prev,
-      [section]: !prev[section]
-    }));
-  };
 
   useEffect(() => {
     const fetchBrands = async () => {
       try {
-        const response: any = await customerAPI.devices.getBrands();
-        if (response?.success && response?.data) {
-          // Get top 3 brands
-          setTopBrands(response.data.slice(0, 3));
+        const response = (await customerAPI.devices.getBrands()) as unknown as ApiResult<Brand[]>;
+        if (response?.success && Array.isArray(response?.data)) {
+          setTopBrands(response.data.slice(0, 4));
         }
       } catch (error) {
         console.error('Failed to fetch brands:', error);
@@ -39,209 +39,120 @@ export default function Footer() {
     fetchBrands();
   }, []);
 
-  return (
-    <footer className="bg-secondary text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 md:py-12">
-        {/* About Section - Always Visible */}
-        <div className="mb-6 sm:mb-8 md:mb-10">
-          <img 
-            src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564725/logo-B5YScriS_1_gmfftq.jpg" 
-            alt="Recycle My Device" 
-            className="h-8 sm:h-10 w-auto mb-3 sm:mb-4"
-          />
-          <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-            The UK's trusted phone recycling comparison service.
-          </p>
-        </div>
+  const linkClass = 'text-sm text-ink-600 transition-colors hover:text-ink-1000';
 
-        {/* Mobile Accordion View */}
-        <div className="sm:hidden space-y-4">
-          {/* Quick Links Accordion */}
-          <div className="border-b border-gray-700">
-            <button
-              onClick={() => toggleSection('quickLinks')}
-              className="flex items-center justify-between w-full py-3 text-left"
-            >
-              <h4 className="text-sm font-semibold text-white">Quick Links</h4>
-              <ChevronDown 
-                className={`w-5 h-5 text-gray-400 transition-transform ${
-                  openSections.quickLinks ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            <div className={`overflow-hidden transition-all duration-300 ${
-              openSections.quickLinks ? 'max-h-96 pb-4' : 'max-h-0'
-            }`}>
-              <ul className="space-y-2 text-xs text-gray-400">
-                <li><Link to="/sell-your-phone" className="hover:text-white transition-colors">Sell Your Phone</Link></li>
-                <li><Link to="/how-it-works" className="hover:text-white transition-colors">How It Works</Link></li>
-                <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
-                <li><Link to="/faqs" className="hover:text-white transition-colors">FAQs</Link></li>
-                <li><Link to="/blog" className="hover:text-white transition-colors">Blog</Link></li>
-                <li><Link to="/become-a-seller" className="hover:text-white transition-colors">Become a Seller</Link></li>
+  return (
+    <footer className="mt-16 px-3 pb-0 sm:mt-24 sm:px-4">
+      <div className="mx-auto max-w-site">
+        <div className="rounded-4xl border border-ink-200 bg-ink-100 px-6 py-10 sm:rounded-5xl sm:px-10 sm:py-14 lg:px-14">
+          <div className="grid gap-10 lg:grid-cols-[1.4fr,1fr,1fr,1.2fr]">
+            {/* Brand */}
+            <div>
+              <Link to="/" aria-label="Recycle My Device home">
+                <img src={LOGO_URL} alt="Recycle My Device" className="h-12 w-auto" />
+              </Link>
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-600">
+                The UK&apos;s trusted phone recycling comparison service. Compare offers from verified recyclers and
+                get paid fast, with free postage on every order.
+              </p>
+              <div className="mt-6 flex items-center gap-3">
+                <a
+                  href="tel:03301234567"
+                  aria-label="Call us"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-1000 transition-colors hover:border-ink-1000"
+                >
+                  <Phone className="h-4 w-4" />
+                </a>
+                <a
+                  href="mailto:support@recyclemydevice.co.uk"
+                  aria-label="Email us"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-1000 transition-colors hover:border-ink-1000"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Links */}
+            <div>
+              <h4 className="mb-4 text-base font-bold text-ink-1000">Links</h4>
+              <ul className="space-y-3">
+                {QUICK_LINKS.map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className={linkClass}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
-          </div>
 
-          {/* Popular Brands Accordion */}
-          <div className="border-b border-gray-700">
-            <button
-              onClick={() => toggleSection('popularBrands')}
-              className="flex items-center justify-between w-full py-3 text-left"
-            >
-              <h4 className="text-sm font-semibold text-white">Popular Brands</h4>
-              <ChevronDown 
-                className={`w-5 h-5 text-gray-400 transition-transform ${
-                  openSections.popularBrands ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            <div className={`overflow-hidden transition-all duration-300 ${
-              openSections.popularBrands ? 'max-h-96 pb-4' : 'max-h-0'
-            }`}>
-              <ul className="space-y-2 text-xs text-gray-400">
-                {topBrands.length > 0 ? (
-                  <>
-                    {topBrands.map((brand) => (
-                      <li key={brand._id}>
-                        <Link 
-                          to={`/sell-your-phone?brand=${encodeURIComponent(brand.name)}`} 
-                          className="hover:text-white transition-colors"
-                        >
-                          Sell {brand.name}
-                        </Link>
-                      </li>
-                    ))}
-                    <li>
-                      <Link 
-                        to="/sell-your-phone" 
-                        className="hover:text-white transition-colors"
-                      >
-                        All Phones
+            {/* Brands */}
+            <div>
+              <h4 className="mb-4 text-base font-bold text-ink-1000">Popular Brands</h4>
+              <ul className="space-y-3">
+                {(topBrands.length > 0 ? topBrands : [{ _id: 'apple', name: 'Apple' }, { _id: 'samsung', name: 'Samsung' }]).map(
+                  (brand) => (
+                    <li key={brand._id}>
+                      <Link to={`/sell-your-phone?brand=${encodeURIComponent(brand.name)}`} className={linkClass}>
+                        Sell {brand.name}
                       </Link>
                     </li>
-                  </>
-                ) : (
-                  <>
-                    <li><Link to="/sell-your-phone" className="hover:text-white transition-colors">Sell iPhone</Link></li>
-                    <li><Link to="/sell-your-phone" className="hover:text-white transition-colors">Sell Samsung</Link></li>
-                    <li><Link to="/sell-your-phone" className="hover:text-white transition-colors">All Phones</Link></li>
-                  </>
+                  ),
                 )}
+                <li>
+                  <Link to="/sell-your-phone" className={linkClass}>
+                    All Phones
+                  </Link>
+                </li>
               </ul>
             </div>
-          </div>
 
-          {/* Contact Us Accordion */}
-          <div className="border-b border-gray-700">
-            <button
-              onClick={() => toggleSection('contactUs')}
-              className="flex items-center justify-between w-full py-3 text-left"
-            >
-              <h4 className="text-sm font-semibold text-white">Contact Us</h4>
-              <ChevronDown 
-                className={`w-5 h-5 text-gray-400 transition-transform ${
-                  openSections.contactUs ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            <div className={`overflow-hidden transition-all duration-300 ${
-              openSections.contactUs ? 'max-h-96 pb-4' : 'max-h-0'
-            }`}>
-              <ul className="space-y-2 text-xs text-gray-400">
-                <li className="flex items-center space-x-2">
-                  <Phone className="w-3.5 h-3.5 text-primary flex-shrink-0" />
-                  <a href="tel:03301234567" className="hover:text-white transition-colors">0330 123 4567</a>
+            {/* Contact */}
+            <div>
+              <h4 className="mb-4 text-base font-bold text-ink-1000">Contact</h4>
+              <ul className="space-y-3 text-sm text-ink-600">
+                <li className="flex items-center gap-3">
+                  <Phone className="h-4 w-4 flex-shrink-0 text-ink-1000" />
+                  <a href="tel:03301234567" className="transition-colors hover:text-ink-1000">
+                    0330 123 4567
+                  </a>
                 </li>
-                <li className="flex items-center space-x-2">
-                  <Mail className="w-3.5 h-3.5 text-primary flex-shrink-0" />
-                  <a href="mailto:support@recyclemydevice.co.uk" className="hover:text-white transition-colors break-all">support@recyclemydevice.co.uk</a>
+                <li className="flex items-center gap-3">
+                  <Mail className="h-4 w-4 flex-shrink-0 text-ink-1000" />
+                  <a
+                    href="mailto:support@recyclemydevice.co.uk"
+                    className="break-all transition-colors hover:text-ink-1000"
+                  >
+                    support@recyclemydevice.co.uk
+                  </a>
                 </li>
-                <li className="flex items-start space-x-2">
-                  <MapPin className="w-3.5 h-3.5 mt-0.5 text-primary flex-shrink-0" />
+                <li className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-ink-1000" />
                   <span>123 Green Street, London, EC1A 1BB</span>
                 </li>
               </ul>
             </div>
           </div>
-        </div>
 
-        {/* Desktop Grid View */}
-        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-sm sm:text-base font-semibold mb-3 sm:mb-4">Quick Links</h4>
-            <ul className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-400">
-              <li><Link to="/sell-your-phone" className="hover:text-white transition-colors">Sell Your Phone</Link></li>
-              <li><Link to="/how-it-works" className="hover:text-white transition-colors">How It Works</Link></li>
-              <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
-              <li><Link to="/faqs" className="hover:text-white transition-colors">FAQs</Link></li>
-              <li><Link to="/blog" className="hover:text-white transition-colors">Blog</Link></li>
-              <li><Link to="/become-a-seller" className="hover:text-white transition-colors">Become a Seller</Link></li>
-            </ul>
-          </div>
-
-          {/* Popular Brands */}
-          <div>
-            <h4 className="text-sm sm:text-base font-semibold mb-3 sm:mb-4">Popular Brands</h4>
-            <ul className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-gray-400">
-              {topBrands.length > 0 ? (
-                <>
-                  {topBrands.map((brand) => (
-                    <li key={brand._id}>
-                      <Link 
-                        to={`/sell-your-phone?brand=${encodeURIComponent(brand.name)}`} 
-                        className="hover:text-white transition-colors"
-                      >
-                        Sell {brand.name}
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link 
-                      to="/sell-your-phone" 
-                      className="hover:text-white transition-colors"
-                    >
-                      All Phones
-                    </Link>
-                  </li>
-                </>
-              ) : (
-                <>
-                  <li><Link to="/sell-your-phone" className="hover:text-white transition-colors">Sell iPhone</Link></li>
-                  <li><Link to="/sell-your-phone" className="hover:text-white transition-colors">Sell Samsung</Link></li>
-                  <li><Link to="/sell-your-phone" className="hover:text-white transition-colors">All Phones</Link></li>
-                </>
-              )}
-            </ul>
-          </div>
-
-          {/* Contact Us */}
-          <div>
-            <h4 className="text-sm sm:text-base font-semibold mb-3 sm:mb-4">Contact Us</h4>
-            <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-400">
-              <li className="flex items-center space-x-2">
-                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary flex-shrink-0" />
-                <a href="tel:03301234567" className="hover:text-white transition-colors">0330 123 4567</a>
-              </li>
-              <li className="flex items-center space-x-2">
-                <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary flex-shrink-0" />
-                <a href="mailto:support@recyclemydevice.co.uk" className="hover:text-white transition-colors break-all">support@recyclemydevice.co.uk</a>
-              </li>
-              <li className="flex items-start space-x-2">
-                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 mt-0.5 text-primary flex-shrink-0" />
-                <span>123 Green Street, London, EC1A 1BB</span>
-              </li>
-            </ul>
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-ink-200 pt-6 text-sm text-ink-600 sm:flex-row">
+            <p>© {new Date().getFullYear()} Recycle My Device. All rights reserved.</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+              <Link to="/privacy-policy" className="transition-colors hover:text-ink-1000">
+                Privacy Policy
+              </Link>
+              <Link to="/terms-and-conditions" className="transition-colors hover:text-ink-1000">
+                Terms &amp; Conditions
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-gray-700 mt-6 sm:mt-8 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center text-xs sm:text-sm text-gray-400 gap-3 sm:gap-0">
-          <p className="text-center sm:text-left">© 2026 Recycle My Device. All rights reserved.</p>
-          <div className="flex flex-wrap justify-center space-x-3 sm:space-x-4">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors whitespace-nowrap">Privacy Policy</Link>
-            <Link to="/terms-and-conditions" className="hover:text-white transition-colors whitespace-nowrap">Terms & Conditions</Link>
-          </div>
+        {/* Oversized faded wordmark */}
+        <div aria-hidden="true" className="select-none overflow-hidden">
+          <p className="giant-wordmark -mb-[0.18em] whitespace-nowrap text-center text-[12.5vw] font-extrabold leading-none tracking-tighter xl:text-[150px]">
+            recyclemydevice
+          </p>
         </div>
       </div>
     </footer>

@@ -1,7 +1,9 @@
-import { Search, Zap, Loader2 } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
+import { Check, Loader2, Search } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { deviceAPI, pricingAPI } from '../services/api';
+import { ApiResult } from '../services/apiTypes';
+import { FALLBACK_DEVICE_IMAGE } from './DeviceCard';
 
 interface Device {
   _id: string;
@@ -24,8 +26,20 @@ interface PricingOffer {
   price: number;
 }
 
+// Newer flagships make the best hero; fall back to a random device.
+const HERO_PREFERENCE = [/iphone 17 pro max/i, /iphone 17 pro/i, /iphone 16 pro max/i, /iphone 16 pro/i, /galaxy s25 ultra/i];
+
+function pickFeaturedDevice(devices: Device[]): Device {
+  for (const pattern of HERO_PREFERENCE) {
+    const match = devices.find((d) => pattern.test(d.name));
+    if (match) return match;
+  }
+  return devices[Math.floor(Math.random() * devices.length)];
+}
+
+const TRUST_POINTS = ['Free postage', 'Fast payment', 'Verified UK recyclers'];
+
 export default function Hero() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<Device[]>([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -33,30 +47,11 @@ export default function Hero() {
   const [featuredDevice, setFeaturedDevice] = useState<Device | null>(null);
   const [featuredPrices, setFeaturedPrices] = useState<PricingOffer[]>([]);
   const [isLoadingPrices, setIsLoadingPrices] = useState(true);
-  const [searchPlaceholder, setSearchPlaceholder] = useState('Search e.g. iPhone 14, Samsung S23...');
-  const sectionRef = useRef<HTMLElement>(null);
+  const [searchPlaceholder, setSearchPlaceholder] = useState('Search e.g. iPhone 15, Galaxy S24');
   const searchRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect();
-        setMousePosition({
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
-        });
-      }
-    };
-
-    const section = sectionRef.current;
-    if (section) {
-      section.addEventListener('mousemove', handleMouseMove);
-      return () => section.removeEventListener('mousemove', handleMouseMove);
-    }
-  }, []);
-
-  // Real-time search effect
+  // Real-time search
   useEffect(() => {
     const searchDevices = async () => {
       if (searchQuery.trim().length < 2) {
@@ -67,9 +62,9 @@ export default function Hero() {
 
       setIsSearching(true);
       try {
-        const response = await deviceAPI.getAllDevices({ search: searchQuery });
+        const response = (await deviceAPI.getAllDevices({ search: searchQuery })) as unknown as ApiResult<Device[]>;
         if (response.success && response.data) {
-          setSearchResults(response.data.slice(0, 5)); // Limit to 5 results
+          setSearchResults(response.data.slice(0, 6));
           setShowResults(true);
         }
       } catch (error) {
@@ -84,7 +79,7 @@ export default function Hero() {
     return () => clearTimeout(debounceTimer);
   }, [searchQuery]);
 
-  // Click outside to close results
+  // Click outside closes the results
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
@@ -96,18 +91,18 @@ export default function Hero() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleSearch = () => {
-    // Just ensure dropdown is visible if there's a query
-    if (searchQuery.trim().length >= 2) {
-      setShowResults(true);
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const term = searchQuery.trim();
+    if (!term) {
+      navigate('/sell-your-phone');
+      return;
     }
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      handleSearch();
+    if (searchResults.length === 1) {
+      handleDeviceClick(searchResults[0]._id);
+      return;
     }
+    navigate(`/sell-your-phone?search=${encodeURIComponent(term)}`);
   };
 
   const handleDeviceClick = (deviceId: string) => {
@@ -116,56 +111,32 @@ export default function Hero() {
     setSearchQuery('');
   };
 
-  // Fetch sample devices for dynamic placeholder
-  useEffect(() => {
-    const fetchSampleDevices = async () => {
-      try {
-        const response = await deviceAPI.getAllDevices();
-        if (response.success && response.data && response.data.length > 0) {
-          // Get devices from different brands
-          const uniqueBrands = new Map<string, Device>();
-          response.data.forEach((device: Device) => {
-            if (!uniqueBrands.has(device.brand.name) && uniqueBrands.size < 2) {
-              uniqueBrands.set(device.brand.name, device);
-            }
-          });
-          
-          // Create placeholder text from sample devices
-          const sampleDevices = Array.from(uniqueBrands.values());
-          if (sampleDevices.length > 0) {
-            const placeholderText = `Search e.g. ${sampleDevices.map(d => d.name).join(', ')}...`;
-            setSearchPlaceholder(placeholderText);
-          }
-        }
-      } catch (error) {
-        console.error('Error fetching sample devices:', error);
-      }
-    };
-
-    fetchSampleDevices();
-  }, []);
-
-  // Fetch featured device and pricing on mount
+  // Featured device, live offers and a placeholder built from real catalogue names
   useEffect(() => {
     const fetchFeaturedDevice = async () => {
       try {
-        // Get all devices from database
-        const devicesResponse = await deviceAPI.getAllDevices();
-        if (devicesResponse.success && devicesResponse.data && devicesResponse.data.length > 0) {
-          // Pick a random device from the list
-          const randomIndex = Math.floor(Math.random() * devicesResponse.data.length);
-          const device = devicesResponse.data[randomIndex];
-          setFeaturedDevice(device);
+        const devicesResponse = (await deviceAPI.getAllDevices({ limit: 100 })) as unknown as ApiResult<Device[]>;
+        const devices: Device[] = devicesResponse?.success ? devicesResponse.data || [] : [];
+        if (devices.length === 0) return;
 
-          // Fetch pricing for the device with first storage option and 'Good' condition
-          const storage = device.storageOptions?.[0] || '256GB';
-          const pricingResponse = await pricingAPI.getDevicePrices(device._id, storage, 'Good');
-          
-          if (pricingResponse.data?.offers && pricingResponse.data.offers.length > 0) {
-            // Sort by price descending and get top 2 offers
-            const sortedOffers = pricingResponse.data.offers.sort((a: PricingOffer, b: PricingOffer) => b.price - a.price);
-            setFeaturedPrices(sortedOffers.slice(0, 2));
-          }
+        // Short placeholder from a real catalogue name so it never gets cut off.
+        const sample = devices.find((d) => d.name.length <= 18);
+        if (sample) {
+          setSearchPlaceholder(`Search e.g. ${sample.name}`);
+        }
+
+        const device = pickFeaturedDevice(devices);
+        setFeaturedDevice(device);
+
+        const storage = device.storageOptions?.[0] || '256GB';
+        const pricingResponse = (await pricingAPI.getDevicePrices(device._id, storage, 'Good')) as unknown as ApiResult<{
+          offers?: PricingOffer[];
+        }>;
+        const offers: PricingOffer[] = (pricingResponse.data?.offers || []).filter(
+          (offer: PricingOffer) => offer.price > 0,
+        );
+        if (offers.length > 0) {
+          setFeaturedPrices([...offers].sort((a, b) => b.price - a.price).slice(0, 2));
         }
       } catch (error) {
         console.error('Error fetching featured device:', error);
@@ -177,224 +148,180 @@ export default function Hero() {
     fetchFeaturedDevice();
   }, []);
 
+  const bestOffer = featuredPrices[0];
+  const nextOffer = featuredPrices[1];
+
   return (
-    <section 
-      ref={sectionRef}
-      className="bg-primary py-8 sm:py-12 md:py-16 px-4 sm:px-6 lg:px-8 relative overflow-visible"
-    >
-      {/* Animated Background */}
-      <div className="absolute inset-0 opacity-20">
-        <div 
-          className="absolute w-96 h-96 bg-white rounded-full blur-3xl transition-all duration-300 ease-out"
-          style={{
-            left: `${mousePosition.x - 192}px`,
-            top: `${mousePosition.y - 192}px`,
-          }}
-        />
-      </div>
-      
-      {/* Digital Particles */}
-      <div className="absolute inset-0 pointer-events-none">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-white rounded-full animate-pulse"
-            style={{
-              left: `${(i * 5 + mousePosition.x / 10) % 100}%`,
-              top: `${(i * 7 + mousePosition.y / 10) % 100}%`,
-              opacity: 0.3,
-              animationDelay: `${i * 0.1}s`,
-              transition: 'all 0.3s ease-out',
-            }}
-          />
-        ))}
-      </div>
-      <div className="max-w-7xl mx-auto relative z-10 overflow-visible">
-        <div className="grid lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center overflow-visible">
-          {/* Left Content */}
-          <div className="text-white overflow-visible">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 leading-tight">
-              Get the Best Price for Your Old Phone
-            </h1>
-            <p className="text-base sm:text-lg mb-4 sm:mb-6 md:mb-8 text-white/90">
-              Compare prices from trusted recyclers and get paid instantly. Free postage, fast payment, eco-friendly recycling.
-            </p>
+    // Pulls up underneath the floating header so the cream runs to the top of the page.
+    <section className="relative -mt-[76px] overflow-hidden bg-accent-300 pt-[76px] sm:-mt-20 sm:pt-20">
+      <div className="site-container grid items-center gap-6 pb-12 pt-6 sm:pb-16 lg:grid-cols-[1.05fr,1fr] lg:gap-10 lg:pb-20 lg:pt-10">
+        {/* Copy + search */}
+        <div className="order-2 lg:order-1">
+          <h1 className="text-[34px] font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[58px]">
+            <span className="text-ink-700">Get the </span>
+            <span className="text-ink-1000">Best Price </span>
+            <span className="text-ink-700">for Your </span>
+            <span className="text-ink-1000">Old Phone</span>
+          </h1>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-600 sm:mt-5 sm:text-lg">
+            Compare offers from trusted UK recyclers and get paid fast. Free postage, quick payment and eco-friendly
+            recycling.
+          </p>
 
-            {/* Search Bar */}
-            <div className="relative" ref={searchRef}>
-              <div className="bg-white rounded-full p-1 sm:p-1.5 flex items-center shadow-lg mb-3 sm:mb-4">
-                <input
-                  type="text"
-                  placeholder={searchPlaceholder}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyPress={handleKeyPress}
-                  onFocus={() => searchQuery.length >= 2 && setShowResults(true)}
-                  className="flex-1 px-3 sm:px-4 md:px-6 py-2 sm:py-3 outline-none text-sm sm:text-base text-gray-700 bg-transparent placeholder:text-gray-500 placeholder:text-sm sm:placeholder:text-base"
-                />
-                <button 
-                  onClick={handleSearch}
-                  className="bg-primary text-white px-4 sm:px-6 md:px-8 py-2 sm:py-3 rounded-full text-sm sm:text-base font-semibold hover:bg-primary-dark transition-colors flex items-center space-x-1 sm:space-x-2 whitespace-nowrap"
-                >
-                  {isSearching ? (
-                    <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />
-                  ) : (
-                    <Search className="w-4 h-4 sm:w-5 sm:h-5" />
-                  )}
-                  <span className="hidden sm:inline">Search</span>
-                </button>
-              </div>
+          <div className="relative mt-7 max-w-xl sm:mt-8" ref={searchRef}>
+            <form
+              onSubmit={handleSubmit}
+              className="flex h-14 items-center rounded-full border-2 border-accent-700 bg-white pl-5 pr-1.5 shadow-soft focus-within:border-accent-800 sm:h-16 sm:pl-6"
+            >
+              <input
+                type="text"
+                placeholder={searchPlaceholder}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => searchQuery.trim().length >= 2 && setShowResults(true)}
+                className="min-w-0 flex-1 bg-transparent text-sm text-ink-1000 placeholder:text-ink-400 focus:outline-none sm:text-base"
+                aria-label="Search for your device"
+              />
+              <button
+                type="submit"
+                className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-ink-1000 text-white transition-colors hover:bg-ink-800 sm:h-12 sm:w-auto sm:gap-2 sm:px-6"
+                aria-label="Search"
+              >
+                {isSearching ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
+                <span className="hidden text-sm font-semibold sm:inline">Search</span>
+              </button>
+            </form>
 
-              {/* Search Results Dropdown */}
-              {showResults && searchResults.length > 0 && (
-                <div className="absolute top-full left-0 right-0 w-full max-w-full lg:w-[600px] bg-white rounded-xl shadow-2xl mt-2 overflow-hidden z-[9999] border border-gray-200">
-                  <div className="p-2">
-                    <p className="text-xs text-gray-500 px-3 py-2 font-semibold uppercase tracking-wide">
-                      Search Results
-                    </p>
-                    {searchResults.map((device) => (
-                      <button
-                        key={device._id}
-                        onClick={() => handleDeviceClick(device._id)}
-                        className="w-full flex items-center space-x-3 px-3 py-3 hover:bg-gray-50 rounded-lg transition-colors text-left"
-                      >
-                        <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <img 
-                            src={device.image || 'https://storage.googleapis.com/atomjuice-product-images/apple/iphone-16-pro/default.png'}
-                            alt={device.name}
-                            className="w-10 h-10 object-contain"
-                            onError={(e) => {
-                              e.currentTarget.src = 'https://storage.googleapis.com/atomjuice-product-images/apple/iphone-16-pro/default.png';
-                            }}
-                          />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="font-semibold text-gray-900 truncate">{device.name}</p>
-                          <p className="text-sm text-gray-500">{device.brand.name}</p>
-                        </div>
-                        <Search className="w-4 h-4 text-gray-400 flex-shrink-0" />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* No Results Message */}
-              {showResults && searchResults.length === 0 && !isSearching && searchQuery.length >= 2 && (
-                <div className="absolute top-full left-0 right-0 w-full max-w-full lg:w-[600px] bg-white rounded-xl shadow-2xl mt-2 p-4 z-[9999] border border-gray-200">
-                  <p className="text-gray-600 text-center">No devices found for "{searchQuery}"</p>
-                  <p className="text-sm text-gray-500 text-center mt-1">Try a different search term</p>
-                </div>
-              )}
-            </div>
-
-            <div className="text-xs sm:text-sm text-white/80">
-              or <Link to="/sell-your-phone" className="underline hover:text-white transition-colors">browse all phones</Link>
-            </div>
-          </div>
-
-          {/* Right - Price Comparison Card */}
-          <div className="bg-white rounded-2xl shadow-2xl p-4 sm:p-5 max-w-sm mx-auto lg:mx-0 w-full">
-            {/* Fast Payment Badge */}
-            <div className="flex items-center justify-center space-x-1 sm:space-x-1.5 mb-2 sm:mb-3 bg-white border border-primary rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 w-fit ml-auto">
-              <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary fill-primary" />
-              <span className="text-[10px] sm:text-xs font-semibold text-gray-800">Fast Payment</span>
-            </div>
-
-            <h3 className="text-sm sm:text-base font-bold text-primary mb-1.5 sm:mb-2 text-center">
-              COMPARE & GET TOP PRICE
-            </h3>
-
-            <div className="mb-2 sm:mb-3 text-center">
-              <p className="text-[10px] sm:text-xs text-gray-600">
-                {featuredDevice ? `${featuredDevice.name} ${featuredDevice.storageOptions?.[0] || ''}` : 'iPhone 16 Pro Max 256GB'}
-              </p>
-            </div>
-
-            {/* Price Comparison */}
-            <div className="space-y-2 sm:space-y-2.5 mb-2 sm:mb-3">
-              {featuredPrices.length > 0 ? (
-                <>
-                  {/* Best Price Offer */}
-                  <div className="relative flex items-center justify-between p-2.5 sm:p-3 border-2 border-primary rounded-xl bg-white">
-                    <div className="absolute -top-2 sm:-top-2.5 right-1.5 sm:right-2 bg-primary text-white text-[9px] sm:text-[10px] font-bold px-2 sm:px-2.5 py-0.5 rounded-full">
-                      BEST PRICE
-                    </div>
-                    <div className="flex items-center space-x-1.5 sm:space-x-2">
-                      {featuredPrices[0].recycler.logo ? (
-                        <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gray-100 rounded flex items-center justify-center overflow-hidden flex-shrink-0">
-                          <img src={featuredPrices[0].recycler.logo} alt={featuredPrices[0].recycler.name} className="w-full h-full object-cover" />
-                        </div>
-                      ) : (
-                        <div className="text-red-500 font-bold text-sm sm:text-base">🏢</div>
-                      )}
-                      <div className="min-w-0">
-                        <p className="font-semibold text-[11px] sm:text-xs text-gray-900 truncate">{featuredPrices[0].recycler.name}</p>
-                        <p className="text-[9px] sm:text-[10px] text-gray-500">Same day payment</p>
-                      </div>
-                    </div>
-                    <div className="text-xl sm:text-2xl font-bold text-primary flex-shrink-0">£{Math.round(featuredPrices[0].price)}</div>
-                  </div>
-
-                  {/* Second Best Offer */}
-                  {featuredPrices.length > 1 && (
-                    <div className="flex items-center justify-between p-2.5 sm:p-3 bg-gray-50 rounded-xl">
-                      <div className="flex items-center space-x-1.5 sm:space-x-2">
-                        {featuredPrices[1].recycler.logo ? (
-                          <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gray-100 rounded flex items-center justify-center overflow-hidden flex-shrink-0">
-                            <img src={featuredPrices[1].recycler.logo} alt={featuredPrices[1].recycler.name} className="w-full h-full object-cover" />
-                          </div>
-                        ) : (
-                          <div className="w-7 h-7 sm:w-8 sm:h-8 bg-blue-100 rounded flex items-center justify-center flex-shrink-0">
-                            <span className="text-blue-600 text-[9px] sm:text-[10px] font-bold">
-                              {featuredPrices[1].recycler.name.substring(0, 2).toUpperCase()}
-                            </span>
-                          </div>
-                        )}
-                        <div className="min-w-0">
-                          <p className="font-semibold text-[11px] sm:text-xs text-gray-900 truncate">{featuredPrices[1].recycler.name}</p>
-                          <p className="text-[9px] sm:text-[10px] text-gray-500">1-2 day payment</p>
-                        </div>
-                      </div>
-                      <div className="text-xl sm:text-2xl font-bold text-gray-900 flex-shrink-0">£{Math.round(featuredPrices[1].price)}</div>
-                    </div>
-                  )}
-                </>
-              ) : isLoadingPrices ? (
-                <div className="text-center py-3 sm:py-4">
-                  <Loader2 className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 animate-spin mx-auto" />
-                  <p className="text-[10px] sm:text-xs text-gray-500 mt-1.5 sm:mt-2">Loading prices...</p>
-                </div>
-              ) : (
-                <p className="text-center py-3 sm:py-4 text-[10px] sm:text-xs text-gray-500">No prices available right now</p>
-              )}
-            </div>
-
-            {/* Savings */}
-            {featuredPrices.length > 1 && (
-              <div className="bg-pink-50 rounded-lg p-2 sm:p-2.5 mb-2 sm:mb-3">
-                <p className="text-[10px] sm:text-xs font-semibold text-primary text-center">
-                  Save £{(featuredPrices[0].price - featuredPrices[1].price).toFixed(0)} by comparing sellers!
-                </p>
+            {showResults && searchResults.length > 0 && (
+              <div className="absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-2xl border border-ink-200 bg-white p-2 shadow-lift">
+                <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-ink-500">Devices</p>
+                {searchResults.map((device) => (
+                  <button
+                    key={device._id}
+                    type="button"
+                    onClick={() => handleDeviceClick(device._id)}
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-ink-100"
+                  >
+                    <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-ink-100">
+                      <img
+                        src={device.image || FALLBACK_DEVICE_IMAGE}
+                        alt=""
+                        className="h-10 w-10 object-contain mix-blend-multiply"
+                        onError={(e) => {
+                          e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
+                        }}
+                      />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-semibold text-ink-1000">{device.name}</span>
+                      <span className="block text-sm text-ink-500">{device.brand?.name}</span>
+                    </span>
+                    <span className="text-sm font-semibold text-ink-1000">Compare →</span>
+                  </button>
+                ))}
               </div>
             )}
 
-            {/* CTA Button */}
-            <button 
-              onClick={() => featuredDevice && navigate(`/phone/${featuredDevice._id}`)}
-              className="w-full bg-primary text-white py-2 sm:py-2.5 rounded-xl text-sm sm:text-base font-bold hover:bg-primary-dark transition-colors disabled:opacity-50"
-              disabled={!featuredDevice}
-            >
-              Compare Prices Now →
-            </button>
+            {showResults && searchResults.length === 0 && !isSearching && searchQuery.trim().length >= 2 && (
+              <div className="absolute left-0 right-0 top-full z-40 mt-2 rounded-2xl border border-ink-200 bg-white p-5 text-center shadow-lift">
+                <p className="font-semibold text-ink-1000">No devices found for “{searchQuery}”</p>
+                <p className="mt-1 text-sm text-ink-500">Try a different model name or browse all phones.</p>
+              </div>
+            )}
+          </div>
 
-            {/* Free Postage Badge */}
-            <div className="flex items-center justify-center mt-2 sm:mt-3 space-x-1 sm:space-x-1.5">
-              <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-              </svg>
-              <span className="text-[10px] sm:text-xs text-gray-600 font-medium">Free Postage</span>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-700">
+            {TRUST_POINTS.map((point) => (
+              <span key={point} className="inline-flex items-center gap-1.5">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink-1000 text-white">
+                  <Check className="h-3 w-3" strokeWidth={3} />
+                </span>
+                {point}
+              </span>
+            ))}
+            <Link to="/sell-your-phone" className="link-underline">
+              Browse all phones
+            </Link>
+          </div>
+        </div>
+
+        {/* Product visual + live offer */}
+        <div className="relative order-1 flex justify-center lg:order-2">
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-600/50 blur-3xl sm:h-[380px] sm:w-[380px] lg:h-[460px] lg:w-[460px]"
+          />
+          <div className="relative flex h-56 w-full items-center justify-center sm:h-80 sm:justify-end lg:h-[500px] lg:items-start lg:pl-24 lg:pt-4">
+            {featuredDevice ? (
+              <img
+                src={featuredDevice.image || FALLBACK_DEVICE_IMAGE}
+                alt={featuredDevice.name}
+                className="h-full w-auto max-w-full object-contain mix-blend-multiply drop-shadow-xl sm:h-[85%] lg:h-[88%]"
+                onError={(e) => {
+                  e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
+                }}
+              />
+            ) : (
+              <div className="h-full w-40 animate-pulse rounded-[2.5rem] bg-accent-400/60 sm:w-56" />
+            )}
+          </div>
+
+          {/* Live best-offer card */}
+          <div className="absolute bottom-0 left-0 hidden w-[290px] rounded-3xl border border-ink-200 bg-white p-5 shadow-lift sm:block lg:bottom-2 lg:left-0">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-success-200 px-2.5 py-1 text-xs font-semibold text-success-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-success-700" />
+                Best offer today
+              </span>
+              <span className="text-xs text-ink-500">Good condition</span>
             </div>
+            <p className="mt-3 truncate text-sm font-semibold text-ink-1000">
+              {featuredDevice
+                ? `${featuredDevice.name} ${featuredDevice.storageOptions?.[0] || ''}`.trim()
+                : 'Finding a great deal…'}
+            </p>
+
+            {bestOffer ? (
+              <>
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink-200 bg-white">
+                      {bestOffer.recycler.logo ? (
+                        <img src={bestOffer.recycler.logo} alt="" className="h-full w-full object-contain" />
+                      ) : (
+                        <span className="text-xs font-bold text-ink-1000">
+                          {bestOffer.recycler.name.substring(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                    </span>
+                    <span className="truncate text-sm text-ink-700">{bestOffer.recycler.name}</span>
+                  </div>
+                  <span className="text-3xl font-bold tracking-tight text-ink-1000">
+                    £{Math.round(bestOffer.price)}
+                  </span>
+                </div>
+                {nextOffer && nextOffer.price < bestOffer.price && (
+                  <p className="mt-2 text-xs text-ink-500">
+                    £{Math.round(bestOffer.price - nextOffer.price)} more than the next best offer
+                  </p>
+                )}
+              </>
+            ) : isLoadingPrices ? (
+              <div className="mt-3 flex items-center gap-2 text-sm text-ink-500">
+                <Loader2 className="h-4 w-4 animate-spin" /> Loading live prices…
+              </div>
+            ) : (
+              <p className="mt-3 text-sm text-ink-500">Search your device to see live offers.</p>
+            )}
+
+            <button
+              type="button"
+              onClick={() => featuredDevice && navigate(`/phone/${featuredDevice._id}`)}
+              disabled={!featuredDevice}
+              className="btn-accent mt-4 w-full"
+            >
+              Compare all offers
+            </button>
           </div>
         </div>
       </div>

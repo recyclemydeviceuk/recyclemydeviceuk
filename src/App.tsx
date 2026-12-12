@@ -34,6 +34,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import ProtectedRecyclerRoute from './components/ProtectedRecyclerRoute';
 import RecyclerLogin from './pages/recycler/RecyclerLogin';
 import RecyclerOTP from './pages/recycler/RecyclerOTP';
+import RecyclerVerifyEmail from './pages/recycler/RecyclerVerifyEmail';
 import RecyclerDashboard from './pages/recycler/RecyclerDashboard';
 import RecyclerOrders from './pages/recycler/RecyclerOrders';
 import RecyclerProfile from './pages/recycler/RecyclerProfile';
@@ -72,6 +73,7 @@ function App() {
         {/* Recycler Routes */}
         <Route path="/recycler/login" element={<RecyclerLogin />} />
         <Route path="/recycler/verify-otp" element={<RecyclerOTP />} />
+        <Route path="/recycler/verify-email" element={<RecyclerVerifyEmail />} />
         <Route 
           path="/recycler/dashboard" 
           element={

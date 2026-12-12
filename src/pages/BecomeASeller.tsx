@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Users, TrendingUp, Shield, Headphones, CheckCircle, Mail, Loader } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { recyclerApplicationAPI } from '../services/api';
 
 export default function BecomeASeller() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     companyName: '',
     contactName: '',
@@ -32,6 +34,17 @@ export default function BecomeASeller() {
         website: formData.website || undefined,
         businessDescription: formData.businessDescription || undefined,
       }) as any;
+
+      if (response.success && response.data?.requiresEmailVerification) {
+        // Next step: confirm the email with the 6-digit code we just sent
+        navigate('/recycler/verify-email', {
+          state: {
+            email: response.data.email || formData.email.trim(),
+            verificationEmailSent: response.data.verificationEmailSent,
+          },
+        });
+        return;
+      }
 
       if (response.success) {
         setSubmitted(true);
@@ -92,11 +105,16 @@ export default function BecomeASeller() {
     },
     {
       number: 2,
+      title: 'Verify Your Email',
+      description: 'Enter the 6-digit code we email you to confirm your address',
+    },
+    {
+      number: 3,
       title: 'Get Approved',
       description: 'Our team reviews your application within 2 business days',
     },
     {
-      number: 3,
+      number: 4,
       title: 'Start Receiving Orders',
       description: 'Once live, customers can choose your offers and send devices',
     },

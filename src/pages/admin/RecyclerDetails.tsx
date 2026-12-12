@@ -13,6 +13,8 @@ interface RecyclerApplication {
   website: string;
   businessDescription: string;
   status: 'pending' | 'approved' | 'rejected';
+  emailVerified?: boolean;
+  emailVerifiedAt?: string;
   createdAt: string;
   processedAt?: string;
   processedBy?: { email: string };
@@ -183,7 +185,17 @@ const RecyclerDetails: React.FC = () => {
                     <a href={`mailto:${applicationData.email}`} className="text-blue-600 hover:text-blue-700 font-medium">
                       {applicationData.email}
                     </a>
+                    {applicationData.emailVerified ? (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800"><CheckCircle className="w-3 h-3" />Verified</span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800"><XCircle className="w-3 h-3" />Not verified</span>
+                    )}
                   </div>
+                  {!applicationData.emailVerified && applicationData.status === 'pending' && (
+                    <p className="mt-1 text-xs text-yellow-700">
+                      The applicant has not entered the code sent to this email yet. If approved, they will be asked to verify it before their first login.
+                    </p>
+                  )}
                 </div>
 
                 <div>

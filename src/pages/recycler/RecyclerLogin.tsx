@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowRight, Mail, Recycle } from 'lucide-react';
 import { API_BASE_URL } from '../../services/config';
 
 const RecyclerLogin: React.FC = () => {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
+  const location = useLocation();
+  // Prefilled when arriving from email verification
+  const [email, setEmail] = useState<string>(location.state?.email || '');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -35,6 +37,19 @@ const RecyclerLogin: React.FC = () => {
       });
 
       const data = await response.json();
+
+      // Sellers must verify their email (6-digit code sent at signup) before logging in.
+      // The backend has just emailed them a fresh verification code.
+      if (response.status === 403 && data.code === 'EMAIL_NOT_VERIFIED') {
+        navigate('/recycler/verify-email', {
+          state: {
+            email: email.trim(),
+            verificationEmailSent: data.data?.verificationEmailSent,
+            fromLogin: true,
+          },
+        });
+        return;
+      }
 
       if (!response.ok) {
         throw new Error(data.message || 'Failed to send OTP');

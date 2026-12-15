@@ -7,6 +7,11 @@ import BrandShowcase from '../components/BrandShowcase';
 import PopularDevices from '../components/PopularDevices';
 import WhySellWithUs from '../components/WhySellWithUs';
 import WhatSetsUsApart from '../components/WhatSetsUsApart';
+import PriceByCondition from '../components/PriceByCondition';
+import PhoneRanges from '../components/PhoneRanges';
+import FreePostage from '../components/FreePostage';
+import PreparePhone from '../components/PreparePhone';
+import SecondLife from '../components/SecondLife';
 import LatestArticles from '../components/LatestArticles';
 import Footer from '../components/Footer';
 import { brandAPI } from '../services/api';
@@ -48,8 +53,13 @@ export default function Home() {
       <HowItWorks />
       <BrandShowcase brands={showcaseBrands} />
       <PopularDevices brands={brands} />
+      <PriceByCondition />
       <WhySellWithUs />
+      <PhoneRanges />
+      <FreePostage />
+      <PreparePhone />
       <WhatSetsUsApart />
+      <SecondLife />
       <LatestArticles />
 
       {/* Closing call to action */}

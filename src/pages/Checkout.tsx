@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Banknote, Landmark, Loader2, Package, Printer, ShieldCheck, Trash2, Truck } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { FALLBACK_DEVICE_IMAGE } from '../components/DeviceCard';
+import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import { useCart } from '../contexts/CartContext';
 import { orderAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
@@ -333,14 +333,12 @@ export default function Checkout() {
                 </div>
 
                 <div className="mt-4 flex items-center gap-4">
-                  <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-2xl bg-white p-2">
+                  <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-2xl bg-white">
                     <img
-                      src={cartItem.deviceImage || FALLBACK_DEVICE_IMAGE}
+                      src={deviceImage(cartItem.deviceImage)}
                       alt={cartItem.deviceName}
                       className="h-full w-full object-contain"
-                      onError={(e) => {
-                        e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
-                      }}
+                      onError={onDeviceImageError}
                     />
                   </div>
                   <p className="font-bold leading-snug text-ink-1000">{cartItem.deviceName}</p>

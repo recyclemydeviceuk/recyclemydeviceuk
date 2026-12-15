@@ -1,52 +1,30 @@
+import { ArrowRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { deviceAPI } from '../services/api';
-import { ApiResult } from '../services/apiTypes';
-import { FALLBACK_DEVICE_IMAGE } from './DeviceCard';
-
-interface BrandCard {
-  name: string;
-  image: string | null;
-}
+import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { CatalogueDevice, getCatalogue, pickDevices } from '../services/catalogue';
 
 interface BrandShowcaseProps {
   brands: string[];
 }
 
-/** "Sell by brand" cards: brand name top-left, newest model peeking up from the bottom. */
+// Recognisable recent phones for the artwork. Brands without a list use their newest models.
+const BRAND_ARTWORK: Record<string, RegExp[]> = {
+  Apple: [/^iphone 17$/i, /^iphone 18 pro max$/i],
+  Samsung: [/galaxy z flip 8$/i, /galaxy s26 ultra$/i],
+};
+
+/** "Sell by brand" cards: brand name on the left, two of its phones on the right. */
 export default function BrandShowcase({ brands }: BrandShowcaseProps) {
-  const [cards, setCards] = useState<BrandCard[]>([]);
+  const [devices, setDevices] = useState<CatalogueDevice[]>([]);
 
   useEffect(() => {
-    if (brands.length === 0) return;
-    let cancelled = false;
-
-    const load = async () => {
-      const results = await Promise.all(
-        brands.map(async (name) => {
-          try {
-            const response = (await deviceAPI.getAllDevices({ brand: name, limit: 1 })) as unknown as ApiResult<
-              { image?: string }[]
-            >;
-            const device = response?.success ? response.data?.[0] : null;
-            return { name, image: device?.image || null };
-          } catch {
-            return { name, image: null };
-          }
-        }),
-      );
-      if (!cancelled) setCards(results);
-    };
-
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, [brands]);
+    getCatalogue()
+      .then(setDevices)
+      .catch((error) => console.error('Error loading the brand cards:', error));
+  }, []);
 
   if (brands.length === 0) return null;
-
-  const items: BrandCard[] = cards.length > 0 ? cards : brands.map((name) => ({ name, image: null }));
 
   return (
     <section className="site-container py-14 sm:py-20" aria-labelledby="sell-by-brand">
@@ -62,44 +40,43 @@ export default function BrandShowcase({ brands }: BrandShowcaseProps) {
         </Link>
       </div>
 
-      <div
-        className={`grid grid-cols-2 gap-3 sm:gap-4 ${
-          items.length >= 4 ? 'lg:grid-cols-4' : items.length === 3 ? 'lg:grid-cols-3' : ''
-        }`}
-      >
-        {items.map((card) => (
-          <Link
-            key={card.name}
-            to={`/sell-your-phone?brand=${encodeURIComponent(card.name)}`}
-            className={`group relative flex h-52 flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white p-4 transition-colors hover:border-brand sm:h-72 sm:p-6 ${
-              items.length <= 2 ? 'lg:h-80' : ''
-            }`}
-          >
-            <h3 className="text-lg font-bold text-ink-1000 sm:text-2xl">{card.name}</h3>
-            <span className="mt-1 text-xs font-semibold text-ink-1000 underline underline-offset-4 sm:text-sm">
-              View all
-            </span>
-            <div
-              className={`pointer-events-none absolute inset-x-0 -bottom-6 flex h-36 justify-center sm:-bottom-10 sm:h-52 ${
-                items.length <= 2 ? 'lg:h-64' : ''
-              }`}
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+        {brands.map((brand) => {
+          const models = devices.filter((device) => device.brand?.name === brand);
+          const preferred = pickDevices(models, BRAND_ARTWORK[brand] || []);
+          const artwork = preferred.length > 0 ? preferred : models.slice(0, 2);
+          return (
+            <Link
+              key={brand}
+              to={`/sell-your-phone?brand=${encodeURIComponent(brand)}`}
+              className="group relative flex h-56 overflow-hidden rounded-3xl border border-transparent bg-ink-100 p-6 transition-colors hover:border-brand sm:h-72 sm:p-8 lg:h-80"
             >
-              {card.image ? (
-                <img
-                  src={card.image}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-auto object-contain transition-transform duration-300 group-hover:-translate-y-3"
-                  onError={(e) => {
-                    e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
-                  }}
-                />
-              ) : (
-                <div className="h-full w-24 rounded-t-3xl bg-ink-100 sm:w-32" />
-              )}
-            </div>
-          </Link>
-        ))}
+              <div className="relative z-10 flex flex-col">
+                <h3 className="text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl">{brand}</h3>
+                {models.length > 0 && <p className="mt-1 text-sm text-ink-600">{models.length} models</p>}
+                <span className="mt-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white transition-transform group-hover:translate-x-1">
+                  <ArrowRight aria-hidden="true" className="h-5 w-5" />
+                </span>
+              </div>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center lg:right-1">
+                {artwork.map((device, index) => (
+                  <img
+                    key={device._id}
+                    src={deviceImage(device.image)}
+                    alt=""
+                    width={800}
+                    height={800}
+                    loading="lazy"
+                    className={`h-48 w-48 object-contain sm:h-52 sm:w-52 lg:h-64 lg:w-64 ${
+                      index < artwork.length - 1 ? 'hidden lg:block' : artwork.length > 1 ? 'lg:-ml-[100px]' : ''
+                    }`}
+                    onError={onDeviceImageError}
+                  />
+                ))}
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
       <Link to="/sell-your-phone" className="link-underline mt-6 inline-block text-sm sm:hidden">

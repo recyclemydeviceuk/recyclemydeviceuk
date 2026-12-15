@@ -3,7 +3,7 @@ import { useNavigate, Link, useParams } from 'react-router-dom';
 import { Check, Landmark, Loader2, ShieldCheck, Star, Trophy, Truck } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { FALLBACK_DEVICE_IMAGE } from '../components/DeviceCard';
+import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import { useCart } from '../contexts/CartContext';
 import { deviceAPI, pricingAPI, customerAPI } from '../services/api';
 
@@ -197,7 +197,6 @@ export default function PhoneDetail() {
   };
 
   const bestOffer = offers[0];
-  const deviceImage = device?.image || FALLBACK_DEVICE_IMAGE;
 
   const renderStars = (rating: number, size = 'h-3.5 w-3.5') => (
     <span className="flex items-center gap-0.5" aria-label={`${rating} out of 5`}>
@@ -309,14 +308,12 @@ export default function PhoneDetail() {
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr),minmax(0,1.1fr)] xl:grid-cols-[minmax(0,0.85fr),minmax(0,1fr),380px] xl:gap-8">
           {/* Product image */}
-          <div className="flex aspect-[4/3] items-center justify-center rounded-3xl bg-ink-100 p-8 sm:aspect-square lg:sticky lg:top-28 lg:self-start">
+          <div className="flex aspect-[4/3] items-center justify-center rounded-3xl bg-ink-100 p-3 sm:aspect-square lg:sticky lg:top-28 lg:self-start">
             <img
-              src={deviceImage}
+              src={deviceImage(device.image)}
               alt={device.name}
-              className="h-full max-h-[420px] w-full object-contain mix-blend-multiply"
-              onError={(e) => {
-                e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
-              }}
+              className="h-full max-h-[520px] w-full object-contain"
+              onError={onDeviceImageError}
             />
           </div>
 

@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { deviceAPI, pricingAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
-import { FALLBACK_DEVICE_IMAGE } from './DeviceCard';
+import { deviceImage, FALLBACK_DEVICE_IMAGE, onDeviceImageError } from '../data/deviceImages';
+import { getCatalogue } from '../services/catalogue';
 
 interface Device {
   _id: string;
@@ -115,8 +116,7 @@ export default function Hero() {
   useEffect(() => {
     const fetchFeaturedDevice = async () => {
       try {
-        const devicesResponse = (await deviceAPI.getAllDevices({ limit: 100 })) as unknown as ApiResult<Device[]>;
-        const devices: Device[] = devicesResponse?.success ? devicesResponse.data || [] : [];
+        const devices: Device[] = await getCatalogue();
         if (devices.length === 0) return;
 
         // Short placeholder from a real catalogue name so it never gets cut off.
@@ -203,12 +203,10 @@ export default function Hero() {
                   >
                     <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-ink-100">
                       <img
-                        src={device.image || FALLBACK_DEVICE_IMAGE}
+                        src={deviceImage(device.image)}
                         alt=""
-                        className="h-10 w-10 object-contain mix-blend-multiply"
-                        onError={(e) => {
-                          e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
-                        }}
+                        className="h-full w-full object-contain"
+                        onError={onDeviceImageError}
                       />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -252,9 +250,7 @@ export default function Hero() {
                 src={featuredDevice.image || FALLBACK_DEVICE_IMAGE}
                 alt={featuredDevice.name}
                 className="h-full w-auto max-w-full object-contain mix-blend-multiply drop-shadow-xl sm:h-[85%] lg:h-[88%]"
-                onError={(e) => {
-                  e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
-                }}
+                onError={onDeviceImageError}
               />
             ) : (
               <div className="h-full w-40 animate-pulse rounded-[2.5rem] bg-brand-200/60 sm:w-56" />

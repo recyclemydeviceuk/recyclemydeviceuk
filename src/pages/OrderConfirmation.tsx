@@ -4,6 +4,7 @@ import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { Check, Mail, Loader2, AlertCircle, Package, Printer, ArrowRight } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import { orderAPI } from '../services/api';
 
 interface OrderResponse {
@@ -11,9 +12,6 @@ interface OrderResponse {
   message?: string;
   data?: any;
 }
-
-const FALLBACK_DEVICE_IMAGE =
-  'https://storage.googleapis.com/atomjuice-product-images/apple/iphone-16-pro/default.png';
 
 function DetailRow({ label, value }: { label: string; value: ReactNode }) {
   return (
@@ -213,14 +211,12 @@ export default function OrderConfirmation() {
             <h2 className="text-2xl font-bold tracking-tight text-ink-1000">Device details</h2>
 
             <div className="mt-6 flex items-center gap-4">
-              <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-xl bg-white p-2 sm:h-24 sm:w-24">
+              <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-xl bg-white sm:h-24 sm:w-24">
                 <img
-                  src={device?.image || FALLBACK_DEVICE_IMAGE}
+                  src={deviceImage(device?.image)}
                   alt={device?.name || 'Device'}
                   className="h-full w-full object-contain"
-                  onError={(e) => {
-                    e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
-                  }}
+                  onError={onDeviceImageError}
                 />
               </div>
               <h3 className="min-w-0 text-lg font-bold leading-snug text-ink-1000 sm:text-xl">

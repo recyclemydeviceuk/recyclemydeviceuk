@@ -87,8 +87,11 @@ export default function PopularDevices({ brands }: PopularDevicesProps) {
         <div className="rounded-2xl bg-ink-100 py-16 text-center text-ink-600">No {activeBrand} devices yet.</div>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-          {devices.map((device) => (
-            <DeviceCard key={device._id} device={device} />
+          {devices.map((device, index) => (
+            // Six is plenty on a phone; the button below leads to the rest.
+            <div key={device._id} className={index >= 6 ? 'hidden sm:block' : ''}>
+              <DeviceCard device={device} />
+            </div>
           ))}
         </div>
       )}

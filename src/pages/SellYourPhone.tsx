@@ -21,10 +21,10 @@ interface Phone {
 
 export default function SellYourPhone() {
   const [searchParams] = useSearchParams();
-  const [selectedBrand, setSelectedBrand] = useState('All');
+  const [selectedBrand, setSelectedBrand] = useState(() => searchParams.get('brand') || 'All');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState('name');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get('search') || '');
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [phones, setPhones] = useState<Phone[]>([]);
   const [brands, setBrands] = useState<string[]>(['All']);
@@ -40,27 +40,16 @@ export default function SellYourPhone() {
   
   const DEVICES_PER_PAGE = 18; // 3 rows × 6 devices
 
-  // Set search query and brand from URL parameters on mount
+  // Follow the link when it changes while this page is already open
   useEffect(() => {
-    const urlSearch = searchParams.get('search');
-    const urlBrand = searchParams.get('brand');
-    
-    if (urlSearch) {
-      setSearchQuery(urlSearch);
-    }
-    
-    if (urlBrand) {
-      setSelectedBrand(urlBrand);
-    }
+    setSearchQuery(searchParams.get('search') || '');
+    setSelectedBrand(searchParams.get('brand') || 'All');
   }, [searchParams]);
 
-  // Fetch initial devices, brands, and categories on mount
+  // Fetch brands and categories for the filters on mount
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
-        setLoading(true);
-        setError(null);
-
         // Fetch brands
         const brandsResponse: any = await brandAPI.getAllBrands();
         if (brandsResponse.success) {
@@ -80,38 +69,20 @@ export default function SellYourPhone() {
           // Set default categories as fallback
           setCategories(['All', 'Smartphone', 'Tablet', 'Laptop', 'Smartwatch', 'Console']);
         }
-
-        // Fetch first page of devices
-        const devicesResponse: any = await deviceAPI.getAllDevices({
-          page: 1,
-          limit: DEVICES_PER_PAGE,
-          brand: selectedBrand !== 'All' ? selectedBrand : undefined,
-          category: selectedCategory !== 'All' ? selectedCategory : undefined,
-          search: searchQuery || undefined,
-          sortBy,
-        });
-
-        if (devicesResponse.success) {
-          setPhones(devicesResponse.data);
-          setTotalDevices(devicesResponse.pagination?.total || 0);
-          setHasMore(devicesResponse.data.length === DEVICES_PER_PAGE);
-        }
-      } catch (err: any) {
-        console.error('Error fetching data:', err);
-        setError(err.response?.data?.message || 'Failed to load devices');
-      } finally {
-        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching filters:', err);
       }
     };
 
     fetchInitialData();
   }, []);
 
-  // Reset and fetch devices when filters change
+  // Fetch the first page on mount and again whenever a filter changes. A newer change replaces an older one.
+  const isFirstLoad = useRef(true);
   useEffect(() => {
+    let cancelled = false;
+
     const fetchFilteredDevices = async () => {
-      if (loading) return; // Skip if initial load is still happening
-      
       try {
         setLoading(true);
         setError(null);
@@ -126,7 +97,7 @@ export default function SellYourPhone() {
           sortBy,
         })) as unknown as ApiResult<Phone[]>;
 
-        if (devicesResponse.success) {
+        if (!cancelled && devicesResponse.success) {
           const list = devicesResponse.data || [];
           setPhones(list);
           setTotalDevices(devicesResponse.pagination?.total || 0);
@@ -134,18 +105,22 @@ export default function SellYourPhone() {
         }
       } catch (err: any) {
         console.error('Error fetching devices:', err);
-        setError(err.response?.data?.message || 'Failed to load devices');
+        if (!cancelled) setError(err.response?.data?.message || 'Failed to load devices');
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     // Debounce for search query
     const timeoutId = setTimeout(() => {
+      isFirstLoad.current = false;
       fetchFilteredDevices();
-    }, searchQuery ? 500 : 0);
+    }, searchQuery && !isFirstLoad.current ? 500 : 0);
 
-    return () => clearTimeout(timeoutId);
+    return () => {
+      cancelled = true;
+      clearTimeout(timeoutId);
+    };
   }, [selectedBrand, selectedCategory, searchQuery, sortBy]);
 
   // Load more devices

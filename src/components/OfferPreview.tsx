@@ -1,20 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { deviceAPI, pricingAPI } from '../services/api';
-import { ApiResult } from '../services/apiTypes';
-import { FALLBACK_DEVICE_IMAGE } from './DeviceCard';
-
-interface Device {
-  _id: string;
-  name: string;
-  image?: string;
-  storageOptions?: string[];
-}
-
-interface Offer {
-  recycler: { id: string; name: string; logo?: string };
-  price: number;
-}
+import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { CatalogueDevice, CatalogueOffer, getCatalogue, getOffers, pickDevices } from '../services/catalogue';
 
 // The hero shows an iPhone, so this card uses a Samsung: newest Ultra first.
 const PREFERRED = [/s26 ultra/i, /s25 ultra/i, /s24 ultra/i];
@@ -22,8 +9,8 @@ const CONDITION = 'Good';
 
 /** A real phone with its live recycler offers, side by side. */
 export default function OfferPreview() {
-  const [device, setDevice] = useState<Device | null>(null);
-  const [offers, setOffers] = useState<Offer[]>([]);
+  const [device, setDevice] = useState<CatalogueDevice | null>(null);
+  const [offers, setOffers] = useState<CatalogueOffer[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -31,27 +18,13 @@ export default function OfferPreview() {
 
     const load = async () => {
       try {
-        const response = (await deviceAPI.getAllDevices({ brand: 'Samsung', limit: 100 })) as unknown as ApiResult<
-          Device[]
-        >;
-        const devices = response?.success ? response.data || [] : [];
-        const match =
-          PREFERRED.map((pattern) => devices.find((d) => pattern.test(d.name))).find(Boolean) || devices[0];
+        const devices = await getCatalogue();
+        const match = pickDevices(devices, PREFERRED)[0] || devices[0];
         if (!match || cancelled) return;
         setDevice(match);
 
-        const prices = (await pricingAPI.getDevicePrices(
-          match._id,
-          match.storageOptions?.[0],
-          CONDITION,
-        )) as unknown as ApiResult<{ offers?: Offer[] }>;
-        if (cancelled) return;
-        setOffers(
-          (prices?.data?.offers || [])
-            .filter((offer) => offer.price > 0)
-            .sort((a, b) => b.price - a.price)
-            .slice(0, 3),
-        );
+        const live = await getOffers(match._id, match.storageOptions?.[0], CONDITION);
+        if (!cancelled) setOffers(live.slice(0, 3));
       } catch (error) {
         console.error('Error loading the offer preview:', error);
       } finally {
@@ -79,16 +52,16 @@ export default function OfferPreview() {
 
   return (
     <div className="card mx-auto w-full max-w-[480px] overflow-hidden" aria-busy={loading}>
-      <div className="flex h-60 items-center justify-center overflow-hidden bg-ink-100 sm:h-72">
+      <div className="flex h-64 items-center justify-center overflow-hidden bg-ink-100 sm:h-80">
         {device && (
           <img
-            src={device.image || FALLBACK_DEVICE_IMAGE}
+            src={deviceImage(device.image)}
             alt={device.name}
+            width={800}
+            height={800}
             loading="lazy"
-            className="h-full w-auto scale-125 object-contain"
-            onError={(e) => {
-              e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
-            }}
+            className="h-full w-full object-contain"
+            onError={onDeviceImageError}
           />
         )}
       </div>

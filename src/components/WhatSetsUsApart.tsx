@@ -34,7 +34,7 @@ const POINTS = [
   },
 ];
 
-/** 3×2 grid of bordered feature cards with a faint icon in the corner. */
+/** 3×2 grid of bordered feature cards, each led by a solid green icon. */
 export default function WhatSetsUsApart() {
   return (
     <section className="site-container py-14 sm:py-20" aria-labelledby="what-sets-us-apart">
@@ -47,9 +47,11 @@ export default function WhatSetsUsApart() {
 
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {POINTS.map(({ icon: Icon, title, description }) => (
-          <div key={title} className="card relative overflow-hidden p-6 sm:p-7">
-            <Icon aria-hidden="true" className="absolute right-5 top-5 h-12 w-12 text-ink-200" strokeWidth={1.5} />
-            <h3 className="pr-14 text-lg font-bold text-ink-1000">{title}</h3>
+          <div key={title} className="card p-6 sm:p-7">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white">
+              <Icon aria-hidden="true" className="h-6 w-6" />
+            </span>
+            <h3 className="mt-5 text-lg font-bold text-ink-1000">{title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-600">{description}</p>
           </div>
         ))}

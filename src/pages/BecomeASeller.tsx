@@ -136,9 +136,7 @@ export default function BecomeASeller() {
       <main>
         {/* Intro */}
         <section className="site-container pt-6">
-          <div className="relative isolate overflow-hidden rounded-4xl border border-white/[0.07] bg-night-900 px-6 py-12 sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-80" />
-            <div aria-hidden="true" className="glow-lime absolute -right-32 -top-48 -z-10 h-[480px] w-[480px]" />
+          <div className="border-b border-night-800 pb-10 pt-4 sm:pb-12">
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
               <div>
                 <nav aria-label="Breadcrumb" className="text-sm text-night-300">
@@ -157,15 +155,15 @@ export default function BecomeASeller() {
                   </ol>
                 </nav>
 
-                <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                  Partner with <span className="text-night-100">Recycle My Device</span>
+                <h1 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">
+                  Partner with Recycle My Device
                 </h1>
                 <p className="mt-4 max-w-xl text-base text-night-300 sm:text-lg">
                   Join the UK's leading phone recycling comparison platform and connect with thousands of customers looking to sell their devices.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <a href="#apply" className="btn-dark">
+                  <a href="#apply" className="btn-accent">
                     Apply now
                     <ArrowRight className="h-4 w-4" />
                   </a>
@@ -177,17 +175,15 @@ export default function BecomeASeller() {
 
               {/* Why Partner With Us */}
               <div>
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-night-100">Why partner with us?</h2>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                <h2 className="text-sm font-semibold text-night-100">Why partner with us?</h2>
+                <ul className="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2">
                   {benefits.map((benefit, index) => {
                     const Icon = benefit.icon;
                     return (
-                      <li key={index} className="flex gap-4 rounded-2xl bg-night-900 p-5 sm:block">
-                        <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand text-night-950">
-                          <Icon className="h-5 w-5" />
-                        </span>
-                        <div className="sm:mt-4">
-                          <h3 className="text-base font-bold tracking-tight text-white">{benefit.title}</h3>
+                      <li key={index} className="flex gap-4">
+                        <Icon className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
+                        <div>
+                          <h3 className="text-base font-semibold text-white">{benefit.title}</h3>
                           <p className="mt-1 text-sm leading-relaxed text-night-300">{benefit.description}</p>
                         </div>
                       </li>
@@ -205,11 +201,11 @@ export default function BecomeASeller() {
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step) => (
               <li key={step.number} className="card flex gap-4 p-5 sm:block sm:p-6">
-                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-base font-bold text-night-950">
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-base font-semibold text-night-950">
                   {step.number}
                 </span>
                 <div className="sm:mt-5">
-                  <h3 className="text-lg font-bold tracking-tight text-white">{step.title}</h3>
+                  <h3 className="text-lg font-semibold text-white">{step.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-night-300 sm:mt-2">{step.description}</p>
                 </div>
               </li>
@@ -233,17 +229,17 @@ export default function BecomeASeller() {
             </div>
 
             <div className="card p-6 sm:p-8 lg:col-span-7">
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Apply now</h2>
+              <h2 className="text-2xl font-semibold text-white sm:text-3xl">Apply now</h2>
               <p className="mt-2 text-sm text-night-300 sm:text-base">
                 Fill out the form below and our partnerships team will be in touch.
               </p>
 
               {submitted ? (
                 <div className="py-10 text-center sm:py-12">
-                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand/20">
-                    <CheckCircle className="h-8 w-8 text-brand" />
+                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-night-800">
+                    <CheckCircle className="h-8 w-8 text-night-200" />
                   </span>
-                  <h3 className="mt-6 text-xl font-bold tracking-tight text-white sm:text-2xl">
+                  <h3 className="mt-6 text-xl font-semibold text-white sm:text-2xl">
                     Application Submitted Successfully!
                   </h3>
                   <p className="mx-auto mt-3 max-w-md text-sm text-night-300 sm:text-base">
@@ -362,7 +358,7 @@ export default function BecomeASeller() {
                   </div>
 
                   {/* Submit Button */}
-                  <button type="submit" disabled={loading} className="btn-dark w-full py-3.5 text-base">
+                  <button type="submit" disabled={loading} className="btn-accent w-full py-3.5 text-base">
                     {loading ? (
                       <>
                         <Loader className="h-5 w-5 animate-spin" />
@@ -380,13 +376,11 @@ export default function BecomeASeller() {
 
         {/* Contact CTA */}
         <section className="site-container pb-12 sm:pb-16">
-          <div className="flex flex-col gap-6 rounded-4xl bg-white/[0.04] px-6 py-10 sm:px-12 sm:py-12 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-6 rounded-lg bg-night-850 px-6 py-10 sm:px-12 sm:py-12 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-4">
-              <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-night-900">
-                <Mail className="h-5 w-5 text-white" />
-              </span>
+              <Mail className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
               <div>
-                <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Have questions?</h2>
+                <h2 className="text-2xl font-semibold text-white sm:text-3xl">Have questions?</h2>
                 <p className="mt-2 max-w-xl text-sm text-night-300 sm:text-base">
                   Our partnerships team is here to help. Get in touch to learn more about becoming a partner.
                 </p>

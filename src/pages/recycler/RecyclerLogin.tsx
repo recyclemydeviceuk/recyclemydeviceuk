@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import AuthShell from '../../components/AuthShell';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowRight, Mail, Recycle } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { API_BASE_URL } from '../../services/config';
 
 const RecyclerLogin: React.FC = () => {
@@ -75,15 +75,12 @@ const RecyclerLogin: React.FC = () => {
     <AuthShell variant="recycler">
         {/* Logo Section */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-brand shadow-[0_0_40px_rgba(197,237,136,0.35)] mb-4">
-            <Recycle className="w-10 h-10 text-night-950" />
-          </div>
-          <h1 className="text-3xl font-bold text-night-50 mb-2">Recycler Portal</h1>
+          <h1 className="text-3xl font-semibold text-night-50 mb-2">Recycler Portal</h1>
           <p className="text-night-300">Sign in to manage your partnership</p>
         </div>
 
         {/* Login Card */}
-        <div className="rounded-4xl border border-white/[0.08] bg-night-900/80 p-7 shadow-lift backdrop-blur-xl sm:p-9">
+        <div className="rounded-xl border border-night-800 bg-night-900/80 p-7 sm:p-9">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Email Input */}
             <div>
@@ -97,7 +94,7 @@ const RecyclerLogin: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="your@email.com"
-                  className="w-full pl-12 pr-4 py-3.5 bg-white/[0.03] border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
+                  className="w-full pl-11 pr-4 py-3.5 bg-night-850 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
                   disabled={isLoading}
                   required
                 />
@@ -106,7 +103,7 @@ const RecyclerLogin: React.FC = () => {
 
             {/* Error Message */}
             {error && (
-              <div className="bg-red-500/10 border border-red-500/25 text-red-300 px-4 py-3 rounded-xl text-sm">
+              <div className="bg-red-500/10 border border-red-500/25 text-red-300 px-4 py-3 rounded-lg text-sm">
                 {error}
               </div>
             )}
@@ -115,7 +112,7 @@ const RecyclerLogin: React.FC = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-4 bg-gradient-to-r from-brand to-brand-400 hover:from-brand-200 hover:to-brand text-night-950 font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-4 bg-brand hover:bg-brand-200 text-night-950 font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <>

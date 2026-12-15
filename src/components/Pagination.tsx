@@ -61,7 +61,7 @@ const Pagination: React.FC<PaginationProps> = ({
   const pageNumbers = getPageNumbers();
 
   return (
-    <div className="bg-night-900 rounded-xl border border-white/[0.08] shadow-sm px-6 py-4">
+    <div className="bg-night-900 rounded-lg border border-night-800 px-6 py-4">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Results Info */}
         <div className="text-sm text-night-300">
@@ -76,7 +76,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <button
             onClick={() => onPageChange(1)}
             disabled={currentPage === 1}
-            className="p-2 rounded-lg border border-white/[0.08] hover:border-brand/70 hover:bg-brand-200 hover:text-night-950 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-white/[0.14] disabled:hover:bg-white/[0.06] disabled:hover:text-night-500"
+            className="p-2 rounded-lg border border-night-800 hover:border-night-600 hover:bg-brand-200 hover:text-night-950 transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-night-600 disabled:hover:bg-white/[0.06] disabled:hover:text-night-500"
             title="First page"
           >
             <ChevronsLeft className="w-4 h-4" />
@@ -86,7 +86,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <button
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="p-2 rounded-lg border border-white/[0.08] hover:border-brand/70 hover:bg-brand-200 hover:text-night-950 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-white/[0.14] disabled:hover:bg-white/[0.06] disabled:hover:text-night-500"
+            className="p-2 rounded-lg border border-night-800 hover:border-night-600 hover:bg-brand-200 hover:text-night-950 transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-night-600 disabled:hover:bg-white/[0.06] disabled:hover:text-night-500"
             title="Previous page"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -100,10 +100,10 @@ const Pagination: React.FC<PaginationProps> = ({
               ) : (
                 <button
                   onClick={() => onPageChange(page as number)}
-                  className={`min-w-[40px] px-3 py-2 rounded-lg border font-semibold transition-all ${
+                  className={`min-w-[40px] px-3 py-2 rounded-lg border font-semibold transition-colors ${
                     currentPage === page
-                      ? 'bg-brand border-brand text-night-950 shadow-md'
-                      : 'border-white/[0.08] text-night-200 hover:border-brand/70 hover:bg-brand-200 hover:text-night-950'
+                      ? 'bg-brand border-brand text-night-950'
+                      : 'border-night-800 text-night-200 hover:border-brand/70 hover:bg-brand-200 hover:text-night-950'
                   }`}
                 >
                   {page}
@@ -116,7 +116,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <button
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="p-2 rounded-lg border border-white/[0.08] hover:border-brand/70 hover:bg-brand-200 hover:text-night-950 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-white/[0.14] disabled:hover:bg-white/[0.06] disabled:hover:text-night-500"
+            className="p-2 rounded-lg border border-night-800 hover:border-night-600 hover:bg-brand-200 hover:text-night-950 transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-night-600 disabled:hover:bg-white/[0.06] disabled:hover:text-night-500"
             title="Next page"
           >
             <ChevronRight className="w-4 h-4" />
@@ -126,7 +126,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <button
             onClick={() => onPageChange(totalPages)}
             disabled={currentPage === totalPages}
-            className="p-2 rounded-lg border border-white/[0.08] hover:border-brand/70 hover:bg-brand-200 hover:text-night-950 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-white/[0.14] disabled:hover:bg-white/[0.06] disabled:hover:text-night-500"
+            className="p-2 rounded-lg border border-night-800 hover:border-night-600 hover:bg-brand-200 hover:text-night-950 transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-night-600 disabled:hover:bg-white/[0.06] disabled:hover:text-night-500"
             title="Last page"
           >
             <ChevronsRight className="w-4 h-4" />
@@ -147,7 +147,7 @@ const Pagination: React.FC<PaginationProps> = ({
                 onPageChange(page);
               }
             }}
-            className="w-16 px-3 py-2 border border-white/[0.08] rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
+            className="w-16 px-3 py-2 border border-night-800 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
           />
         </div>
       </div>

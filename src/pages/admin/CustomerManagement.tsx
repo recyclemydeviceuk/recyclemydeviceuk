@@ -123,33 +123,33 @@ const CustomerManagement: React.FC = () => {
       case 'Weekly':
         return 'bg-brand/15 text-brand';
       case 'Bi-weekly':
-        return 'bg-blue-500/15 text-blue-300';
+        return 'bg-night-800 text-night-200';
       case 'Monthly':
-        return 'bg-purple-500/15 text-purple-300';
+        return 'bg-night-800 text-night-200';
       case 'Occasionally':
-        return 'bg-yellow-500/15 text-yellow-300';
+        return 'bg-amber-500/15 text-amber-300';
       case 'First Time':
-        return 'bg-white/[0.05] text-night-200';
+        return 'bg-night-850 text-night-200';
       default:
-        return 'bg-white/[0.05] text-night-200';
+        return 'bg-night-850 text-night-200';
     }
   };
 
   return (
-    <div className="min-h-screen bg-night-950 flex">
+    <div className="min-h-screen bg-night-950 lg:flex">
       <AdminSidebar />
-      <div className="flex-1 flex flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         {/* Header */}
-        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night-950/75 backdrop-blur-xl">
-          <div className="px-8 py-4">
+        <header className="z-30 lg:sticky lg:top-0 border-b border-night-800 bg-night-950">
+          <div className="flex h-[76px] flex-col justify-center px-4 lg:px-8">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-2xl font-bold text-night-50">Customer Management</h1>
-                <p className="text-sm text-night-300 mt-1">Track sellers and their device recycling transactions</p>
+                <h1 className="text-xl font-semibold text-white">Customer Management</h1>
+                <p className="mt-0.5 text-sm text-night-400">Track sellers and their device recycling transactions</p>
               </div>
               <button
                 onClick={handleLogout}
-                className="border border-white/10 bg-white/[0.03] text-night-200 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 flex items-center space-x-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200"
+                className="btn-outline px-4 py-2"
               >
                 <LogOut className="w-4 h-4" />
                 <span className="font-medium">Logout</span>
@@ -159,11 +159,11 @@ const CustomerManagement: React.FC = () => {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 overflow-y-auto p-8">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
           {/* Loading State */}
           {loading && (
             <div className="flex justify-center items-center py-20">
-              <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-8 h-8 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
             </div>
           )}
 
@@ -171,58 +171,46 @@ const CustomerManagement: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-              <div className="bg-night-900 rounded-xl border border-brand p-6 shadow-lg">
+              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Total Customers</p>
-                    <p className="text-3xl font-bold text-night-50">{totalCustomers}</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
-                    <Users className="w-6 h-6 text-white" />
+                    <p className="text-3xl font-semibold text-night-50">{totalCustomers}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-brand p-6 shadow-lg">
+              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Repeat Customers</p>
-                    <p className="text-3xl font-bold text-night-50">{repeatCustomers}</p>
-                    <p className="text-xs text-night-400 mt-1">{((repeatCustomers / totalCustomers) * 100).toFixed(0)}% retention</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
-                    <Users className="w-6 h-6 text-white" />
+                    <p className="text-3xl font-semibold text-night-50">{repeatCustomers}</p>
+                    <p className="text-xs text-night-400 mt-1">{totalCustomers ? ((repeatCustomers / totalCustomers) * 100).toFixed(0) : 0}% retention</p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-brand p-6 shadow-lg">
+              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Total Earnings</p>
-                    <p className="text-3xl font-bold text-night-50">£{Math.round(totalPayout).toLocaleString()}</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
-                    <div className="text-white font-bold text-lg">£</div>
+                    <p className="text-3xl font-semibold text-night-50">£{Math.round(totalPayout).toLocaleString()}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-brand p-6 shadow-lg">
+              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Avg Order Value</p>
-                    <p className="text-3xl font-bold text-night-50">£{Math.round(averageOrderValue)}</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
-                    <div className="text-white font-bold text-lg">£</div>
+                    <p className="text-3xl font-semibold text-night-50">£{Math.round(averageOrderValue)}</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Search and Filters */}
-            <div className="bg-night-900 rounded-xl border border-white/[0.08] shadow-sm p-6 mb-6">
+            <div className="bg-night-900 rounded-xl border border-night-800 p-6 mb-6">
               <div className="flex flex-col lg:flex-row gap-4">
                 {/* Search Bar */}
                 <div className="flex-1 relative">
@@ -232,7 +220,7 @@ const CustomerManagement: React.FC = () => {
                     placeholder="Search by name, email, phone, or city..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
+                    className="w-full pl-11 pr-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
                   />
                 </div>
 
@@ -242,7 +230,7 @@ const CustomerManagement: React.FC = () => {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all bg-night-900 cursor-pointer"
+                    className="px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors bg-night-900 cursor-pointer"
                   >
                     <option value="totalOrders">Most Sales</option>
                     <option value="totalEarned">Highest Earned</option>
@@ -253,7 +241,7 @@ const CustomerManagement: React.FC = () => {
                 {/* Export Button */}
                 <button 
                   onClick={handleExportCSV}
-                  className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-xl transition-all duration-200 font-semibold whitespace-nowrap"
+                  className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-lg transition-colors font-semibold whitespace-nowrap"
                 >
                   <Download className="w-5 h-5" />
                   <span>Export</span>
@@ -273,14 +261,14 @@ const CustomerManagement: React.FC = () => {
               {filteredCustomers.map((customer) => (
                 <div
                   key={customer.id}
-                  className="bg-night-900 rounded-xl border border-white/[0.08] hover:border-brand/70 hover:shadow-lg transition-all duration-200 p-6"
+                  className="bg-night-900 rounded-xl border border-night-800 hover:border-night-600 transition-colors p-6"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     {/* Customer Info */}
                     <div className="flex-1 space-y-3">
                       {/* Name and Frequency */}
                       <div className="flex items-center gap-3 flex-wrap">
-                        <h3 className="text-lg font-bold text-white">{customer.name}</h3>
+                        <h3 className="text-lg font-semibold text-white">{customer.name}</h3>
                         <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getFrequencyColor(customer.orderFrequency)}`}>
                           {customer.orderFrequency}
                         </span>
@@ -307,12 +295,12 @@ const CustomerManagement: React.FC = () => {
                         <div className="flex flex-wrap gap-2 text-xs">
                           <span className="text-night-400 font-semibold">Devices:</span>
                           {customer.devices.slice(0, 3).map((device, idx) => (
-                            <span key={idx} className="px-2 py-1 bg-blue-500/10 text-blue-300 rounded-md font-medium">
+                            <span key={idx} className="px-2 py-1 bg-night-800 text-night-200 rounded-md font-medium">
                               {device}
                             </span>
                           ))}
                           {customer.devices.length > 3 && (
-                            <span className="px-2 py-1 bg-white/[0.05] text-night-300 rounded-md font-medium">
+                            <span className="px-2 py-1 bg-night-850 text-night-300 rounded-md font-medium">
                               +{customer.devices.length - 3} more
                             </span>
                           )}
@@ -329,11 +317,11 @@ const CustomerManagement: React.FC = () => {
                       <div className="flex items-center gap-6 text-sm">
                         <div>
                           <span className="text-night-400">Orders: </span>
-                          <span className="font-bold text-white">{customer.totalOrders}</span>
+                          <span className="font-semibold text-white">{customer.totalOrders}</span>
                         </div>
                         <div>
                           <span className="text-night-400">Total Earned: </span>
-                          <span className="font-bold text-brand">£{Math.round(customer.totalEarned).toLocaleString()}</span>
+                          <span className="font-semibold text-brand">£{Math.round(customer.totalEarned).toLocaleString()}</span>
                         </div>
                         <div>
                           <span className="text-night-400">Last Order: </span>
@@ -359,10 +347,10 @@ const CustomerManagement: React.FC = () => {
                     </div>
 
                     {/* View Button */}
-                    <div className="flex items-center gap-2 lg:border-l lg:pl-6 border-white/[0.08]">
+                    <div className="flex items-center gap-2 lg:border-l lg:pl-6 border-night-800">
                       <button
                         onClick={() => navigate(`/panel/customers/${customer.id}`)}
-                        className="flex items-center gap-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-xl transition-all duration-200 font-semibold"
+                        className="flex items-center gap-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-lg transition-colors font-semibold"
                       >
                         <Eye className="w-5 h-5" />
                         <span>View Details</span>
@@ -375,9 +363,9 @@ const CustomerManagement: React.FC = () => {
 
             {/* Empty State */}
             {filteredCustomers.length === 0 && (
-              <div className="bg-night-900 rounded-xl border border-white/[0.08] p-12 text-center">
-                <Users className="w-16 h-16 text-night-600 mx-auto mb-4" />
-                <h3 className="text-lg font-bold text-white mb-2">No customers found</h3>
+              <div className="bg-night-900 rounded-lg border border-night-800 p-12 text-center">
+                <Users className="w-16 h-16 text-night-400 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-white mb-2">No customers found</h3>
                 <p className="text-night-300">Try adjusting your search query</p>
               </div>
             )}

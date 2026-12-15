@@ -170,11 +170,11 @@ const AdminOTP: React.FC = () => {
 
   return (
     <AuthShell variant="admin">
-        <div className="rounded-4xl border border-white/[0.08] bg-night-900/80 p-7 shadow-lift backdrop-blur-xl sm:p-9">
+        <div className="rounded-xl border border-night-800 bg-night-900/80 p-7 sm:p-9">
           {/* Back button */}
           <button
             onClick={handleBack}
-            className="mb-6 flex items-center space-x-2 text-night-300 hover:text-brand transition-colors duration-200"
+            className="mb-6 flex items-center space-x-2 text-night-300 hover:text-brand transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
             <span className="text-sm font-medium">Back</span>
@@ -182,8 +182,8 @@ const AdminOTP: React.FC = () => {
 
           {/* Header */}
           <div className="text-center mb-8">
-            <span className="eyebrow mb-5">Admin console</span>
-            <h1 className="text-3xl font-bold text-night-50 mb-2">Verify OTP</h1>
+            <span className="mb-2 block text-sm text-night-400">Admin console</span>
+            <h1 className="text-3xl font-semibold text-night-50 mb-2">Verify OTP</h1>
             <p className="text-night-300">
               Enter the code sent to
               <br />
@@ -204,7 +204,7 @@ const AdminOTP: React.FC = () => {
                   onChange={(e) => handleChange(index, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(index, e)}
                   disabled={isLoading}
-                  className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-white/[0.03] border border-white/[0.08] rounded-xl text-night-50 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all duration-200 disabled:opacity-50"
+                  className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-semibold bg-night-850 border border-night-800 rounded-lg text-night-50 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors disabled:opacity-50"
                 />
               ))}
             </div>
@@ -226,7 +226,7 @@ const AdminOTP: React.FC = () => {
             {canResend ? (
               <button
                 onClick={handleResend}
-                className="inline-flex items-center space-x-2 text-brand hover:text-brand transition-colors duration-200 font-medium"
+                className="inline-flex items-center space-x-2 text-brand hover:text-brand transition-colors font-medium"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Resend OTP</span>

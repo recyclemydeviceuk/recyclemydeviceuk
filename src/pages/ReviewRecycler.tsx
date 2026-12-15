@@ -159,7 +159,7 @@ export default function ReviewRecycler() {
         <main className="mx-auto w-full max-w-2xl px-4 py-16 sm:px-6 sm:py-20">
           <div className="card p-8 text-center sm:p-12">
             <Loader2 className="mx-auto mb-5 h-10 w-10 animate-spin text-white" />
-            <h2 className="mb-2 text-2xl font-bold tracking-tight text-white">Loading Order Details...</h2>
+            <h2 className="mb-2 text-2xl font-semibold text-white">Loading Order Details...</h2>
             <p className="text-night-300">Please wait while we verify your order</p>
           </div>
         </main>
@@ -178,9 +178,9 @@ export default function ReviewRecycler() {
             <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-500/10">
               <AlertCircle className="h-10 w-10 text-red-400" />
             </div>
-            <h2 className="mb-3 text-2xl font-bold tracking-tight text-white">Unable to Load Review</h2>
+            <h2 className="mb-3 text-2xl font-semibold text-white">Unable to Load Review</h2>
             <p className="mb-8 text-night-300 sm:text-lg">{error}</p>
-            <button onClick={() => navigate('/')} className="btn-dark px-8">
+            <button onClick={() => navigate('/')} className="btn-accent px-8">
               Go to Homepage
             </button>
           </div>
@@ -196,10 +196,10 @@ export default function ReviewRecycler() {
         <Header />
         <main className="mx-auto w-full max-w-2xl px-4 py-16 sm:px-6 sm:py-20">
           <div className="card p-8 text-center sm:p-12">
-            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-brand/20 sm:h-24 sm:w-24">
-              <CheckCircle2 className="h-10 w-10 text-brand sm:h-12 sm:w-12" />
+            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-night-800 sm:h-24 sm:w-24">
+              <CheckCircle2 className="h-10 w-10 text-night-200 sm:h-12 sm:w-12" />
             </div>
-            <h1 className="mb-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Thank You!</h1>
+            <h1 className="mb-3 text-3xl font-semibold text-white sm:text-4xl">Thank You!</h1>
             <p className="mb-8 text-night-300 sm:text-lg">Your review has been submitted successfully</p>
             <div className="card-muted p-6">
               <div className="mb-3 flex items-center justify-center gap-1.5">
@@ -207,12 +207,12 @@ export default function ReviewRecycler() {
                   <Star
                     key={star}
                     className={`h-7 w-7 ${
-                      star <= rating ? 'fill-brand text-brand' : 'text-night-600'
+                      star <= rating ? 'fill-brand text-brand' : 'text-night-400'
                     }`}
                   />
                 ))}
               </div>
-              <p className="text-2xl font-bold tracking-tight text-white">{rating.toFixed(1)} / 5.0</p>
+              <p className="text-2xl font-semibold text-white">{rating.toFixed(1)} / 5.0</p>
               <p className="mt-1 text-sm text-night-300">Rating for {recyclerName}</p>
             </div>
             <p className="mt-8 text-sm text-night-400">Redirecting to homepage...</p>
@@ -242,23 +242,23 @@ export default function ReviewRecycler() {
 
         {/* Page heading */}
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-brand/15">
-            <Award className="h-8 w-8 text-white" />
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-night-800">
+            <Award className="h-8 w-8 text-night-200" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Rate Your Experience</h1>
+          <h1 className="text-3xl font-semibold text-white sm:text-4xl">Rate Your Experience</h1>
           <p className="mt-3 text-night-300 sm:text-lg">Help others by sharing your feedback</p>
         </div>
 
         {/* Main Card */}
         <div className="card overflow-hidden">
           {/* Recycler Info */}
-          <div className="flex items-center gap-4 border-b border-white/[0.08] bg-white/[0.04] px-5 py-5 sm:px-8">
-            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-night-900">
-              <Building2 className="h-6 w-6 text-white" />
+          <div className="flex items-center gap-4 border-b border-night-800 bg-night-850 px-5 py-5 sm:px-8">
+            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border border-night-800 bg-night-800">
+              <Building2 className="h-6 w-6 text-night-200" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-night-400">You're Rating</p>
-              <h2 className="truncate text-lg font-bold text-white sm:text-xl">{recyclerName}</h2>
+              <p className="text-xs font-semibold text-night-400">You're Rating</p>
+              <h2 className="truncate text-lg font-semibold text-white sm:text-xl">{recyclerName}</h2>
               <p className="text-sm text-night-300">
                 Order <span className="font-mono">#{orderNumber}</span>
               </p>
@@ -270,7 +270,7 @@ export default function ReviewRecycler() {
             {/* Star Rating Section */}
             <div className="mb-8">
               <div className="mb-5 text-center">
-                <p id="rating-label" className="text-lg font-bold text-white">
+                <p id="rating-label" className="text-lg font-semibold text-white">
                   Rate the Service
                 </p>
                 <p className="mt-1 text-sm text-night-400">Click on the stars or use the slider below</p>
@@ -290,13 +290,13 @@ export default function ReviewRecycler() {
                     onClick={() => handleStarClick(star)}
                     onMouseEnter={() => setHoverRating(star)}
                     onMouseLeave={() => setHoverRating(0)}
-                    className="flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-150 hover:scale-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 sm:h-14 sm:w-14"
+                    className="flex h-12 w-12 items-center justify-center rounded-full focus:outline-none sm:h-14 sm:w-14"
                   >
                     <Star
                       className={`h-9 w-9 transition-colors duration-150 sm:h-11 sm:w-11 ${
                         star <= (hoverRating || rating)
                           ? 'fill-brand text-brand'
-                          : 'text-night-600'
+                          : 'text-night-400'
                       }`}
                     />
                   </button>
@@ -309,7 +309,7 @@ export default function ReviewRecycler() {
                   <label htmlFor="rating-slider" className="text-sm font-semibold text-night-300">
                     Fine-tune your rating
                   </label>
-                  <div className={`text-3xl font-bold tracking-tight ${getRatingColor(rating)}`}>
+                  <div className={`text-3xl font-semibold ${getRatingColor(rating)}`}>
                     {rating > 0 ? rating.toFixed(1) : '0.0'}
                   </div>
                 </div>
@@ -321,9 +321,9 @@ export default function ReviewRecycler() {
                   step="0.1"
                   value={rating}
                   onChange={(e) => setRating(parseFloat(e.target.value))}
-                  className="h-3 w-full cursor-pointer appearance-none rounded-full accent-accent-700"
+                  className="h-3 w-full cursor-pointer appearance-none rounded-full accent-brand"
                   style={{
-                    background: `linear-gradient(to right, #ffc107 0%, #ffc107 ${ratingPercent}%, #e5e7ea ${ratingPercent}%, #e5e7ea 100%)`,
+                    background: `linear-gradient(to right, #c5ed88 0%, #c5ed88 ${ratingPercent}%, #262626 ${ratingPercent}%, #262626 100%)`,
                   }}
                 />
                 <div className="mt-3 flex justify-between text-xs font-medium text-night-400">
@@ -339,9 +339,9 @@ export default function ReviewRecycler() {
               {/* Rating Text */}
               {rating > 0 && (
                 <div className="mt-5 text-center">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-night-900 px-5 py-2">
+                  <span className="inline-flex items-center gap-2 rounded-lg border border-night-800 bg-night-900 px-5 py-2">
                     <span className="text-sm font-semibold text-night-300">Your Rating:</span>
-                    <span className={`text-base font-bold ${getRatingColor(rating)}`}>
+                    <span className={`text-base font-semibold ${getRatingColor(rating)}`}>
                       {getRatingText(rating)}
                     </span>
                   </span>
@@ -372,7 +372,7 @@ export default function ReviewRecycler() {
               <button type="button" onClick={() => navigate(-1)} className="btn-outline flex-1">
                 Skip for Now
               </button>
-              <button type="submit" disabled={rating === 0 || submitting} className="btn-dark flex-1">
+              <button type="submit" disabled={rating === 0 || submitting} className="btn-accent flex-1">
                 {submitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -398,11 +398,9 @@ export default function ReviewRecycler() {
         {/* Info Card */}
         <div className="card-muted mt-8 p-5 sm:p-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-night-900">
-              <MessageSquare className="h-5 w-5 text-white" />
-            </div>
+            <MessageSquare className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
             <div className="min-w-0">
-              <h3 className="mb-3 font-bold text-white">Why Your Review Matters</h3>
+              <h3 className="mb-3 font-semibold text-white">Why Your Review Matters</h3>
               <ul className="space-y-2 text-sm text-night-300">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" />

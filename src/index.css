@@ -1,30 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* ------------------------------------------------------------------ */
-/* Dark base: near-black page, light text, lime #c5ed88 accent         */
-/* ------------------------------------------------------------------ */
+/* Flat dark theme: near-black page, grey cards, one lime accent. */
 @layer base {
   :root {
     color-scheme: dark;
   }
 
   html {
-    background-color: #080907;
+    background-color: #0a0a0a;
   }
 
   body {
-    @apply bg-night-950 text-night-100;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    @apply bg-night-950 font-sans text-night-100;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -32,18 +23,17 @@
   h1,
   h2,
   h3 {
-    font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 
   ::selection {
-    background: rgba(197, 237, 136, 0.85);
-    color: #080907;
+    background: #c5ed88;
+    color: #0a0a0a;
   }
 
   input::placeholder,
   textarea::placeholder {
-    color: #5f6559;
+    color: #7a7a7a;
     opacity: 1;
   }
 
@@ -67,102 +57,57 @@
 
   select option,
   select optgroup {
-    background-color: #151713;
-    color: #e7e9e4;
+    background-color: #141414;
+    color: #ededed;
   }
 
-  /* Browser autofill keeps the dark field colours. */
+  /* Browser autofill keeps the dark field colours (an inset fill is the only way to override it). */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #f5f6f3;
-    -webkit-box-shadow: 0 0 0 1000px #151713 inset;
-    caret-color: #f5f6f3;
-    transition: background-color 9999s ease-in-out 0s;
+    -webkit-text-fill-color: #fafafa;
+    -webkit-box-shadow: 0 0 0 1000px #141414 inset;
+    caret-color: #fafafa;
   }
 
-  /* Slim dark scrollbars. */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #2e322b transparent;
-  }
-
-  *::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  *::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  *::-webkit-scrollbar-thumb {
-    background: #2e322b;
-    border-radius: 9999px;
-    border: 2px solid #080907;
-  }
-
-  *::-webkit-scrollbar-thumb:hover {
-    background: #43483f;
+    scrollbar-color: #383838 transparent;
   }
 }
 
-@keyframes slide-in {
-  from {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-.animate-slide-in {
-  animation: slide-in 0.3s ease-out;
-}
-
-/* ------------------------------------------------------------------ */
-/* Shared components                                                   */
-/* ------------------------------------------------------------------ */
 @layer components {
   .site-container {
     @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
   }
 
-  /* Solid lime call to action. */
+  /* Buttons */
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-night-950 shadow-[0_8px_24px_rgba(197,237,136,0.18)] transition-all duration-200 hover:bg-brand-200 hover:shadow-[0_10px_32px_rgba(197,237,136,0.32)] focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-night-950 transition-colors hover:bg-brand-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-night-950 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
-  /* Light secondary action (white on dark). */
   .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-night-50 px-6 py-3 text-sm font-semibold text-night-950 transition-colors hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-white/20 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-night-100 px-5 py-2.5 text-sm font-semibold text-night-950 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-night-50 transition-colors hover:border-brand/60 hover:bg-brand/10 hover:text-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-night-700 px-5 py-2.5 text-sm font-semibold text-night-50 transition-colors hover:border-night-500 hover:bg-night-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-night-200 transition-colors hover:bg-white/[0.06] hover:text-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-night-200 transition-colors hover:bg-night-900 hover:text-white;
   }
 
-  .card {
-    @apply rounded-2xl border border-white/[0.08] bg-night-900;
+  /* Surfaces */
+  .card,
+  .card-muted,
+  .panel-card {
+    @apply rounded-xl border border-night-800 bg-night-900;
   }
 
-  .card-muted {
-    @apply rounded-2xl border border-white/[0.06] bg-white/[0.03];
-  }
-
-  /* Card with a faint lime-tinted top edge. */
-  .card-glass {
-    @apply rounded-3xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-xl;
-  }
-
+  /* Choice buttons and labels */
   .pill {
-    @apply inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-medium transition-colors;
+    @apply inline-flex items-center justify-center rounded-lg border px-4 py-2 text-sm font-medium transition-colors;
   }
 
   .pill-on {
@@ -170,43 +115,41 @@
   }
 
   .pill-off {
-    @apply border-white/10 bg-white/[0.03] text-night-100 hover:border-brand/50 hover:text-brand;
+    @apply border-night-700 text-night-200 hover:border-night-500 hover:text-white;
   }
 
+  .tag {
+    @apply inline-flex items-center rounded-md bg-night-800 px-2 py-0.5 text-xs font-medium text-night-200;
+  }
+
+  /* Forms */
   .field {
-    @apply w-full rounded-xl border border-white/10 bg-night-950/60 px-4 py-3 text-sm text-night-50 placeholder:text-night-500 transition-colors focus:border-brand/70 focus:outline-none focus:ring-4 focus:ring-brand/10;
+    @apply w-full rounded-lg border border-night-700 bg-night-950 px-3.5 py-2.5 text-sm text-night-50 placeholder:text-night-500 focus:border-brand focus:outline-none;
   }
 
   .field-label {
     @apply mb-1.5 block text-sm font-medium text-night-200;
   }
 
-  .tag {
-    @apply inline-flex items-center rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand;
+  .panel-input {
+    @apply w-full rounded-lg border border-night-700 bg-night-950 px-3.5 py-2.5 text-sm text-night-50 placeholder:text-night-500 focus:border-brand focus:outline-none;
   }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand;
-  }
-
+  /* Text */
   .section-title {
-    @apply font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[48px] lg:leading-[1.05];
-  }
-
-  .text-gradient {
-    @apply bg-gradient-to-r from-brand-200 via-brand to-brand-500 bg-clip-text text-transparent;
+    @apply text-2xl font-semibold text-white sm:text-3xl;
   }
 
   .link-underline {
-    @apply font-semibold text-brand underline decoration-brand/40 decoration-1 underline-offset-4 transition-colors hover:decoration-brand;
+    @apply font-medium text-brand underline-offset-4 hover:underline;
   }
 
   .prose-site h2 {
-    @apply mb-3 mt-8 text-xl font-bold text-white sm:text-2xl;
+    @apply mb-3 mt-8 text-xl font-semibold text-white sm:text-2xl;
   }
 
   .prose-site h3 {
-    @apply mb-2 mt-6 text-lg font-bold text-white;
+    @apply mb-2 mt-6 text-lg font-semibold text-white;
   }
 
   .prose-site p,
@@ -215,22 +158,10 @@
   }
 
   .prose-site a {
-    @apply text-brand underline decoration-brand/40 underline-offset-4;
-  }
-
-  /* Admin / recycler panel building blocks. */
-  .panel-card {
-    @apply rounded-2xl border border-white/[0.07] bg-night-900;
-  }
-
-  .panel-input {
-    @apply w-full rounded-xl border border-white/10 bg-night-950/60 px-4 py-2.5 text-sm text-night-50 placeholder:text-night-500 focus:border-brand/60 focus:outline-none focus:ring-4 focus:ring-brand/10;
+    @apply text-brand underline underline-offset-4;
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Decorative utilities                                                */
-/* ------------------------------------------------------------------ */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -238,62 +169,4 @@
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
-}
-
-/* Faint square grid that fades out towards the edges. */
-.bg-grid {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
-}
-
-.bg-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* Soft lime spotlight, place inside a relative parent. */
-.glow-lime {
-  background: radial-gradient(closest-side, rgba(197, 237, 136, 0.28), rgba(197, 237, 136, 0.06) 55%, transparent 100%);
-}
-
-/* Gradient hairline border for highlighted cards. */
-.border-gradient {
-  position: relative;
-}
-
-.border-gradient::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(140deg, rgba(197, 237, 136, 0.7), rgba(255, 255, 255, 0.06) 40%, rgba(255, 255, 255, 0.04) 60%, rgba(197, 237, 136, 0.35));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.giant-wordmark {
-  background: linear-gradient(180deg, rgba(197, 237, 136, 0.9) 0%, rgba(197, 237, 136, 0.25) 55%, rgba(197, 237, 136, 0) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.mask-fade-x {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-float,
-  .animate-fade-up,
-  .animate-pulse-ring {
-    animation: none !important;
-  }
 }

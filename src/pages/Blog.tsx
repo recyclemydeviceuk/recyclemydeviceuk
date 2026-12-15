@@ -107,9 +107,7 @@ export default function Blog() {
       <main>
         {/* Intro */}
         <section className="site-container pt-6">
-          <div className="relative isolate overflow-hidden rounded-4xl border border-white/[0.07] bg-night-900 px-6 py-12 sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-80" />
-            <div aria-hidden="true" className="glow-lime absolute -right-32 -top-48 -z-10 h-[480px] w-[480px]" />
+          <div className="border-b border-night-800 pb-10 pt-4 sm:pb-12">
             <nav aria-label="Breadcrumb" className="text-sm text-night-300">
               <ol className="flex flex-wrap items-center gap-1">
                 <li>
@@ -126,8 +124,8 @@ export default function Blog() {
               </ol>
             </nav>
 
-            <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Recycle My Device <span className="text-night-100">Blog</span>
+            <h1 className="mt-3 max-w-3xl text-3xl font-semibold text-white sm:text-4xl">
+              Recycle My Device Blog
             </h1>
             <p className="mt-4 max-w-2xl text-base text-night-300 sm:text-lg">
               Tips, guides, and insights on phone recycling, selling your devices, and sustainability.
@@ -168,7 +166,7 @@ export default function Blog() {
 
             {/* Error State */}
             {error && (
-              <div className="rounded-2xl border border-red-500/25 bg-red-500/10 p-6 text-center">
+              <div className="rounded-xl border border-red-500/25 bg-red-500/10 p-6 text-center">
                 <p className="text-sm text-red-200 sm:text-base">{error}</p>
               </div>
             )}
@@ -177,13 +175,13 @@ export default function Blog() {
             {!isLoading && !error && featuredPost && selectedCategory === 'All' && (
               <Link
                 to={`/blog/${featuredPost.slug || featuredPost._id}`}
-                className="card group mb-12 grid gap-6 p-4 transition-colors hover:border-white/[0.12] focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 sm:mb-16 sm:p-5 md:grid-cols-2 md:gap-10"
+                className="card group mb-12 grid gap-6 p-4 transition-colors hover:border-night-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 sm:mb-16 sm:p-5 md:grid-cols-2 md:gap-10"
               >
-                <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-white/[0.04] md:aspect-auto md:min-h-[360px]">
+                <div className="aspect-[16/10] overflow-hidden rounded-xl bg-night-850 md:aspect-auto md:min-h-[360px]">
                   <img
                     src={featuredPost.image}
                     alt={featuredPost.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover"
                   />
                 </div>
 
@@ -195,7 +193,7 @@ export default function Blog() {
                     <span className="tag">{featuredPost.category}</span>
                   </div>
 
-                  <h2 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
+                  <h2 className="mt-4 text-2xl font-semibold leading-tight text-white sm:text-3xl lg:text-4xl">
                     {featuredPost.title}
                   </h2>
 
@@ -214,7 +212,7 @@ export default function Blog() {
 
                   <span className="link-underline mt-6 inline-flex min-h-10 items-center gap-1.5 self-start">
                     Read article
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
               </Link>
@@ -235,9 +233,9 @@ export default function Blog() {
                       <Link
                         key={post._id}
                         to={`/blog/${post.slug || post._id}`}
-                        className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 focus-visible:ring-offset-4"
+                        className="group flex flex-col rounded-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 focus-visible:ring-offset-4"
                       >
-                        <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-white/[0.04] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-soft">
+                        <div className="aspect-[16/10] overflow-hidden rounded-xl bg-night-850 transition-colors">
                           <img
                             src={post.image}
                             alt={post.title}
@@ -249,9 +247,9 @@ export default function Blog() {
                         <div className="mt-4 flex flex-1 flex-col">
                           <span className="tag self-start">{post.category}</span>
 
-                          <h3 className="mt-3 flex items-start justify-between gap-3 text-lg font-bold leading-snug tracking-tight text-white">
+                          <h3 className="mt-3 flex items-start justify-between gap-3 text-lg font-semibold leading-snug text-white">
                             <span className="line-clamp-2">{post.title}</span>
-                            <ArrowUpRight className="mt-0.5 h-5 w-5 flex-shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            <ArrowUpRight className="mt-0.5 h-5 w-5 flex-shrink-0" />
                           </h3>
 
                           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-night-300">{post.excerpt}</p>
@@ -278,11 +276,11 @@ export default function Blog() {
 
         {/* Newsletter Section */}
         <section className="site-container pb-12 sm:pb-16">
-          <div className="rounded-4xl bg-brand px-6 py-12 text-night-950 sm:px-12 sm:py-16">
+          <div className="rounded-xl border border-night-800 bg-night-900 px-6 py-10 sm:px-10">
             <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
               <div>
-                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">Stay updated</h2>
-                <p className="mt-3 max-w-xl text-sm text-night-600 sm:text-base">
+                <h2 className="text-2xl font-semibold text-white">Stay updated</h2>
+                <p className="mt-3 max-w-xl text-sm text-night-400 sm:text-base">
                   Subscribe to our newsletter for the latest tips, market insights, and recycling news delivered to your inbox.
                 </p>
               </div>
@@ -300,7 +298,7 @@ export default function Blog() {
                     placeholder="Enter your email"
                     required
                     disabled={isSubscribing}
-                    className="min-h-12 w-full min-w-0 flex-1 rounded-full border-0 bg-night-900 px-5 text-sm text-white placeholder:text-night-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="field h-12 min-w-0 flex-1"
                   />
                   <button type="submit" disabled={isSubscribing} className="btn-accent min-h-12 whitespace-nowrap px-8">
                     {isSubscribing ? 'Subscribing...' : 'Subscribe'}
@@ -310,7 +308,7 @@ export default function Blog() {
                 {subscribeMessage && (
                   <div
                     role="status"
-                    className={`mt-4 rounded-2xl px-4 py-3 text-sm ${
+                    className={`mt-4 rounded-lg px-4 py-3 text-sm ${
                       subscribeMessage.type === 'success'
                         ? 'bg-brand/20 text-brand'
                         : 'bg-red-500/15 text-red-200'

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   Smartphone, 
@@ -11,8 +11,11 @@ import {
   MessageSquare,
   BarChart3,
   Star,
-  Mail
+  Mail,
+  Menu,
+  X
 } from 'lucide-react';
+import Logo from './Logo';
 
 interface MenuItem {
   name: string;
@@ -22,6 +25,7 @@ interface MenuItem {
 
 const AdminSidebar: React.FC = () => {
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const menuItems: MenuItem[] = [
     {
@@ -89,36 +93,40 @@ const AdminSidebar: React.FC = () => {
   };
 
   return (
-    <aside className="sticky top-0 flex h-screen w-64 flex-shrink-0 flex-col self-start border-r border-white/[0.06] bg-night-900/70">
+    <aside className="sticky top-0 z-40 border-b border-night-800 bg-night-950 lg:z-auto lg:flex lg:h-screen lg:w-60 lg:flex-shrink-0 lg:flex-col lg:self-start lg:border-b-0 lg:border-r">
       {/* Logo Section */}
-      <div className="flex items-center justify-between gap-2 px-5 pb-5 pt-6">
+      <div className="flex h-16 items-center justify-between gap-2 px-4 lg:h-[76px] lg:border-b lg:border-night-800 lg:px-5">
         <Link to="/panel" aria-label="Admin dashboard">
-          <img
-            src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png"
-            alt="Recycle My Device"
-            className="h-10 w-auto"
-          />
+          <Logo />
         </Link>
-        <span className="rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand">
-          Admin
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-medium text-night-400">Admin</span>
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="-mr-2 p-2 text-white lg:hidden"
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Navigation Menu */}
-      <nav className="flex-1 overflow-y-auto px-3 pb-4">
-        <p className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-night-500">Manage</p>
+      <nav className={`${menuOpen ? 'block' : 'hidden'} max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-night-800 px-3 py-4 lg:block lg:max-h-none lg:flex-1 lg:border-t-0`}>
         <ul className="space-y-0.5">
           {menuItems.map((item) => (
             <li key={item.path}>
               <Link
                 to={item.path}
-                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all duration-200 ${
+                className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive(item.path)
-                    ? 'bg-brand font-semibold text-night-950 shadow-[0_0_24px_rgba(197,237,136,0.25)]'
-                    : 'font-medium text-night-300 hover:bg-white/[0.05] hover:text-white'
+                    ? 'bg-night-800 text-white'
+                    : 'text-night-300 hover:bg-night-900 hover:text-white'
                 }`}
               >
-                <span className={isActive(item.path) ? 'text-night-950' : 'text-night-500 transition-colors group-hover:text-brand'}>
+                <span className={isActive(item.path) ? 'text-brand' : 'text-night-400'}>
                   {item.icon}
                 </span>
                 <span>{item.name}</span>
@@ -128,19 +136,6 @@ const AdminSidebar: React.FC = () => {
         </ul>
       </nav>
 
-      {/* Footer Section */}
-      <div className="border-t border-white/[0.06] p-4">
-        <div className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.03] p-3">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-brand" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
-          </span>
-          <div className="text-xs">
-            <p className="font-semibold text-night-100">Admin Panel</p>
-            <p className="text-night-500">v1.0.0</p>
-          </div>
-        </div>
-      </div>
     </aside>
   );
 };

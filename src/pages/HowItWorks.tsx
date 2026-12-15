@@ -94,9 +94,7 @@ export default function HowItWorks() {
       <main>
         {/* Intro banner */}
         <section className="site-container pt-6">
-          <div className="relative isolate overflow-hidden rounded-4xl border border-white/[0.07] bg-night-900 px-6 py-12 sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-80" />
-            <div aria-hidden="true" className="glow-lime absolute -right-32 -top-48 -z-10 h-[480px] w-[480px]" />
+          <div className="border-b border-night-800 pb-10 pt-4 sm:pb-12">
             <nav aria-label="Breadcrumb" className="text-sm text-night-300">
               <ol className="-my-2 flex flex-wrap items-center gap-1">
                 <li>
@@ -113,9 +111,8 @@ export default function HowItWorks() {
               </ol>
             </nav>
 
-            <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              How it works{' '}
-              <span className="block text-night-100">in 4 simple steps</span>
+            <h1 className="mt-4 max-w-3xl text-3xl font-semibold text-white sm:text-4xl">
+              How it works
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-night-300 sm:text-lg">
               Selling your old phone has never been easier. Compare prices, choose your buyer, and get paid fast.
@@ -138,14 +135,10 @@ export default function HowItWorks() {
               return (
                 <li key={step.number} className="card flex flex-col p-6 sm:p-7">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-base font-bold text-night-950">
-                      {step.number}
-                    </span>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand/15 text-white">
-                      <Icon className="h-5 w-5" />
-                    </span>
+                    <span className="text-sm font-medium text-night-400">Step {step.number}</span>
+                    <Icon className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
                   </div>
-                  <h3 className="mt-6 text-lg font-bold tracking-tight text-white">{step.title}</h3>
+                  <h3 className="mt-5 text-lg font-semibold text-white">{step.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-night-300">{step.description}</p>
                 </li>
               );
@@ -155,7 +148,7 @@ export default function HowItWorks() {
 
         {/* Why Choose Us */}
         <section className="site-container py-12 sm:py-16">
-          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-12">
+          <div className="mb-8 max-w-2xl">
             <h2 className="section-title">Why choose us?</h2>
             <p className="mt-3 text-base text-night-300 sm:text-lg">
               We make selling your phone simple, safe, and rewarding.
@@ -167,10 +160,8 @@ export default function HowItWorks() {
               const Icon = feature.icon;
               return (
                 <div key={index} className="card-muted p-6 sm:p-7">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/15 text-white">
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold tracking-tight text-white">{feature.title}</h3>
+                  <Icon className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
+                  <h3 className="mt-5 text-lg font-semibold text-white">{feature.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-night-300">{feature.description}</p>
                 </div>
               );
@@ -195,11 +186,9 @@ export default function HowItWorks() {
                 const Icon = tip.icon;
                 return (
                   <div key={index} className="card flex gap-4 p-5 sm:p-6">
-                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15 text-white">
-                      <Icon className="h-5 w-5" />
-                    </span>
+                    <Icon className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
                     <div className="min-w-0">
-                      <h3 className="text-base font-bold tracking-tight text-white sm:text-lg">{tip.title}</h3>
+                      <h3 className="text-base font-semibold text-white sm:text-lg">{tip.title}</h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-night-300">{tip.description}</p>
                     </div>
                   </div>
@@ -211,12 +200,11 @@ export default function HowItWorks() {
 
         {/* Final CTA */}
         <section className="site-container pt-12 sm:pt-16">
-          <div className="border-gradient relative isolate overflow-hidden rounded-4xl bg-night-900 px-6 py-12 text-center sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="glow-lime absolute -bottom-48 left-1/2 -z-10 h-[400px] w-[640px] -translate-x-1/2" />
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
+          <div className="relative overflow-hidden rounded-xl border border-night-800 bg-night-900 px-6 py-12 text-center sm:px-12">
+            <h2 className="text-2xl font-semibold text-white">
               Ready to sell your phone?
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-base text-night-600 sm:text-lg">
+            <p className="mx-auto mt-3 max-w-xl text-base text-night-400 sm:text-lg">
               Get an instant quote and see how much your device is worth today.
             </p>
             <Link to="/sell-your-phone" className="btn-accent mt-8">

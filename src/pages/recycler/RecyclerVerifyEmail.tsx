@@ -150,13 +150,11 @@ const RecyclerVerifyEmail: React.FC = () => {
 
   return (
     <AuthShell variant="recycler">
-        <div className="rounded-4xl border border-white/[0.08] bg-night-900/80 p-7 shadow-lift backdrop-blur-xl sm:p-9">
+        <div className="rounded-xl border border-night-800 bg-night-900/80 p-7 sm:p-9">
           {verified ? (
             <div className="text-center py-4">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-brand/15 rounded-full mb-4">
-                <CheckCircle className="w-9 h-9 text-brand" />
-              </div>
-              <h1 className="text-2xl font-bold text-night-50 mb-2">Email verified</h1>
+              <CheckCircle className="w-8 h-8 text-night-400 block mb-4" />
+              <h1 className="text-2xl font-semibold text-night-50 mb-2">Email verified</h1>
               <p className="text-night-300 mb-6">
                 {verified.canLogin
                   ? 'Your email is verified. You can now log in to the recycler portal.'
@@ -165,7 +163,7 @@ const RecyclerVerifyEmail: React.FC = () => {
               {verified.canLogin ? (
                 <button
                   onClick={goToLogin}
-                  className="w-full py-4 bg-gradient-to-r from-brand to-brand-400 hover:from-brand-200 hover:to-brand text-night-950 font-semibold rounded-xl shadow-lg transition-all duration-200"
+                  className="w-full py-4 bg-brand hover:bg-brand-200 text-night-950 font-semibold rounded-lg transition-colors"
                 >
                   Continue to login
                 </button>
@@ -179,17 +177,15 @@ const RecyclerVerifyEmail: React.FC = () => {
             <>
               <button
                 onClick={() => navigate(fromLogin ? '/recycler/login' : '/become-a-seller')}
-                className="mb-6 flex items-center space-x-2 text-night-300 hover:text-brand transition-colors duration-200"
+                className="mb-6 flex items-center space-x-2 text-night-300 hover:text-brand transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
                 <span className="text-sm font-medium">Back</span>
               </button>
 
               <div className="text-center mb-8">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-brand/10 ring-1 ring-inset ring-brand/20 rounded-2xl shadow-lg mb-4">
-                  <MailCheck className="w-8 h-8 text-brand" />
-                </div>
-                <h1 className="text-3xl font-bold text-night-50 mb-2">Verify your email</h1>
+                <MailCheck className="w-8 h-8 text-night-400 block mb-4" />
+                <h1 className="text-3xl font-semibold text-night-50 mb-2">Verify your email</h1>
                 <p className="text-night-300">
                   {fromLogin ? 'Before you can log in, enter' : 'Enter'} the 6-digit code we sent to
                   <br />
@@ -211,7 +207,7 @@ const RecyclerVerifyEmail: React.FC = () => {
                       onChange={(e) => handleChange(index, e.target.value)}
                       onKeyDown={(e) => handleKeyDown(index, e)}
                       disabled={isLoading}
-                      className="w-11 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-white/[0.03] border border-white/[0.08] rounded-xl text-night-50 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all duration-200 disabled:opacity-50"
+                      className="w-11 h-14 md:w-14 md:h-16 text-center text-2xl font-semibold bg-night-850 border border-night-800 rounded-lg text-night-50 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors disabled:opacity-50"
                     />
                   ))}
                 </div>
@@ -234,7 +230,7 @@ const RecyclerVerifyEmail: React.FC = () => {
                 ) : (
                   <button
                     onClick={handleResend}
-                    className="inline-flex items-center space-x-2 text-brand hover:text-brand transition-colors duration-200 font-medium"
+                    className="inline-flex items-center space-x-2 text-brand hover:text-brand transition-colors font-medium"
                   >
                     <RefreshCw className="w-4 h-4" />
                     <span>Resend code</span>

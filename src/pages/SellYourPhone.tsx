@@ -230,7 +230,7 @@ export default function SellYourPhone() {
 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h1 className="text-3xl font-semibold text-white sm:text-4xl">
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
               Sell Your Phone
             </h1>
             <p className="mt-3 max-w-xl text-night-300">
@@ -240,7 +240,7 @@ export default function SellYourPhone() {
 
           {/* Search + sort */}
           <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
-            <label className="flex h-12 items-center gap-2 rounded-lg border border-night-800 bg-night-900 px-5 transition-colors focus-within:border-brand/60 sm:flex-1 lg:w-80 lg:flex-none">
+            <label className="flex h-12 flex-1 items-center gap-2 rounded-full border border-white/[0.08] bg-night-900 px-5 transition-colors focus-within:border-brand/60 lg:w-80 lg:flex-none">
               <Search className="h-4 w-4 flex-shrink-0 text-night-500" />
               <input
                 type="text"
@@ -256,7 +256,7 @@ export default function SellYourPhone() {
               <button
                 type="button"
                 onClick={() => setIsSortOpen(!isSortOpen)}
-                className="flex h-12 w-full items-center justify-between gap-3 rounded-lg border border-night-800 bg-night-900 px-5 text-sm font-medium text-white transition-colors hover:border-night-600 sm:w-48"
+                className="flex h-12 w-full items-center justify-between gap-3 rounded-full border border-white/[0.08] bg-night-900 px-5 text-sm font-medium text-white transition-colors hover:border-brand/60 sm:w-48"
                 aria-haspopup="listbox"
                 aria-expanded={isSortOpen}
               >
@@ -264,11 +264,11 @@ export default function SellYourPhone() {
                   <span className="text-night-400">Sort: </span>
                   {sortLabel}
                 </span>
-                <ChevronDown className={`h-4 w-4 text-night-400 ${isSortOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`h-4 w-4 text-night-400 transition-transform ${isSortOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isSortOpen && (
-                <div className="absolute right-0 top-full z-20 mt-2 w-full min-w-[12rem] overflow-hidden rounded-xl border border-night-800 bg-night-900 p-1.5">
+                <div className="absolute right-0 top-full z-20 mt-2 w-full min-w-[12rem] overflow-hidden rounded-2xl border border-white/[0.08] bg-night-900 p-1.5 shadow-lift">
                   {[
                     { value: 'name', label: 'Name (A-Z)' },
                     { value: 'name-desc', label: 'Name (Z-A)' },
@@ -280,7 +280,7 @@ export default function SellYourPhone() {
                         setSortBy(option.value);
                         setIsSortOpen(false);
                       }}
-                      className="flex w-full items-center justify-between rounded-lg px-4 py-2.5 text-sm text-white transition-colors hover:bg-white/[0.07]"
+                      className="flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-sm text-white transition-colors hover:bg-white/[0.07]"
                     >
                       <span>{option.label}</span>
                       {sortBy === option.value && <Check className="h-4 w-4" />}
@@ -293,7 +293,7 @@ export default function SellYourPhone() {
         </div>
 
         {/* Filters */}
-        <div className="mt-8 space-y-4 border-y border-night-800 py-5">
+        <div className="mt-8 space-y-4 border-y border-white/[0.08] py-5">
           <div className="flex items-center gap-4">
             <span className="hidden w-20 flex-shrink-0 text-sm font-semibold text-white sm:block">Brand</span>
             <div className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
@@ -323,7 +323,11 @@ export default function SellYourPhone() {
                       key={category}
                       type="button"
                       onClick={() => setSelectedCategory(category)}
-                      className={`pill ${selectedCategory === category ? 'pill-on' : 'pill-off'}`}
+                      className={`pill whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm ${
+                        selectedCategory === category
+                          ? 'border-brand bg-brand/15 text-white'
+                          : 'border-transparent bg-white/[0.04] text-night-200 hover:bg-white/10'
+                      }`}
                       aria-pressed={selectedCategory === category}
                     >
                       {category === 'All' ? 'All categories' : category}
@@ -345,7 +349,7 @@ export default function SellYourPhone() {
 
         {/* Error */}
         {error && (
-          <div className="mt-6 rounded-xl border border-red-500/25 bg-red-500/10 p-5">
+          <div className="mt-6 rounded-2xl border border-red-500/25 bg-red-500/10 p-5">
             <p className="text-red-400">{error}</p>
           </div>
         )}
@@ -368,7 +372,7 @@ export default function SellYourPhone() {
                 ))}
               </div>
             ) : (
-              <div className="rounded-lg bg-night-850 px-6 py-16 text-center">
+              <div className="rounded-3xl bg-white/[0.04] px-6 py-16 text-center">
                 <p className="text-lg font-semibold text-white">No devices found</p>
                 <p className="mt-1 text-sm text-night-300">Try another search term, brand or category.</p>
               </div>

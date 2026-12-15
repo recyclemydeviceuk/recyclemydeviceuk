@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Plus, Edit2, Trash2, X, Save, Calendar, Tag, Eye, Loader2, AlertCircle } from 'lucide-react';
+import { LogOut, Plus, Edit2, Trash2, X, Save, FileText, Calendar, Tag, Eye, Loader2, AlertCircle } from 'lucide-react';
 import AdminSidebar from '../../components/AdminSidebar';
 import Pagination from '../../components/Pagination';
 import { adminAPI } from '../../services/api';
@@ -218,24 +218,24 @@ const ContentManagement: React.FC = () => {
   const getStatusColor = (status: string) => {
     return status === 'published' 
       ? 'bg-brand/15 text-brand border-brand/35' 
-      : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+      : 'bg-yellow-500/15 text-yellow-300 border-yellow-500/35';
   };
 
   return (
-    <div className="min-h-screen bg-night-950 lg:flex">
+    <div className="min-h-screen bg-night-950 flex">
       <AdminSidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex-1 flex flex-col">
         {/* Header */}
-        <header className="z-30 lg:sticky lg:top-0 border-b border-night-800 bg-night-950">
-          <div className="flex h-[76px] flex-col justify-center px-4 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night-950/75 backdrop-blur-xl">
+          <div className="px-8 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-xl font-semibold text-white">Content Management</h1>
-                <p className="mt-0.5 text-sm text-night-400">Create and manage blog posts, FAQs, pages, and all website content</p>
+                <h1 className="text-2xl font-bold text-night-50">Content Management</h1>
+                <p className="text-sm text-night-300 mt-1">Create and manage blog posts, FAQs, pages, and all website content</p>
               </div>
               <button
                 onClick={handleLogout}
-                className="btn-outline px-4 py-2"
+                className="border border-white/10 bg-white/[0.03] text-night-200 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 flex items-center space-x-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200"
               >
                 <LogOut className="w-4 h-4" />
                 <span className="font-medium">Logout</span>
@@ -245,67 +245,79 @@ const ContentManagement: React.FC = () => {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 overflow-y-auto p-8">
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-blue-400/60 p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Total Blogs</p>
-                    <p className="text-3xl font-semibold text-night-50">{blogPosts.length}</p>
+                    <p className="text-3xl font-bold text-night-50">{blogPosts.length}</p>
+                  </div>
+                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
+                    <FileText className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Published</p>
-                    <p className="text-3xl font-semibold text-night-50">{publishedBlogs}</p>
+                    <p className="text-3xl font-bold text-night-50">{publishedBlogs}</p>
+                  </div>
+                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
+                    <Eye className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-yellow-500 p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Drafts</p>
-                    <p className="text-3xl font-semibold text-night-50">{draftBlogs}</p>
+                    <p className="text-3xl font-bold text-night-50">{draftBlogs}</p>
+                  </div>
+                  <div className="w-12 h-12 bg-yellow-500/15 ring-1 ring-inset ring-yellow-500/25 rounded-xl flex items-center justify-center">
+                    <Edit2 className="w-6 h-6 text-yellow-300" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-purple-400/60 p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Total FAQs</p>
-                    <p className="text-3xl font-semibold text-night-50">{faqs.length}</p>
-                    <p className="text-xs text-night-200 mt-1 font-semibold">{faqCategories} categories</p>
+                    <p className="text-3xl font-bold text-night-50">{faqs.length}</p>
+                    <p className="text-xs text-purple-400 mt-1 font-semibold">{faqCategories} categories</p>
+                  </div>
+                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
+                    <FileText className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Tabs */}
-            <div className="bg-night-900 rounded-xl border border-night-800 overflow-hidden">
-              <div className="flex border-b border-night-800">
+            <div className="bg-night-900 rounded-xl border border-white/[0.08] shadow-lg overflow-hidden">
+              <div className="flex border-b border-white/[0.08]">
                 <button
                   onClick={() => setActiveTab('blogs')}
-                  className={`flex-1 px-6 py-4 font-semibold transition-colors ${
+                  className={`flex-1 px-6 py-4 font-semibold transition-all duration-200 ${
                     activeTab === 'blogs'
-                      ? 'bg-night-800 text-night-200 border-b-4 border-night-700'
-                      : 'text-night-300 hover:bg-night-850'
+                      ? 'bg-blue-500/10 text-blue-300 border-b-4 border-blue-400/60'
+                      : 'text-night-300 hover:bg-white/[0.04]'
                   }`}
                 >
                   Blog Posts
                 </button>
                 <button
                   onClick={() => setActiveTab('faqs')}
-                  className={`flex-1 px-6 py-4 font-semibold transition-colors ${
+                  className={`flex-1 px-6 py-4 font-semibold transition-all duration-200 ${
                     activeTab === 'faqs'
-                      ? 'bg-night-800 text-night-200 border-b-4 border-night-700'
-                      : 'text-night-300 hover:bg-night-850'
+                      ? 'bg-purple-500/10 text-purple-300 border-b-4 border-purple-400/60'
+                      : 'text-night-300 hover:bg-white/[0.04]'
                   }`}
                 >
                   FAQs
@@ -315,7 +327,7 @@ const ContentManagement: React.FC = () => {
               {/* Tab Content */}
               <div className="p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-xl font-semibold text-night-50">{getTabTitle()}</h2>
+                  <h2 className="text-xl font-bold text-night-50">{getTabTitle()}</h2>
                   <button
                     onClick={() => {
                       if (activeTab === 'blogs') {
@@ -324,7 +336,7 @@ const ContentManagement: React.FC = () => {
                         openAddModal();
                       }
                     }}
-                    className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-lg transition-colors font-semibold"
+                    className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-xl transition-all duration-200 font-semibold"
                   >
                     <Plus className="w-5 h-5" />
                     <span>Add New</span>
@@ -355,7 +367,7 @@ const ContentManagement: React.FC = () => {
                     blogPosts.map((blog) => (
                       <div
                         key={blog._id}
-                        className="flex items-start gap-4 p-4 border border-night-800 rounded-xl hover:border-night-600 transition-colors"
+                        className="flex items-start gap-4 p-4 border border-white/[0.08] rounded-xl hover:border-brand/70 hover:shadow-md transition-all duration-200"
                       >
                         {blog.image && (
                           <img 
@@ -368,7 +380,7 @@ const ContentManagement: React.FC = () => {
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex-1">
                               <div className="flex items-center gap-3 mb-2">
-                                <h3 className="text-lg font-semibold text-white">{blog.title}</h3>
+                                <h3 className="text-lg font-bold text-white">{blog.title}</h3>
                                 <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${getStatusColor(blog.status)}`}>
                                   {blog.status.charAt(0).toUpperCase() + blog.status.slice(1)}
                                 </span>
@@ -389,20 +401,20 @@ const ContentManagement: React.FC = () => {
                             <div className="flex items-center gap-2">
                               <button
                                 onClick={() => navigate(`/panel/blog/edit/${blog._id}`)}
-                                className="p-2 text-night-200 hover:bg-night-700 rounded-lg transition-colors"
+                                className="p-2 text-blue-400 hover:bg-blue-500/20 rounded-lg transition-all duration-200"
                                 title="Edit"
                               >
                                 <Edit2 className="w-5 h-5" />
                               </button>
                               <button
-                                className="p-2 text-brand hover:bg-brand/20 rounded-lg transition-colors"
+                                className="p-2 text-brand hover:bg-brand/20 rounded-lg transition-all duration-200"
                                 title="Preview"
                               >
                                 <Eye className="w-5 h-5" />
                               </button>
                               <button
                                 onClick={() => handleDelete(blog._id)}
-                                className="p-2 text-red-400 hover:bg-red-500/20 rounded-lg transition-colors"
+                                className="p-2 text-red-400 hover:bg-red-500/20 rounded-lg transition-all duration-200"
                                 title="Delete"
                               >
                                 <Trash2 className="w-5 h-5" />
@@ -422,29 +434,29 @@ const ContentManagement: React.FC = () => {
                     }).map((faq) => (
                       <div
                         key={faq._id}
-                        className="p-4 border border-night-800 rounded-xl hover:border-night-600 transition-colors"
+                        className="p-4 border border-white/[0.08] rounded-xl hover:border-brand/70 hover:shadow-md transition-all duration-200"
                       >
                         <div className="flex items-start justify-between gap-4">
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-2">
-                              <span className="px-3 py-1 bg-night-800 text-night-200 rounded-full text-xs font-semibold">
+                              <span className="px-3 py-1 bg-purple-500/15 text-purple-300 rounded-full text-xs font-semibold">
                                 {faq.category}
                               </span>
                               <span className="text-xs text-night-400">Order: {faq.order}</span>
                             </div>
-                            <h3 className="text-lg font-semibold text-white mb-2">{faq.question}</h3>
+                            <h3 className="text-lg font-bold text-white mb-2">{faq.question}</h3>
                             <p className="text-sm text-night-300 line-clamp-2">{faq.answer}</p>
                           </div>
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => openEditModal(faq)}
-                              className="p-2 text-night-200 hover:bg-night-700 rounded-lg transition-colors"
+                              className="p-2 text-blue-400 hover:bg-blue-500/20 rounded-lg transition-all duration-200"
                             >
                               <Edit2 className="w-5 h-5" />
                             </button>
                             <button
                               onClick={() => handleDelete(faq._id)}
-                              className="p-2 text-red-400 hover:bg-red-500/20 rounded-lg transition-colors"
+                              className="p-2 text-red-400 hover:bg-red-500/20 rounded-lg transition-all duration-200"
                             >
                               <Trash2 className="w-5 h-5" />
                             </button>
@@ -464,14 +476,14 @@ const ContentManagement: React.FC = () => {
       {/* Add/Edit Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
-          <div className="bg-night-900 rounded-xl max-w-2xl w-full my-8">
-            <div className="bg-night-900 border border-night-800 px-6 py-4 flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-white">
+          <div className="bg-night-900 rounded-2xl shadow-2xl max-w-2xl w-full my-8">
+            <div className="bg-gradient-to-r from-brand/[0.16] via-night-900 to-night-900 border border-brand/20 px-6 py-4 flex items-center justify-between">
+              <h2 className="text-xl font-bold text-white">
                 {modalType === 'add' ? 'Add New' : 'Edit'} {activeTab === 'blogs' ? 'Blog Post' : 'FAQ'}
               </h2>
               <button
                 onClick={closeModal}
-                className="p-1 hover:bg-night-800 rounded-lg transition-colors"
+                className="p-1 hover:bg-white/20 rounded-lg transition-all duration-200"
               >
                 <X className="w-6 h-6 text-white" />
               </button>
@@ -487,7 +499,7 @@ const ContentManagement: React.FC = () => {
                       type="text"
                       value={formData.title || ''}
                       onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
                       placeholder="Enter blog title"
                     />
                   </div>
@@ -498,7 +510,7 @@ const ContentManagement: React.FC = () => {
                       type="text"
                       value={formData.slug || ''}
                       onChange={(e) => setFormData({ ...formData, slug: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
                       placeholder="blog-post-slug"
                     />
                   </div>
@@ -509,7 +521,7 @@ const ContentManagement: React.FC = () => {
                       type="text"
                       value={formData.category || ''}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
                       placeholder="Recycling Tips"
                     />
                   </div>
@@ -520,7 +532,7 @@ const ContentManagement: React.FC = () => {
                       value={formData.excerpt || ''}
                       onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
                       rows={2}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 resize-none"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 resize-none"
                       placeholder="Short description for preview"
                     />
                   </div>
@@ -531,7 +543,7 @@ const ContentManagement: React.FC = () => {
                       value={formData.content || ''}
                       onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                       rows={6}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 resize-none"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 resize-none"
                       placeholder="Full blog content"
                     />
                   </div>
@@ -543,7 +555,7 @@ const ContentManagement: React.FC = () => {
                         type="text"
                         value={formData.author || 'Admin'}
                         onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                        className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
+                        className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
                       />
                     </div>
                     <div>
@@ -552,7 +564,7 @@ const ContentManagement: React.FC = () => {
                         type="date"
                         value={formData.publishedDate || new Date().toISOString().split('T')[0]}
                         onChange={(e) => setFormData({ ...formData, publishedDate: e.target.value })}
-                        className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
+                        className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
                       />
                     </div>
                   </div>
@@ -563,7 +575,7 @@ const ContentManagement: React.FC = () => {
                       type="text"
                       value={formData.featuredImage || ''}
                       onChange={(e) => setFormData({ ...formData, featuredImage: e.target.value })}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
                       placeholder="https://example.com/image.jpg"
                     />
                   </div>
@@ -573,7 +585,7 @@ const ContentManagement: React.FC = () => {
                     <select
                       value={formData.status || 'draft'}
                       onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 bg-night-900"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 bg-night-900"
                     >
                       <option value="draft">Draft</option>
                       <option value="published">Published</option>
@@ -589,7 +601,7 @@ const ContentManagement: React.FC = () => {
                       type="text"
                       value={formData.category || ''}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
                       placeholder="Getting Started"
                     />
                   </div>
@@ -600,7 +612,7 @@ const ContentManagement: React.FC = () => {
                       value={formData.question || ''}
                       onChange={(e) => setFormData({ ...formData, question: e.target.value })}
                       rows={2}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 resize-none"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 resize-none"
                       placeholder="Enter the question"
                     />
                   </div>
@@ -611,7 +623,7 @@ const ContentManagement: React.FC = () => {
                       value={formData.answer || ''}
                       onChange={(e) => setFormData({ ...formData, answer: e.target.value })}
                       rows={6}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 resize-none"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 resize-none"
                       placeholder="Enter the answer"
                     />
                   </div>
@@ -622,7 +634,7 @@ const ContentManagement: React.FC = () => {
                       type="number"
                       value={formData.order || 1}
                       onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) })}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60"
                       min="1"
                     />
                   </div>
@@ -633,13 +645,13 @@ const ContentManagement: React.FC = () => {
               <div className="flex gap-3 pt-4">
                 <button
                   onClick={closeModal}
-                  className="flex-1 px-6 py-3 border border-night-700 text-night-200 rounded-lg font-semibold hover:bg-night-850 transition-colors"
+                  className="flex-1 px-6 py-3 border border-white/[0.12] text-night-200 rounded-xl font-semibold hover:bg-white/[0.04] transition-all duration-200"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSave}
-                  className="flex-1 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2"
+                  className="flex-1 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-xl font-semibold transition-all duration-200 flex items-center justify-center gap-2"
                 >
                   <Save className="w-5 h-5" />
                   <span>{modalType === 'add' ? 'Add' : 'Save'}</span>

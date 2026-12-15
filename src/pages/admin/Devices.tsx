@@ -151,20 +151,20 @@ const Devices: React.FC = () => {
   const uniqueBrands = ['All', ...Array.from(new Set(devices.map(d => d.brand?.name).filter(Boolean)))];
 
   return (
-    <div className="min-h-screen bg-night-950 lg:flex">
+    <div className="min-h-screen bg-night-950 flex">
       <AdminSidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex-1 flex flex-col">
         {/* Header */}
-        <header className="z-30 lg:sticky lg:top-0 border-b border-night-800 bg-night-950">
-          <div className="flex h-[76px] flex-col justify-center px-4 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night-950/75 backdrop-blur-xl">
+          <div className="px-8 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-xl font-semibold text-white">Devices</h1>
-                <p className="mt-0.5 text-sm text-night-400">Manage all devices and products</p>
+                <h1 className="text-2xl font-bold text-night-50">Devices</h1>
+                <p className="text-sm text-night-300 mt-1">Manage all devices and products</p>
               </div>
               <button
                 onClick={handleLogout}
-                className="btn-outline px-4 py-2"
+                className="border border-white/10 bg-white/[0.03] text-night-200 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 flex items-center space-x-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200"
               >
                 <LogOut className="w-4 h-4" />
                 <span className="font-medium">Logout</span>
@@ -174,40 +174,49 @@ const Devices: React.FC = () => {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 overflow-y-auto p-8">
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Total Devices</p>
-                    <p className="text-3xl font-semibold text-night-50">{stats.totalDevices}</p>
+                    <p className="text-3xl font-bold text-night-50">{stats.totalDevices}</p>
+                  </div>
+                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
+                    <Smartphone className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Total Recyclers</p>
-                    <p className="text-3xl font-semibold text-night-50">{stats.totalRecyclers}</p>
+                    <p className="text-3xl font-bold text-night-50">{stats.totalRecyclers}</p>
+                  </div>
+                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
+                    <div className="w-3 h-3 bg-night-900 rounded-full"></div>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Total Orders</p>
-                    <p className="text-3xl font-semibold text-night-50">{stats.totalOrders}</p>
+                    <p className="text-3xl font-bold text-night-50">{stats.totalOrders}</p>
+                  </div>
+                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
+                    <div className="text-white font-bold text-lg">#</div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Search and Filters Section */}
-            <div className="bg-night-900 rounded-xl border border-night-800 p-6 mb-6">
+            <div className="bg-night-900 rounded-xl border border-white/[0.08] shadow-sm p-6 mb-6">
               <div className="flex flex-col lg:flex-row gap-4">
                 {/* Search Bar */}
                 <div className="flex-1 relative">
@@ -217,7 +226,7 @@ const Devices: React.FC = () => {
                     placeholder="Search by device name or brand..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
+                    className="w-full pl-12 pr-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
                   />
                 </div>
 
@@ -227,7 +236,7 @@ const Devices: React.FC = () => {
                   <select
                     value={selectedBrand}
                     onChange={(e) => setSelectedBrand(e.target.value)}
-                    className="px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors bg-night-900 cursor-pointer"
+                    className="px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all bg-night-900 cursor-pointer"
                   >
                     {uniqueBrands.map(brand => (
                       <option key={brand} value={brand}>{brand}</option>
@@ -239,7 +248,7 @@ const Devices: React.FC = () => {
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors bg-night-900 cursor-pointer"
+                  className="px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all bg-night-900 cursor-pointer"
                 >
                   <option value="All">All Status</option>
                   {statuses.slice(1).map(status => (
@@ -252,7 +261,7 @@ const Devices: React.FC = () => {
                 {/* Add Device Button */}
                 <button
                   onClick={() => navigate('/panel/devices/add')}
-                  className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-lg transition-colors font-semibold whitespace-nowrap"
+                  className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-xl transition-all duration-200 font-semibold whitespace-nowrap"
                 >
                   <Plus className="w-5 h-5" />
                   <span>Add Device</span>
@@ -269,7 +278,7 @@ const Devices: React.FC = () => {
 
             {/* Loading State */}
             {loading && (
-              <div className="bg-night-900 rounded-lg border border-night-800 p-12 text-center">
+              <div className="bg-night-900 rounded-xl border border-white/[0.08] p-12 text-center">
                 <Loader2 className="w-12 h-12 text-brand mx-auto mb-4 animate-spin" />
                 <p className="text-night-300">Loading devices...</p>
               </div>
@@ -287,7 +296,7 @@ const Devices: React.FC = () => {
                 </div>
                 <button
                   onClick={fetchDevices}
-                  className="mt-4 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
+                  className="mt-4 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-all"
                 >
                   Try Again
                 </button>
@@ -300,13 +309,13 @@ const Devices: React.FC = () => {
                 {devices.map((device) => (
                 <div
                   key={device._id}
-                  className="bg-night-900 rounded-xl border border-night-800 hover:border-night-600 transition-colors p-4 sm:p-6"
+                  className="bg-night-900 rounded-xl border border-white/[0.08] hover:border-brand/70 hover:shadow-lg transition-all duration-200 p-6"
                 >
                   <div className="flex items-center justify-between">
                     {/* Device Info */}
-                    <div className="flex min-w-0 flex-1 items-center space-x-4 sm:space-x-6">
+                    <div className="flex items-center space-x-6 flex-1">
                       {/* Phone Image */}
-                      <div className="w-14 h-14 bg-night-800 rounded-lg flex items-center justify-center flex-shrink-0 p-2">
+                      <div className="w-14 h-14 bg-gradient-to-br from-white/[0.05] to-white/[0.04] rounded-xl flex items-center justify-center flex-shrink-0 p-2">
                         {device.image ? (
                           <img 
                             src={device.image} 
@@ -323,32 +332,32 @@ const Devices: React.FC = () => {
 
                       {/* Name and Brand */}
                       <div className="flex-1 min-w-0">
-                        <h3 className="text-lg font-semibold text-white mb-1">{device.name}</h3>
+                        <h3 className="text-lg font-bold text-white mb-1">{device.name}</h3>
                         <p className="text-sm text-night-300">{device.brand?.name || 'Unknown'}</p>
                       </div>
 
                       {/* Storage Options */}
-                      <div className="hidden text-center px-6 border-l border-r border-night-800 lg:block">
+                      <div className="text-center px-6 border-l border-r border-white/[0.08]">
                         <p className="text-xs text-night-400 mb-1">Storage Options</p>
-                        <p className="text-sm font-semibold text-white">
+                        <p className="text-sm font-bold text-white">
                           {device.storageOptions?.length || 0}
                         </p>
                       </div>
 
                       {/* Category */}
-                      <div className="hidden text-center px-6 border-r border-night-800 lg:block">
+                      <div className="text-center px-6 border-r border-white/[0.08]">
                         <p className="text-xs text-night-400 mb-1">Category</p>
-                        <p className="text-sm font-semibold text-white capitalize">{device.category}</p>
+                        <p className="text-sm font-bold text-white capitalize">{device.category}</p>
                       </div>
 
                       {/* Status */}
-                      <div className="hidden text-center px-6 md:block">
+                      <div className="text-center px-6">
                         <p className="text-xs text-night-400 mb-1">Status</p>
                         <span
                           className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${
                             device.status === 'active'
                               ? 'bg-brand/15 text-brand'
-                              : 'bg-night-850 text-night-200'
+                              : 'bg-white/[0.05] text-night-200'
                           }`}
                         >
                           {device.status.charAt(0).toUpperCase() + device.status.slice(1)}
@@ -357,10 +366,10 @@ const Devices: React.FC = () => {
                     </div>
 
                     {/* Actions */}
-                    <div className="ml-3 flex flex-shrink-0 items-center space-x-1 sm:ml-6 sm:space-x-2">
+                    <div className="flex items-center space-x-2 ml-6">
                       <button
                         onClick={() => navigate(`/panel/devices/edit/${device._id}`)}
-                        className="p-2 text-night-200 hover:bg-night-700 rounded-lg transition-colors"
+                        className="p-2 text-blue-400 hover:bg-blue-500/20 rounded-lg transition-all duration-200"
                         title="Edit device"
                       >
                         <Edit2 className="w-5 h-5" />
@@ -368,7 +377,7 @@ const Devices: React.FC = () => {
                       <button 
                         onClick={() => handleDelete(device._id, device.name)}
                         disabled={deleting === device._id}
-                        className="p-2 text-red-400 hover:bg-red-500/20 rounded-lg transition-colors disabled:opacity-50"
+                        className="p-2 text-red-400 hover:bg-red-500/20 rounded-lg transition-all duration-200 disabled:opacity-50"
                         title="Delete device"
                       >
                         {deleting === device._id ? (
@@ -386,9 +395,9 @@ const Devices: React.FC = () => {
 
             {/* Empty State */}
             {!loading && !error && devices.length === 0 && (
-              <div className="bg-night-900 rounded-lg border border-night-800 p-12 text-center">
-                <Smartphone className="w-16 h-16 text-night-400 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-white mb-2">No devices found</h3>
+              <div className="bg-night-900 rounded-xl border border-white/[0.08] p-12 text-center">
+                <Smartphone className="w-16 h-16 text-night-600 mx-auto mb-4" />
+                <h3 className="text-lg font-bold text-white mb-2">No devices found</h3>
                 <p className="text-night-300">Try adjusting your search or filters</p>
               </div>
             )}

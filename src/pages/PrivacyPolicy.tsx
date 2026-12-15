@@ -229,7 +229,9 @@ export default function PrivacyPolicy() {
       <main>
         {/* Intro banner */}
         <section className="site-container pt-6">
-          <div className="border-b border-night-800 pb-10 pt-4 sm:pb-12">
+          <div className="relative isolate overflow-hidden rounded-4xl border border-white/[0.07] bg-night-900 px-6 py-12 sm:px-12 sm:py-16">
+            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-80" />
+            <div aria-hidden="true" className="glow-lime absolute -right-32 -top-48 -z-10 h-[480px] w-[480px]" />
             <nav aria-label="Breadcrumb" className="text-sm text-night-300">
               <ol className="-my-2 flex flex-wrap items-center gap-1">
                 <li>
@@ -246,13 +248,13 @@ export default function PrivacyPolicy() {
               </ol>
             </nav>
 
-            <h1 className="mt-4 max-w-3xl text-3xl font-semibold text-white sm:text-4xl">
-              Privacy policy
+            <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Privacy <span className="text-night-100">policy</span>
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-night-300 sm:text-lg">
               How we collect, use, and safeguard your personal information when you use our website and services.
             </p>
-            <p className="mt-4 text-sm text-night-400">
+            <p className="mt-6 inline-flex items-center rounded-full bg-night-900 px-3 py-1 text-xs font-semibold text-white">
               Last updated: February 2026
             </p>
           </div>
@@ -263,13 +265,13 @@ export default function PrivacyPolicy() {
           <div className="lg:grid lg:grid-cols-12 lg:gap-12">
             <aside className="hidden lg:col-span-3 lg:block">
               <nav aria-label="On this page" className="sticky top-28">
-                <p className="mb-3 text-xs font-semibold text-night-400">On this page</p>
-                <ul className="border-l border-night-800">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-night-400">On this page</p>
+                <ul className="border-l border-white/[0.08]">
                   {sections.map((section) => (
                     <li key={section.id}>
                       <a
                         href={`#${section.id}`}
-                        className="-ml-px block border-l border-transparent py-2.5 pl-4 text-sm text-night-300 transition-colors hover:border-night-600 hover:text-white"
+                        className="-ml-px block border-l border-transparent py-2.5 pl-4 text-sm text-night-300 transition-colors hover:border-brand/60 hover:text-white"
                       >
                         {section.title}
                       </a>
@@ -279,7 +281,7 @@ export default function PrivacyPolicy() {
               </nav>
             </aside>
 
-            <article className="prose-site max-w-3xl divide-y divide-night-800 lg:col-span-9 [&_strong]:font-semibold [&_strong]:text-white">
+            <article className="prose-site max-w-3xl divide-y divide-white/[0.08] lg:col-span-9 [&_strong]:font-semibold [&_strong]:text-white">
               {sections.map((section) => (
                 <section key={section.id} id={section.id} className="scroll-mt-28 py-8 first:pt-0 last:pb-0">
                   <h2 className="!mt-0">{section.title}</h2>

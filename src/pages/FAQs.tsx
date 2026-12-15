@@ -25,7 +25,9 @@ interface FAQResponse {
 function FAQIntro() {
   return (
     <section className="site-container pt-6">
-      <div className="border-b border-night-800 pb-10 pt-4 sm:pb-12">
+      <div className="relative isolate overflow-hidden rounded-4xl border border-white/[0.07] bg-night-900 px-6 py-12 sm:px-12 sm:py-16">
+        <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-80" />
+        <div aria-hidden="true" className="glow-lime absolute -right-32 -top-48 -z-10 h-[480px] w-[480px]" />
         <nav aria-label="Breadcrumb" className="text-sm text-night-300">
           <ol className="-my-2 flex flex-wrap items-center gap-1">
             <li>
@@ -42,8 +44,8 @@ function FAQIntro() {
           </ol>
         </nav>
 
-        <h1 className="mt-4 max-w-3xl text-3xl font-semibold text-white sm:text-4xl">
-          Frequently asked questions
+        <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Frequently asked <span className="text-night-100">questions</span>
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-night-300 sm:text-lg">
           Everything you need to know about selling your phone with Recycle My Device.
@@ -134,9 +136,9 @@ export default function FAQs() {
           <section className="site-container py-12 sm:py-16">
             <div className="card mx-auto flex max-w-lg flex-col items-center px-6 py-10 text-center sm:px-10">
               <AlertCircle className="mb-4 h-10 w-10 text-red-400" />
-              <h2 className="text-2xl font-semibold text-white">Failed to Load FAQs</h2>
+              <h2 className="text-2xl font-bold tracking-tight text-white">Failed to Load FAQs</h2>
               <p className="mt-2 text-night-300">{error}</p>
-              <button type="button" onClick={() => window.location.reload()} className="btn-accent mt-6">
+              <button type="button" onClick={() => window.location.reload()} className="btn-dark mt-6">
                 Retry
               </button>
             </div>
@@ -315,7 +317,7 @@ export default function FAQs() {
             <div className="space-y-10 sm:space-y-12 lg:col-span-8 xl:col-span-9">
               {displayCategories.map((category, categoryIndex) => (
                 <div key={categoryIndex} id={`faq-topic-${categoryIndex}`} className="scroll-mt-28">
-                  <h2 className="mb-4 text-xl font-semibold text-white sm:text-2xl">
+                  <h2 className="mb-4 text-xl font-bold tracking-tight text-white sm:text-2xl">
                     {category.title}
                   </h2>
                   <div className="space-y-3">
@@ -329,7 +331,7 @@ export default function FAQs() {
                         <div
                           key={faqIndex}
                           className={`card overflow-hidden transition-colors ${
-                            isOpen ? 'border-night-800 bg-night-850' : 'hover:border-night-600'
+                            isOpen ? 'border-white/[0.05] bg-white/[0.04]' : 'hover:border-white/[0.12]'
                           }`}
                         >
                           <button
@@ -346,7 +348,7 @@ export default function FAQs() {
                             <span
                               aria-hidden="true"
                               className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full transition-colors ${
-                                isOpen ? 'bg-brand text-night-950' : 'bg-night-850 text-white'
+                                isOpen ? 'bg-brand text-night-950' : 'bg-white/[0.04] text-white'
                               }`}
                             >
                               <Plus
@@ -380,8 +382,10 @@ export default function FAQs() {
 
         {/* Still Have Questions CTA */}
         <section className="site-container pt-12 sm:pt-16">
-          <div className="flex flex-col items-center rounded-lg bg-night-850 px-6 py-12 text-center sm:px-12 sm:py-16">
-            <MessageCircle className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
+          <div className="flex flex-col items-center rounded-4xl bg-white/[0.04] px-6 py-12 text-center sm:px-12 sm:py-16">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand/15 text-white">
+              <MessageCircle className="h-7 w-7" />
+            </span>
             <h2 className="section-title mt-6">Still have questions?</h2>
             <p className="mt-3 max-w-xl text-base text-night-300 sm:text-lg">
               Can't find what you're looking for? We're always happy to help.

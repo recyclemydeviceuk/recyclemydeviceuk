@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 import { customerAPI } from '../services/api';
 
 const quickLinkClass =
-  'flex min-h-11 items-center gap-3 rounded-lg border border-transparent bg-night-900 px-4 text-sm font-medium text-white transition-colors hover:border-brand/60';
+  'flex min-h-11 items-center gap-3 rounded-full border border-transparent bg-night-900 px-4 text-sm font-medium text-white transition-colors hover:border-brand/60';
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({
@@ -90,7 +90,9 @@ export default function ContactUs() {
       <main>
         {/* Intro banner */}
         <section className="site-container pt-6">
-          <div className="border-b border-night-800 pb-10 pt-4 sm:pb-12">
+          <div className="relative isolate overflow-hidden rounded-4xl border border-white/[0.07] bg-night-900 px-6 py-12 sm:px-12 sm:py-16">
+            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-80" />
+            <div aria-hidden="true" className="glow-lime absolute -right-32 -top-48 -z-10 h-[480px] w-[480px]" />
             <nav aria-label="Breadcrumb" className="text-sm text-night-300">
               <ol className="-my-2 flex flex-wrap items-center gap-1">
                 <li>
@@ -107,8 +109,8 @@ export default function ContactUs() {
               </ol>
             </nav>
 
-            <h1 className="mt-4 max-w-3xl text-3xl font-semibold text-white sm:text-4xl">
-              Contact us
+            <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Contact <span className="text-night-100">us</span>
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-night-300 sm:text-lg">
               Have a question about your order or need help? We're here to assist you.
@@ -121,7 +123,7 @@ export default function ContactUs() {
           <div className="site-container pt-6">
             <div
               role={submitStatus.type === 'success' ? 'status' : 'alert'}
-              className={`flex items-start gap-3 rounded-xl border p-4 sm:p-5 ${
+              className={`flex items-start gap-3 rounded-2xl border p-4 sm:p-5 ${
                 submitStatus.type === 'success'
                   ? 'border-brand/25 bg-brand/20 text-brand'
                   : 'border-red-500/25 bg-red-500/10 text-red-300'
@@ -159,9 +161,11 @@ export default function ContactUs() {
             <div className="grid content-start gap-4 md:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
               {/* Phone Support */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
-                <Phone className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15 text-white">
+                  <Phone className="h-5 w-5" />
+                </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-semibold text-white sm:text-lg">Phone Support</h2>
+                  <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">Phone Support</h2>
                   <a
                     href="tel:03301234567"
                     className="inline-block py-2.5 text-base font-semibold text-white underline-offset-4 hover:underline"
@@ -174,9 +178,11 @@ export default function ContactUs() {
 
               {/* Email Us */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
-                <Mail className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15 text-white">
+                  <Mail className="h-5 w-5" />
+                </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-semibold text-white sm:text-lg">Email Us</h2>
+                  <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">Email Us</h2>
                   <a
                     href="mailto:support@recyclemydevice.co.uk"
                     className="inline-block break-words py-2.5 text-sm font-semibold text-white underline-offset-4 hover:underline"
@@ -189,9 +195,11 @@ export default function ContactUs() {
 
               {/* Business Hours */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
-                <Clock className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15 text-white">
+                  <Clock className="h-5 w-5" />
+                </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-semibold text-white sm:text-lg">Business Hours</h2>
+                  <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">Business Hours</h2>
                   <div className="mt-2 space-y-1 text-sm text-night-300">
                     <p>Mon-Fri: 9am-6pm</p>
                     <p>Sat: 10am-4pm</p>
@@ -202,8 +210,10 @@ export default function ContactUs() {
               {/* Quick Help */}
               <div className="card-muted p-5 sm:p-6">
                 <div className="flex items-center gap-4">
-                  <HelpCircle className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
-                  <h2 className="text-base font-semibold text-white sm:text-lg">Quick Help</h2>
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15 text-white">
+                    <HelpCircle className="h-5 w-5" />
+                  </span>
+                  <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">Quick Help</h2>
                 </div>
                 <ul className="mt-4 space-y-2">
                   <li>
@@ -239,7 +249,7 @@ export default function ContactUs() {
             {/* Contact Form */}
             <div className="lg:col-span-3">
               <div className="card p-6 sm:p-8 lg:p-10">
-                <h2 className="text-2xl font-semibold text-white">Send us a message</h2>
+                <h2 className="text-2xl font-bold tracking-tight text-white">Send us a message</h2>
                 <p className="mt-2 text-sm text-night-300">
                   Fields marked <span className="text-red-400">*</span> are required.
                 </p>
@@ -333,7 +343,7 @@ export default function ContactUs() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-accent w-full py-3.5 sm:w-auto sm:min-w-[200px]"
+                    className="btn-dark w-full py-3.5 sm:w-auto sm:min-w-[200px]"
                   >
                     {isSubmitting ? (
                       <>

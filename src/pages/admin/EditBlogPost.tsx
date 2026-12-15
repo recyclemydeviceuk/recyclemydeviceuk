@@ -264,7 +264,7 @@ const EditBlogPost: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-night-950 lg:flex">
+      <div className="min-h-screen bg-night-950 flex">
         <AdminSidebar />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
@@ -277,49 +277,49 @@ const EditBlogPost: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-night-950 lg:flex">
+    <div className="min-h-screen bg-night-950 flex">
       <AdminSidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex-1 flex flex-col">
         {/* Header */}
-        <header className="z-30 lg:sticky lg:top-0 border-b border-night-800 bg-night-950">
-          <div className="flex min-h-[76px] flex-col justify-center py-3 lg:py-0 px-4 lg:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night-950/75 backdrop-blur-xl">
+          <div className="px-8 py-4">
+            <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => navigate('/panel/content')}
-                  className="p-2 hover:bg-white/[0.07] rounded-lg transition-colors"
+                  className="p-2 hover:bg-white/[0.07] rounded-xl transition-colors"
                 >
                   <ArrowLeft className="w-5 h-5 text-night-300" />
                 </button>
                 <div>
-                  <h1 className="text-xl font-semibold text-white">Edit Blog Post</h1>
-                  <p className="mt-0.5 text-sm text-night-400">Update and manage your blog content</p>
+                  <h1 className="text-2xl font-bold text-white">Edit Blog Post</h1>
+                  <p className="text-sm text-night-300 mt-1">Update and manage your blog content</p>
                 </div>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className={`px-4 py-2 rounded-lg text-sm font-semibold ${
+              <div className="flex items-center gap-3">
+                <span className={`px-4 py-2 rounded-lg text-sm font-bold ${
                   formData.status === 'published' 
                     ? 'bg-brand/15 text-brand border border-brand/25' 
-                    : 'bg-amber-500/15 text-amber-300 border border-amber-500/25'
+                    : 'bg-yellow-500/15 text-yellow-300 border border-yellow-500/25'
                 }`}>
                   {formData.status === 'published' ? '● Published' : '● Draft'}
                 </span>
                 <button
                   onClick={() => handleSave('draft')}
-                  className="flex items-center gap-2 px-3 py-2 text-sm lg:px-5 lg:py-2.5 bg-night-850 hover:bg-white/10 text-night-200 rounded-lg transition-colors font-semibold border border-night-800"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-white/[0.05] hover:bg-white/10 text-night-200 rounded-xl transition-all duration-200 font-semibold border border-white/[0.08]"
                 >
                   <Save className="w-4 h-4" />
                   <span>Save Draft</span>
                 </button>
                 <button
-                  className="flex items-center gap-2 px-3 py-2 text-sm lg:px-5 lg:py-2.5 bg-night-800 hover:bg-night-700 text-night-200 rounded-lg transition-colors font-semibold border border-night-700"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-blue-500/15 hover:bg-blue-500/20 text-blue-300 rounded-xl transition-all duration-200 font-semibold border border-blue-400/25"
                 >
                   <Eye className="w-4 h-4" />
                   <span>Preview</span>
                 </button>
                 <button
                   onClick={() => handleSave('published')}
-                  className="flex items-center gap-2 px-6 py-2.5 bg-brand hover:bg-brand-200 text-night-950 rounded-lg transition-colors font-semibold"
+                  className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-brand to-brand-400 hover:shadow-lg text-night-950 rounded-xl transition-all duration-200 font-semibold"
                 >
                   <FileText className="w-4 h-4" />
                   <span>Update & Publish</span>
@@ -330,16 +330,16 @@ const EditBlogPost: React.FC = () => {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 overflow-y-auto p-8">
           <div className="max-w-6xl mx-auto">
             {/* Tab Navigation */}
             <div className="flex gap-2 mb-6">
               <button
                 onClick={() => setActiveTab('content')}
-                className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
+                className={`px-6 py-3 rounded-xl font-semibold transition-all ${
                   activeTab === 'content'
-                    ? 'bg-night-900 text-brand border border-brand'
-                    : 'bg-night-900 text-night-300 hover:bg-night-850 border border-night-800'
+                    ? 'bg-night-900 text-brand shadow-lg border border-brand'
+                    : 'bg-night-900 text-night-300 hover:bg-white/[0.04] border border-white/[0.08]'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -349,10 +349,10 @@ const EditBlogPost: React.FC = () => {
               </button>
               <button
                 onClick={() => setActiveTab('seo')}
-                className={`px-6 py-3 rounded-lg font-semibold transition-colors ${
+                className={`px-6 py-3 rounded-xl font-semibold transition-all ${
                   activeTab === 'seo'
-                    ? 'bg-night-900 text-brand border border-brand'
-                    : 'bg-night-900 text-night-300 hover:bg-night-850 border border-night-800'
+                    ? 'bg-night-900 text-brand shadow-lg border border-brand'
+                    : 'bg-night-900 text-night-300 hover:bg-white/[0.04] border border-white/[0.08]'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -365,8 +365,8 @@ const EditBlogPost: React.FC = () => {
             {activeTab === 'content' && (
               <div className="space-y-6">
                 {/* Title */}
-                <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                  <label className="block text-sm font-semibold text-night-200 mb-3">
+                <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
+                  <label className="block text-sm font-bold text-night-200 mb-3">
                     Blog Title *
                   </label>
                   <input
@@ -374,13 +374,13 @@ const EditBlogPost: React.FC = () => {
                     value={formData.title}
                     onChange={(e) => handleInputChange('title', e.target.value)}
                     placeholder="Enter your blog post title..."
-                    className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors text-lg font-semibold"
+                    className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all text-lg font-semibold"
                   />
                 </div>
 
                 {/* Slug */}
-                <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                  <label className="block text-sm font-semibold text-night-200 mb-3">
+                <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
+                  <label className="block text-sm font-bold text-night-200 mb-3">
                     URL Slug
                   </label>
                   <div className="flex items-center gap-2">
@@ -390,15 +390,15 @@ const EditBlogPost: React.FC = () => {
                       value={formData.slug}
                       onChange={(e) => handleInputChange('slug', e.target.value)}
                       placeholder="blog-post-slug"
-                      className="flex-1 px-4 py-2 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
+                      className="flex-1 px-4 py-2 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
                     />
                   </div>
                 </div>
 
                 {/* Hero Image */}
-                <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+                <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
                   <div className="flex items-center justify-between mb-4">
-                    <label className="text-sm font-semibold text-night-200">
+                    <label className="text-sm font-bold text-night-200">
                       Hero Image
                     </label>
                     {formData.heroImageUrl && (
@@ -413,13 +413,13 @@ const EditBlogPost: React.FC = () => {
                   </div>
 
                   {formData.heroImageUrl ? (
-                    <div className="relative rounded-xl overflow-hidden border border-night-800">
+                    <div className="relative rounded-xl overflow-hidden border border-white/[0.08]">
                       <img
                         src={formData.heroImageUrl}
                         alt="Hero"
                         className="w-full h-64 object-cover"
                       />
-                      <div className="absolute bottom-0 left-0 right-0 bg-black/50 p-4">
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
                         <input
                           type="file"
                           accept="image/*"
@@ -429,7 +429,7 @@ const EditBlogPost: React.FC = () => {
                         />
                         <label
                           htmlFor="hero-image"
-                          className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-night-900 text-night-200 rounded-lg hover:bg-night-850 transition-colors font-semibold text-sm"
+                          className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-night-900 text-night-200 rounded-lg hover:bg-white/[0.04] transition-colors font-semibold text-sm"
                         >
                           <Upload className="w-4 h-4" />
                           Change Image
@@ -437,7 +437,7 @@ const EditBlogPost: React.FC = () => {
                       </div>
                     </div>
                   ) : (
-                    <div className="border border-dashed border-night-700 rounded-xl p-8 text-center hover:border-night-600 transition-colors">
+                    <div className="border border-dashed border-white/[0.12] rounded-xl p-8 text-center hover:border-brand/70 transition-all">
                       <input
                         type="file"
                         accept="image/*"
@@ -449,7 +449,9 @@ const EditBlogPost: React.FC = () => {
                         htmlFor="hero-image"
                         className="cursor-pointer flex flex-col items-center"
                       >
-                        <Upload className="w-8 h-8 text-night-400 block mb-4" />
+                        <div className="w-16 h-16 bg-white/[0.05] rounded-full flex items-center justify-center mb-4">
+                          <Upload className="w-8 h-8 text-night-500" />
+                        </div>
                         <p className="text-sm font-semibold text-night-200 mb-1">
                           Upload Hero Image
                         </p>
@@ -462,8 +464,8 @@ const EditBlogPost: React.FC = () => {
                 </div>
 
                 {/* Excerpt */}
-                <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                  <label className="block text-sm font-semibold text-night-200 mb-3">
+                <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
+                  <label className="block text-sm font-bold text-night-200 mb-3">
                     Excerpt
                   </label>
                   <textarea
@@ -471,7 +473,7 @@ const EditBlogPost: React.FC = () => {
                     onChange={(e) => handleInputChange('excerpt', e.target.value)}
                     placeholder="Write a brief excerpt for your blog post..."
                     rows={3}
-                    className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors resize-none"
+                    className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all resize-none"
                   />
                   <p className="text-xs text-night-400 mt-2">
                     {formData.excerpt.length}/160 characters
@@ -479,44 +481,44 @@ const EditBlogPost: React.FC = () => {
                 </div>
 
                 {/* Content Editor */}
-                <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                  <label className="block text-sm font-semibold text-night-200 mb-3">
+                <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
+                  <label className="block text-sm font-bold text-night-200 mb-3">
                     Blog Content *
                   </label>
 
                   {/* Formatting Toolbar */}
-                  <div className="flex flex-wrap gap-2 mb-4 p-3 bg-night-850 rounded-lg border border-night-800">
+                  <div className="flex flex-wrap gap-2 mb-4 p-3 bg-white/[0.03] rounded-xl border border-white/[0.08]">
                     <button
                       onClick={() => insertTextFormat('bold')}
-                      className="p-2 hover:bg-night-850 rounded-lg transition-colors border border-night-800"
+                      className="p-2 hover:bg-white/[0.06] rounded-lg transition-colors border border-white/[0.08]"
                       title="Bold"
                     >
                       <Bold className="w-4 h-4 text-night-200" />
                     </button>
                     <button
                       onClick={() => insertTextFormat('italic')}
-                      className="p-2 hover:bg-night-850 rounded-lg transition-colors border border-night-800"
+                      className="p-2 hover:bg-white/[0.06] rounded-lg transition-colors border border-white/[0.08]"
                       title="Italic"
                     >
                       <Italic className="w-4 h-4 text-night-200" />
                     </button>
                     <button
                       onClick={() => insertTextFormat('h1')}
-                      className="p-2 hover:bg-night-850 rounded-lg transition-colors border border-night-800"
+                      className="p-2 hover:bg-white/[0.06] rounded-lg transition-colors border border-white/[0.08]"
                       title="Heading 1"
                     >
                       <Heading1 className="w-4 h-4 text-night-200" />
                     </button>
                     <button
                       onClick={() => insertTextFormat('h2')}
-                      className="p-2 hover:bg-night-850 rounded-lg transition-colors border border-night-800"
+                      className="p-2 hover:bg-white/[0.06] rounded-lg transition-colors border border-white/[0.08]"
                       title="Heading 2"
                     >
                       <Heading2 className="w-4 h-4 text-night-200" />
                     </button>
                     <button
                       onClick={() => insertTextFormat('h3')}
-                      className="p-2 hover:bg-night-850 rounded-lg transition-colors border border-night-800"
+                      className="p-2 hover:bg-white/[0.06] rounded-lg transition-colors border border-white/[0.08]"
                       title="Heading 3"
                     >
                       <Heading3 className="w-4 h-4 text-night-200" />
@@ -524,28 +526,28 @@ const EditBlogPost: React.FC = () => {
                     <div className="w-px bg-white/[0.12] mx-1"></div>
                     <button
                       onClick={() => insertTextFormat('link')}
-                      className="p-2 hover:bg-night-850 rounded-lg transition-colors border border-night-800"
+                      className="p-2 hover:bg-white/[0.06] rounded-lg transition-colors border border-white/[0.08]"
                       title="Link"
                     >
                       <LinkIcon className="w-4 h-4 text-night-200" />
                     </button>
                     <button
                       onClick={() => insertTextFormat('quote')}
-                      className="p-2 hover:bg-night-850 rounded-lg transition-colors border border-night-800"
+                      className="p-2 hover:bg-white/[0.06] rounded-lg transition-colors border border-white/[0.08]"
                       title="Quote"
                     >
                       <Quote className="w-4 h-4 text-night-200" />
                     </button>
                     <button
                       onClick={() => insertTextFormat('code')}
-                      className="p-2 hover:bg-night-850 rounded-lg transition-colors border border-night-800"
+                      className="p-2 hover:bg-white/[0.06] rounded-lg transition-colors border border-white/[0.08]"
                       title="Code"
                     >
                       <Code className="w-4 h-4 text-night-200" />
                     </button>
                     <button
                       onClick={() => insertTextFormat('list')}
-                      className="p-2 hover:bg-night-850 rounded-lg transition-colors border border-night-800"
+                      className="p-2 hover:bg-white/[0.06] rounded-lg transition-colors border border-white/[0.08]"
                       title="List"
                     >
                       <List className="w-4 h-4 text-night-200" />
@@ -558,7 +560,7 @@ const EditBlogPost: React.FC = () => {
                     onChange={(e) => handleInputChange('content', e.target.value)}
                     placeholder="Write your blog content here... Use the toolbar above for formatting."
                     rows={16}
-                    className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors resize-none font-mono text-sm"
+                    className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all resize-none font-mono text-sm"
                   />
                   <p className="text-xs text-night-400 mt-2">
                     Supports Markdown formatting
@@ -568,14 +570,14 @@ const EditBlogPost: React.FC = () => {
                 {/* Category & Tags */}
                 <div className="grid grid-cols-2 gap-6">
                   {/* Category */}
-                  <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                    <label className="block text-sm font-semibold text-night-200 mb-3">
+                  <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
+                    <label className="block text-sm font-bold text-night-200 mb-3">
                       Category
                     </label>
                     <select
                       value={formData.category}
                       onChange={(e) => handleInputChange('category', e.target.value)}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors cursor-pointer"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all cursor-pointer"
                     >
                       <option value="">Select category</option>
                       {categories.map(cat => (
@@ -585,22 +587,22 @@ const EditBlogPost: React.FC = () => {
                   </div>
 
                   {/* Author */}
-                  <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                    <label className="block text-sm font-semibold text-night-200 mb-3">
+                  <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
+                    <label className="block text-sm font-bold text-night-200 mb-3">
                       Author
                     </label>
                     <input
                       type="text"
                       value={formData.author}
                       onChange={(e) => handleInputChange('author', e.target.value)}
-                      className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
+                      className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
                     />
                   </div>
                 </div>
 
                 {/* Tags */}
-                <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                  <label className="block text-sm font-semibold text-night-200 mb-3">
+                <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
+                  <label className="block text-sm font-bold text-night-200 mb-3">
                     Tags
                   </label>
                   <div className="flex gap-2 mb-3">
@@ -610,11 +612,11 @@ const EditBlogPost: React.FC = () => {
                       onChange={(e) => setTagInput(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && addTag()}
                       placeholder="Add a tag..."
-                      className="flex-1 px-4 py-2 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
+                      className="flex-1 px-4 py-2 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
                     />
                     <button
                       onClick={addTag}
-                      className="px-5 py-2 bg-brand text-night-950 rounded-lg hover:bg-brand-200 transition-colors font-semibold"
+                      className="px-5 py-2 bg-brand text-night-950 rounded-xl hover:bg-brand-200 transition-colors font-semibold"
                     >
                       Add
                     </button>
@@ -623,7 +625,7 @@ const EditBlogPost: React.FC = () => {
                     {formData.tags.map(tag => (
                       <span
                         key={tag}
-                        className="px-3 py-1.5 bg-night-850 text-night-200 rounded-lg text-sm font-medium flex items-center gap-2 border border-night-800"
+                        className="px-3 py-1.5 bg-white/[0.05] text-night-200 rounded-lg text-sm font-medium flex items-center gap-2 border border-white/[0.08]"
                       >
                         <Tag className="w-3 h-3" />
                         {tag}
@@ -643,8 +645,8 @@ const EditBlogPost: React.FC = () => {
             {activeTab === 'seo' && (
               <div className="space-y-6">
                 {/* Meta Title */}
-                <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                  <label className="block text-sm font-semibold text-night-200 mb-3">
+                <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
+                  <label className="block text-sm font-bold text-night-200 mb-3">
                     Meta Title
                   </label>
                   <input
@@ -652,7 +654,7 @@ const EditBlogPost: React.FC = () => {
                     value={formData.metaTitle}
                     onChange={(e) => handleInputChange('metaTitle', e.target.value)}
                     placeholder="SEO optimized title for search engines..."
-                    className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
+                    className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
                   />
                   <p className="text-xs text-night-400 mt-2">
                     {formData.metaTitle.length}/60 characters (optimal for Google)
@@ -660,8 +662,8 @@ const EditBlogPost: React.FC = () => {
                 </div>
 
                 {/* Meta Description */}
-                <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                  <label className="block text-sm font-semibold text-night-200 mb-3">
+                <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
+                  <label className="block text-sm font-bold text-night-200 mb-3">
                     Meta Description
                   </label>
                   <textarea
@@ -669,7 +671,7 @@ const EditBlogPost: React.FC = () => {
                     onChange={(e) => handleInputChange('metaDescription', e.target.value)}
                     placeholder="SEO optimized description for search engines..."
                     rows={4}
-                    className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors resize-none"
+                    className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all resize-none"
                   />
                   <p className="text-xs text-night-400 mt-2">
                     {formData.metaDescription.length}/160 characters (optimal for Google)
@@ -677,8 +679,8 @@ const EditBlogPost: React.FC = () => {
                 </div>
 
                 {/* Meta Keywords */}
-                <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                  <label className="block text-sm font-semibold text-night-200 mb-3">
+                <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
+                  <label className="block text-sm font-bold text-night-200 mb-3">
                     Meta Keywords
                   </label>
                   <input
@@ -686,7 +688,7 @@ const EditBlogPost: React.FC = () => {
                     value={formData.metaKeywords}
                     onChange={(e) => handleInputChange('metaKeywords', e.target.value)}
                     placeholder="keyword1, keyword2, keyword3..."
-                    className="w-full px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
+                    className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
                   />
                   <p className="text-xs text-night-400 mt-2">
                     Separate keywords with commas
@@ -694,13 +696,13 @@ const EditBlogPost: React.FC = () => {
                 </div>
 
                 {/* SEO Preview */}
-                <div className="bg-night-900 rounded-xl border border-night-800 p-6">
-                  <h3 className="text-sm font-semibold text-night-200 mb-4 flex items-center gap-2">
+                <div className="bg-gradient-to-br from-blue-500/10 to-indigo-500/5 rounded-2xl border border-blue-400/25 p-6 shadow-lg">
+                  <h3 className="text-sm font-bold text-night-200 mb-4 flex items-center gap-2">
                     <Globe className="w-4 h-4" />
                     Google Search Preview
                   </h3>
-                  <div className="bg-night-900 p-4 rounded-xl border border-night-800">
-                    <h4 className="text-night-200 text-lg font-medium hover:underline cursor-pointer">
+                  <div className="bg-night-900 p-4 rounded-xl border border-white/[0.08]">
+                    <h4 className="text-blue-400 text-lg font-medium hover:underline cursor-pointer">
                       {formData.metaTitle || formData.title || 'Your blog post title'}
                     </h4>
                     <p className="text-brand text-xs mt-1">

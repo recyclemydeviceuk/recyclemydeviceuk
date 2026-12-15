@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useRecycler } from '../contexts/RecyclerContext';
 import { 
@@ -7,11 +7,8 @@ import {
   HelpCircle,
   User,
   Package,
-  Star,
-  Menu,
-  X
+  Star
 } from 'lucide-react';
-import Logo from './Logo';
 
 interface MenuItem {
   name: string;
@@ -21,7 +18,6 @@ interface MenuItem {
 
 const RecyclerSidebar: React.FC = () => {
   const location = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
   const { partnerId, isLoading } = useRecycler();
 
   const menuItems: MenuItem[] = [
@@ -62,40 +58,36 @@ const RecyclerSidebar: React.FC = () => {
   };
 
   return (
-    <aside className="sticky top-0 z-40 border-b border-night-800 bg-night-950 lg:z-auto lg:flex lg:h-screen lg:w-60 lg:flex-shrink-0 lg:flex-col lg:self-start lg:border-b-0 lg:border-r">
+    <aside className="sticky top-0 flex h-screen w-64 flex-shrink-0 flex-col self-start border-r border-white/[0.06] bg-night-900/70">
       {/* Logo Section */}
-      <div className="flex h-16 items-center justify-between gap-2 px-4 lg:h-[76px] lg:border-b lg:border-night-800 lg:px-5">
+      <div className="flex items-center justify-between gap-2 px-5 pb-5 pt-6">
         <Link to="/recycler/dashboard" aria-label="Recycler dashboard">
-          <Logo />
+          <img
+            src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png"
+            alt="Recycle My Device"
+            className="h-10 w-auto"
+          />
         </Link>
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-medium text-night-400">Partner</span>
-          <button
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="-mr-2 p-2 text-white lg:hidden"
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+        <span className="rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand">
+          Partner
+        </span>
       </div>
 
       {/* Navigation Menu */}
-      <nav className={`${menuOpen ? 'block' : 'hidden'} max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-night-800 px-3 py-4 lg:block lg:max-h-none lg:flex-1 lg:border-t-0`}>
+      <nav className="flex-1 overflow-y-auto px-3 pb-4">
+        <p className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-night-500">Menu</p>
         <ul className="space-y-0.5">
           {menuItems.map((item) => (
             <li key={item.path}>
               <Link
                 to={item.path}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all duration-200 ${
                   isActive(item.path)
-                    ? 'bg-night-800 text-white'
-                    : 'text-night-300 hover:bg-night-900 hover:text-white'
+                    ? 'bg-brand font-semibold text-night-950 shadow-[0_0_24px_rgba(197,237,136,0.25)]'
+                    : 'font-medium text-night-300 hover:bg-white/[0.05] hover:text-white'
                 }`}
               >
-                <span className={isActive(item.path) ? 'text-brand' : 'text-night-400'}>
+                <span className={isActive(item.path) ? 'text-night-950' : 'text-night-500 transition-colors group-hover:text-brand'}>
                   {item.icon}
                 </span>
                 <span>{item.name}</span>
@@ -105,10 +97,15 @@ const RecyclerSidebar: React.FC = () => {
         </ul>
       </nav>
 
-      {/* Partner ID, always at the bottom */}
-      <div className="hidden border-t border-night-800 px-5 py-4 lg:block">
-        <p className="text-xs text-night-400">Partner ID</p>
-        <p className="mt-1 font-mono text-sm font-medium text-white">{isLoading ? 'Loading...' : partnerId}</p>
+      {/* Footer Section - Always at bottom */}
+      <div className="mt-auto flex-shrink-0 border-t border-white/[0.06] p-4">
+        <div className="relative overflow-hidden rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/[0.12] to-brand/[0.02] p-4">
+          <div aria-hidden="true" className="glow-lime absolute -right-10 -top-10 h-24 w-24 opacity-60" />
+          <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-night-400">Partner ID</p>
+          <p className="relative mt-1 font-mono text-base font-bold text-brand">
+            {isLoading ? <span className="animate-pulse">Loading...</span> : partnerId}
+          </p>
+        </div>
       </div>
     </aside>
   );

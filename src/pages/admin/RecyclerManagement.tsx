@@ -93,13 +93,13 @@ const RecyclerManagement: React.FC = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'pending':
-        return 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+        return 'bg-yellow-500/15 text-yellow-300 border-yellow-500/35';
       case 'approved':
         return 'bg-brand/15 text-brand border-brand/35';
       case 'rejected':
         return 'bg-red-500/15 text-red-300 border-red-500/35';
       default:
-        return 'bg-night-850 text-night-200 border-night-700';
+        return 'bg-white/[0.05] text-night-200 border-white/[0.12]';
     }
   };
 
@@ -117,20 +117,20 @@ const RecyclerManagement: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-night-950 lg:flex">
+    <div className="min-h-screen bg-night-950 flex">
       <AdminSidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex-1 flex flex-col">
         {/* Header */}
-        <header className="z-30 lg:sticky lg:top-0 border-b border-night-800 bg-night-950">
-          <div className="flex h-[76px] flex-col justify-center px-4 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night-950/75 backdrop-blur-xl">
+          <div className="px-8 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-xl font-semibold text-white">Recycler Management</h1>
-                <p className="mt-0.5 text-sm text-night-400">Review and manage recycler partnership applications</p>
+                <h1 className="text-2xl font-bold text-night-50">Recycler Management</h1>
+                <p className="text-sm text-night-300 mt-1">Review and manage recycler partnership applications</p>
               </div>
               <button
                 onClick={handleLogout}
-                className="btn-outline px-4 py-2"
+                className="border border-white/10 bg-white/[0.03] text-night-200 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 flex items-center space-x-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200"
               >
                 <LogOut className="w-4 h-4" />
                 <span className="font-medium">Logout</span>
@@ -140,51 +140,63 @@ const RecyclerManagement: React.FC = () => {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 overflow-y-auto p-8">
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Total Applications</p>
-                    <p className="text-3xl font-semibold text-night-50">{totalApplications}</p>
+                    <p className="text-3xl font-bold text-night-50">{totalApplications}</p>
+                  </div>
+                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
+                    <Building2 className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-yellow-500 p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Pending Review</p>
-                    <p className="text-3xl font-semibold text-night-50">{pendingApplications}</p>
-                    <p className="text-xs text-amber-400 mt-1 font-semibold">Needs Attention</p>
+                    <p className="text-3xl font-bold text-night-50">{pendingApplications}</p>
+                    <p className="text-xs text-yellow-400 mt-1 font-semibold">Needs Attention</p>
+                  </div>
+                  <div className="w-12 h-12 bg-yellow-500/15 ring-1 ring-inset ring-yellow-500/25 rounded-xl flex items-center justify-center">
+                    <Clock className="w-6 h-6 text-yellow-300" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Approved Partners</p>
-                    <p className="text-3xl font-semibold text-night-50">{approvedRecyclers}</p>
+                    <p className="text-3xl font-bold text-night-50">{approvedRecyclers}</p>
                     <p className="text-xs text-brand mt-1 font-semibold">Active</p>
+                  </div>
+                  <div className="w-12 h-12 bg-brand/15 rounded-xl flex items-center justify-center">
+                    <CheckCircle className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-night-900 rounded-xl border border-night-800 p-6">
+              <div className="bg-night-900 rounded-xl border border-red-500 p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-night-300 mb-1">Rejected</p>
-                    <p className="text-3xl font-semibold text-night-50">{rejectedApplications}</p>
+                    <p className="text-3xl font-bold text-night-50">{rejectedApplications}</p>
+                  </div>
+                  <div className="w-12 h-12 bg-red-500/15 ring-1 ring-inset ring-red-500/25 rounded-xl flex items-center justify-center">
+                    <XCircle className="w-6 h-6 text-red-300" />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Search and Filters */}
-            <div className="bg-night-900 rounded-xl border border-night-800 p-6 mb-6">
+            <div className="bg-night-900 rounded-xl border border-white/[0.08] shadow-sm p-6 mb-6">
               <div className="flex flex-col lg:flex-row gap-4">
                 {/* Search Bar */}
                 <div className="flex-1 relative">
@@ -194,7 +206,7 @@ const RecyclerManagement: React.FC = () => {
                     placeholder="Search by company name, contact, email, or phone..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
+                    className="w-full pl-12 pr-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
                   />
                 </div>
 
@@ -204,7 +216,7 @@ const RecyclerManagement: React.FC = () => {
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="px-4 py-3 border border-night-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors bg-night-900 cursor-pointer"
+                    className="px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all bg-night-900 cursor-pointer"
                   >
                     <option value="all">All Status</option>
                     <option value="pending">Pending</option>
@@ -214,7 +226,7 @@ const RecyclerManagement: React.FC = () => {
                 </div>
 
                 {/* Export Button */}
-                <button className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-lg transition-colors font-semibold whitespace-nowrap">
+                <button className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-xl transition-all duration-200 font-semibold whitespace-nowrap">
                   <Download className="w-5 h-5" />
                   <span>Export</span>
                 </button>
@@ -231,7 +243,7 @@ const RecyclerManagement: React.FC = () => {
             {/* Loading State */}
             {loading && (
               <div className="flex justify-center items-center py-12">
-                <div className="w-8 h-8 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-12 h-12 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
               </div>
             )}
 
@@ -241,7 +253,7 @@ const RecyclerManagement: React.FC = () => {
               {filteredApplications.map((application) => (
                 <div
                   key={application._id}
-                  className="bg-night-900 rounded-xl border border-night-800 hover:border-night-600 transition-colors p-6"
+                  className="bg-night-900 rounded-xl border border-white/[0.08] hover:border-brand/70 hover:shadow-lg transition-all duration-200 p-6"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                     {/* Application Info */}
@@ -250,7 +262,7 @@ const RecyclerManagement: React.FC = () => {
                       <div className="flex items-center gap-3 flex-wrap">
                         <div className="flex items-center gap-2">
                           <Building2 className="w-5 h-5 text-brand" />
-                          <h3 className="text-xl font-semibold text-white">{application.companyName}</h3>
+                          <h3 className="text-xl font-bold text-white">{application.companyName}</h3>
                         </div>
                         <span className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${getStatusColor(application.status)}`}>
                           {getStatusIcon(application.status)}
@@ -261,8 +273,8 @@ const RecyclerManagement: React.FC = () => {
                       {/* Contact Details */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-night-800 rounded-lg flex items-center justify-center">
-                            <Mail className="w-4 h-4 text-night-200" />
+                          <div className="w-8 h-8 bg-white/[0.05] rounded-lg flex items-center justify-center">
+                            <Mail className="w-4 h-4 text-night-300" />
                           </div>
                           <div>
                             <p className="text-xs text-night-400">Contact Person</p>
@@ -270,8 +282,8 @@ const RecyclerManagement: React.FC = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-night-800 rounded-lg flex items-center justify-center">
-                            <Mail className="w-4 h-4 text-night-200" />
+                          <div className="w-8 h-8 bg-white/[0.05] rounded-lg flex items-center justify-center">
+                            <Mail className="w-4 h-4 text-night-300" />
                           </div>
                           <div>
                             <p className="text-xs text-night-400">Email</p>
@@ -280,14 +292,14 @@ const RecyclerManagement: React.FC = () => {
                               {application.emailVerified ? (
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-brand/15 text-brand"><CheckCircle className="w-3 h-3" />Verified</span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-200"><XCircle className="w-3 h-3" />Not verified</span>
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-500/15 text-yellow-200"><XCircle className="w-3 h-3" />Not verified</span>
                             )}
                             </p>
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-night-800 rounded-lg flex items-center justify-center">
-                            <Phone className="w-4 h-4 text-night-200" />
+                          <div className="w-8 h-8 bg-white/[0.05] rounded-lg flex items-center justify-center">
+                            <Phone className="w-4 h-4 text-night-300" />
                           </div>
                           <div>
                             <p className="text-xs text-night-400">Phone</p>
@@ -295,18 +307,18 @@ const RecyclerManagement: React.FC = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-night-800 rounded-lg flex items-center justify-center">
-                            <Globe className="w-4 h-4 text-night-200" />
+                          <div className="w-8 h-8 bg-white/[0.05] rounded-lg flex items-center justify-center">
+                            <Globe className="w-4 h-4 text-night-300" />
                           </div>
                           <div>
                             <p className="text-xs text-night-400">Website</p>
-                            <p className="font-medium text-night-200">{application.website}</p>
+                            <p className="font-medium text-blue-400">{application.website}</p>
                           </div>
                         </div>
                       </div>
 
                       {/* Business Description Preview */}
-                      <div className="bg-night-850 rounded-lg p-3">
+                      <div className="bg-white/[0.03] rounded-lg p-3">
                         <p className="text-xs text-night-400 mb-1 font-semibold">Business Description:</p>
                         <p className="text-sm text-night-200 line-clamp-2">{application.businessDescription}</p>
                       </div>
@@ -327,10 +339,10 @@ const RecyclerManagement: React.FC = () => {
                     </div>
 
                     {/* View Button */}
-                    <div className="flex items-center gap-2 lg:border-l lg:pl-6 border-night-800">
+                    <div className="flex items-center gap-2 lg:border-l lg:pl-6 border-white/[0.08]">
                       <button
                         onClick={() => navigate(`/panel/recyclers/${application._id}`)}
-                        className="flex items-center gap-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-lg transition-colors font-semibold whitespace-nowrap"
+                        className="flex items-center gap-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-xl transition-all duration-200 font-semibold whitespace-nowrap"
                       >
                         <Eye className="w-5 h-5" />
                         <span>Review</span>
@@ -344,9 +356,9 @@ const RecyclerManagement: React.FC = () => {
 
             {/* Empty State */}
             {filteredApplications.length === 0 && (
-              <div className="bg-night-900 rounded-lg border border-night-800 p-12 text-center">
-                <Building2 className="w-16 h-16 text-night-400 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-white mb-2">No applications found</h3>
+              <div className="bg-night-900 rounded-xl border border-white/[0.08] p-12 text-center">
+                <Building2 className="w-16 h-16 text-night-600 mx-auto mb-4" />
+                <h3 className="text-lg font-bold text-white mb-2">No applications found</h3>
                 <p className="text-night-300">Try adjusting your search or filter criteria</p>
               </div>
             )}

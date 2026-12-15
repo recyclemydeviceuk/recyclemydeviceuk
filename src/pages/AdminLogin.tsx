@@ -51,18 +51,18 @@ const AdminLogin: React.FC = () => {
 
   return (
     <AuthShell variant="admin">
-        <div className="rounded-xl border border-night-800 bg-night-900/80 p-7 sm:p-9">
+        <div className="rounded-4xl border border-white/[0.08] bg-night-900/80 p-7 shadow-lift backdrop-blur-xl sm:p-9">
           {/* Header */}
           <div className="text-center mb-8">
-            <span className="mb-2 block text-sm text-night-400">Admin console</span>
-            <h1 className="text-3xl font-semibold text-white">Sign in</h1>
+            <span className="eyebrow mb-5">Admin console</span>
+            <h1 className="font-display text-3xl font-bold text-white">Sign in</h1>
             <p className="mt-2 text-night-400">We&apos;ll email a one-time code to your admin address.</p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-night-300 mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-night-200 mb-2">
                 Email Address
               </label>
               <div className="relative">
@@ -74,7 +74,7 @@ const AdminLogin: React.FC = () => {
                   id="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="block w-full pl-12 pr-4 py-4 bg-night-850 border border-night-800 rounded-lg text-night-50 placeholder-night-500 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-colors"
+                  className="block w-full pl-12 pr-4 py-4 bg-white/[0.03] border border-white/[0.08] rounded-xl text-night-50 placeholder-night-500 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all duration-200"
                   placeholder="admin@example.com"
                   disabled={isLoading}
                 />
@@ -87,7 +87,7 @@ const AdminLogin: React.FC = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-brand hover:bg-brand-200 text-night-950 py-4 px-6 rounded-lg font-semibold transition-colors flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              className="w-full bg-brand hover:bg-brand-200 text-night-950 py-4 px-6 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-200 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
             >
               {isLoading ? (
                 <>

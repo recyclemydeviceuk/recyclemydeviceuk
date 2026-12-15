@@ -62,12 +62,12 @@ const SelectDropdown: React.FC<SelectDropdownProps> = ({
         type="button"
         onClick={() => !disabled && setIsOpen(!isOpen)}
         disabled={disabled}
-        className={`w-full flex items-center justify-between px-4 py-3 bg-night-900 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/40 transition-colors ${
+        className={`w-full flex items-center justify-between px-4 py-3 bg-night-900 border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 transition-all ${
           error 
             ? 'border-red-500/35 bg-red-500/10' 
             : isOpen 
             ? 'border-brand' 
-            : 'border-night-800 hover:border-night-600'
+            : 'border-white/[0.08] hover:border-white/20'
         } ${disabled ? 'opacity-50 cursor-not-allowed bg-white/[0.03]' : 'cursor-pointer'}`}
       >
         <div className="flex items-center space-x-3 flex-1">
@@ -83,7 +83,7 @@ const SelectDropdown: React.FC<SelectDropdownProps> = ({
           </span>
         </div>
         <ChevronDown 
-          className={`w-5 h-5 text-night-400 ${
+          className={`w-5 h-5 text-night-400 transition-transform duration-200 ${
             isOpen ? 'rotate-180' : ''
           }`} 
         />
@@ -91,7 +91,7 @@ const SelectDropdown: React.FC<SelectDropdownProps> = ({
 
       {/* Dropdown Menu */}
       {isOpen && !disabled && (
-        <div className="absolute top-full mt-2 w-full bg-night-900 border border-night-800 rounded-lg z-50 max-h-64 overflow-y-auto">
+        <div className="absolute top-full mt-2 w-full bg-night-900 border border-white/[0.08] rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto">
           {options.length === 0 ? (
             <div className="px-4 py-3 text-sm text-night-400 text-center">
               No options available

@@ -157,7 +157,7 @@ export default function Checkout() {
 
   const sectionHeading = (step: number, title: string, subtitle?: string) => (
     <div className="mb-5">
-      <h2 className="flex items-center gap-3 text-xl font-semibold text-white">
+      <h2 className="flex items-center gap-3 text-xl font-bold text-white">
         <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-night-950">
           {step}
         </span>
@@ -189,7 +189,7 @@ export default function Checkout() {
       <div className="site-container pt-8 sm:pt-12">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-3xl font-semibold text-white sm:text-4xl">Checkout</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Checkout</h1>
             <p className="mt-2 text-night-300">A few details and your free postage is on its way.</p>
           </div>
           <button
@@ -205,7 +205,7 @@ export default function Checkout() {
           {/* Form */}
           <form onSubmit={handleSubmit} className="order-2 space-y-10 lg:order-1">
             {error && (
-              <div className="rounded-xl border border-red-500/25 bg-red-500/10 p-4">
+              <div className="rounded-2xl border border-red-500/25 bg-red-500/10 p-4">
                 <p className="text-sm text-red-400">{error}</p>
               </div>
             )}
@@ -220,7 +220,7 @@ export default function Checkout() {
               </div>
             </section>
 
-            <section className="border-t border-night-800 pt-10">
+            <section className="border-t border-white/[0.08] pt-10">
               {sectionHeading(2, 'Enter your address', 'Where we should send your postage label or pack.')}
               <div className="grid gap-4">
                 {textField('streetAddress', 'Street address', { autoComplete: 'street-address' })}
@@ -231,18 +231,20 @@ export default function Checkout() {
               </div>
             </section>
 
-            <section className="border-t border-night-800 pt-10">
+            <section className="border-t border-white/[0.08] pt-10">
               {sectionHeading(3, 'Payment', "We'll send your payment directly to your UK bank account.")}
-              <div className="mb-4 flex items-center justify-between rounded-xl border border-brand bg-night-900 p-4">
+              <div className="mb-4 flex items-center justify-between rounded-2xl border border-brand bg-night-900 p-4">
                 <div className="flex items-center gap-3">
-                  <Landmark className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand/15 text-white">
+                    <Landmark className="h-5 w-5" />
+                  </span>
                   <div>
                     <p className="font-semibold text-white">Bank transfer</p>
                     <p className="text-sm text-night-400">Paid straight into your account</p>
                   </div>
                 </div>
                 <span className="flex h-5 w-5 items-center justify-center rounded-full border border-brand bg-night-900">
-                  <span className="h-2 w-2 rounded-full bg-brand" />
+                  <span className="h-2 w-2 rounded-full bg-night-900" />
                 </span>
               </div>
               <div className="grid gap-4">
@@ -261,7 +263,7 @@ export default function Checkout() {
               </div>
             </section>
 
-            <section className="border-t border-night-800 pt-10">
+            <section className="border-t border-white/[0.08] pt-10">
               {sectionHeading(4, 'Postage', 'How would you like to send your device?')}
               <div className="grid gap-3 sm:grid-cols-2">
                 {postageChoices.map(({ value, icon: Icon, title, text }) => {
@@ -271,14 +273,14 @@ export default function Checkout() {
                       key={value}
                       type="button"
                       onClick={() => setPostageOption(value)}
-                      className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-colors ${
-                        selected ? 'border-brand bg-night-900' : 'border-night-800 bg-night-900 hover:border-night-600'
+                      className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition-colors ${
+                        selected ? 'border-brand bg-night-900' : 'border-white/[0.08] bg-night-900 hover:border-white/20'
                       }`}
                       aria-pressed={selected}
                     >
                       <span
                         className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${
-                          selected ? 'bg-brand text-night-950' : 'bg-night-850 text-night-300'
+                          selected ? 'bg-brand text-night-950' : 'bg-white/[0.04] text-night-300'
                         }`}
                       >
                         <Icon className="h-5 w-5" />
@@ -289,10 +291,10 @@ export default function Checkout() {
                       </span>
                       <span
                         className={`mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border ${
-                          selected ? 'border-brand bg-night-900' : 'border-night-700 bg-night-900'
+                          selected ? 'border-brand bg-night-900' : 'border-white/[0.12] bg-night-900'
                         }`}
                       >
-                        {selected && <span className="h-2 w-2 rounded-full bg-brand" />}
+                        {selected && <span className="h-2 w-2 rounded-full bg-night-900" />}
                       </span>
                     </button>
                   );
@@ -300,8 +302,8 @@ export default function Checkout() {
               </div>
             </section>
 
-            <div className="border-t border-night-800 pt-8">
-              <button type="submit" disabled={submitting} className="btn-accent h-12 w-full text-base">
+            <div className="border-t border-white/[0.08] pt-8">
+              <button type="submit" disabled={submitting} className="btn-dark h-14 w-full text-base">
                 {submitting ? (
                   <>
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -317,9 +319,9 @@ export default function Checkout() {
           {/* Summary */}
           <aside className="order-1 lg:order-2">
             <div className="space-y-4 lg:sticky lg:top-6">
-              <div className="rounded-xl bg-night-850 p-5 sm:p-6">
+              <div className="rounded-3xl bg-white/[0.04] p-5 sm:p-6">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-semibold text-white">Device details</h2>
+                  <h2 className="text-lg font-bold text-white">Device details</h2>
                   <button
                     type="button"
                     onClick={handleRemoveDevice}
@@ -331,7 +333,7 @@ export default function Checkout() {
                 </div>
 
                 <div className="mt-4 flex items-center gap-4">
-                  <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-lg bg-night-800 p-2">
+                  <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-2xl bg-night-900 p-2">
                     <img
                       src={cartItem.deviceImage || FALLBACK_DEVICE_IMAGE}
                       alt={cartItem.deviceName}
@@ -341,10 +343,10 @@ export default function Checkout() {
                       }}
                     />
                   </div>
-                  <p className="font-semibold leading-snug text-white">{cartItem.deviceName}</p>
+                  <p className="font-bold leading-snug text-white">{cartItem.deviceName}</p>
                 </div>
 
-                <dl className="mt-5 space-y-2.5 border-t border-night-800 pt-5 text-sm">
+                <dl className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-5 text-sm">
                   {[
                     ['Storage', cartItem.storage],
                     ['Condition', cartItem.condition],
@@ -358,11 +360,11 @@ export default function Checkout() {
                   ))}
                 </dl>
 
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-night-800 pt-5">
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
                   <span className="text-sm text-night-400">Selling to</span>
                   <span className="flex min-w-0 items-center gap-2">
                     {cartItem.recyclerLogo && (
-                      <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-night-800 bg-night-800">
+                      <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/[0.08] bg-night-900">
                         <img src={cartItem.recyclerLogo} alt="" className="h-full w-full object-contain" />
                       </span>
                     )}
@@ -370,22 +372,24 @@ export default function Checkout() {
                   </span>
                 </div>
 
-                <div className="mt-5 flex items-end justify-between rounded-xl bg-night-900 p-4">
+                <div className="mt-5 flex items-end justify-between rounded-2xl bg-night-900 p-4">
                   <span className="text-sm font-medium text-night-300">Offered price</span>
-                  <span className="text-3xl font-semibold text-white">
+                  <span className="text-3xl font-bold tracking-tight text-white">
                     £{Number(cartItem.price).toFixed(2)}
                   </span>
                 </div>
               </div>
 
-              <ul className="hidden space-y-3 rounded-xl border border-night-800 p-5 sm:block sm:p-6">
+              <ul className="hidden space-y-3 rounded-3xl border border-white/[0.08] p-5 sm:block sm:p-6">
                 {[
                   { icon: Truck, title: 'Free postage included', text: 'Tracked and prepaid' },
                   { icon: Banknote, title: 'Payment within 24 hours', text: 'Once your device is checked' },
                   { icon: ShieldCheck, title: 'Data securely wiped', text: 'To industry standards' },
                 ].map(({ icon: Icon, title, text }) => (
                   <li key={title} className="flex items-center gap-3">
-                    <Icon className="h-5 w-5 flex-shrink-0 text-brand" strokeWidth={1.75} />
+                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand/15 text-white">
+                      <Icon className="h-5 w-5" />
+                    </span>
                     <span>
                       <span className="block text-sm font-semibold text-white">{title}</span>
                       <span className="block text-xs text-night-400">{text}</span>

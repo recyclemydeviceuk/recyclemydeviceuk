@@ -62,11 +62,11 @@ const SelectDropdown: React.FC<SelectDropdownProps> = ({
         type="button"
         onClick={() => !disabled && setIsOpen(!isOpen)}
         disabled={disabled}
-        className={`w-full flex items-center justify-between px-4 py-3 bg-white border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] transition-all ${
+        className={`w-full flex items-center justify-between px-4 py-3 bg-white border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand transition-all ${
           error 
             ? 'border-red-300 bg-red-50' 
             : isOpen 
-            ? 'border-[#1b981b]' 
+            ? 'border-brand' 
             : 'border-gray-200 hover:border-gray-300'
         } ${disabled ? 'opacity-50 cursor-not-allowed bg-gray-50' : 'cursor-pointer'}`}
       >
@@ -104,7 +104,7 @@ const SelectDropdown: React.FC<SelectDropdownProps> = ({
                 onClick={() => handleSelect(option.value)}
                 className={`w-full px-4 py-3 text-left transition-colors flex items-center justify-between ${
                   value === option.value
-                    ? 'bg-[#1b981b] text-white hover:bg-[#158515]'
+                    ? 'bg-brand text-white hover:bg-brand-600'
                     : 'text-gray-900 hover:bg-gray-50'
                 }`}
               >

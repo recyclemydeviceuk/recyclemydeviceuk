@@ -54,22 +54,22 @@ export default function Home() {
 
       {/* Closing call to action */}
       <section className="site-container pt-6">
-        <div className="relative overflow-hidden rounded-4xl bg-ink-1000 px-6 py-12 text-center sm:px-12 sm:py-16">
+        <div className="relative overflow-hidden rounded-4xl bg-brand px-6 py-12 text-center sm:px-12 sm:py-16">
           <div
             aria-hidden="true"
-            className="absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-accent-700/25 blur-3xl"
+            className="absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-brand-700/25 blur-3xl"
           />
           <h2 className="relative text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Ready to sell your old phone?
           </h2>
-          <p className="relative mx-auto mt-3 max-w-xl text-ink-300">
+          <p className="relative mx-auto mt-3 max-w-xl font-medium text-white sm:text-lg">
             Find your model, compare offers and send it off for free today.
           </p>
           <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link to="/sell-your-phone" className="btn-accent">
+            <Link to="/sell-your-phone" className="btn-white">
               Get my quote
             </Link>
-            <Link to="/how-it-works" className="btn-outline border-ink-700 bg-transparent text-white hover:border-white">
+            <Link to="/how-it-works" className="btn-outline border-white bg-transparent text-white hover:border-white hover:bg-white hover:text-brand-700">
               How it works
             </Link>
           </div>

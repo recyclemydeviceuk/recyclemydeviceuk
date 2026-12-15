@@ -105,7 +105,7 @@ export default function BlogDetail() {
             <p className="mt-3 text-sm text-red-700 sm:text-base">
               {error || 'The blog post you are looking for does not exist.'}
             </p>
-            <Link to="/blog" className="btn-dark mt-6">
+            <Link to="/blog" className="btn-accent mt-6">
               <ArrowLeft className="h-4 w-4" />
               <span>Back to Blog</span>
             </Link>
@@ -125,11 +125,11 @@ export default function BlogDetail() {
       <main>
         {/* Intro */}
         <section className="site-container pt-6">
-          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+          <div className="rounded-4xl bg-brand-100 px-6 py-12 sm:px-12 sm:py-16">
             <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
               <ol className="flex min-w-0 flex-wrap items-center gap-1">
                 <li>
-                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-brand-700">
                     Home
                   </Link>
                 </li>
@@ -137,7 +137,7 @@ export default function BlogDetail() {
                   <ChevronRight className="h-3.5 w-3.5" />
                 </li>
                 <li>
-                  <Link to="/blog" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                  <Link to="/blog" className="inline-flex min-h-10 items-center transition-colors hover:text-brand-700">
                     Blog
                   </Link>
                 </li>
@@ -208,7 +208,7 @@ export default function BlogDetail() {
                 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6
                 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-6
                 [&_li]:marker:text-ink-400
-                [&_blockquote]:my-6 [&_blockquote]:rounded-r-2xl [&_blockquote]:border-l-4 [&_blockquote]:border-accent-700 [&_blockquote]:bg-accent-200 [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:text-ink-800
+                [&_blockquote]:my-6 [&_blockquote]:rounded-r-2xl [&_blockquote]:border-l-4 [&_blockquote]:border-brand [&_blockquote]:bg-brand-50 [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:text-ink-800
                 [&_code]:rounded-md [&_code]:bg-ink-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-sm [&_code]:text-ink-1000
                 [&_img]:my-8 [&_img]:rounded-2xl
                 [&_table]:my-6 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto"
@@ -260,7 +260,7 @@ export default function BlogDetail() {
                 <Link
                   key={post._id}
                   to={`/blog/${post.slug || post._id}`}
-                  className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400 focus-visible:ring-offset-4"
+                  className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 focus-visible:ring-offset-4"
                 >
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-soft">
                     <img src={post.image} alt={post.title} className="h-full w-full object-cover" loading="lazy" />
@@ -284,14 +284,14 @@ export default function BlogDetail() {
 
         {/* Call to Action */}
         <section className="site-container pb-12 sm:pb-16">
-          <div className="flex flex-col items-start gap-6 rounded-4xl bg-ink-1000 px-6 py-12 text-white sm:px-12 sm:py-16 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col items-start gap-6 rounded-4xl bg-brand px-6 py-12 text-white sm:px-12 sm:py-16 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">Ready to recycle your device?</h2>
-              <p className="mt-3 text-sm text-ink-300 sm:text-base">
+              <p className="mt-3 text-base font-medium text-white">
                 Get an instant quote for your old phone and help create a more sustainable future.
               </p>
             </div>
-            <Link to="/sell-your-phone" className="btn-accent flex-shrink-0 px-8 py-3.5 text-base">
+            <Link to="/sell-your-phone" className="btn-white flex-shrink-0 px-8 py-3.5 text-base">
               Get Instant Quote
               <ArrowUpRight className="h-4 w-4" />
             </Link>

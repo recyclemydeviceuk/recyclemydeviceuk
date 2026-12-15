@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowRight, Mail, Recycle } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { API_BASE_URL } from '../../services/config';
+import Logo from '../../components/Logo';
 
 const RecyclerLogin: React.FC = () => {
   const navigate = useNavigate();
@@ -75,9 +76,7 @@ const RecyclerLogin: React.FC = () => {
       <div className="w-full max-w-md">
         {/* Logo Section */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-2xl shadow-lg mb-4">
-            <Recycle className="w-10 h-10 text-white" />
-          </div>
+          <Logo className="h-20 w-auto mx-auto mb-5" />
           <h1 className="text-3xl font-bold text-gray-800 mb-2">Recycler Portal</h1>
           <p className="text-gray-600">Sign in to manage your partnership</p>
         </div>
@@ -97,7 +96,7 @@ const RecyclerLogin: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="your@email.com"
-                  className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all"
+                  className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all"
                   disabled={isLoading}
                   required
                 />
@@ -115,7 +114,7 @@ const RecyclerLogin: React.FC = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-4 bg-gradient-to-r from-[#1b981b] to-[#157a15] hover:from-[#157a15] hover:to-[#0d8a0d] text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-4 bg-brand hover:bg-brand-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <>
@@ -138,7 +137,7 @@ const RecyclerLogin: React.FC = () => {
             </p>
             <p className="text-sm text-gray-500">
               New partner?{' '}
-              <a href="/become-a-seller" className="text-[#1b981b] hover:text-[#157a15] font-medium transition-colors">
+              <a href="/become-a-seller" className="text-brand-700 hover:text-brand-800 font-medium transition-colors">
                 Apply to join
               </a>
             </p>

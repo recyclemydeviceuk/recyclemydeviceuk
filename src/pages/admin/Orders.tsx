@@ -242,10 +242,10 @@ const Orders: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     const colors: any = {
-      pending: 'bg-yellow-100 text-yellow-700',
-      confirmed: 'bg-blue-100 text-blue-700',
-      collected: 'bg-purple-100 text-purple-700',
-      completed: 'bg-green-100 text-green-700',
+      pending: 'bg-gray-100 text-gray-700',
+      confirmed: 'bg-brand-50 text-brand-700',
+      collected: 'bg-brand-100 text-brand-700',
+      completed: 'bg-brand-200 text-brand-800',
       cancelled: 'bg-red-100 text-red-700',
     };
     return colors[status] || 'bg-gray-100 text-gray-700';
@@ -253,8 +253,8 @@ const Orders: React.FC = () => {
 
   const getPaymentColor = (status: string) => {
     const colors: any = {
-      pending: 'bg-yellow-100 text-yellow-700',
-      paid: 'bg-green-100 text-green-700',
+      pending: 'bg-gray-100 text-gray-700',
+      paid: 'bg-brand-200 text-brand-800',
       failed: 'bg-red-100 text-red-700',
     };
     return colors[status] || 'bg-gray-100 text-gray-700';
@@ -262,8 +262,8 @@ const Orders: React.FC = () => {
 
   const getCounterOfferColor = (status: string) => {
     const colors: any = {
-      pending: 'bg-amber-100 text-amber-700 border-amber-300',
-      accepted: 'bg-green-100 text-green-700 border-green-300',
+      pending: 'bg-gray-100 text-gray-700 border-gray-300',
+      accepted: 'bg-brand-200 text-brand-800 border-brand-300',
       declined: 'bg-red-100 text-red-700 border-red-300',
       expired: 'bg-gray-100 text-gray-700 border-gray-300',
     };
@@ -313,8 +313,8 @@ const Orders: React.FC = () => {
                   <p className="text-sm text-gray-600 font-medium">Total Orders</p>
                   <p className="text-3xl font-bold text-gray-900 mt-2">{stats.total}</p>
                 </div>
-                <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
-                  <Package className="w-7 h-7 text-[#1b981b]" />
+                <div className="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center">
+                  <Package className="w-7 h-7 text-brand-700" />
                 </div>
               </div>
             </div>
@@ -325,8 +325,8 @@ const Orders: React.FC = () => {
                   <p className="text-sm text-gray-600 font-medium">Pending Orders</p>
                   <p className="text-3xl font-bold text-gray-900 mt-2">{stats.pending}</p>
                 </div>
-                <div className="w-14 h-14 bg-yellow-100 rounded-xl flex items-center justify-center">
-                  <Package className="w-7 h-7 text-yellow-600" />
+                <div className="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center">
+                  <Package className="w-7 h-7 text-brand-700" />
                 </div>
               </div>
             </div>
@@ -337,8 +337,8 @@ const Orders: React.FC = () => {
                   <p className="text-sm text-gray-600 font-medium">Total Revenue</p>
                   <p className="text-3xl font-bold text-gray-900 mt-2">£{Math.floor(stats.revenue).toLocaleString()}</p>
                 </div>
-                <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
-                  <span className="text-2xl font-bold text-[#1b981b]">£</span>
+                <div className="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center">
+                  <span className="text-2xl font-bold text-brand-700">£</span>
                 </div>
               </div>
             </div>
@@ -346,10 +346,10 @@ const Orders: React.FC = () => {
 
           {/* Bulk Actions Toolbar */}
           {selectedOrders.length > 0 && (
-            <div className="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 mb-6 shadow-lg">
+            <div className="bg-brand-50 border-2 border-brand-200 rounded-2xl p-4 mb-6 shadow-lg">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                  <div className="w-10 h-10 bg-brand rounded-full flex items-center justify-center">
                     <span className="text-white font-bold text-sm">{selectedOrders.length}</span>
                   </div>
                   <div>
@@ -361,7 +361,7 @@ const Orders: React.FC = () => {
                   <select
                     value={bulkStatus}
                     onChange={(e) => setBulkStatus(e.target.value)}
-                    className="px-4 py-2 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-sm font-medium"
+                    className="px-4 py-2 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent bg-white text-sm font-medium"
                   >
                     <option value="">Select Status</option>
                     {orderStatuses.map((status) => (
@@ -373,7 +373,7 @@ const Orders: React.FC = () => {
                   <button
                     onClick={handleBulkUpdate}
                     disabled={!bulkStatus || isBulkUpdating}
-                    className="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all text-sm whitespace-nowrap"
+                    className="px-6 py-2 bg-brand hover:bg-brand-600 text-white rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all text-sm whitespace-nowrap"
                   >
                     {isBulkUpdating ? 'Updating...' : 'Update Status'}
                   </button>
@@ -400,7 +400,7 @@ const Orders: React.FC = () => {
                     placeholder="Search by order number, customer name, email, or device..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-transparent"
+                    className="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
                   />
                 </div>
               </div>
@@ -409,7 +409,7 @@ const Orders: React.FC = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-transparent bg-white min-w-[160px]"
+                className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent bg-white min-w-[160px]"
               >
                 <option value="all">All Status</option>
                 {orderStatuses.map((status) => (
@@ -423,7 +423,7 @@ const Orders: React.FC = () => {
               <select
                 value={paymentFilter}
                 onChange={(e) => setPaymentFilter(e.target.value)}
-                className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-transparent bg-white min-w-[180px]"
+                className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent bg-white min-w-[180px]"
               >
                 <option value="all">Payment Status</option>
                 {paymentStatuses.map((status) => (
@@ -436,7 +436,7 @@ const Orders: React.FC = () => {
               {/* Export Button */}
               <button
                 onClick={handleExport}
-                className="flex items-center space-x-2 px-6 py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-xl transition-all duration-200 font-semibold"
+                className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold"
               >
                 <Download className="w-4 h-4" />
                 <span>Export</span>
@@ -452,7 +452,7 @@ const Orders: React.FC = () => {
 
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <div className="w-12 h-12 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-12 h-12 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
               </div>
             ) : orders.length === 0 ? (
               <div className="text-center py-12">
@@ -469,7 +469,7 @@ const Orders: React.FC = () => {
                           type="checkbox"
                           checked={selectedOrders.length === orders.length && orders.length > 0}
                           onChange={handleSelectAll}
-                          className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                          className="w-4 h-4 text-brand-700 border-gray-300 rounded focus:ring-brand cursor-pointer"
                         />
                       </th>
                       <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Order ID</th>
@@ -491,11 +491,11 @@ const Orders: React.FC = () => {
                             type="checkbox"
                             checked={selectedOrders.includes(order._id)}
                             onChange={() => handleSelectOrder(order._id)}
-                            className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                            className="w-4 h-4 text-brand-700 border-gray-300 rounded focus:ring-brand cursor-pointer"
                           />
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="text-sm font-semibold text-[#1b981b]">{order.orderNumber}</span>
+                          <span className="text-sm font-semibold text-brand-700">{order.orderNumber}</span>
                         </td>
                         <td className="px-6 py-4">
                           <div className="text-sm">
@@ -513,7 +513,7 @@ const Orders: React.FC = () => {
                           <span className="text-sm text-gray-900">{order.recyclerId?.companyName || 'Not Assigned'}</span>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="text-sm font-bold text-[#1b981b]">£{Math.floor(order.amount)}</span>
+                          <span className="text-sm font-bold text-brand-700">£{Math.floor(order.amount)}</span>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusColor(order.status)}`}>
@@ -543,10 +543,10 @@ const Orders: React.FC = () => {
                           <div className="flex items-center space-x-2">
                             <button
                               onClick={() => navigate(`/panel/orders/${order._id}`)}
-                              className="p-2 hover:bg-blue-50 rounded-lg transition-colors"
+                              className="p-2 hover:bg-brand-50 rounded-lg transition-colors"
                               title="View Details"
                             >
-                              <Eye className="w-4 h-4 text-blue-600" />
+                              <Eye className="w-4 h-4 text-brand-700" />
                             </button>
                             <button
                               onClick={() => handleDelete(order._id)}

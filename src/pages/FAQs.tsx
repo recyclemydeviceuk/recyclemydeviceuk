@@ -25,11 +25,11 @@ interface FAQResponse {
 function FAQIntro() {
   return (
     <section className="site-container pt-6">
-      <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+      <div className="rounded-4xl bg-brand-100 px-6 py-12 sm:px-12 sm:py-16">
         <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
           <ol className="-my-2 flex flex-wrap items-center gap-1">
             <li>
-              <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+              <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-brand-700">
                 Home
               </Link>
             </li>
@@ -136,7 +136,7 @@ export default function FAQs() {
               <AlertCircle className="mb-4 h-10 w-10 text-red-500" />
               <h2 className="text-2xl font-bold tracking-tight text-ink-1000">Failed to Load FAQs</h2>
               <p className="mt-2 text-ink-600">{error}</p>
-              <button type="button" onClick={() => window.location.reload()} className="btn-dark mt-6">
+              <button type="button" onClick={() => window.location.reload()} className="btn-accent mt-6">
                 Retry
               </button>
             </div>
@@ -346,7 +346,7 @@ export default function FAQs() {
                             <span
                               aria-hidden="true"
                               className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full transition-colors ${
-                                isOpen ? 'bg-ink-1000 text-white' : 'bg-ink-100 text-ink-1000'
+                                isOpen ? 'bg-brand text-white' : 'bg-ink-100 text-ink-1000'
                               }`}
                             >
                               <Plus
@@ -381,7 +381,7 @@ export default function FAQs() {
         {/* Still Have Questions CTA */}
         <section className="site-container pt-12 sm:pt-16">
           <div className="flex flex-col items-center rounded-4xl bg-ink-100 px-6 py-12 text-center sm:px-12 sm:py-16">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-brand-700">
               <MessageCircle className="h-7 w-7" />
             </span>
             <h2 className="section-title mt-6">Still have questions?</h2>

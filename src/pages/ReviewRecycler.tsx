@@ -145,7 +145,7 @@ export default function ReviewRecycler() {
     if (rating <= 2) return 'text-red-600';
     if (rating <= 3) return 'text-ink-800';
     if (rating <= 4) return 'text-ink-1000';
-    return 'text-success-700';
+    return 'text-brand-700';
   };
 
   const recyclerName = orderData?.recyclerId?.companyName || orderData?.recyclerId?.name || stateRecyclerName || 'GreenTech Recyclers';
@@ -180,7 +180,7 @@ export default function ReviewRecycler() {
             </div>
             <h2 className="mb-3 text-2xl font-bold tracking-tight text-ink-1000">Unable to Load Review</h2>
             <p className="mb-8 text-ink-600 sm:text-lg">{error}</p>
-            <button onClick={() => navigate('/')} className="btn-dark px-8">
+            <button onClick={() => navigate('/')} className="btn-accent px-8">
               Go to Homepage
             </button>
           </div>
@@ -196,8 +196,8 @@ export default function ReviewRecycler() {
         <Header />
         <main className="mx-auto w-full max-w-2xl px-4 py-16 sm:px-6 sm:py-20">
           <div className="card p-8 text-center sm:p-12">
-            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-success-200 sm:h-24 sm:w-24">
-              <CheckCircle2 className="h-10 w-10 text-success-700 sm:h-12 sm:w-12" />
+            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-brand-100 sm:h-24 sm:w-24">
+              <CheckCircle2 className="h-10 w-10 text-brand-700 sm:h-12 sm:w-12" />
             </div>
             <h1 className="mb-3 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl">Thank You!</h1>
             <p className="mb-8 text-ink-600 sm:text-lg">Your review has been submitted successfully</p>
@@ -207,7 +207,7 @@ export default function ReviewRecycler() {
                   <Star
                     key={star}
                     className={`h-7 w-7 ${
-                      star <= rating ? 'fill-accent-700 text-accent-700' : 'text-ink-300'
+                      star <= rating ? 'fill-brand text-brand' : 'text-ink-300'
                     }`}
                   />
                 ))}
@@ -234,7 +234,7 @@ export default function ReviewRecycler() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="-ml-3 mb-6 inline-flex min-h-[40px] items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-1000"
+          className="-ml-3 mb-6 inline-flex min-h-[40px] items-center gap-2 rounded-full px-3 text-sm font-semibold text-ink-600 transition-colors hover:bg-ink-100 hover:text-brand-700"
         >
           <ArrowLeft className="h-4 w-4" />
           Back
@@ -242,7 +242,7 @@ export default function ReviewRecycler() {
 
         {/* Page heading */}
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-accent-300">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-brand-100">
             <Award className="h-8 w-8 text-ink-1000" />
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl">Rate Your Experience</h1>
@@ -290,12 +290,12 @@ export default function ReviewRecycler() {
                     onClick={() => handleStarClick(star)}
                     onMouseEnter={() => setHoverRating(star)}
                     onMouseLeave={() => setHoverRating(0)}
-                    className="flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-150 hover:scale-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400 sm:h-14 sm:w-14"
+                    className="flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-150 hover:scale-110 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 sm:h-14 sm:w-14"
                   >
                     <Star
                       className={`h-9 w-9 transition-colors duration-150 sm:h-11 sm:w-11 ${
                         star <= (hoverRating || rating)
-                          ? 'fill-accent-700 text-accent-700'
+                          ? 'fill-brand text-brand'
                           : 'text-ink-300'
                       }`}
                     />
@@ -321,9 +321,9 @@ export default function ReviewRecycler() {
                   step="0.1"
                   value={rating}
                   onChange={(e) => setRating(parseFloat(e.target.value))}
-                  className="h-3 w-full cursor-pointer appearance-none rounded-full accent-accent-700"
+                  className="h-3 w-full cursor-pointer appearance-none rounded-full accent-brand"
                   style={{
-                    background: `linear-gradient(to right, #ffc107 0%, #ffc107 ${ratingPercent}%, #e5e7ea ${ratingPercent}%, #e5e7ea 100%)`,
+                    background: `linear-gradient(to right, #00bf63 0%, #00bf63 ${ratingPercent}%, #e5e7ea ${ratingPercent}%, #e5e7ea 100%)`,
                   }}
                 />
                 <div className="mt-3 flex justify-between text-xs font-medium text-ink-500">
@@ -372,7 +372,7 @@ export default function ReviewRecycler() {
               <button type="button" onClick={() => navigate(-1)} className="btn-outline flex-1">
                 Skip for Now
               </button>
-              <button type="submit" disabled={rating === 0 || submitting} className="btn-dark flex-1">
+              <button type="submit" disabled={rating === 0 || submitting} className="btn-accent flex-1">
                 {submitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -405,15 +405,15 @@ export default function ReviewRecycler() {
               <h3 className="mb-3 font-bold text-ink-1000">Why Your Review Matters</h3>
               <ul className="space-y-2 text-sm text-ink-600">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-success-700" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-700" />
                   <span>Helps other customers make informed decisions</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-success-700" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-700" />
                   <span>Encourages recyclers to maintain high quality service</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-success-700" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-700" />
                   <span>Your honest feedback improves the recycling experience for everyone</span>
                 </li>
               </ul>

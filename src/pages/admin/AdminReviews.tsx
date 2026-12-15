@@ -181,8 +181,8 @@ const AdminReviews: React.FC = () => {
   });
 
   const getRatingColor = (rating: number) => {
-    if (rating >= 4.5) return 'text-green-600';
-    if (rating >= 3.5) return 'text-yellow-600';
+    if (rating >= 4.5) return 'text-brand-700';
+    if (rating >= 3.5) return 'text-gray-700';
     return 'text-red-600';
   };
 
@@ -196,7 +196,7 @@ const AdminReviews: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-3 mb-1">
-                  <div className="w-10 h-10 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-xl flex items-center justify-center shadow-lg">
+                  <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-lg">
                     <Star className="w-5 h-5 text-white fill-white" />
                   </div>
                   <h1 className="text-2xl font-bold text-gray-800">Customer Reviews</h1>
@@ -219,9 +219,9 @@ const AdminReviews: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Success Message */}
             {successMessage && (
-              <div className="mb-6 bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-2xl p-4 flex items-center gap-3">
-                <CheckCircle className="w-6 h-6 text-green-600" />
-                <p className="text-green-800 font-semibold">{successMessage}</p>
+              <div className="mb-6 bg-brand-50 border-2 border-brand-200 rounded-2xl p-4 flex items-center gap-3">
+                <CheckCircle className="w-6 h-6 text-brand-700" />
+                <p className="text-brand-800 font-semibold">{successMessage}</p>
               </div>
             )}
             
@@ -235,43 +235,43 @@ const AdminReviews: React.FC = () => {
             
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-5 mb-8">
-              <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-5 shadow-lg">
+              <div className="bg-brand rounded-2xl p-5 shadow-lg">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center">
                     <MessageSquare className="w-5 h-5 text-white" />
                   </div>
                 </div>
-                <p className="text-xs text-blue-100 font-medium mb-1">Total Reviews</p>
+                <p className="text-xs text-white font-medium mb-1">Total Reviews</p>
                 <p className="text-3xl font-bold text-white">{stats.totalReviews}</p>
               </div>
 
-              <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-5 shadow-lg">
+              <div className="bg-brand rounded-2xl p-5 shadow-lg">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center">
                     <CheckCircle className="w-5 h-5 text-white" />
                   </div>
                 </div>
-                <p className="text-xs text-green-100 font-medium mb-1">Approved</p>
+                <p className="text-xs text-white font-medium mb-1">Approved</p>
                 <p className="text-3xl font-bold text-white">{stats.approvedReviews}</p>
               </div>
 
-              <div className="bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl p-5 shadow-lg">
+              <div className="bg-brand rounded-2xl p-5 shadow-lg">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center">
                     <Eye className="w-5 h-5 text-white" />
                   </div>
                 </div>
-                <p className="text-xs text-yellow-100 font-medium mb-1">Pending</p>
+                <p className="text-xs text-white font-medium mb-1">Pending</p>
                 <p className="text-3xl font-bold text-white">{stats.pendingReviews}</p>
               </div>
 
-              <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-5 shadow-lg">
+              <div className="bg-brand rounded-2xl p-5 shadow-lg">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center">
                     <Star className="w-5 h-5 text-white fill-white" />
                   </div>
                 </div>
-                <p className="text-xs text-purple-100 font-medium mb-1">Average Rating</p>
+                <p className="text-xs text-white font-medium mb-1">Average Rating</p>
                 <p className="text-3xl font-bold text-white">{stats.averageRating.toFixed(1)}</p>
               </div>
             </div>
@@ -286,7 +286,7 @@ const AdminReviews: React.FC = () => {
                     placeholder="Search by recycler, customer, or order number..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm"
+                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm"
                   />
                 </div>
                 <div className="flex gap-3">
@@ -295,7 +295,7 @@ const AdminReviews: React.FC = () => {
                     <select
                       value={filterRating}
                       onChange={(e) => setFilterRating(e.target.value)}
-                      className="pl-10 pr-8 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm cursor-pointer appearance-none"
+                      className="pl-10 pr-8 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm cursor-pointer appearance-none"
                     >
                       <option value="all">All Ratings</option>
                       <option value="5">5 Stars</option>
@@ -310,7 +310,7 @@ const AdminReviews: React.FC = () => {
                       <select
                         value={filterStatus}
                         onChange={(e) => setFilterStatus(e.target.value)}
-                        className="px-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm cursor-pointer"
+                        className="px-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm cursor-pointer"
                       >
                         <option value="all">All Status</option>
                         <option value="approved">Approved</option>
@@ -326,7 +326,7 @@ const AdminReviews: React.FC = () => {
             {/* Loading State */}
             {loading ? (
               <div className="flex justify-center items-center py-20">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#1b981b]"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand"></div>
               </div>
             ) : (
               <>
@@ -335,7 +335,7 @@ const AdminReviews: React.FC = () => {
                   {filteredReviews.map((review) => (
                     <div
                       key={review._id}
-                      className="bg-white rounded-2xl border-2 border-gray-200 hover:border-[#1b981b]/50 transition-all shadow-md overflow-hidden"
+                      className="bg-white rounded-2xl border-2 border-gray-200 hover:border-brand/50 transition-all shadow-md overflow-hidden"
                     >
                       <div className="p-6">
                         {/* Header */}
@@ -363,8 +363,8 @@ const AdminReviews: React.FC = () => {
                           </div>
                           <div className="flex items-center gap-2">
                             <span className={`px-3 py-1.5 rounded-full text-xs font-bold border-2 ${
-                              review.status === 'approved' ? 'bg-green-100 text-green-700 border-green-300' :
-                              review.status === 'pending' ? 'bg-yellow-100 text-yellow-700 border-yellow-300' :
+                              review.status === 'approved' ? 'bg-brand-200 text-brand-800 border-brand-300' :
+                              review.status === 'pending' ? 'bg-gray-100 text-gray-700 border-gray-300' :
                               'bg-red-100 text-red-700 border-red-300'
                             }`}>
                               {review.status.charAt(0).toUpperCase() + review.status.slice(1)}
@@ -380,7 +380,7 @@ const AdminReviews: React.FC = () => {
                                 key={star}
                                 className={`w-5 h-5 ${
                                   star <= review.rating
-                                    ? 'fill-yellow-400 text-yellow-400'
+                                    ? 'fill-brand-400 text-brand'
                                     : 'text-gray-300'
                                 }`}
                               />
@@ -398,14 +398,14 @@ const AdminReviews: React.FC = () => {
                         <div className="flex items-center justify-between pt-4 border-t border-gray-200">
                           <div className="flex items-center gap-2 text-sm text-gray-500">
                             <span className="font-semibold">Order:</span>
-                            <span className="text-[#1b981b] font-bold">{review.orderId?.orderNumber || 'N/A'}</span>
+                            <span className="text-brand-700 font-bold">{review.orderId?.orderNumber || 'N/A'}</span>
                           </div>
                           <div className="flex items-center gap-2">
                             {review.status === 'pending' && (
                               <>
                                 <button
                                   onClick={() => handleApprove(review._id)}
-                                  className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold text-sm transition-all"
+                                  className="flex items-center gap-2 px-4 py-2 bg-brand hover:bg-brand-600 text-white rounded-lg font-semibold text-sm transition-all"
                                 >
                                   <CheckCircle className="w-4 h-4" />
                                   Approve

@@ -125,10 +125,10 @@ const OrdersList: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     const colors = {
-      pending: 'bg-yellow-100 text-yellow-700 border-yellow-300',
-      confirmed: 'bg-blue-100 text-blue-700 border-blue-300',
-      collected: 'bg-purple-100 text-purple-700 border-purple-300',
-      completed: 'bg-green-100 text-green-700 border-green-300',
+      pending: 'bg-gray-100 text-gray-700 border-gray-300',
+      confirmed: 'bg-brand-50 text-brand-700 border-brand-300',
+      collected: 'bg-brand-100 text-brand-700 border-brand-300',
+      completed: 'bg-brand-200 text-brand-800 border-brand-300',
       cancelled: 'bg-red-100 text-red-700 border-red-300',
     };
     return colors[status as keyof typeof colors] || 'bg-gray-100 text-gray-700';
@@ -136,8 +136,8 @@ const OrdersList: React.FC = () => {
 
   const getPaymentStatusColor = (status: string) => {
     const colors = {
-      pending: 'bg-yellow-100 text-yellow-700',
-      paid: 'bg-green-100 text-green-700',
+      pending: 'bg-gray-100 text-gray-700',
+      paid: 'bg-brand-200 text-brand-800',
       failed: 'bg-red-100 text-red-700',
     };
     return colors[status as keyof typeof colors] || 'bg-gray-100 text-gray-700';
@@ -177,37 +177,37 @@ const OrdersList: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Total Orders</p>
                     <p className="text-3xl font-bold text-gray-800">{orders.length}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <ShoppingBag className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Pending Orders</p>
                     <p className="text-3xl font-bold text-gray-800">{pendingOrders}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <Package className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Total Revenue</p>
                     <p className="text-3xl font-bold text-gray-800">£{Math.floor(totalRevenue).toLocaleString()}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <div className="text-white font-bold text-lg">£</div>
                   </div>
                 </div>
@@ -225,7 +225,7 @@ const OrdersList: React.FC = () => {
                     placeholder="Search by order number, customer name, email, or device..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                   />
                 </div>
 
@@ -235,7 +235,7 @@ const OrdersList: React.FC = () => {
                   <select
                     value={selectedStatus}
                     onChange={(e) => setSelectedStatus(e.target.value)}
-                    className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all bg-white cursor-pointer"
+                    className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all bg-white cursor-pointer"
                   >
                     {statuses.map(status => (
                       <option key={status} value={status}>
@@ -249,7 +249,7 @@ const OrdersList: React.FC = () => {
                 <select
                   value={selectedPaymentStatus}
                   onChange={(e) => setSelectedPaymentStatus(e.target.value)}
-                  className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all bg-white cursor-pointer"
+                  className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all bg-white cursor-pointer"
                 >
                   {paymentStatuses.map(status => (
                     <option key={status} value={status}>
@@ -259,7 +259,7 @@ const OrdersList: React.FC = () => {
                 </select>
 
                 {/* Export Button */}
-                <button className="flex items-center space-x-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap">
+                <button className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap">
                   <Download className="w-5 h-5" />
                   <span>Export</span>
                 </button>
@@ -278,7 +278,7 @@ const OrdersList: React.FC = () => {
               {filteredOrders.map((order) => (
                 <div
                   key={order.id}
-                  className="bg-white rounded-xl border-2 border-gray-200 hover:border-[#1b981b] hover:shadow-lg transition-all duration-200 p-6"
+                  className="bg-white rounded-xl border-2 border-gray-200 hover:border-brand hover:shadow-lg transition-all duration-200 p-6"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     {/* Order Info */}
@@ -318,13 +318,13 @@ const OrdersList: React.FC = () => {
                     <div className="flex items-center gap-6 lg:border-l-2 lg:pl-6 border-gray-200">
                       <div className="text-center">
                         <p className="text-sm text-gray-500 mb-1">Offer Price</p>
-                        <p className="text-2xl font-bold text-[#1b981b]">£{Math.round(order.offerPrice)}</p>
+                        <p className="text-2xl font-bold text-brand-700">£{Math.round(order.offerPrice)}</p>
                       </div>
 
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => navigate(`/panel/orders/${order.id}`)}
-                          className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
+                          className="p-2 text-brand-700 hover:bg-brand-50 rounded-lg transition-all duration-200"
                         >
                           <Eye className="w-5 h-5" />
                         </button>

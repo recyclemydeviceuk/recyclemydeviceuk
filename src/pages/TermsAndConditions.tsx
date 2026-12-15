@@ -175,11 +175,11 @@ export default function TermsAndConditions() {
       <main>
         {/* Intro banner */}
         <section className="site-container pt-6">
-          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+          <div className="rounded-4xl bg-brand-100 px-6 py-12 sm:px-12 sm:py-16">
             <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
               <ol className="-my-2 flex flex-wrap items-center gap-1">
                 <li>
-                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-brand-700">
                     Home
                   </Link>
                 </li>
@@ -215,7 +215,7 @@ export default function TermsAndConditions() {
                     <li key={section.id}>
                       <a
                         href={`#${section.id}`}
-                        className="-ml-px block border-l border-transparent py-2.5 pl-4 text-sm text-ink-600 transition-colors hover:border-ink-1000 hover:text-ink-1000"
+                        className="-ml-px block border-l border-transparent py-2.5 pl-4 text-sm text-ink-600 transition-colors hover:border-brand hover:text-brand-700"
                       >
                         {section.title}
                       </a>

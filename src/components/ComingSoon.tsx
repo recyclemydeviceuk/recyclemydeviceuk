@@ -25,7 +25,7 @@ const ComingSoon: React.FC<ComingSoonProps> = ({ title, description, icon }) => 
         <p className="text-gray-600 mb-6">{description}</p>
 
         {/* Coming Soon Badge */}
-        <div className="inline-flex items-center space-x-2 px-6 py-3 bg-[#1b981b] text-white rounded-xl">
+        <div className="inline-flex items-center space-x-2 px-6 py-3 bg-brand text-white rounded-xl">
           <Clock className="w-5 h-5" />
           <span className="font-semibold">Coming Soon</span>
         </div>

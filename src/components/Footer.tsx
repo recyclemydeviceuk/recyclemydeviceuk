@@ -3,9 +3,7 @@ import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { customerAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
-
-const LOGO_URL =
-  'https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png';
+import Logo from './Logo';
 
 interface Brand {
   _id: string;
@@ -39,7 +37,7 @@ export default function Footer() {
     fetchBrands();
   }, []);
 
-  const linkClass = 'text-sm text-ink-600 transition-colors hover:text-ink-1000';
+  const linkClass = 'text-sm text-ink-600 transition-colors hover:text-brand-700';
 
   return (
     <footer className="mt-16 px-3 pb-0 sm:mt-24 sm:px-4">
@@ -49,7 +47,7 @@ export default function Footer() {
             {/* Brand */}
             <div>
               <Link to="/" aria-label="Recycle My Device home">
-                <img src={LOGO_URL} alt="Recycle My Device" className="h-12 w-auto" />
+                <Logo className="h-16 w-auto" />
               </Link>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-600">
                 The UK&apos;s trusted phone recycling comparison service. Compare offers from verified recyclers and
@@ -59,14 +57,14 @@ export default function Footer() {
                 <a
                   href="tel:03301234567"
                   aria-label="Call us"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-1000 transition-colors hover:border-ink-1000"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-1000 transition-colors hover:border-brand"
                 >
                   <Phone className="h-4 w-4" />
                 </a>
                 <a
                   href="mailto:support@recyclemydevice.co.uk"
                   aria-label="Email us"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-1000 transition-colors hover:border-ink-1000"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-1000 transition-colors hover:border-brand"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -114,7 +112,7 @@ export default function Footer() {
               <ul className="space-y-3 text-sm text-ink-600">
                 <li className="flex items-center gap-3">
                   <Phone className="h-4 w-4 flex-shrink-0 text-ink-1000" />
-                  <a href="tel:03301234567" className="transition-colors hover:text-ink-1000">
+                  <a href="tel:03301234567" className="transition-colors hover:text-brand-700">
                     0330 123 4567
                   </a>
                 </li>
@@ -122,7 +120,7 @@ export default function Footer() {
                   <Mail className="h-4 w-4 flex-shrink-0 text-ink-1000" />
                   <a
                     href="mailto:support@recyclemydevice.co.uk"
-                    className="break-all transition-colors hover:text-ink-1000"
+                    className="break-all transition-colors hover:text-brand-700"
                   >
                     support@recyclemydevice.co.uk
                   </a>
@@ -138,10 +136,10 @@ export default function Footer() {
           <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-ink-200 pt-6 text-sm text-ink-600 sm:flex-row">
             <p>© {new Date().getFullYear()} Recycle My Device. All rights reserved.</p>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-              <Link to="/privacy-policy" className="transition-colors hover:text-ink-1000">
+              <Link to="/privacy-policy" className="transition-colors hover:text-brand-700">
                 Privacy Policy
               </Link>
-              <Link to="/terms-and-conditions" className="transition-colors hover:text-ink-1000">
+              <Link to="/terms-and-conditions" className="transition-colors hover:text-brand-700">
                 Terms &amp; Conditions
               </Link>
             </div>

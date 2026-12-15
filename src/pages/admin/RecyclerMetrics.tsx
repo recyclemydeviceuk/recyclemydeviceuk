@@ -144,20 +144,6 @@ const RecyclerMetrics: React.FC = () => {
 
   // All data now comes from backend API via adminAPI.metrics.getRecyclers()
 
-  // Brand colors for visual variety
-  const brandColors: Record<string, string> = {
-    'Apple': 'bg-gray-900 text-white',
-    'Samsung': 'bg-blue-600 text-white',
-    'Google': 'bg-green-500 text-white',
-    'Microsoft': 'bg-blue-500 text-white',
-    'HP': 'bg-blue-700 text-white',
-    'OnePlus': 'bg-red-500 text-white',
-    'Huawei': 'bg-red-600 text-white',
-    'Dell': 'bg-blue-800 text-white',
-    'Lenovo': 'bg-red-700 text-white',
-    'Xiaomi': 'bg-orange-500 text-white'
-  };
-
   const filteredMetrics = recyclerMetrics;
 
   // Use backend overview stats
@@ -183,7 +169,7 @@ const RecyclerMetrics: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-3 mb-1">
-                  <div className="w-10 h-10 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-xl flex items-center justify-center shadow-lg">
+                  <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-lg">
                     <Activity className="w-5 h-5 text-white" />
                   </div>
                   <h1 className="text-2xl font-bold text-gray-800">Recycler Metrics & Analytics</h1>
@@ -193,7 +179,7 @@ const RecyclerMetrics: React.FC = () => {
               <div className="flex items-center gap-4">
                 <div className="text-right mr-4">
                   <p className="text-xs text-gray-500">Top Performer</p>
-                  <p className="text-sm font-semibold text-[#1b981b]">{topPerformer.companyName}</p>
+                  <p className="text-sm font-semibold text-brand-700">{topPerformer.companyName}</p>
                 </div>
                 <button
                   onClick={handleLogout}
@@ -212,7 +198,7 @@ const RecyclerMetrics: React.FC = () => {
           {/* Loading State */}
           {loading && (
             <div className="flex justify-center items-center py-20">
-              <div className="w-16 h-16 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
             </div>
           )}
 
@@ -222,73 +208,73 @@ const RecyclerMetrics: React.FC = () => {
             {/* Enhanced Aggregate Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-5 mb-8">
               {/* Active Partners */}
-              <div className="group relative overflow-hidden bg-gradient-to-br from-[#1b981b] to-[#0d8a0d] rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
+              <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
                 <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <Building2 className="w-5 h-5 text-white" />
                   </div>
-                  <p className="text-xs text-green-100 font-medium mb-1">Active Partners</p>
+                  <p className="text-xs text-white font-medium mb-1">Active Partners</p>
                   <p className="text-3xl font-bold text-white">{activeRecyclers}</p>
                 </div>
               </div>
 
               {/* Total Customers */}
-              <div className="group relative overflow-hidden bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
+              <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
                 <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <Users className="w-5 h-5 text-white" />
                   </div>
-                  <p className="text-xs text-blue-100 font-medium mb-1">Total Customers</p>
+                  <p className="text-xs text-white font-medium mb-1">Total Customers</p>
                   <p className="text-3xl font-bold text-white">{totalCustomers}</p>
                 </div>
               </div>
 
               {/* Devices Purchased */}
-              <div className="group relative overflow-hidden bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
+              <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
                 <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <Smartphone className="w-5 h-5 text-white" />
                   </div>
-                  <p className="text-xs text-purple-100 font-medium mb-1">Devices</p>
+                  <p className="text-xs text-white font-medium mb-1">Devices</p>
                   <p className="text-3xl font-bold text-white">{totalDevices}</p>
                 </div>
               </div>
 
               {/* Total Revenue */}
-              <div className="group relative overflow-hidden bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
+              <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
                 <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <PoundSterling className="w-5 h-5 text-white" />
                   </div>
-                  <p className="text-xs text-orange-100 font-medium mb-1">Total Payout</p>
+                  <p className="text-xs text-white font-medium mb-1">Total Payout</p>
                   <p className="text-3xl font-bold text-white">£{Math.floor(totalRevenue).toLocaleString()}</p>
                 </div>
               </div>
 
               {/* Avg Price */}
-              <div className="group relative overflow-hidden bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
+              <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
                 <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <TrendingUp className="w-5 h-5 text-white" />
                   </div>
-                  <p className="text-xs text-pink-100 font-medium mb-1">Avg Price</p>
+                  <p className="text-xs text-white font-medium mb-1">Avg Price</p>
                   <p className="text-3xl font-bold text-white">£{Math.floor(averagePrice)}</p>
                 </div>
               </div>
 
               {/* Avg Rating */}
-              <div className="group relative overflow-hidden bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
+              <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
                 <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <Star className="w-5 h-5 text-white" />
                   </div>
-                  <p className="text-xs text-yellow-100 font-medium mb-1">Avg Rating</p>
+                  <p className="text-xs text-white font-medium mb-1">Avg Rating</p>
                   <p className="text-3xl font-bold text-white">{avgRating.toFixed(1)}</p>
                 </div>
               </div>
@@ -304,7 +290,7 @@ const RecyclerMetrics: React.FC = () => {
                     placeholder="Search by company name or contact person..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm"
+                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm"
                   />
                 </div>
                 <div className="flex items-center gap-3 w-full md:w-auto">
@@ -313,16 +299,16 @@ const RecyclerMetrics: React.FC = () => {
                     <select
                       value={statusFilter}
                       onChange={(e) => setStatusFilter(e.target.value as 'all' | 'active' | 'inactive')}
-                      className="pl-10 pr-8 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm cursor-pointer appearance-none"
+                      className="pl-10 pr-8 py-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm cursor-pointer appearance-none"
                     >
                       <option value="all">All Status</option>
                       <option value="active">Active</option>
                       <option value="inactive">Inactive</option>
                     </select>
                   </div>
-                  <div className="px-4 py-3 bg-gradient-to-r from-[#1b981b]/10 to-[#1b981b]/5 rounded-xl border border-[#1b981b]/20">
+                  <div className="px-4 py-3 bg-brand-50 rounded-xl border border-brand/20">
                     <p className="text-xs text-gray-500">Showing</p>
-                    <p className="text-sm font-bold text-[#1b981b]">{filteredMetrics.length} of {recyclerMetrics.length}</p>
+                    <p className="text-sm font-bold text-brand-700">{filteredMetrics.length} of {recyclerMetrics.length}</p>
                   </div>
                 </div>
               </div>
@@ -333,7 +319,7 @@ const RecyclerMetrics: React.FC = () => {
               {filteredMetrics.map((metric) => (
                 <div
                   key={metric.id}
-                  className="group bg-white rounded-3xl border-2 border-gray-100 hover:border-[#1b981b]/50 hover:shadow-xl transition-all duration-300 overflow-hidden"
+                  className="group bg-white rounded-3xl border-2 border-gray-100 hover:border-brand/50 hover:shadow-xl transition-all duration-300 overflow-hidden"
                 >
                   {/* Card Header */}
                   <div className="p-6">
@@ -348,7 +334,7 @@ const RecyclerMetrics: React.FC = () => {
                             <div className="flex items-center gap-2">
                               <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                                 metric.status === 'active' 
-                                  ? 'bg-green-100 text-green-700 border border-green-200' 
+                                  ? 'bg-brand-200 text-brand-800 border border-brand-200' 
                                   : 'bg-gray-100 text-gray-600 border border-gray-200'
                               }`}>
                                 {metric.status.charAt(0).toUpperCase() + metric.status.slice(1)}
@@ -361,7 +347,7 @@ const RecyclerMetrics: React.FC = () => {
                       </div>
                       <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${
                         metric.growthRate >= 0 
-                          ? 'bg-green-50 text-green-700 border border-green-100' 
+                          ? 'bg-brand-50 text-brand-700 border border-brand-100' 
                           : 'bg-red-50 text-red-700 border border-red-100'
                       }`}>
                         {metric.growthRate >= 0 ? (
@@ -375,40 +361,40 @@ const RecyclerMetrics: React.FC = () => {
 
                     {/* Metrics Grid */}
                     <div className="grid grid-cols-4 gap-3 mb-5">
-                      <div className="bg-blue-50/80 rounded-2xl p-3 border border-blue-100">
+                      <div className="bg-brand-50/80 rounded-2xl p-3 border border-brand-100">
                         <div className="flex items-center gap-1.5 mb-1">
-                          <Users className="w-3.5 h-3.5 text-blue-600" />
-                          <p className="text-[10px] font-semibold text-blue-600 uppercase tracking-wide">Customers</p>
+                          <Users className="w-3.5 h-3.5 text-brand-700" />
+                          <p className="text-[10px] font-semibold text-brand-700 uppercase tracking-wide">Customers</p>
                         </div>
                         <p className="text-xl font-bold text-gray-800">{metric.totalCustomers}</p>
                       </div>
 
-                      <div className="bg-purple-50/80 rounded-2xl p-3 border border-purple-100">
+                      <div className="bg-brand-50/80 rounded-2xl p-3 border border-brand-100">
                         <div className="flex items-center gap-1.5 mb-1">
-                          <Smartphone className="w-3.5 h-3.5 text-purple-600" />
-                          <p className="text-[10px] font-semibold text-purple-600 uppercase tracking-wide">Devices</p>
+                          <Smartphone className="w-3.5 h-3.5 text-brand-700" />
+                          <p className="text-[10px] font-semibold text-brand-700 uppercase tracking-wide">Devices</p>
                         </div>
                         <p className="text-xl font-bold text-gray-800">{metric.totalDevicesPurchased}</p>
                       </div>
 
-                      <div className="bg-green-50/80 rounded-2xl p-3 border border-green-100">
+                      <div className="bg-brand-50/80 rounded-2xl p-3 border border-brand-100">
                         <div className="flex items-center gap-1.5 mb-1">
-                          <PoundSterling className="w-3.5 h-3.5 text-green-600" />
-                          <p className="text-[10px] font-semibold text-green-600 uppercase tracking-wide">Payout</p>
+                          <PoundSterling className="w-3.5 h-3.5 text-brand-700" />
+                          <p className="text-[10px] font-semibold text-brand-700 uppercase tracking-wide">Payout</p>
                         </div>
                         <p className="text-xl font-bold text-gray-800">£{Math.floor(metric.totalPayout).toLocaleString()}</p>
                       </div>
 
-                      <div className="bg-orange-50/80 rounded-2xl p-3 border border-orange-100">
+                      <div className="bg-brand-50/80 rounded-2xl p-3 border border-brand-100">
                         <div className="flex items-center gap-1.5 mb-1">
-                          <Award className="w-3.5 h-3.5 text-orange-600" />
-                          <p className="text-[10px] font-semibold text-orange-600 uppercase tracking-wide">Rating</p>
+                          <Award className="w-3.5 h-3.5 text-brand-700" />
+                          <p className="text-[10px] font-semibold text-brand-700 uppercase tracking-wide">Rating</p>
                         </div>
                         <div className="flex items-center gap-1">
                           {metric.rating > 0 ? (
                             <>
                               <p className="text-xl font-bold text-gray-800">{metric.rating.toFixed(1)}</p>
-                              <Star className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />
+                              <Star className="w-3.5 h-3.5 text-brand fill-brand" />
                               <p className="text-[10px] text-gray-500">({metric.reviewCount})</p>
                             </>
                           ) : (
@@ -425,9 +411,7 @@ const RecyclerMetrics: React.FC = () => {
                         {metric.topBrands.map((brand, index) => (
                           <span
                             key={index}
-                            className={`px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm ${
-                              brandColors[brand] || 'bg-gray-100 text-gray-700'
-                            }`}
+                            className="px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800"
                           >
                             {brand}
                           </span>
@@ -449,7 +433,7 @@ const RecyclerMetrics: React.FC = () => {
                           setSelectedRecycler(metric);
                           setShowModal(true);
                         }}
-                        className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-[#1b981b] to-[#157a15] hover:from-[#157a15] hover:to-[#0d6a0d] text-white rounded-xl text-sm font-semibold transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105"
+                        className="flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-600 text-white rounded-xl text-sm font-semibold transition-all duration-200 shadow-md hover:shadow-lg transform hover:scale-105"
                       >
                         <Eye className="w-4 h-4" />
                         <span>View Details</span>
@@ -478,14 +462,14 @@ const RecyclerMetrics: React.FC = () => {
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
             <div className="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-in slide-in-from-bottom-4 duration-300">
               {/* Modal Header */}
-              <div className="sticky top-0 bg-gradient-to-r from-[#1b981b] to-[#157a15] px-8 py-6 rounded-t-3xl flex items-center justify-between z-10">
+              <div className="sticky top-0 bg-brand px-8 py-6 rounded-t-3xl flex items-center justify-between z-10">
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center shadow-lg">
                     <Building2 className="w-8 h-8 text-white" />
                   </div>
                   <div>
                     <h2 className="text-2xl font-bold text-white">{selectedRecycler.companyName}</h2>
-                    <p className="text-sm text-green-100">Business Information</p>
+                    <p className="text-sm text-white">Business Information</p>
                   </div>
                 </div>
                 <button
@@ -499,13 +483,13 @@ const RecyclerMetrics: React.FC = () => {
               {/* Modal Content */}
               <div className="p-8 space-y-6">
                 {/* Business Status & Admin Controls */}
-                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border-2 border-blue-200">
+                <div className="bg-brand-50 rounded-2xl p-6 border-2 border-brand-200">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-lg font-bold text-gray-800 flex items-center gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-blue-600" />
+                      <CheckCircle2 className="w-5 h-5 text-brand-700" />
                       Business Status
                     </h3>
-                    <span className={`px-4 py-2 rounded-full text-sm font-bold ${selectedRecycler.businessActive ? 'bg-green-100 text-green-700 border-2 border-green-300' : 'bg-red-100 text-red-700 border-2 border-red-300'}`}>
+                    <span className={`px-4 py-2 rounded-full text-sm font-bold ${selectedRecycler.businessActive ? 'bg-brand-200 text-brand-800 border-2 border-brand-300' : 'bg-red-100 text-red-700 border-2 border-red-300'}`}>
                       {selectedRecycler.businessActive ? 'Active' : 'Inactive'}
                     </span>
                   </div>
@@ -515,7 +499,7 @@ const RecyclerMetrics: React.FC = () => {
                   </p>
 
                   {/* Admin Control Section */}
-                  <div className="mt-6 pt-6 border-t-2 border-blue-200">
+                  <div className="mt-6 pt-6 border-t-2 border-brand-200">
                     <div className="flex items-center justify-between mb-3">
                       <div>
                         <p className="text-sm font-bold text-gray-800 mb-1">Admin Control - Partner Account Status</p>
@@ -530,7 +514,7 @@ const RecyclerMetrics: React.FC = () => {
                         className={`px-6 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md hover:shadow-lg transform hover:scale-105 ${
                           selectedRecycler.businessActive
                             ? 'bg-red-500 hover:bg-red-600 text-white'
-                            : 'bg-green-500 hover:bg-green-600 text-white'
+                            : 'bg-brand hover:bg-brand-600 text-white'
                         }`}
                       >
                         {selectedRecycler.businessActive ? 'Disable Partner' : 'Enable Partner'}
@@ -540,13 +524,13 @@ const RecyclerMetrics: React.FC = () => {
                     {/* Warning Message */}
                     <div className={`p-4 rounded-xl border-2 ${
                       selectedRecycler.businessActive 
-                        ? 'bg-yellow-50 border-yellow-300' 
+                        ? 'bg-gray-50 border-gray-300' 
                         : 'bg-red-50 border-red-300'
                     }`}>
                       <div className="flex items-start gap-3">
                         <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
                           selectedRecycler.businessActive 
-                            ? 'bg-yellow-400' 
+                            ? 'bg-gray-500' 
                             : 'bg-red-400'
                         }`}>
                           <span className="text-white text-xs font-bold">!</span>
@@ -554,7 +538,7 @@ const RecyclerMetrics: React.FC = () => {
                         <div>
                           <p className={`text-sm font-bold mb-1 ${
                             selectedRecycler.businessActive 
-                              ? 'text-yellow-800' 
+                              ? 'text-gray-800' 
                               : 'text-red-800'
                           }`}>
                             {selectedRecycler.businessActive 
@@ -563,7 +547,7 @@ const RecyclerMetrics: React.FC = () => {
                           </p>
                           <p className={`text-xs ${
                             selectedRecycler.businessActive 
-                              ? 'text-yellow-700' 
+                              ? 'text-gray-600' 
                               : 'text-red-700'
                           }`}>
                             {selectedRecycler.businessActive 
@@ -661,20 +645,20 @@ const RecyclerMetrics: React.FC = () => {
                 </div>
 
                 {/* Unique Selling Points */}
-                <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 border-2 border-amber-200">
+                <div className="bg-brand-50 rounded-2xl p-6 border-2 border-brand-200">
                   <h3 className="text-lg font-bold text-gray-800 mb-2">Unique Selling Points</h3>
                   <p className="text-sm text-gray-600 mb-4">What makes your business stand out? (3 key points)</p>
                   <div className="space-y-3">
                     {selectedRecycler.sellingPoints.map((point, index) => (
                       <div key={index} className="flex items-start gap-3">
-                        <div className="w-8 h-8 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
+                        <div className="w-8 h-8 bg-brand rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
                           <span className="text-white font-bold text-sm">{index + 1}</span>
                         </div>
                         <input
                           type="text"
                           value={point}
                           readOnly
-                          className="flex-1 px-4 py-3 bg-white border-2 border-amber-200 rounded-xl text-gray-800 font-semibold"
+                          className="flex-1 px-4 py-3 bg-white border-2 border-brand-200 rounded-xl text-gray-800 font-semibold"
                         />
                       </div>
                     ))}
@@ -682,27 +666,27 @@ const RecyclerMetrics: React.FC = () => {
                 </div>
 
                 {/* Performance Metrics */}
-                <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border-2 border-purple-200">
+                <div className="bg-brand-50 rounded-2xl p-6 border-2 border-brand-200">
                   <h3 className="text-lg font-bold text-gray-800 mb-4">Performance Metrics</h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="bg-white rounded-xl p-4 border-2 border-purple-200">
+                    <div className="bg-white rounded-xl p-4 border-2 border-brand-200">
                       <p className="text-xs text-gray-600 mb-1">Rating</p>
                       <div className="flex items-center gap-1">
                         <p className="text-2xl font-bold text-gray-800">{selectedRecycler.rating}</p>
-                        <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
+                        <Star className="w-5 h-5 text-brand fill-brand" />
                       </div>
                     </div>
-                    <div className="bg-white rounded-xl p-4 border-2 border-purple-200">
+                    <div className="bg-white rounded-xl p-4 border-2 border-brand-200">
                       <p className="text-xs text-gray-600 mb-1">Customers</p>
                       <p className="text-2xl font-bold text-gray-800">{selectedRecycler.totalCustomers}</p>
                     </div>
-                    <div className="bg-white rounded-xl p-4 border-2 border-purple-200">
+                    <div className="bg-white rounded-xl p-4 border-2 border-brand-200">
                       <p className="text-xs text-gray-600 mb-1">Devices</p>
                       <p className="text-2xl font-bold text-gray-800">{selectedRecycler.totalDevicesPurchased}</p>
                     </div>
-                    <div className="bg-white rounded-xl p-4 border-2 border-purple-200">
+                    <div className="bg-white rounded-xl p-4 border-2 border-brand-200">
                       <p className="text-xs text-gray-600 mb-1">Growth</p>
-                      <p className={`text-2xl font-bold ${selectedRecycler.growthRate >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                      <p className={`text-2xl font-bold ${selectedRecycler.growthRate >= 0 ? 'text-brand-700' : 'text-red-600'}`}>
                         {selectedRecycler.growthRate > 0 ? '+' : ''}{selectedRecycler.growthRate}%
                       </p>
                     </div>
@@ -713,7 +697,7 @@ const RecyclerMetrics: React.FC = () => {
                 <div className="flex justify-center pt-4">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-12 py-4 bg-gradient-to-r from-[#1b981b] to-[#157a15] hover:from-[#157a15] hover:to-[#0d6a0d] text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-xl"
+                    className="px-12 py-4 bg-brand hover:bg-brand-600 text-white rounded-xl font-bold transition-all shadow-lg hover:shadow-xl"
                   >
                     Close
                   </button>
@@ -744,7 +728,7 @@ const RecyclerMetrics: React.FC = () => {
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl shadow-2xl max-w-lg w-full animate-in slide-in-from-bottom-4 duration-300">
             {/* Modal Header */}
-            <div className={`px-8 py-6 rounded-t-3xl ${actionType === 'disable' ? 'bg-gradient-to-r from-red-500 to-red-600' : 'bg-gradient-to-r from-green-500 to-green-600'}`}>
+            <div className={`px-8 py-6 rounded-t-3xl ${actionType === 'disable' ? 'bg-gradient-to-r from-red-500 to-red-600' : 'bg-brand'}`}>
               <h2 className="text-2xl font-bold text-white">
                 {actionType === 'disable' ? 'Disable Partner Account' : 'Enable Partner Account'}
               </h2>
@@ -764,7 +748,7 @@ const RecyclerMetrics: React.FC = () => {
                 <p className="text-gray-700 mb-4">
                   <strong>Email:</strong> {selectedRecycler.email}
                 </p>
-                <p className="text-sm text-gray-600 bg-yellow-50 border border-yellow-200 rounded-xl p-3">
+                <p className="text-sm text-gray-600 bg-gray-50 border border-gray-200 rounded-xl p-3">
                   ⚠️ An email will be sent to the partner with your reason
                 </p>
               </div>
@@ -779,7 +763,7 @@ const RecyclerMetrics: React.FC = () => {
                   placeholder={actionType === 'disable' 
                     ? 'e.g., Policy violation, suspicious activity, requested by partner...'
                     : 'e.g., Issue resolved, verification complete, appeal approved...'}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand resize-none"
                   rows={4}
                   maxLength={500}
                 />
@@ -804,7 +788,7 @@ const RecyclerMetrics: React.FC = () => {
                   className={`flex-1 px-6 py-3 font-bold rounded-xl transition-all ${
                     actionType === 'disable'
                       ? 'bg-red-500 hover:bg-red-600 text-white disabled:bg-red-300'
-                      : 'bg-green-500 hover:bg-green-600 text-white disabled:bg-green-300'
+                      : 'bg-brand hover:bg-brand-600 text-white disabled:bg-brand-300'
                   } disabled:cursor-not-allowed`}
                 >
                   {submitting ? 'Processing...' : actionType === 'disable' ? 'Disable Partner' : 'Enable Partner'}

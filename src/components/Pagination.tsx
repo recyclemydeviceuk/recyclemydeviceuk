@@ -76,7 +76,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <button
             onClick={() => onPageChange(1)}
             disabled={currentPage === 1}
-            className="p-2 rounded-lg border-2 border-gray-200 hover:border-[#1b981b] hover:bg-[#1b981b] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:bg-white disabled:hover:text-gray-400"
+            className="p-2 rounded-lg border-2 border-gray-200 hover:border-brand hover:bg-brand hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:bg-white disabled:hover:text-gray-400"
             title="First page"
           >
             <ChevronsLeft className="w-4 h-4" />
@@ -86,7 +86,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <button
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="p-2 rounded-lg border-2 border-gray-200 hover:border-[#1b981b] hover:bg-[#1b981b] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:bg-white disabled:hover:text-gray-400"
+            className="p-2 rounded-lg border-2 border-gray-200 hover:border-brand hover:bg-brand hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:bg-white disabled:hover:text-gray-400"
             title="Previous page"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -102,8 +102,8 @@ const Pagination: React.FC<PaginationProps> = ({
                   onClick={() => onPageChange(page as number)}
                   className={`min-w-[40px] px-3 py-2 rounded-lg border-2 font-semibold transition-all ${
                     currentPage === page
-                      ? 'bg-[#1b981b] border-[#1b981b] text-white shadow-md'
-                      : 'border-gray-200 text-gray-700 hover:border-[#1b981b] hover:bg-[#1b981b] hover:text-white'
+                      ? 'bg-brand border-brand text-white shadow-md'
+                      : 'border-gray-200 text-gray-700 hover:border-brand hover:bg-brand hover:text-white'
                   }`}
                 >
                   {page}
@@ -116,7 +116,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <button
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="p-2 rounded-lg border-2 border-gray-200 hover:border-[#1b981b] hover:bg-[#1b981b] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:bg-white disabled:hover:text-gray-400"
+            className="p-2 rounded-lg border-2 border-gray-200 hover:border-brand hover:bg-brand hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:bg-white disabled:hover:text-gray-400"
             title="Next page"
           >
             <ChevronRight className="w-4 h-4" />
@@ -126,7 +126,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <button
             onClick={() => onPageChange(totalPages)}
             disabled={currentPage === totalPages}
-            className="p-2 rounded-lg border-2 border-gray-200 hover:border-[#1b981b] hover:bg-[#1b981b] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:bg-white disabled:hover:text-gray-400"
+            className="p-2 rounded-lg border-2 border-gray-200 hover:border-brand hover:bg-brand hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-gray-200 disabled:hover:bg-white disabled:hover:text-gray-400"
             title="Last page"
           >
             <ChevronsRight className="w-4 h-4" />
@@ -147,7 +147,7 @@ const Pagination: React.FC<PaginationProps> = ({
                 onPageChange(page);
               }
             }}
-            className="w-16 px-3 py-2 border-2 border-gray-200 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+            className="w-16 px-3 py-2 border-2 border-gray-200 rounded-lg text-center focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
           />
         </div>
       </div>

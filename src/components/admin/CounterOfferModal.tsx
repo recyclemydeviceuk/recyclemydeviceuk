@@ -141,11 +141,11 @@ const CounterOfferModal: React.FC<CounterOfferModalProps> = ({
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="sticky top-0 bg-gradient-to-r from-[#1b981b] to-[#157a15] px-8 py-6 rounded-t-3xl">
+        <div className="sticky top-0 bg-brand px-8 py-6 rounded-t-3xl">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-2xl font-bold text-white">Create Counter Offer</h2>
-              <p className="text-green-100 text-sm mt-1">Order #{order.orderNumber}</p>
+              <p className="text-white text-sm mt-1">Order #{order.orderNumber}</p>
             </div>
             <button
               onClick={onClose}
@@ -166,7 +166,7 @@ const CounterOfferModal: React.FC<CounterOfferModalProps> = ({
           )}
 
           {/* Order Details */}
-          <div className="mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl p-6">
+          <div className="mb-6 bg-brand-50 border-2 border-brand-200 rounded-xl p-6">
             <h3 className="font-bold text-gray-800 mb-3">Order Details</h3>
             <div className="space-y-2 text-sm">
               <p><span className="text-gray-600">Customer:</span> <span className="font-semibold text-gray-900">{order.customerName}</span></p>
@@ -188,7 +188,7 @@ const CounterOfferModal: React.FC<CounterOfferModalProps> = ({
                 min="0"
                 value={amendedPrice}
                 onChange={(e) => setAmendedPrice(e.target.value)}
-                className="w-full pl-8 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-transparent"
+                className="w-full pl-8 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
                 placeholder="0.00"
                 required
               />
@@ -196,7 +196,7 @@ const CounterOfferModal: React.FC<CounterOfferModalProps> = ({
             {amendedPrice && parseFloat(amendedPrice) !== order.amount && (
               <p className="mt-2 text-sm">
                 {parseFloat(amendedPrice) > order.amount ? (
-                  <span className="text-green-600">↑ Increase of £{(parseFloat(amendedPrice) - order.amount).toFixed(2)}</span>
+                  <span className="text-brand-700">↑ Increase of £{(parseFloat(amendedPrice) - order.amount).toFixed(2)}</span>
                 ) : (
                   <span className="text-red-600">↓ Decrease of £{(order.amount - parseFloat(amendedPrice)).toFixed(2)}</span>
                 )}
@@ -213,7 +213,7 @@ const CounterOfferModal: React.FC<CounterOfferModalProps> = ({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               rows={4}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-transparent resize-none"
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent resize-none"
               placeholder="Explain why the price has been adjusted after device collection/inspection (e.g., device condition, missing accessories, damage found, etc.)"
               required
             />
@@ -229,7 +229,7 @@ const CounterOfferModal: React.FC<CounterOfferModalProps> = ({
 
             {/* Upload Button */}
             <label className="cursor-pointer">
-              <div className="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-[#1b981b] hover:bg-green-50 transition-colors">
+              <div className="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-brand hover:bg-brand-50 transition-colors">
                 <Camera className="w-8 h-8 text-gray-400 mx-auto mb-2" />
                 <p className="text-sm font-semibold text-gray-700">
                   {isUploading ? 'Processing...' : 'Click to upload images'}
@@ -282,7 +282,7 @@ const CounterOfferModal: React.FC<CounterOfferModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting || isUploading}
-              className="flex-1 px-6 py-3 bg-gradient-to-r from-[#1b981b] to-[#157a15] hover:from-[#157a15] hover:to-[#1b981b] text-white rounded-xl font-bold transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl font-bold transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? 'Sending...' : 'Send Counter Offer'}
             </button>

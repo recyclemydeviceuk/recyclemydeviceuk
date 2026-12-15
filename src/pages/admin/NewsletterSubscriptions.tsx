@@ -266,37 +266,37 @@ const NewsletterSubscriptions: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8">
-              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-[#1b981b] p-4 sm:p-5 md:p-6 shadow-lg">
+              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-brand p-4 sm:p-5 md:p-6 shadow-lg">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex-1 min-w-0">
                     <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">Total Subscribers</p>
                     <p className="text-2xl sm:text-3xl font-bold text-gray-800">{stats.totalSubscribers}</p>
                   </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#1b981b] rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
                     <Users className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-green-500 p-4 sm:p-5 md:p-6 shadow-lg">
+              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-brand p-4 sm:p-5 md:p-6 shadow-lg">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex-1 min-w-0">
                     <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">Active</p>
                     <p className="text-2xl sm:text-3xl font-bold text-gray-800">{stats.activeSubscribers}</p>
                   </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-500 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
                     <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-blue-500 p-4 sm:p-5 md:p-6 shadow-lg">
+              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-brand p-4 sm:p-5 md:p-6 shadow-lg">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex-1 min-w-0">
                     <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">Recent (30d)</p>
                     <p className="text-2xl sm:text-3xl font-bold text-gray-800">{stats.recentSubscriptions}</p>
                   </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-500 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
                     <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                 </div>
@@ -326,7 +326,7 @@ const NewsletterSubscriptions: React.FC = () => {
                     placeholder="Search by email..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                    className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                   />
                 </div>
 
@@ -337,7 +337,7 @@ const NewsletterSubscriptions: React.FC = () => {
                     <select
                       value={statusFilter}
                       onChange={(e) => setStatusFilter(e.target.value)}
-                      className="px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all bg-white cursor-pointer"
+                      className="px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all bg-white cursor-pointer"
                     >
                       <option value="all">All Status</option>
                       <option value="active">Active</option>
@@ -348,7 +348,7 @@ const NewsletterSubscriptions: React.FC = () => {
                   <button
                     onClick={handleExport}
                     disabled={actionLoading}
-                    className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg sm:rounded-xl transition-all duration-200 whitespace-nowrap text-sm sm:text-base font-semibold"
+                    className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-brand hover:bg-brand-600 disabled:bg-gray-400 text-white rounded-lg sm:rounded-xl transition-all duration-200 whitespace-nowrap text-sm sm:text-base font-semibold"
                   >
                     <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     <span className="hidden sm:inline">Export CSV</span>
@@ -379,7 +379,7 @@ const NewsletterSubscriptions: React.FC = () => {
             {/* Loading State */}
             {loading && (
               <div className="bg-white rounded-lg sm:rounded-xl border-2 border-gray-200 p-12 text-center">
-                <Loader2 className="w-12 h-12 sm:w-16 sm:h-16 text-[#1b981b] mx-auto mb-4 animate-spin" />
+                <Loader2 className="w-12 h-12 sm:w-16 sm:h-16 text-brand-700 mx-auto mb-4 animate-spin" />
                 <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2">Loading subscriptions...</h3>
                 <p className="text-sm sm:text-base text-gray-600">Please wait while we fetch the data</p>
               </div>
@@ -393,7 +393,7 @@ const NewsletterSubscriptions: React.FC = () => {
                 <p className="text-sm sm:text-base text-gray-600 mb-4">{error}</p>
                 <button
                   onClick={() => fetchSubscriptions()}
-                  className="px-6 py-2.5 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-lg font-semibold transition-all duration-200"
+                  className="px-6 py-2.5 bg-brand hover:bg-brand-600 text-white rounded-lg font-semibold transition-all duration-200"
                 >
                   Try Again
                 </button>
@@ -412,7 +412,7 @@ const NewsletterSubscriptions: React.FC = () => {
                             type="checkbox"
                             checked={selectedSubscriptions.length === subscriptions.length && subscriptions.length > 0}
                             onChange={handleSelectAll}
-                            className="w-4 h-4 sm:w-5 sm:h-5 rounded border-gray-300 text-[#1b981b] focus:ring-[#1b981b] cursor-pointer"
+                            className="w-4 h-4 sm:w-5 sm:h-5 rounded border-gray-300 text-brand-700 focus:ring-brand cursor-pointer"
                           />
                         </th>
                         <th className="p-3 sm:p-4 text-left text-xs sm:text-sm font-semibold text-gray-700">Email</th>
@@ -429,7 +429,7 @@ const NewsletterSubscriptions: React.FC = () => {
                               type="checkbox"
                               checked={selectedSubscriptions.includes(subscription._id)}
                               onChange={() => handleSelectOne(subscription._id)}
-                              className="w-4 h-4 sm:w-5 sm:h-5 rounded border-gray-300 text-[#1b981b] focus:ring-[#1b981b] cursor-pointer"
+                              className="w-4 h-4 sm:w-5 sm:h-5 rounded border-gray-300 text-brand-700 focus:ring-brand cursor-pointer"
                             />
                           </td>
                           <td className="p-3 sm:p-4">
@@ -441,7 +441,7 @@ const NewsletterSubscriptions: React.FC = () => {
                           <td className="p-3 sm:p-4">
                             <span className={`inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold ${
                               subscription.status === 'active' 
-                                ? 'bg-green-100 text-green-700 border border-green-300' 
+                                ? 'bg-brand-200 text-brand-800 border border-brand-300' 
                                 : 'bg-red-100 text-red-700 border border-red-300'
                             }`}>
                               {subscription.status === 'active' ? <CheckCircle className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
@@ -469,7 +469,7 @@ const NewsletterSubscriptions: React.FC = () => {
                                 <button
                                   onClick={() => handleUpdateStatus(subscription._id, 'active')}
                                   disabled={actionLoading}
-                                  className="p-1.5 sm:p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors disabled:opacity-50"
+                                  className="p-1.5 sm:p-2 text-brand-700 hover:bg-brand-50 rounded-lg transition-colors disabled:opacity-50"
                                   title="Reactivate"
                                 >
                                   <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />

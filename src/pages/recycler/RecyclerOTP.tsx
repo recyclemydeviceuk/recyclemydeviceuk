@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, RefreshCw, Recycle } from 'lucide-react';
+import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { recyclerAuthService } from '../../services/recyclerAuth';
 import { API_BASE_URL } from '../../services/config';
+import Logo from '../../components/Logo';
 
 const RecyclerOTP: React.FC = () => {
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
@@ -165,7 +166,7 @@ const RecyclerOTP: React.FC = () => {
           {/* Back button */}
           <button
             onClick={handleBack}
-            className="mb-6 flex items-center space-x-2 text-gray-600 hover:text-[#1b981b] transition-colors duration-200"
+            className="mb-6 flex items-center space-x-2 text-gray-600 hover:text-brand-700 transition-colors duration-200"
           >
             <ArrowLeft className="w-5 h-5" />
             <span className="text-sm font-medium">Back</span>
@@ -173,9 +174,7 @@ const RecyclerOTP: React.FC = () => {
 
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-2xl shadow-lg mb-4">
-              <Recycle className="w-8 h-8 text-white" />
-            </div>
+            <Logo className="h-20 w-auto mx-auto mb-5" />
             <h1 className="text-3xl font-bold text-gray-800 mb-2">Verify OTP</h1>
             <p className="text-gray-600">
               Enter the code sent to
@@ -202,7 +201,7 @@ const RecyclerOTP: React.FC = () => {
                   onChange={(e) => handleChange(index, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(index, e)}
                   disabled={isLoading}
-                  className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all duration-200 disabled:opacity-50"
+                  className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all duration-200 disabled:opacity-50"
                 />
               ))}
             </div>
@@ -214,7 +213,7 @@ const RecyclerOTP: React.FC = () => {
           {/* Loading state */}
           {isLoading && (
             <div className="flex items-center justify-center space-x-2 mb-6">
-              <div className="w-5 h-5 border-2 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-5 h-5 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
               <span className="text-gray-600">Verifying...</span>
             </div>
           )}
@@ -224,7 +223,7 @@ const RecyclerOTP: React.FC = () => {
             {canResend ? (
               <button
                 onClick={handleResend}
-                className="inline-flex items-center space-x-2 text-[#1b981b] hover:text-[#157a15] transition-colors duration-200 font-medium"
+                className="inline-flex items-center space-x-2 text-brand-700 hover:text-brand-800 transition-colors duration-200 font-medium"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Resend OTP</span>

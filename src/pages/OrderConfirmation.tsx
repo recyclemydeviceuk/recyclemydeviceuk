@@ -93,7 +93,7 @@ export default function OrderConfirmation() {
             </div>
             <h1 className="mb-2 text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl">Order Not Found</h1>
             <p className="mb-8 text-ink-600">{error || 'Unable to load order details'}</p>
-            <Link to="/sell-your-phone" className="btn-dark px-8">
+            <Link to="/sell-your-phone" className="btn-accent px-8">
               Back to Home
             </Link>
           </div>
@@ -124,7 +124,7 @@ export default function OrderConfirmation() {
       title: (
         <>
           Once received and inspected, payment will be sent within{' '}
-          <span className="font-bold underline decoration-accent-700 decoration-[3px] underline-offset-4">1-3 days</span>
+          <span className="font-bold underline decoration-brand decoration-[3px] underline-offset-4">1-3 days</span>
         </>
       ),
     },
@@ -137,8 +137,8 @@ export default function OrderConfirmation() {
       <main className="site-container py-10 sm:py-16">
         {/* Success header */}
         <section className="mx-auto max-w-2xl text-center">
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-success-200 sm:h-24 sm:w-24">
-            <Check className="h-10 w-10 text-success-700 sm:h-12 sm:w-12" strokeWidth={3} />
+          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-brand-100 sm:h-24 sm:w-24">
+            <Check className="h-10 w-10 text-brand-700 sm:h-12 sm:w-12" strokeWidth={3} />
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
             Order Confirmed!
@@ -174,7 +174,7 @@ export default function OrderConfirmation() {
                       className="absolute bottom-2 left-5 top-12 -ml-px border-l-2 border-dashed border-ink-300"
                     />
                   )}
-                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-ink-1000 text-sm font-bold text-white">
+                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
                     {index + 1}
                   </span>
                   <div className="min-w-0 pt-2">
@@ -187,7 +187,7 @@ export default function OrderConfirmation() {
 
             {/* Postage method */}
             <div className="card mt-8 flex items-start gap-4 p-5">
-              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300">
+              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-100">
                 {isSendPack ? (
                   <Package className="h-5 w-5 text-ink-1000" />
                 ) : (
@@ -246,7 +246,7 @@ export default function OrderConfirmation() {
 
         {/* Actions */}
         <div className="mx-auto mt-12 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:mt-16">
-          <Link to="/sell-your-phone" className="btn-dark px-8">
+          <Link to="/sell-your-phone" className="btn-accent px-8">
             Explore More
             <ArrowRight className="h-4 w-4" />
           </Link>

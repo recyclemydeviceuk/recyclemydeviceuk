@@ -141,16 +141,16 @@ const ContactSubmissions: React.FC = () => {
 
   const getStatusColor = (status: string, isRead?: boolean) => {
     if (!isRead) {
-      return 'bg-blue-100 text-blue-700 border-blue-300';
+      return 'bg-brand-50 text-brand-700 border-brand-300';
     }
     switch (status) {
       case 'new':
-        return 'bg-yellow-100 text-yellow-700 border-yellow-300';
+        return 'bg-gray-100 text-gray-700 border-gray-300';
       case 'in_progress':
-        return 'bg-purple-100 text-purple-700 border-purple-300';
+        return 'bg-brand-100 text-brand-700 border-brand-300';
       case 'resolved':
       case 'closed':
-        return 'bg-green-100 text-green-700 border-green-300';
+        return 'bg-brand-200 text-brand-800 border-brand-300';
       default:
         return 'bg-gray-100 text-gray-700 border-gray-300';
     }
@@ -300,50 +300,50 @@ const ContactSubmissions: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8">
-              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-[#1b981b] p-4 sm:p-5 md:p-6 shadow-lg">
+              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-brand p-4 sm:p-5 md:p-6 shadow-lg">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex-1 min-w-0">
                     <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">Total Submissions</p>
                     <p className="text-2xl sm:text-3xl font-bold text-gray-800">{totalSubmissions}</p>
                   </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#1b981b] rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
                     <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-blue-500 p-4 sm:p-5 md:p-6 shadow-lg">
+              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-brand p-4 sm:p-5 md:p-6 shadow-lg">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex-1 min-w-0">
                     <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">New Messages</p>
                     <p className="text-2xl sm:text-3xl font-bold text-gray-800">{newSubmissions}</p>
-                    <p className="text-[10px] sm:text-xs text-blue-600 mt-0.5 sm:mt-1 font-semibold">Needs Attention</p>
+                    <p className="text-[10px] sm:text-xs text-brand-700 mt-0.5 sm:mt-1 font-semibold">Needs Attention</p>
                   </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-500 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
                     <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-yellow-500 p-4 sm:p-5 md:p-6 shadow-lg">
+              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-brand p-4 sm:p-5 md:p-6 shadow-lg">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex-1 min-w-0">
                     <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">Pending</p>
                     <p className="text-2xl sm:text-3xl font-bold text-gray-800">{pendingSubmissions}</p>
                   </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-yellow-500 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
                     <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-green-500 p-4 sm:p-5 md:p-6 shadow-lg">
+              <div className="bg-white rounded-lg sm:rounded-xl border-2 border-brand p-4 sm:p-5 md:p-6 shadow-lg">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex-1 min-w-0">
                     <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">Responded</p>
                     <p className="text-2xl sm:text-3xl font-bold text-gray-800">{respondedSubmissions}</p>
                   </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-500 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
                     <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                 </div>
@@ -361,7 +361,7 @@ const ContactSubmissions: React.FC = () => {
                     placeholder="Search by name, email, subject..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                    className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                   />
                 </div>
 
@@ -371,7 +371,7 @@ const ContactSubmissions: React.FC = () => {
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all bg-white cursor-pointer"
+                    className="px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all bg-white cursor-pointer"
                   >
                     <option value="all">All Status</option>
                     <option value="new">New</option>
@@ -393,7 +393,7 @@ const ContactSubmissions: React.FC = () => {
             {/* Loading State */}
             {loading && (
               <div className="bg-white rounded-lg sm:rounded-xl border-2 border-gray-200 p-12 text-center">
-                <Loader2 className="w-12 h-12 sm:w-16 sm:h-16 text-[#1b981b] mx-auto mb-4 animate-spin" />
+                <Loader2 className="w-12 h-12 sm:w-16 sm:h-16 text-brand-700 mx-auto mb-4 animate-spin" />
                 <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-2">Loading submissions...</h3>
                 <p className="text-sm sm:text-base text-gray-600">Please wait while we fetch the data</p>
               </div>
@@ -407,7 +407,7 @@ const ContactSubmissions: React.FC = () => {
                 <p className="text-sm sm:text-base text-gray-600 mb-4">{error}</p>
                 <button
                   onClick={() => fetchSubmissions()}
-                  className="px-6 py-2.5 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-lg font-semibold transition-all duration-200"
+                  className="px-6 py-2.5 bg-brand hover:bg-brand-600 text-white rounded-lg font-semibold transition-all duration-200"
                 >
                   Try Again
                 </button>
@@ -420,7 +420,7 @@ const ContactSubmissions: React.FC = () => {
                 {filteredSubmissions.map((submission) => (
                   <div
                     key={submission._id}
-                    className="bg-white rounded-lg sm:rounded-xl border-2 border-gray-200 hover:border-[#1b981b] hover:shadow-lg transition-all duration-200 p-4 sm:p-5 md:p-6"
+                    className="bg-white rounded-lg sm:rounded-xl border-2 border-gray-200 hover:border-brand hover:shadow-lg transition-all duration-200 p-4 sm:p-5 md:p-6"
                   >
                     <div className="flex flex-col gap-4">
                       {/* Submission Info */}
@@ -470,7 +470,7 @@ const ContactSubmissions: React.FC = () => {
                     <div className="flex items-center pt-3 sm:pt-0 border-t sm:border-t-0 sm:border-l-0 border-gray-200">
                       <button
                         onClick={() => handleViewDetails(submission)}
-                        className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-lg sm:rounded-xl transition-all duration-200 text-sm sm:text-base font-semibold whitespace-nowrap"
+                        className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-brand hover:bg-brand-600 text-white rounded-lg sm:rounded-xl transition-all duration-200 text-sm sm:text-base font-semibold whitespace-nowrap"
                       >
                         <Eye className="w-4 h-4 sm:w-5 sm:h-5" />
                         <span>View Details</span>
@@ -511,7 +511,7 @@ const ContactSubmissions: React.FC = () => {
       {showDetailModal && selectedSubmission && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
           <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="bg-gradient-to-r from-[#1b981b] to-[#157a15] px-4 sm:px-6 py-3 sm:py-4">
+            <div className="bg-brand px-4 sm:px-6 py-3 sm:py-4">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-base sm:text-lg md:text-xl font-bold text-white">Contact Submission Details</h2>
                 <button
@@ -581,7 +581,7 @@ const ContactSubmissions: React.FC = () => {
               <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 pt-3 sm:pt-4 border-t-2 border-gray-200">
                 <button
                   onClick={() => handleReply(selectedSubmission)}
-                  className="flex-1 px-4 sm:px-6 py-2.5 sm:py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold transition-all duration-200 flex items-center justify-center gap-2"
+                  className="flex-1 px-4 sm:px-6 py-2.5 sm:py-3 bg-brand hover:bg-brand-600 text-white rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold transition-all duration-200 flex items-center justify-center gap-2"
                   disabled={actionLoading}
                 >
                   <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -591,7 +591,7 @@ const ContactSubmissions: React.FC = () => {
                   <button
                     onClick={() => handleMarkAsResponded(selectedSubmission._id)}
                     disabled={actionLoading}
-                    className="flex-1 px-4 sm:px-6 py-2.5 sm:py-3 bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-white rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold transition-all duration-200 flex items-center justify-center gap-2"
+                    className="flex-1 px-4 sm:px-6 py-2.5 sm:py-3 bg-brand hover:bg-brand-600 disabled:bg-gray-400 text-white rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold transition-all duration-200 flex items-center justify-center gap-2"
                   >
                     {actionLoading ? (
                       <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" />
@@ -611,7 +611,7 @@ const ContactSubmissions: React.FC = () => {
       {showReplyModal && selectedSubmission && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-4">
           <div className="bg-white rounded-xl sm:rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-4 sm:px-6 py-3 sm:py-4">
+            <div className="bg-brand px-4 sm:px-6 py-3 sm:py-4">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-base sm:text-lg md:text-xl font-bold text-white">Send Reply</h2>
                 <button
@@ -626,7 +626,7 @@ const ContactSubmissions: React.FC = () => {
 
             <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
               {/* Recipient Info */}
-              <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-3 sm:p-4">
+              <div className="bg-brand-50 border-2 border-brand-200 rounded-lg p-3 sm:p-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 text-sm">
                   <div>
                     <span className="font-semibold text-gray-700">To:</span>
@@ -661,7 +661,7 @@ const ContactSubmissions: React.FC = () => {
                   onChange={(e) => setReplyMessage(e.target.value)}
                   placeholder="Type your reply message here..."
                   rows={8}
-                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none"
+                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all resize-none"
                   disabled={replySending}
                 />
                 <p className="text-xs text-gray-500 mt-1.5">This message will be sent to {selectedSubmission.email}</p>
@@ -679,7 +679,7 @@ const ContactSubmissions: React.FC = () => {
                 <button
                   onClick={handleSendReply}
                   disabled={replySending || !replyMessage.trim()}
-                  className="flex-1 px-4 sm:px-6 py-2.5 sm:py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold transition-all duration-200 flex items-center justify-center gap-2"
+                  className="flex-1 px-4 sm:px-6 py-2.5 sm:py-3 bg-brand hover:bg-brand-600 disabled:bg-gray-400 text-white rounded-lg sm:rounded-xl text-sm sm:text-base font-semibold transition-all duration-200 flex items-center justify-center gap-2"
                 >
                   {replySending ? (
                     <>

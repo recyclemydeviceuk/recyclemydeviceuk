@@ -13,6 +13,7 @@ import {
   Star,
   Mail
 } from 'lucide-react';
+import Logo from './Logo';
 
 interface MenuItem {
   name: string;
@@ -92,11 +93,7 @@ const AdminSidebar: React.FC = () => {
     <aside className="w-64 bg-white border-r-2 border-gray-200 min-h-screen flex flex-col">
       {/* Logo Section */}
       <div className="p-6 border-b-2 border-gray-200">
-        <img 
-          src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png" 
-          alt="Recycle My Device" 
-          className="h-12 w-auto mx-auto"
-        />
+        <Logo className="h-16 w-auto mx-auto" />
       </div>
 
       {/* Navigation Menu */}
@@ -108,7 +105,7 @@ const AdminSidebar: React.FC = () => {
                 to={item.path}
                 className={`flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
                   isActive(item.path)
-                    ? 'bg-[#1b981b] text-white shadow-lg'
+                    ? 'bg-brand text-white shadow-lg'
                     : 'text-gray-700 hover:bg-gray-100'
                 }`}
               >

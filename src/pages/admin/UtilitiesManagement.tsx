@@ -138,7 +138,7 @@ const UtilitiesManagement: React.FC = () => {
       setOrderStatuses((orderStatusRes.data || []).map((s: any) => ({
         id: s._id || s.id,
         name: s.name || s.label,
-        color: s.color || '#1b981b',
+        color: s.color || '#00bf63',
         description: s.description || '',
       })));
 
@@ -146,7 +146,7 @@ const UtilitiesManagement: React.FC = () => {
       setPaymentStatuses((paymentStatusRes.data || []).map((s: any) => ({
         id: s._id || s.id,
         name: s.name || s.label,
-        color: s.color || '#1b981b',
+        color: s.color || '#00bf63',
         description: s.description || '',
       })));
 
@@ -454,15 +454,15 @@ const UtilitiesManagement: React.FC = () => {
   };
 
   const tabs = [
-    { id: 'orderStatuses' as TabType, label: 'Order Statuses', color: 'blue' },
-    { id: 'paymentStatuses' as TabType, label: 'Payment Statuses', color: 'green' },
-    { id: 'brands' as TabType, label: 'Brands', color: 'purple' },
-    { id: 'conditions' as TabType, label: 'Device Conditions', color: 'orange' },
-    { id: 'storageOptions' as TabType, label: 'Storage Options', color: 'teal' },
-    { id: 'networkOptions' as TabType, label: 'Network Options', color: 'yellow' },
-    { id: 'categories' as TabType, label: 'Device Categories', color: 'cyan' },
-    { id: 'blogCategories' as TabType, label: 'Blog Categories', color: 'pink' },
-    { id: 'faqCategories' as TabType, label: 'FAQ Categories', color: 'indigo' },
+    { id: 'orderStatuses' as TabType, label: 'Order Statuses' },
+    { id: 'paymentStatuses' as TabType, label: 'Payment Statuses' },
+    { id: 'brands' as TabType, label: 'Brands' },
+    { id: 'conditions' as TabType, label: 'Device Conditions' },
+    { id: 'storageOptions' as TabType, label: 'Storage Options' },
+    { id: 'networkOptions' as TabType, label: 'Network Options' },
+    { id: 'categories' as TabType, label: 'Device Categories' },
+    { id: 'blogCategories' as TabType, label: 'Blog Categories' },
+    { id: 'faqCategories' as TabType, label: 'FAQ Categories' },
   ];
 
   return (
@@ -493,7 +493,7 @@ const UtilitiesManagement: React.FC = () => {
           {loading ? (
             <div className="flex items-center justify-center h-96">
               <div className="text-center">
-                <Loader2 className="w-12 h-12 text-[#1b981b] animate-spin mx-auto mb-4" />
+                <Loader2 className="w-12 h-12 text-brand-700 animate-spin mx-auto mb-4" />
                 <p className="text-gray-600 font-medium">Loading utilities...</p>
               </div>
             </div>
@@ -501,49 +501,49 @@ const UtilitiesManagement: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards - Row 1 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
-              <div className="bg-white rounded-2xl border-2 border-blue-500 p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
+              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Order Statuses</p>
                     <p className="text-3xl font-extrabold text-gray-900">{orderStatuses.length}</p>
                   </div>
-                  <div className="w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center shadow-md">
+                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
                     <Settings className="w-7 h-7 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border-2 border-green-500 p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
+              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Payment Statuses</p>
                     <p className="text-3xl font-extrabold text-gray-900">{paymentStatuses.length}</p>
                   </div>
-                  <div className="w-14 h-14 bg-green-500 rounded-2xl flex items-center justify-center shadow-md">
+                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
                     <Settings className="w-7 h-7 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border-2 border-purple-500 p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
+              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Brands</p>
                     <p className="text-3xl font-extrabold text-gray-900">{brands.length}</p>
                   </div>
-                  <div className="w-14 h-14 bg-purple-500 rounded-2xl flex items-center justify-center shadow-md">
+                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
                     <Settings className="w-7 h-7 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border-2 border-orange-500 p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
+              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Conditions</p>
                     <p className="text-3xl font-extrabold text-gray-900">{conditions.length}</p>
                   </div>
-                  <div className="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center shadow-md">
+                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
                     <Settings className="w-7 h-7 text-white" />
                   </div>
                 </div>
@@ -552,61 +552,61 @@ const UtilitiesManagement: React.FC = () => {
 
             {/* Stats Cards - Row 2 */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-8">
-              <div className="bg-white rounded-2xl border-2 border-teal-500 p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
+              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Storage Options</p>
                     <p className="text-3xl font-extrabold text-gray-900">{storageOptions.length}</p>
                   </div>
-                  <div className="w-14 h-14 bg-teal-500 rounded-2xl flex items-center justify-center shadow-md">
+                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
                     <Settings className="w-7 h-7 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border-2 border-yellow-500 p-5 shadow-lg hover:shadow-xl transition-shadow duration-200 cursor-pointer" onClick={() => setActiveTab('networkOptions')}>
+              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200 cursor-pointer" onClick={() => setActiveTab('networkOptions')}>
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Network Options</p>
                     <p className="text-3xl font-extrabold text-gray-900">{networkOptions.length}</p>
                   </div>
-                  <div className="w-14 h-14 bg-yellow-500 rounded-2xl flex items-center justify-center shadow-md">
+                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
                     <Settings className="w-7 h-7 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border-2 border-cyan-500 p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
+              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Device Categories</p>
                     <p className="text-3xl font-extrabold text-gray-900">{categories.length}</p>
                   </div>
-                  <div className="w-14 h-14 bg-cyan-500 rounded-2xl flex items-center justify-center shadow-md">
+                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
                     <Settings className="w-7 h-7 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border-2 border-pink-500 p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
+              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Blog Categories</p>
                     <p className="text-3xl font-extrabold text-gray-900">{blogCategories.length}</p>
                   </div>
-                  <div className="w-14 h-14 bg-pink-500 rounded-2xl flex items-center justify-center shadow-md">
+                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
                     <Settings className="w-7 h-7 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border-2 border-indigo-500 p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
+              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">FAQ Categories</p>
                     <p className="text-3xl font-extrabold text-gray-900">{faqCategories.length}</p>
                   </div>
-                  <div className="w-14 h-14 bg-indigo-500 rounded-2xl flex items-center justify-center shadow-md">
+                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
                     <Settings className="w-7 h-7 text-white" />
                   </div>
                 </div>
@@ -626,7 +626,7 @@ const UtilitiesManagement: React.FC = () => {
                         onClick={() => setActiveTab(tab.id)}
                         className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl font-semibold transition-all duration-200 text-left ${
                           activeTab === tab.id
-                            ? 'bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white shadow-lg scale-105'
+                            ? 'bg-brand text-white shadow-lg scale-105'
                             : 'text-gray-700 hover:bg-gray-100 hover:scale-102'
                         }`}
                       >
@@ -649,7 +649,7 @@ const UtilitiesManagement: React.FC = () => {
                       </div>
                       <button
                         onClick={openAddModal}
-                        className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-[#1b981b] to-[#157a15] hover:from-[#157a15] hover:to-[#0f5c0f] text-white rounded-xl transition-all duration-200 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105"
+                        className="flex items-center gap-2 px-5 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105"
                       >
                         <Plus className="w-5 h-5" />
                         <span>Add New</span>
@@ -663,7 +663,7 @@ const UtilitiesManagement: React.FC = () => {
                   {getCurrentData().map((item: any) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl hover:border-[#1b981b] hover:shadow-md transition-all duration-200"
+                      className="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl hover:border-brand hover:shadow-md transition-all duration-200"
                     >
                       <div className="flex items-center gap-4 flex-1">
                         {/* Brand Logo */}
@@ -705,7 +705,7 @@ const UtilitiesManagement: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => openEditModal(item)}
-                          className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
+                          className="p-2 text-brand-700 hover:bg-brand-50 rounded-lg transition-all duration-200"
                         >
                           <Edit2 className="w-5 h-5" />
                         </button>
@@ -732,7 +732,7 @@ const UtilitiesManagement: React.FC = () => {
       {showModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
-            <div className="bg-gradient-to-r from-[#1b981b] to-[#157a15] px-6 py-4 flex items-center justify-between">
+            <div className="bg-brand px-6 py-4 flex items-center justify-between">
               <h2 className="text-xl font-bold text-white">
                 {modalType === 'add' ? 'Add New' : 'Edit'} {getTabTitle().slice(0, -1)}
               </h2>
@@ -754,7 +754,7 @@ const UtilitiesManagement: React.FC = () => {
                   type="text"
                   value={formData.name || ''}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b]"
+                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
                   placeholder="Enter name"
                 />
               </div>
@@ -768,7 +768,7 @@ const UtilitiesManagement: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <input
                       type="color"
-                      value={formData.color || '#1b981b'}
+                      value={formData.color || '#00bf63'}
                       onChange={(e) => setFormData({ ...formData, color: e.target.value })}
                       className="w-16 h-12 rounded-lg cursor-pointer border-2 border-gray-200"
                     />
@@ -776,8 +776,8 @@ const UtilitiesManagement: React.FC = () => {
                       type="text"
                       value={formData.color || ''}
                       onChange={(e) => setFormData({ ...formData, color: e.target.value })}
-                      className="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b]"
-                      placeholder="#1b981b"
+                      className="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
+                      placeholder="#00bf63"
                     />
                   </div>
                 </div>
@@ -792,7 +792,7 @@ const UtilitiesManagement: React.FC = () => {
                   <select
                     value={formData.category || ''}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b]"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
                   >
                     <option value="">Select category</option>
                     <option value="smartphone">Smartphone</option>
@@ -817,7 +817,7 @@ const UtilitiesManagement: React.FC = () => {
                       type="text"
                       value={formData.label || ''}
                       onChange={(e) => setFormData({ ...formData, label: e.target.value, value: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b]"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
                       placeholder="e.g., Smartphone"
                     />
                   </div>
@@ -829,7 +829,7 @@ const UtilitiesManagement: React.FC = () => {
                       type="text"
                       value={formData.value || ''}
                       onChange={(e) => setFormData({ ...formData, value: e.target.value })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] bg-gray-50"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand bg-gray-50"
                       placeholder="smartphone"
                     />
                     <p className="text-xs text-gray-500 mt-1">Lowercase, hyphens only</p>
@@ -848,7 +848,7 @@ const UtilitiesManagement: React.FC = () => {
                       type="file"
                       accept="image/*"
                       onChange={handleLogoChange}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-[#1b981b] file:text-white hover:file:bg-[#157a15] file:cursor-pointer"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-brand file:text-white hover:file:bg-brand-600 file:cursor-pointer"
                     />
                     <p className="text-xs text-gray-500">Accepted formats: JPG, PNG, WebP (Max 5MB)</p>
                     {logoPreview && (
@@ -890,7 +890,7 @@ const UtilitiesManagement: React.FC = () => {
                     type="text"
                     value={formData.slug || ''}
                     onChange={(e) => setFormData({ ...formData, slug: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b]"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
                     placeholder="blog-category-slug"
                   />
                   <p className="text-xs text-gray-500 mt-1">URL-friendly version (lowercase, hyphens only)</p>
@@ -907,7 +907,7 @@ const UtilitiesManagement: React.FC = () => {
                     value={formData.description || ''}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     rows={3}
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] resize-none"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand resize-none"
                     placeholder="Enter description"
                   />
                 </div>
@@ -924,7 +924,7 @@ const UtilitiesManagement: React.FC = () => {
                 <button
                   onClick={handleSave}
                   disabled={submitting}
-                  className="flex-1 px-6 py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-xl font-semibold transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl font-semibold transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {submitting ? (
                     <>

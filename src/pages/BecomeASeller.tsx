@@ -136,13 +136,13 @@ export default function BecomeASeller() {
       <main>
         {/* Intro */}
         <section className="site-container pt-6">
-          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+          <div className="rounded-4xl bg-brand-100 px-6 py-12 sm:px-12 sm:py-16">
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
               <div>
                 <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
                   <ol className="flex flex-wrap items-center gap-1">
                     <li>
-                      <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                      <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-brand-700">
                         Home
                       </Link>
                     </li>
@@ -163,7 +163,7 @@ export default function BecomeASeller() {
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <a href="#apply" className="btn-dark">
+                  <a href="#apply" className="btn-accent">
                     Apply now
                     <ArrowRight className="h-4 w-4" />
                   </a>
@@ -181,7 +181,7 @@ export default function BecomeASeller() {
                     const Icon = benefit.icon;
                     return (
                       <li key={index} className="flex gap-4 rounded-2xl bg-white p-5 sm:block">
-                        <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-700 text-ink-1000">
+                        <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand text-white">
                           <Icon className="h-5 w-5" />
                         </span>
                         <div className="sm:mt-4">
@@ -203,7 +203,7 @@ export default function BecomeASeller() {
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step) => (
               <li key={step.number} className="card flex gap-4 p-5 sm:block sm:p-6">
-                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-ink-1000 text-base font-bold text-white">
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-base font-bold text-white">
                   {step.number}
                 </span>
                 <div className="sm:mt-5">
@@ -238,8 +238,8 @@ export default function BecomeASeller() {
 
               {submitted ? (
                 <div className="py-10 text-center sm:py-12">
-                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success-200">
-                    <CheckCircle className="h-8 w-8 text-success-700" />
+                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-100">
+                    <CheckCircle className="h-8 w-8 text-brand-700" />
                   </span>
                   <h3 className="mt-6 text-xl font-bold tracking-tight text-ink-1000 sm:text-2xl">
                     Application Submitted Successfully!
@@ -360,7 +360,7 @@ export default function BecomeASeller() {
                   </div>
 
                   {/* Submit Button */}
-                  <button type="submit" disabled={loading} className="btn-dark w-full py-3.5 text-base">
+                  <button type="submit" disabled={loading} className="btn-accent w-full py-3.5 text-base">
                     {loading ? (
                       <>
                         <Loader className="h-5 w-5 animate-spin" />

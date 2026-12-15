@@ -244,7 +244,7 @@ const EditDevice: React.FC = () => {
         <AdminSidebar />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <Loader2 className="w-16 h-16 text-[#1b981b] animate-spin mx-auto mb-4" />
+            <Loader2 className="w-16 h-16 text-brand-700 animate-spin mx-auto mb-4" />
             <p className="text-gray-600">Loading device data...</p>
           </div>
         </div>
@@ -270,7 +270,7 @@ const EditDevice: React.FC = () => {
               </button>
               <button
                 onClick={() => window.location.reload()}
-                className="flex-1 px-4 py-2 bg-[#1b981b] text-white rounded-xl font-semibold hover:bg-[#157a15] transition-all"
+                className="flex-1 px-4 py-2 bg-brand text-white rounded-xl font-semibold hover:bg-brand-600 transition-all"
               >
                 Retry
               </button>
@@ -315,7 +315,7 @@ const EditDevice: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Basic Information Card */}
               <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-                <div className="bg-gradient-to-r from-[#1b981b] to-[#157a15] px-6 py-4">
+                <div className="bg-brand px-6 py-4">
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
                       <Smartphone className="w-5 h-5 text-white" />
@@ -338,7 +338,7 @@ const EditDevice: React.FC = () => {
                       value={formData.name}
                       onChange={(e) => handleInputChange('name', e.target.value)}
                       placeholder="e.g., iPhone 16 Pro Max"
-                      className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] transition-all ${
+                      className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand transition-all ${
                         errors.name ? 'border-red-300 bg-red-50' : 'border-gray-200'
                       }`}
                     />
@@ -464,7 +464,7 @@ const EditDevice: React.FC = () => {
                       onChange={(e) => handleInputChange('description', e.target.value)}
                       placeholder="Enter device description, specifications, and features..."
                       rows={4}
-                      className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] transition-all resize-none ${
+                      className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand transition-all resize-none ${
                         errors.description ? 'border-red-300 bg-red-50' : 'border-gray-200'
                       }`}
                     />
@@ -480,7 +480,7 @@ const EditDevice: React.FC = () => {
 
               {/* Image Upload Card */}
               <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-                <div className="bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-4">
+                <div className="bg-brand px-6 py-4">
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
                       <ImageIcon className="w-5 h-5 text-white" />
@@ -497,7 +497,7 @@ const EditDevice: React.FC = () => {
                   <div
                     onDrop={handleDrop}
                     onDragOver={handleDragOver}
-                    className="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-[#1b981b] hover:bg-gray-50 transition-all duration-200"
+                    className="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-brand hover:bg-gray-50 transition-all duration-200"
                   >
                     <input
                       type="file"
@@ -527,7 +527,7 @@ const EditDevice: React.FC = () => {
                       <p className="text-sm font-semibold text-gray-700 mb-3">
                         {formData.image ? 'New Image' : 'Current Image'}
                       </p>
-                      <div className="relative group rounded-xl overflow-hidden border-2 border-gray-200 hover:border-[#1b981b] transition-all duration-200 max-w-md">
+                      <div className="relative group rounded-xl overflow-hidden border-2 border-gray-200 hover:border-brand transition-all duration-200 max-w-md">
                         <img
                           src={displayImage}
                           alt="Device preview"
@@ -574,7 +574,7 @@ const EditDevice: React.FC = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-8 py-3 bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center space-x-2"
+                  className="px-8 py-3 bg-brand text-white rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center space-x-2"
                 >
                   {submitting ? (
                     <>

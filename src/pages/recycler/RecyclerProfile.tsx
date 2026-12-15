@@ -140,15 +140,15 @@ const RecyclerProfile: React.FC = () => {
               <div>
                 <div className="flex items-center gap-4 mb-3">
                   <div className="relative">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform">
+                    <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform">
                       <User className="w-7 h-7 text-white" />
                     </div>
-                    <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-purple-400 rounded-full border-2 border-white"></div>
+                    <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-brand-400 rounded-full border-2 border-white"></div>
                   </div>
                   <div>
-                    <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">Company Profile</h1>
+                    <h1 className="text-3xl font-bold text-gray-900">Company Profile</h1>
                     <p className="text-sm text-gray-600 mt-1 flex items-center gap-2">
-                      <span className="w-2 h-2 bg-[#1b981b] rounded-full animate-pulse"></span>
+                      <span className="w-2 h-2 bg-brand rounded-full animate-pulse"></span>
                       Manage your business details and settings
                     </p>
                   </div>
@@ -171,7 +171,7 @@ const RecyclerProfile: React.FC = () => {
             {/* Success Alert */}
             {showSuccessAlert && (
               <div className="fixed top-24 right-8 z-50 animate-in slide-in-from-right-5 duration-300">
-                <div className="bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white px-6 py-4 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-3">
+                <div className="bg-brand text-white px-6 py-4 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5" />
                   <p className="font-bold">Profile updated successfully!</p>
                 </div>
@@ -192,7 +192,7 @@ const RecyclerProfile: React.FC = () => {
             {contextLoading ? (
               <div className="flex items-center justify-center py-20">
                 <div className="text-center">
-                  <div className="w-16 h-16 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                  <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
                   <p className="text-gray-600 font-semibold">Loading profile...</p>
                 </div>
               </div>
@@ -200,7 +200,7 @@ const RecyclerProfile: React.FC = () => {
               <>
 
             {/* Partner ID Card */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-3xl shadow-2xl p-8 mb-6">
+            <div className="relative overflow-hidden bg-brand rounded-3xl shadow-2xl p-8 mb-6">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
               <div className="relative z-10 flex items-center justify-between">
                 <div>
@@ -222,7 +222,7 @@ const RecyclerProfile: React.FC = () => {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <div className={`w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg ${
-                    isActive ? 'bg-gradient-to-br from-[#1b981b] to-[#157a15]' : 'bg-gradient-to-br from-gray-400 to-gray-500'
+                    isActive ? 'bg-brand' : 'bg-gradient-to-br from-gray-400 to-gray-500'
                   }`}>
                     <Building2 className="w-8 h-8 text-white" />
                   </div>
@@ -237,7 +237,7 @@ const RecyclerProfile: React.FC = () => {
                   onClick={() => setIsActive(!isActive)}
                   className={`group relative flex items-center gap-3 px-6 py-4 rounded-2xl font-bold text-lg transition-all shadow-lg hover:shadow-xl transform hover:scale-105 ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white'
+                      ? 'bg-brand text-white'
                       : 'bg-gradient-to-r from-gray-400 to-gray-500 text-white'
                   }`}
                 >
@@ -255,9 +255,9 @@ const RecyclerProfile: React.FC = () => {
                 </button>
               </div>
               <div className={`mt-4 p-4 rounded-xl border-2 ${
-                isActive ? 'bg-green-50 border-green-200' : 'bg-orange-50 border-orange-200'
+                isActive ? 'bg-brand-50 border-brand-200' : 'bg-gray-50 border-gray-200'
               }`}>
-                <p className={`text-sm font-semibold ${isActive ? 'text-green-700' : 'text-orange-700'}`}>
+                <p className={`text-sm font-semibold ${isActive ? 'text-brand-700' : 'text-gray-700'}`}>
                   {isActive 
                     ? 'Your business is visible and accepting orders from customers' 
                     : 'Your business is hidden and not accepting new orders'}
@@ -272,7 +272,7 @@ const RecyclerProfile: React.FC = () => {
                 {/* Company Logo */}
                 <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl shadow-xl border-2 border-gray-200 p-6">
                   <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-                    <ImageIcon className="w-5 h-5 text-purple-600" />
+                    <ImageIcon className="w-5 h-5 text-brand-700" />
                     Company Logo
                   </h3>
                   <div className="flex flex-col items-center gap-4">
@@ -290,7 +290,7 @@ const RecyclerProfile: React.FC = () => {
                         onChange={handleLogoUpload}
                         className="hidden"
                       />
-                      <div className="flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white rounded-xl font-bold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                      <div className="flex items-center gap-2 px-5 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl font-bold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
                         <Upload className="w-4 h-4" />
                         Upload Logo
                       </div>
@@ -302,14 +302,14 @@ const RecyclerProfile: React.FC = () => {
                 <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl shadow-xl border-2 border-gray-200 p-6">
                   <label className="block mb-3">
                     <div className="flex items-center gap-2 mb-2">
-                      <Building2 className="w-5 h-5 text-[#1b981b]" />
+                      <Building2 className="w-5 h-5 text-brand-700" />
                       <span className="text-sm font-bold text-gray-700 uppercase tracking-wide">Company Name</span>
                     </div>
                     <input
                       type="text"
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
-                      className="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm font-medium shadow-sm"
+                      className="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm font-medium shadow-sm"
                       placeholder="Enter company name"
                     />
                   </label>
@@ -319,14 +319,14 @@ const RecyclerProfile: React.FC = () => {
                 <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl shadow-xl border-2 border-gray-200 p-6">
                   <label className="block mb-3">
                     <div className="flex items-center gap-2 mb-2">
-                      <Mail className="w-5 h-5 text-blue-600" />
+                      <Mail className="w-5 h-5 text-brand-700" />
                       <span className="text-sm font-bold text-gray-700 uppercase tracking-wide">Email Address</span>
                     </div>
                     <input
                       type="email"
                       value={companyEmail}
                       onChange={(e) => setCompanyEmail(e.target.value)}
-                      className="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm font-medium shadow-sm"
+                      className="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm font-medium shadow-sm"
                       placeholder="contact@company.com"
                     />
                   </label>
@@ -336,14 +336,14 @@ const RecyclerProfile: React.FC = () => {
                 <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl shadow-xl border-2 border-gray-200 p-6">
                   <label className="block mb-3">
                     <div className="flex items-center gap-2 mb-2">
-                      <Phone className="w-5 h-5 text-green-600" />
+                      <Phone className="w-5 h-5 text-brand-700" />
                       <span className="text-sm font-bold text-gray-700 uppercase tracking-wide">Phone Number</span>
                     </div>
                     <input
                       type="tel"
                       value={companyPhone}
                       onChange={(e) => setCompanyPhone(e.target.value)}
-                      className="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm font-medium shadow-sm"
+                      className="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm font-medium shadow-sm"
                       placeholder="+44 20 1234 5678"
                     />
                   </label>
@@ -363,7 +363,7 @@ const RecyclerProfile: React.FC = () => {
                       value={companyAddress}
                       onChange={(e) => setCompanyAddress(e.target.value)}
                       rows={4}
-                      className="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm font-medium shadow-sm resize-none"
+                      className="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm font-medium shadow-sm resize-none"
                       placeholder="Enter full business address"
                     />
                   </label>
@@ -373,14 +373,14 @@ const RecyclerProfile: React.FC = () => {
                 <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl shadow-xl border-2 border-gray-200 p-6">
                   <label className="block mb-3">
                     <div className="flex items-center gap-2 mb-2">
-                      <FileText className="w-5 h-5 text-indigo-600" />
+                      <FileText className="w-5 h-5 text-brand-700" />
                       <span className="text-sm font-bold text-gray-700 uppercase tracking-wide">Company Description</span>
                     </div>
                     <textarea
                       value={companyDescription}
                       onChange={(e) => setCompanyDescription(e.target.value)}
                       rows={6}
-                      className="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm font-medium shadow-sm resize-none"
+                      className="w-full px-4 py-3 bg-white border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm font-medium shadow-sm resize-none"
                       placeholder="Describe your company and services..."
                     />
                   </label>
@@ -392,9 +392,9 @@ const RecyclerProfile: React.FC = () => {
             </div>
 
             {/* USPs Section */}
-            <div className="bg-gradient-to-br from-purple-50 via-white to-purple-50 rounded-3xl shadow-2xl border-2 border-purple-200 p-8 mb-6">
+            <div className="bg-brand-50 rounded-3xl shadow-2xl border-2 border-brand-200 p-8 mb-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center shadow-lg">
                   <Star className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -406,7 +406,7 @@ const RecyclerProfile: React.FC = () => {
               <div className="space-y-4">
                 {usps.map((usp, index) => (
                   <div key={index} className="relative">
-                    <div className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-xl flex items-center justify-center shadow-md">
+                    <div className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">
                       <span className="text-white font-bold text-lg">{index + 1}</span>
                     </div>
                     <input
@@ -414,7 +414,7 @@ const RecyclerProfile: React.FC = () => {
                       value={usp}
                       onChange={(e) => handleUSPChange(index, e.target.value)}
                       maxLength={20}
-                      className="w-full pl-16 pr-4 py-4 bg-white border-2 border-purple-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all text-sm font-semibold shadow-sm hover:shadow-md"
+                      className="w-full pl-16 pr-4 py-4 bg-white border-2 border-brand-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm font-semibold shadow-sm hover:shadow-md"
                       placeholder={`USP ${index + 1}`}
                     />
                   </div>
@@ -427,7 +427,7 @@ const RecyclerProfile: React.FC = () => {
               <button
                 onClick={handleSaveProfile}
                 disabled={isSaving}
-                className="group flex items-center gap-3 px-12 py-5 bg-gradient-to-r from-[#1b981b] to-[#157a15] hover:from-[#157a15] hover:to-[#0d8a0d] text-white rounded-2xl font-bold text-lg transition-all shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="group flex items-center gap-3 px-12 py-5 bg-brand hover:bg-brand-600 text-white rounded-2xl font-bold text-lg transition-all shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSaving ? (
                   <>

@@ -9,6 +9,7 @@ import {
   Package,
   Star
 } from 'lucide-react';
+import Logo from './Logo';
 
 interface MenuItem {
   name: string;
@@ -62,11 +63,7 @@ const RecyclerSidebar: React.FC = () => {
       {/* Logo Section */}
       <div className="p-6 border-b border-gray-200 flex-shrink-0">
         <div className="flex items-center gap-3">
-          <img 
-            src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png" 
-            alt="Recycle My Device" 
-            className="h-10 w-auto"
-          />
+          <Logo className="h-12 w-auto" />
           <div>
             <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Recycler</p>
             <p className="text-xs text-gray-400">Portal</p>
@@ -83,7 +80,7 @@ const RecyclerSidebar: React.FC = () => {
                 to={item.path}
                 className={`flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
                   isActive(item.path)
-                    ? 'bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white shadow-md'
+                    ? 'bg-brand text-white shadow-md'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
@@ -97,9 +94,9 @@ const RecyclerSidebar: React.FC = () => {
 
       {/* Footer Section - Always at bottom */}
       <div className="p-4 border-t border-gray-200 flex-shrink-0 mt-auto">
-        <div className="bg-gradient-to-br from-[#1b981b]/10 to-[#157a15]/5 rounded-xl p-4 border border-[#1b981b]/20">
+        <div className="bg-brand-50 rounded-xl p-4 border border-brand/20">
           <p className="text-xs font-semibold text-gray-700 mb-1">Partner ID</p>
-          <p className="text-sm font-mono font-bold text-[#1b981b]">
+          <p className="text-sm font-mono font-bold text-brand-700">
             {isLoading ? (
               <span className="animate-pulse">Loading...</span>
             ) : (

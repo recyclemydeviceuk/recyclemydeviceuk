@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 import { customerAPI } from '../services/api';
 
 const quickLinkClass =
-  'flex min-h-11 items-center gap-3 rounded-full border border-transparent bg-white px-4 text-sm font-medium text-ink-1000 transition-colors hover:border-ink-1000';
+  'flex min-h-11 items-center gap-3 rounded-full border border-transparent bg-white px-4 text-sm font-medium text-ink-1000 transition-colors hover:border-brand';
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({
@@ -90,11 +90,11 @@ export default function ContactUs() {
       <main>
         {/* Intro banner */}
         <section className="site-container pt-6">
-          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+          <div className="rounded-4xl bg-brand-100 px-6 py-12 sm:px-12 sm:py-16">
             <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
               <ol className="-my-2 flex flex-wrap items-center gap-1">
                 <li>
-                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-brand-700">
                     Home
                   </Link>
                 </li>
@@ -123,7 +123,7 @@ export default function ContactUs() {
               role={submitStatus.type === 'success' ? 'status' : 'alert'}
               className={`flex items-start gap-3 rounded-2xl border p-4 sm:p-5 ${
                 submitStatus.type === 'success'
-                  ? 'border-success-200 bg-success-200 text-success-700'
+                  ? 'border-brand-100 bg-brand-100 text-brand-700'
                   : 'border-red-200 bg-red-50 text-red-700'
               }`}
             >
@@ -135,7 +135,7 @@ export default function ContactUs() {
               <div className="min-w-0 flex-1">
                 <p
                   className={`text-sm font-semibold sm:text-base ${
-                    submitStatus.type === 'success' ? 'text-success-700' : 'text-red-900'
+                    submitStatus.type === 'success' ? 'text-brand-700' : 'text-red-900'
                   }`}
                 >
                   {submitStatus.type === 'success' ? 'Success!' : 'Error'}
@@ -159,7 +159,7 @@ export default function ContactUs() {
             <div className="grid content-start gap-4 md:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
               {/* Phone Support */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                   <Phone className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -176,7 +176,7 @@ export default function ContactUs() {
 
               {/* Email Us */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                   <Mail className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -193,7 +193,7 @@ export default function ContactUs() {
 
               {/* Business Hours */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                   <Clock className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -208,7 +208,7 @@ export default function ContactUs() {
               {/* Quick Help */}
               <div className="card-muted p-5 sm:p-6">
                 <div className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                     <HelpCircle className="h-5 w-5" />
                   </span>
                   <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Quick Help</h2>
@@ -341,7 +341,7 @@ export default function ContactUs() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-dark w-full py-3.5 sm:w-auto sm:min-w-[200px]"
+                    className="btn-accent w-full py-3.5 sm:w-auto sm:min-w-[200px]"
                   >
                     {isSubmitting ? (
                       <>

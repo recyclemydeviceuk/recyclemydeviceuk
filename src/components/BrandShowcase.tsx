@@ -71,7 +71,7 @@ export default function BrandShowcase({ brands }: BrandShowcaseProps) {
           <Link
             key={card.name}
             to={`/sell-your-phone?brand=${encodeURIComponent(card.name)}`}
-            className={`group relative flex h-52 flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white p-4 transition-colors hover:border-ink-1000 sm:h-72 sm:p-6 ${
+            className={`group relative flex h-52 flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white p-4 transition-colors hover:border-brand sm:h-72 sm:p-6 ${
               items.length <= 2 ? 'lg:h-80' : ''
             }`}
           >

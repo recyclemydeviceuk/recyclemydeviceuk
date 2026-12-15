@@ -265,28 +265,27 @@ const RecyclerOrders: React.FC = () => {
         <title>Invoice - ${order.orderNumber}</title>
         <style>
           body { font-family: Arial, sans-serif; padding: 40px; color: #333; }
-          .header { text-align: center; margin-bottom: 40px; border-bottom: 3px solid #1b981b; padding-bottom: 20px; }
-          .header h1 { color: #1b981b; margin: 0; font-size: 32px; }
+          .header { text-align: center; margin-bottom: 40px; border-bottom: 3px solid #00bf63; padding-bottom: 20px; }
           .header p { margin: 5px 0; color: #666; }
           .invoice-details { display: flex; justify-content: space-between; margin-bottom: 30px; }
           .section { margin-bottom: 20px; }
-          .section-title { font-weight: bold; color: #1b981b; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; }
+          .section-title { font-weight: bold; color: #007f41; margin-bottom: 10px; font-size: 14px; text-transform: uppercase; }
           .info-row { margin: 5px 0; }
           .info-label { font-weight: 600; display: inline-block; width: 120px; }
           table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-          th { background: #1b981b; color: white; padding: 12px; text-align: left; }
+          th { background: #00bf63; color: white; padding: 12px; text-align: left; }
           td { padding: 10px; border-bottom: 1px solid #ddd; }
           .total-row { font-weight: bold; font-size: 18px; background: #f0f0f0; }
           .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #ddd; color: #666; font-size: 12px; }
           .status-badge { display: inline-block; padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; }
-          .status-paid { background: #d4edda; color: #155724; }
-          .status-pending { background: #fff3cd; color: #856404; }
-          .status-completed { background: #d4edda; color: #155724; }
+          .status-paid { background: #ddf7e9; color: #006634; }
+          .status-pending { background: #f3f4f6; color: #374151; }
+          .status-completed { background: #ddf7e9; color: #006634; }
         </style>
       </head>
       <body>
         <div class="header">
-          <h1>RECYCLE MY DEVICE</h1>
+          <img src="${window.location.origin}/logo.png" alt="Recycle My Device" style="height: 90px; margin-bottom: 10px;">
           <p>Device Recycling & Purchase</p>
           <p>www.recyclemydevice.co.uk | support@recyclemydevice.co.uk</p>
         </div>
@@ -342,7 +341,7 @@ const RecyclerOrders: React.FC = () => {
         ${order.orderNotes ? `
         <div class="section">
           <div class="section-title">Notes</div>
-          <p style="background: #f9f9f9; padding: 15px; border-radius: 5px; border-left: 4px solid #1b981b;">${order.orderNotes}</p>
+          <p style="background: #f9f9f9; padding: 15px; border-radius: 5px; border-left: 4px solid #00bf63;">${order.orderNotes}</p>
         </div>
         ` : ''}
 
@@ -375,18 +374,18 @@ const RecyclerOrders: React.FC = () => {
   const getStatusColor = (statusCode: string) => {
     const colors: Record<string, { button: string; active: string; icon: any }> = {
       pending: {
-        button: 'bg-white hover:bg-yellow-50 text-yellow-700 border-2 border-yellow-200 hover:border-yellow-300',
-        active: 'bg-gradient-to-r from-yellow-100 to-yellow-200 text-yellow-800 border-2 border-yellow-300 cursor-not-allowed',
+        button: 'bg-white hover:bg-gray-50 text-gray-700 border-2 border-gray-200 hover:border-gray-300',
+        active: 'bg-gray-100 text-gray-700 border-2 border-gray-300 cursor-not-allowed',
         icon: <Clock className="w-4 h-4" />
       },
       processing: {
-        button: 'bg-white hover:bg-blue-50 text-blue-700 border-2 border-blue-200 hover:border-blue-300',
-        active: 'bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800 border-2 border-blue-300 cursor-not-allowed',
+        button: 'bg-white hover:bg-brand-50 text-brand-700 border-2 border-brand-200 hover:border-brand-300',
+        active: 'bg-brand-100 text-brand-800 border-2 border-brand-300 cursor-not-allowed',
         icon: <Truck className="w-4 h-4" />
       },
       completed: {
-        button: 'bg-white hover:bg-green-50 text-green-700 border-2 border-green-200 hover:border-green-300',
-        active: 'bg-gradient-to-r from-green-100 to-green-200 text-green-800 border-2 border-green-300 cursor-not-allowed',
+        button: 'bg-white hover:bg-brand-50 text-brand-700 border-2 border-brand-200 hover:border-brand-300',
+        active: 'bg-brand-200 text-brand-800 border-2 border-brand-300 cursor-not-allowed',
         icon: <CheckCircle2 className="w-4 h-4" />
       },
       cancelled: {
@@ -401,8 +400,8 @@ const RecyclerOrders: React.FC = () => {
 
   const getCounterOfferBadge = (status: string) => {
     const styles: any = {
-      pending: 'bg-gradient-to-r from-amber-50 to-amber-100 text-amber-800 border-amber-300',
-      accepted: 'bg-gradient-to-r from-green-50 to-green-100 text-green-800 border-green-300',
+      pending: 'bg-gray-100 text-gray-700 border-gray-300',
+      accepted: 'bg-brand-200 text-brand-800 border-brand-300',
       declined: 'bg-gradient-to-r from-red-50 to-red-100 text-red-800 border-red-300',
       expired: 'bg-gradient-to-r from-gray-50 to-gray-100 text-gray-700 border-gray-300',
     };
@@ -426,8 +425,8 @@ const RecyclerOrders: React.FC = () => {
     if (status === 'counter_offer_pending' && order?.counterOffer) {
       const counterOfferStatus = order.counterOffer.status;
       const coStyles = {
-        pending: 'bg-gradient-to-r from-amber-50 to-amber-100 text-amber-700 border-amber-200',
-        accepted: 'bg-gradient-to-r from-green-50 to-green-100 text-green-700 border-green-200',
+        pending: 'bg-gray-100 text-gray-700 border-gray-300',
+        accepted: 'bg-brand-200 text-brand-800 border-brand-200',
         declined: 'bg-gradient-to-r from-red-50 to-red-100 text-red-700 border-red-200',
         expired: 'bg-gradient-to-r from-gray-50 to-gray-100 text-gray-700 border-gray-200'
       };
@@ -446,11 +445,11 @@ const RecyclerOrders: React.FC = () => {
     }
     
     const styles = {
-      pending: 'bg-gradient-to-r from-yellow-50 to-yellow-100 text-yellow-700 border-yellow-200',
-      processing: 'bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 border-blue-200',
-      completed: 'bg-gradient-to-r from-green-50 to-green-100 text-green-700 border-green-200',
+      pending: 'bg-gray-100 text-gray-700 border-gray-300',
+      processing: 'bg-brand-50 text-brand-700 border-brand-200',
+      completed: 'bg-brand-200 text-brand-800 border-brand-200',
       cancelled: 'bg-gradient-to-r from-red-50 to-red-100 text-red-700 border-red-200',
-      counter_offer_pending: 'bg-gradient-to-r from-amber-50 to-amber-100 text-amber-700 border-amber-200'
+      counter_offer_pending: 'bg-gray-100 text-gray-700 border-gray-300'
     };
     
     const icons = {
@@ -481,8 +480,8 @@ const RecyclerOrders: React.FC = () => {
     if (!paymentStatus) return null;
     
     const styles = {
-      paid: 'bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 border-green-200',
-      pending: 'bg-gradient-to-r from-orange-50 to-orange-100 text-orange-700 border-orange-200',
+      paid: 'bg-brand-200 text-brand-800 border-brand-200',
+      pending: 'bg-gray-100 text-gray-700 border-gray-300',
       failed: 'bg-gradient-to-r from-red-50 to-red-100 text-red-700 border-red-200'
     };
 
@@ -531,15 +530,15 @@ const RecyclerOrders: React.FC = () => {
               <div>
                 <div className="flex items-center gap-4 mb-3">
                   <div className="relative">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform">
+                    <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform">
                       <ShoppingBag className="w-7 h-7 text-white" />
                     </div>
-                    <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-blue-400 rounded-full border-2 border-white"></div>
+                    <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-brand-400 rounded-full border-2 border-white"></div>
                   </div>
                   <div>
-                    <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">Orders</h1>
+                    <h1 className="text-3xl font-bold text-gray-900">Orders</h1>
                     <p className="text-sm text-gray-600 mt-1 flex items-center gap-2">
-                      <span className="w-2 h-2 bg-[#1b981b] rounded-full animate-pulse"></span>
+                      <span className="w-2 h-2 bg-brand rounded-full animate-pulse"></span>
                       Manage all your device purchase orders
                     </p>
                   </div>
@@ -563,7 +562,7 @@ const RecyclerOrders: React.FC = () => {
             {isLoading && (
               <div className="flex items-center justify-center py-20">
                 <div className="flex flex-col items-center gap-4">
-                  <div className="w-16 h-16 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
                   <p className="text-gray-600 font-semibold">Loading orders...</p>
                 </div>
               </div>
@@ -591,7 +590,7 @@ const RecyclerOrders: React.FC = () => {
             {/* Success Alert */}
             {!isLoading && !error && showSuccessAlert && (
               <div className="fixed top-24 right-8 z-50 animate-in slide-in-from-right-5 duration-300">
-                <div className="bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white px-6 py-4 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-3">
+                <div className="bg-brand text-white px-6 py-4 rounded-2xl shadow-2xl border-2 border-white flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5" />
                   <p className="font-bold">{successMessage}</p>
                 </div>
@@ -601,67 +600,67 @@ const RecyclerOrders: React.FC = () => {
             {!isLoading && !error && (
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
               <div className="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-200 p-5">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-400/20 to-transparent rounded-full -mr-10 -mt-10 blur-2xl"></div>
+                <div className="absolute top-0 right-0 w-20 h-20 bg-brand/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
-                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-md">
+                    <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">
                       <ShoppingBag className="w-5 h-5 text-white" />
                     </div>
                   </div>
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Total Orders</p>
-                  <p className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">{stats.total}</p>
+                  <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
                 </div>
               </div>
 
               <div className="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-200 p-5">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-yellow-400/20 to-transparent rounded-full -mr-10 -mt-10 blur-2xl"></div>
+                <div className="absolute top-0 right-0 w-20 h-20 bg-brand/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
-                    <div className="w-10 h-10 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center shadow-md">
+                    <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">
                       <Clock className="w-5 h-5 text-white" />
                     </div>
                   </div>
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Pending</p>
-                  <p className="text-2xl font-bold bg-gradient-to-r from-yellow-600 to-yellow-500 bg-clip-text text-transparent">{stats.pending}</p>
+                  <p className="text-2xl font-bold text-brand-700">{stats.pending}</p>
                 </div>
               </div>
 
               <div className="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-200 p-5">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-400/20 to-transparent rounded-full -mr-10 -mt-10 blur-2xl"></div>
+                <div className="absolute top-0 right-0 w-20 h-20 bg-brand/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
-                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-md">
+                    <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">
                       <Truck className="w-5 h-5 text-white" />
                     </div>
                   </div>
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Processing</p>
-                  <p className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">{stats.processing}</p>
+                  <p className="text-2xl font-bold text-brand-700">{stats.processing}</p>
                 </div>
               </div>
 
               <div className="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-200 p-5">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#1b981b]/20 to-transparent rounded-full -mr-10 -mt-10 blur-2xl"></div>
+                <div className="absolute top-0 right-0 w-20 h-20 bg-brand-50 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
-                    <div className="w-10 h-10 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-xl flex items-center justify-center shadow-md">
+                    <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">
                       <CheckCircle2 className="w-5 h-5 text-white" />
                     </div>
                   </div>
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Completed</p>
-                  <p className="text-2xl font-bold bg-gradient-to-r from-[#1b981b] to-[#157a15] bg-clip-text text-transparent">{stats.completed}</p>
+                  <p className="text-2xl font-bold text-brand-700">{stats.completed}</p>
                 </div>
               </div>
 
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#1b981b]/5 to-[#157a15]/5 rounded-2xl shadow-lg border-2 border-[#1b981b]/30 p-5">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#1b981b]/30 to-transparent rounded-full -mr-10 -mt-10 blur-2xl"></div>
+              <div className="relative overflow-hidden bg-brand-50 rounded-2xl shadow-lg border-2 border-brand/30 p-5">
+                <div className="absolute top-0 right-0 w-20 h-20 bg-brand-50 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
-                    <div className="w-10 h-10 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-xl flex items-center justify-center shadow-md">
+                    <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">
                       <TrendingUp className="w-5 h-5 text-white" />
                     </div>
                   </div>
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Total Revenue</p>
-                  <p className="text-2xl font-bold bg-gradient-to-r from-[#1b981b] to-[#157a15] bg-clip-text text-transparent">£{stats.totalRevenue.toLocaleString()}</p>
+                  <p className="text-2xl font-bold text-brand-700">£{stats.totalRevenue.toLocaleString()}</p>
                 </div>
               </div>
             </div>
@@ -669,10 +668,10 @@ const RecyclerOrders: React.FC = () => {
 
             {/* Bulk Actions Toolbar */}
             {!isLoading && !error && selectedOrders.length > 0 && (
-              <div className="bg-gradient-to-r from-blue-50 to-blue-100 border-2 border-blue-300 rounded-3xl p-5 mb-6 shadow-lg">
+              <div className="bg-brand-50 border-2 border-brand-300 rounded-3xl p-5 mb-6 shadow-lg">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-center space-x-3">
-                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
+                    <div className="w-12 h-12 bg-brand rounded-2xl flex items-center justify-center shadow-lg">
                       <span className="text-white font-bold text-lg">{selectedOrders.length}</span>
                     </div>
                     <div>
@@ -684,7 +683,7 @@ const RecyclerOrders: React.FC = () => {
                     <select
                       value={bulkStatus}
                       onChange={(e) => setBulkStatus(e.target.value)}
-                      className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-sm font-semibold shadow-md"
+                      className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent bg-white text-sm font-semibold shadow-md"
                     >
                       <option value="">Select Status</option>
                       {orderStatuses.map((status) => (
@@ -696,7 +695,7 @@ const RecyclerOrders: React.FC = () => {
                     <button
                       onClick={handleBulkUpdate}
                       disabled={!bulkStatus || isBulkUpdating}
-                      className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl font-bold disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl text-sm whitespace-nowrap"
+                      className="px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl font-bold disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl text-sm whitespace-nowrap"
                     >
                       {isBulkUpdating ? 'Updating...' : 'Update Status'}
                     </button>
@@ -716,25 +715,25 @@ const RecyclerOrders: React.FC = () => {
             <div className="bg-gradient-to-r from-white to-gray-50 rounded-3xl shadow-lg border border-gray-200 p-6 mb-6">
               <div className="flex flex-col lg:flex-row gap-4">
                 <div className="relative flex-1">
-                  <div className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-gradient-to-br from-[#1b981b]/10 to-[#157a15]/10 rounded-xl flex items-center justify-center">
-                    <Search className="w-5 h-5 text-[#1b981b]" />
+                  <div className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center">
+                    <Search className="w-5 h-5 text-brand-700" />
                   </div>
                   <input
                     type="text"
                     placeholder="Search by order number, customer name, or email..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-16 pr-4 py-4 bg-white border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm font-medium shadow-sm hover:shadow-md"
+                    className="w-full pl-16 pr-4 py-4 bg-white border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm font-medium shadow-sm hover:shadow-md"
                   />
                 </div>
                 <div className="relative w-full lg:w-48">
-                  <div className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl flex items-center justify-center">
-                    <Filter className="w-4 h-4 text-blue-600" />
+                  <div className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center">
+                    <Filter className="w-4 h-4 text-brand-700" />
                   </div>
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="w-full pl-16 pr-10 py-4 bg-white border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm font-semibold appearance-none cursor-pointer shadow-sm hover:shadow-md"
+                    className="w-full pl-16 pr-10 py-4 bg-white border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm font-semibold appearance-none cursor-pointer shadow-sm hover:shadow-md"
                   >
                     <option value="all">All Status</option>
                     {orderStatuses.map((status) => (
@@ -745,13 +744,13 @@ const RecyclerOrders: React.FC = () => {
                   </select>
                 </div>
                 <div className="relative w-full lg:w-48">
-                  <div className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl flex items-center justify-center">
-                    <CreditCard className="w-4 h-4 text-purple-600" />
+                  <div className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center">
+                    <CreditCard className="w-4 h-4 text-brand-700" />
                   </div>
                   <select
                     value={paymentFilter}
                     onChange={(e) => setPaymentFilter(e.target.value)}
-                    className="w-full pl-16 pr-10 py-4 bg-white border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm font-semibold appearance-none cursor-pointer shadow-sm hover:shadow-md"
+                    className="w-full pl-16 pr-10 py-4 bg-white border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm font-semibold appearance-none cursor-pointer shadow-sm hover:shadow-md"
                   >
                     <option value="all">All Payments</option>
                     {paymentStatuses.map((status) => (
@@ -773,13 +772,13 @@ const RecyclerOrders: React.FC = () => {
                     type="checkbox"
                     checked={selectedOrders.length === filteredOrders.length && filteredOrders.length > 0}
                     onChange={handleSelectAll}
-                    className="w-5 h-5 text-blue-600 border-2 border-gray-300 rounded-lg focus:ring-blue-500 cursor-pointer"
+                    className="w-5 h-5 text-brand-700 border-2 border-gray-300 rounded-lg focus:ring-brand cursor-pointer"
                   />
                   <span className="text-sm font-bold text-gray-700">
                     Select All Orders ({filteredOrders.length})
                   </span>
                   {selectedOrders.length > 0 && (
-                    <span className="ml-auto text-sm font-semibold text-blue-600">
+                    <span className="ml-auto text-sm font-semibold text-brand-700">
                       {selectedOrders.length} selected
                     </span>
                   )}
@@ -814,13 +813,13 @@ const RecyclerOrders: React.FC = () => {
                               type="checkbox"
                               checked={selectedOrders.includes(order.id)}
                               onChange={() => handleSelectOrder(order.id)}
-                              className="w-5 h-5 text-blue-600 border-2 border-gray-300 rounded-lg focus:ring-blue-500 cursor-pointer"
+                              className="w-5 h-5 text-brand-700 border-2 border-gray-300 rounded-lg focus:ring-brand cursor-pointer"
                             />
                           </div>
                           
                           <div className="flex-1">
                             <div className="flex items-center gap-3 mb-3">
-                              <div className="w-12 h-12 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-xl flex items-center justify-center shadow-lg">
+                              <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center shadow-lg">
                                 <ShoppingBag className="w-6 h-6 text-white" />
                               </div>
                               <div>
@@ -854,7 +853,7 @@ const RecyclerOrders: React.FC = () => {
                               <CreditCard className="w-4 h-4 text-gray-400 mt-0.5" />
                               <div>
                                 <p className="text-xs text-gray-500 font-semibold">Total Amount</p>
-                                <p className="text-lg font-bold bg-gradient-to-r from-[#1b981b] to-[#157a15] bg-clip-text text-transparent">
+                                <p className="text-lg font-bold text-brand-700">
                                   £{(order.totalAmount || 0).toLocaleString()}
                                 </p>
                               </div>
@@ -870,7 +869,7 @@ const RecyclerOrders: React.FC = () => {
                           </div>
                           <button
                             onClick={() => handleToggleExpand(order.id)}
-                            className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#1b981b]/10 to-[#157a15]/10 hover:from-[#1b981b]/20 hover:to-[#157a15]/20 text-[#1b981b] rounded-xl font-bold transition-all text-sm border border-[#1b981b]/30 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                            className="flex items-center gap-2 px-5 py-2.5 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-xl font-bold transition-all text-sm border border-brand/30 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                           >
                             <Eye className="w-4 h-4" />
                             <span>{order.expanded ? 'Hide' : 'View'} Details</span>
@@ -891,7 +890,7 @@ const RecyclerOrders: React.FC = () => {
                           {/* Devices List */}
                           <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-md">
                             <h4 className="text-sm font-bold text-gray-700 mb-4 uppercase tracking-wide flex items-center gap-2">
-                              <div className="w-2 h-2 bg-[#1b981b] rounded-full"></div>
+                              <div className="w-2 h-2 bg-brand rounded-full"></div>
                               Devices Ordered
                             </h4>
                             <div className="space-y-3">
@@ -903,7 +902,7 @@ const RecyclerOrders: React.FC = () => {
                                       {device.storage} • {device.condition}
                                     </p>
                                   </div>
-                                  <p className="text-lg font-bold text-[#1b981b]">£{device.price.toLocaleString()}</p>
+                                  <p className="text-lg font-bold text-brand-700">£{device.price.toLocaleString()}</p>
                                 </div>
                               ))}
                             </div>
@@ -913,7 +912,7 @@ const RecyclerOrders: React.FC = () => {
                           <div className="space-y-4">
                             <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-md">
                               <h4 className="text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide flex items-center gap-2">
-                                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                <div className="w-2 h-2 bg-brand rounded-full"></div>
                                 Contact Information
                               </h4>
                               <div className="space-y-2">
@@ -934,14 +933,14 @@ const RecyclerOrders: React.FC = () => {
 
                             <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-5 border border-gray-100 shadow-md">
                               <h4 className="text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide flex items-center gap-2">
-                                <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                <div className="w-2 h-2 bg-brand rounded-full"></div>
                                 Shipping Address
                               </h4>
                               <p className="text-sm text-gray-700 leading-relaxed">{order.shippingAddress}</p>
                               {order.deliveryDate && (
                                 <div className="mt-3 pt-3 border-t border-gray-200">
                                   <p className="text-xs text-gray-500">Delivered on</p>
-                                  <p className="text-sm font-bold text-[#1b981b]">
+                                  <p className="text-sm font-bold text-brand-700">
                                     {new Date(order.deliveryDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
                                   </p>
                                 </div>
@@ -950,9 +949,9 @@ const RecyclerOrders: React.FC = () => {
 
                             {/* Order Notes */}
                             {order.orderNotes && (
-                              <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-5 border-2 border-amber-200 shadow-md">
+                              <div className="bg-brand-50 rounded-2xl p-5 border-2 border-brand-200 shadow-md">
                                 <h4 className="text-sm font-bold text-gray-800 mb-3 uppercase tracking-wide flex items-center gap-2">
-                                  <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
+                                  <div className="w-2 h-2 bg-brand rounded-full"></div>
                                   Order Notes
                                 </h4>
                                 <p className="text-sm text-gray-700 leading-relaxed italic">"{order.orderNotes}"</p>
@@ -1006,14 +1005,14 @@ const RecyclerOrders: React.FC = () => {
                                   }
                                 })}
                                 disabled={order.status === 'counter_offer_pending' || order.status === 'completed' || order.status === 'cancelled'}
-                                className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl font-bold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl font-bold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                               >
                                 <span className="text-lg font-bold">£</span>
                                 Counter Offer
                               </button>
                               <button 
                                 onClick={() => handleDownloadInvoice(order)}
-                                className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-800 hover:to-gray-900 text-white rounded-xl font-bold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                                className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-brand-50 text-brand-700 border-2 border-brand rounded-xl font-bold transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                               >
                                 <Download className="w-4 h-4" />
                                 Download Invoice
@@ -1024,9 +1023,9 @@ const RecyclerOrders: React.FC = () => {
 
                         {/* Order Status Management */}
                         <div className="mt-6">
-                          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border-2 border-blue-200 shadow-lg">
+                          <div className="bg-brand-50 rounded-2xl p-6 border-2 border-brand-200 shadow-lg">
                             <h4 className="text-sm font-bold text-gray-800 mb-4 uppercase tracking-wide flex items-center gap-2">
-                              <Truck className="w-5 h-5 text-blue-600" />
+                              <Truck className="w-5 h-5 text-brand-700" />
                               Manage Order Status
                             </h4>
                             <div className="space-y-2">
@@ -1051,7 +1050,7 @@ const RecyclerOrders: React.FC = () => {
                                 );
                               })}
                             </div>
-                            <div className="mt-4 p-3 bg-white/60 rounded-xl border border-blue-200">
+                            <div className="mt-4 p-3 bg-white/60 rounded-xl border border-brand-200">
                               <p className="text-xs text-gray-600 leading-relaxed">
                                 <strong>Note:</strong> Payment status is automatically set to "Paid" when order is "Completed", otherwise it's "Pending".
                               </p>
@@ -1111,7 +1110,7 @@ const RecyclerOrders: React.FC = () => {
                             onClick={() => setCurrentPage(pageNum)}
                             className={`w-10 h-10 rounded-xl font-bold text-sm transition-all ${
                               currentPage === pageNum
-                                ? 'bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white shadow-lg'
+                                ? 'bg-brand text-white shadow-lg'
                                 : 'border-2 border-gray-200 hover:bg-gray-50'
                             }`}
                           >

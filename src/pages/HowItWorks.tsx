@@ -94,11 +94,11 @@ export default function HowItWorks() {
       <main>
         {/* Intro banner */}
         <section className="site-container pt-6">
-          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+          <div className="rounded-4xl bg-brand-100 px-6 py-12 sm:px-12 sm:py-16">
             <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
               <ol className="-my-2 flex flex-wrap items-center gap-1">
                 <li>
-                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-brand-700">
                     Home
                   </Link>
                 </li>
@@ -136,10 +136,10 @@ export default function HowItWorks() {
               return (
                 <li key={step.number} className="card flex flex-col p-6 sm:p-7">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink-1000 text-base font-bold text-white">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-base font-bold text-white">
                       {step.number}
                     </span>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                       <Icon className="h-5 w-5" />
                     </span>
                   </div>
@@ -165,7 +165,7 @@ export default function HowItWorks() {
               const Icon = feature.icon;
               return (
                 <div key={index} className="card-muted p-6 sm:p-7">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                     <Icon className="h-6 w-6" />
                   </span>
                   <h3 className="mt-5 text-lg font-bold tracking-tight text-ink-1000">{feature.title}</h3>
@@ -193,7 +193,7 @@ export default function HowItWorks() {
                 const Icon = tip.icon;
                 return (
                   <div key={index} className="card flex gap-4 p-5 sm:p-6">
-                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                    <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                       <Icon className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
@@ -209,14 +209,14 @@ export default function HowItWorks() {
 
         {/* Final CTA */}
         <section className="site-container pt-12 sm:pt-16">
-          <div className="rounded-4xl bg-ink-1000 px-6 py-12 text-center sm:px-12 sm:py-16">
+          <div className="rounded-4xl bg-brand px-6 py-12 text-center sm:px-12 sm:py-16">
             <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
               Ready to sell your phone?
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-base text-ink-300 sm:text-lg">
+            <p className="mx-auto mt-3 max-w-xl text-base font-medium text-white sm:text-lg">
               Get an instant quote and see how much your device is worth today.
             </p>
-            <Link to="/sell-your-phone" className="btn-accent mt-8">
+            <Link to="/sell-your-phone" className="btn-white mt-8">
               Get Your Quote
               <ArrowRight className="h-4 w-4" />
             </Link>

@@ -142,7 +142,7 @@ const CounterOffer: React.FC = () => {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white p-4">
         <div className="text-center">
-          <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-ink-1000 border-t-transparent"></div>
+          <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-brand border-t-transparent"></div>
           <p className="font-medium text-ink-600">Loading counter offer...</p>
         </div>
       </div>
@@ -158,7 +158,7 @@ const CounterOffer: React.FC = () => {
           </div>
           <h2 className="mb-2 text-2xl font-bold tracking-tight text-ink-1000">Counter Offer Not Found</h2>
           <p className="mb-6 text-ink-600">{error}</p>
-          <button onClick={() => navigate('/')} className="btn-dark w-full">
+          <button onClick={() => navigate('/')} className="btn-accent w-full">
             Go to Home
           </button>
         </div>
@@ -188,7 +188,7 @@ const CounterOffer: React.FC = () => {
           </div>
           <div className="flex flex-wrap gap-2">
             {counterOffer.status === 'accepted' && (
-              <span className="inline-flex items-center gap-2 rounded-full bg-success-200 px-4 py-2 text-sm font-semibold text-success-700">
+              <span className="inline-flex items-center gap-2 rounded-full bg-brand-100 px-4 py-2 text-sm font-semibold text-brand-700">
                 <Check className="h-4 w-4" />
                 Accepted
               </span>
@@ -219,13 +219,13 @@ const CounterOffer: React.FC = () => {
         {isAlreadyActioned && (
           <div
             className={`mb-6 rounded-2xl border p-5 sm:p-6 ${
-              isAccepted ? 'border-success-200 bg-success-100' : 'border-red-200 bg-red-50'
+              isAccepted ? 'border-brand-100 bg-brand-50' : 'border-red-200 bg-red-50'
             }`}
           >
             <div className="flex items-start gap-4">
               <div
                 className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${
-                  isAccepted ? 'bg-success-200 text-success-700' : 'bg-red-100 text-red-700'
+                  isAccepted ? 'bg-brand-100 text-brand-700' : 'bg-red-100 text-red-700'
                 }`}
               >
                 {isAccepted ? <Check className="h-5 w-5" strokeWidth={3} /> : <X className="h-5 w-5" strokeWidth={3} />}
@@ -238,7 +238,7 @@ const CounterOffer: React.FC = () => {
                   You {counterOffer.status} this counter offer on {new Date(counterOffer.respondedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.
                 </p>
                 {counterOffer.customerNotes && (
-                  <div className={`mt-4 border-t pt-4 ${isAccepted ? 'border-success-200' : 'border-red-200'}`}>
+                  <div className={`mt-4 border-t pt-4 ${isAccepted ? 'border-brand-100' : 'border-red-200'}`}>
                     <p className="mb-1 text-sm font-semibold text-ink-800">Your feedback:</p>
                     <p className="text-sm italic text-ink-600 [overflow-wrap:anywhere]">"{counterOffer.customerNotes}"</p>
                   </div>
@@ -336,7 +336,7 @@ const CounterOffer: React.FC = () => {
                   key={index}
                   onClick={() => openImageModal(index)}
                   aria-label={`View device image ${index + 1}`}
-                  className="group relative block overflow-hidden rounded-xl border border-ink-200 transition-colors hover:border-ink-1000 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink-300"
+                  className="group relative block overflow-hidden rounded-xl border border-ink-200 transition-colors hover:border-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-ink-300"
                 >
                   <img
                     src={image.url}
@@ -426,7 +426,7 @@ const CounterOffer: React.FC = () => {
 
         {/* Expiry Date */}
         {canTakeAction && (
-          <div className="mb-6 flex items-start gap-3 rounded-2xl border border-accent-500 bg-accent-200 p-4">
+          <div className="mb-6 flex items-start gap-3 rounded-2xl border border-brand-300 bg-brand-50 p-4">
             <Calendar className="mt-0.5 h-5 w-5 flex-shrink-0 text-ink-1000" />
             <p className="font-semibold text-ink-1000">
               This offer expires on {new Date(counterOffer.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
@@ -500,7 +500,7 @@ const CounterOffer: React.FC = () => {
               <button
                 onClick={confirmAcceptAction}
                 disabled={isProcessing}
-                className="btn-dark flex-1"
+                className="btn-accent flex-1"
               >
                 {isProcessing ? (
                   <>
@@ -533,7 +533,7 @@ const CounterOffer: React.FC = () => {
               </button>
               <button
                 onClick={handleAccept}
-                className="btn-dark flex-1 py-3.5"
+                className="btn-accent flex-1 py-3.5"
               >
                 <Check className="h-4 w-4" />
                 Accept Offer

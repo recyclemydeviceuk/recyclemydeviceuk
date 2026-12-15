@@ -107,11 +107,11 @@ export default function Blog() {
       <main>
         {/* Intro */}
         <section className="site-container pt-6">
-          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+          <div className="rounded-4xl bg-brand-100 px-6 py-12 sm:px-12 sm:py-16">
             <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
               <ol className="flex flex-wrap items-center gap-1">
                 <li>
-                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-brand-700">
                     Home
                   </Link>
                 </li>
@@ -175,7 +175,7 @@ export default function Blog() {
             {!isLoading && !error && featuredPost && selectedCategory === 'All' && (
               <Link
                 to={`/blog/${featuredPost.slug || featuredPost._id}`}
-                className="card group mb-12 grid gap-6 p-4 transition-colors hover:border-ink-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400 sm:mb-16 sm:p-5 md:grid-cols-2 md:gap-10"
+                className="card group mb-12 grid gap-6 p-4 transition-colors hover:border-ink-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 sm:mb-16 sm:p-5 md:grid-cols-2 md:gap-10"
               >
                 <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 md:aspect-auto md:min-h-[360px]">
                   <img
@@ -187,7 +187,7 @@ export default function Blog() {
 
                 <div className="flex flex-col justify-center px-1 pb-2 sm:px-2 md:py-6 md:pr-6">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center rounded-full bg-ink-1000 px-3 py-1 text-xs font-semibold text-white">
+                    <span className="inline-flex items-center rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
                       Featured
                     </span>
                     <span className="tag">{featuredPost.category}</span>
@@ -233,7 +233,7 @@ export default function Blog() {
                       <Link
                         key={post._id}
                         to={`/blog/${post.slug || post._id}`}
-                        className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400 focus-visible:ring-offset-4"
+                        className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 focus-visible:ring-offset-4"
                       >
                         <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-soft">
                           <img
@@ -276,11 +276,11 @@ export default function Blog() {
 
         {/* Newsletter Section */}
         <section className="site-container pb-12 sm:pb-16">
-          <div className="rounded-4xl bg-ink-1000 px-6 py-12 text-white sm:px-12 sm:py-16">
+          <div className="rounded-4xl bg-brand px-6 py-12 text-white sm:px-12 sm:py-16">
             <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
               <div>
                 <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">Stay updated</h2>
-                <p className="mt-3 max-w-xl text-sm text-ink-300 sm:text-base">
+                <p className="mt-3 max-w-xl text-base font-medium text-white">
                   Subscribe to our newsletter for the latest tips, market insights, and recycling news delivered to your inbox.
                 </p>
               </div>
@@ -298,9 +298,9 @@ export default function Blog() {
                     placeholder="Enter your email"
                     required
                     disabled={isSubscribing}
-                    className="min-h-12 w-full min-w-0 flex-1 rounded-full border-0 bg-white px-5 text-sm text-ink-1000 placeholder:text-ink-400 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="min-h-12 w-full min-w-0 flex-1 rounded-full border-0 bg-white px-5 text-sm text-ink-1000 placeholder:text-ink-400 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 disabled:cursor-not-allowed disabled:opacity-60"
                   />
-                  <button type="submit" disabled={isSubscribing} className="btn-accent min-h-12 whitespace-nowrap px-8">
+                  <button type="submit" disabled={isSubscribing} className="btn-white min-h-12 whitespace-nowrap px-8">
                     {isSubscribing ? 'Subscribing...' : 'Subscribe'}
                   </button>
                 </div>
@@ -310,7 +310,7 @@ export default function Blog() {
                     role="status"
                     className={`mt-4 rounded-2xl px-4 py-3 text-sm ${
                       subscribeMessage.type === 'success'
-                        ? 'bg-success-200 text-success-700'
+                        ? 'bg-brand-100 text-brand-700'
                         : 'bg-red-100 text-red-800'
                     }`}
                   >

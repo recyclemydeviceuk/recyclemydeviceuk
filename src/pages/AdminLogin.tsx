@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Mail, ArrowRight } from 'lucide-react';
 import { adminAPI } from '../services/api';
+import Logo from '../components/Logo';
 
 const AdminLogin: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -52,15 +53,11 @@ const AdminLogin: React.FC = () => {
     <div className="min-h-screen bg-white flex items-center justify-center p-4">
       {/* Login Card */}
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-2xl shadow-xl border-2 border-[#1b981b] p-8 md:p-12">
+        <div className="bg-white rounded-2xl shadow-xl border-2 border-brand p-8 md:p-12">
           {/* Header */}
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center mb-4">
-              <img 
-                src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png" 
-                alt="Recycle My Device" 
-                className="h-16 w-auto"
-              />
+              <Logo className="h-20 w-auto" />
             </div>
             <p className="text-gray-600">Admin Login</p>
           </div>
@@ -80,7 +77,7 @@ const AdminLogin: React.FC = () => {
                   id="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="block w-full pl-12 pr-4 py-4 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all duration-200"
+                  className="block w-full pl-12 pr-4 py-4 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all duration-200"
                   placeholder="admin@example.com"
                   disabled={isLoading}
                 />
@@ -93,7 +90,7 @@ const AdminLogin: React.FC = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#1b981b] hover:bg-[#157a15] text-white py-4 px-6 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-200 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              className="w-full bg-brand hover:bg-brand-600 text-white py-4 px-6 rounded-xl font-semibold shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-200 flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
             >
               {isLoading ? (
                 <>

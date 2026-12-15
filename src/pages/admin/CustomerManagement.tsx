@@ -121,13 +121,13 @@ const CustomerManagement: React.FC = () => {
   const getFrequencyColor = (frequency: string) => {
     switch (frequency) {
       case 'Weekly':
-        return 'bg-green-100 text-green-700';
+        return 'bg-brand-200 text-brand-800';
       case 'Bi-weekly':
-        return 'bg-blue-100 text-blue-700';
+        return 'bg-brand-50 text-brand-700';
       case 'Monthly':
-        return 'bg-purple-100 text-purple-700';
+        return 'bg-brand-100 text-brand-700';
       case 'Occasionally':
-        return 'bg-yellow-100 text-yellow-700';
+        return 'bg-gray-100 text-gray-700';
       case 'First Time':
         return 'bg-gray-100 text-gray-700';
       default:
@@ -163,7 +163,7 @@ const CustomerManagement: React.FC = () => {
           {/* Loading State */}
           {loading && (
             <div className="flex justify-center items-center py-20">
-              <div className="w-16 h-16 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
             </div>
           )}
 
@@ -171,50 +171,50 @@ const CustomerManagement: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Total Customers</p>
                     <p className="text-3xl font-bold text-gray-800">{totalCustomers}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <Users className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Repeat Customers</p>
                     <p className="text-3xl font-bold text-gray-800">{repeatCustomers}</p>
                     <p className="text-xs text-gray-500 mt-1">{((repeatCustomers / totalCustomers) * 100).toFixed(0)}% retention</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <Users className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Total Earnings</p>
                     <p className="text-3xl font-bold text-gray-800">£{Math.round(totalPayout).toLocaleString()}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <div className="text-white font-bold text-lg">£</div>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Avg Order Value</p>
                     <p className="text-3xl font-bold text-gray-800">£{Math.round(averageOrderValue)}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <div className="text-white font-bold text-lg">£</div>
                   </div>
                 </div>
@@ -232,7 +232,7 @@ const CustomerManagement: React.FC = () => {
                     placeholder="Search by name, email, phone, or city..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                   />
                 </div>
 
@@ -242,7 +242,7 @@ const CustomerManagement: React.FC = () => {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all bg-white cursor-pointer"
+                    className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all bg-white cursor-pointer"
                   >
                     <option value="totalOrders">Most Sales</option>
                     <option value="totalEarned">Highest Earned</option>
@@ -253,7 +253,7 @@ const CustomerManagement: React.FC = () => {
                 {/* Export Button */}
                 <button 
                   onClick={handleExportCSV}
-                  className="flex items-center space-x-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap"
+                  className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap"
                 >
                   <Download className="w-5 h-5" />
                   <span>Export</span>
@@ -273,7 +273,7 @@ const CustomerManagement: React.FC = () => {
               {filteredCustomers.map((customer) => (
                 <div
                   key={customer.id}
-                  className="bg-white rounded-xl border-2 border-gray-200 hover:border-[#1b981b] hover:shadow-lg transition-all duration-200 p-6"
+                  className="bg-white rounded-xl border-2 border-gray-200 hover:border-brand hover:shadow-lg transition-all duration-200 p-6"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     {/* Customer Info */}
@@ -307,7 +307,7 @@ const CustomerManagement: React.FC = () => {
                         <div className="flex flex-wrap gap-2 text-xs">
                           <span className="text-gray-500 font-semibold">Devices:</span>
                           {customer.devices.slice(0, 3).map((device, idx) => (
-                            <span key={idx} className="px-2 py-1 bg-blue-50 text-blue-700 rounded-md font-medium">
+                            <span key={idx} className="px-2 py-1 bg-brand-50 text-brand-700 rounded-md font-medium">
                               {device}
                             </span>
                           ))}
@@ -333,7 +333,7 @@ const CustomerManagement: React.FC = () => {
                         </div>
                         <div>
                           <span className="text-gray-500">Total Earned: </span>
-                          <span className="font-bold text-[#1b981b]">£{Math.round(customer.totalEarned).toLocaleString()}</span>
+                          <span className="font-bold text-brand-700">£{Math.round(customer.totalEarned).toLocaleString()}</span>
                         </div>
                         <div>
                           <span className="text-gray-500">Last Order: </span>
@@ -362,7 +362,7 @@ const CustomerManagement: React.FC = () => {
                     <div className="flex items-center gap-2 lg:border-l-2 lg:pl-6 border-gray-200">
                       <button
                         onClick={() => navigate(`/panel/customers/${customer.id}`)}
-                        className="flex items-center gap-2 px-6 py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-xl transition-all duration-200 font-semibold"
+                        className="flex items-center gap-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold"
                       >
                         <Eye className="w-5 h-5" />
                         <span>View Details</span>

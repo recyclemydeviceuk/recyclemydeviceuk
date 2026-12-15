@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { adminAPI } from '../services/api';
+import Logo from '../components/Logo';
 
 const AdminOTP: React.FC = () => {
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
@@ -171,11 +172,11 @@ const AdminOTP: React.FC = () => {
     <div className="min-h-screen bg-white flex items-center justify-center p-4">
       {/* OTP Card */}
       <div className="w-full max-w-md">
-        <div className="bg-white rounded-2xl shadow-xl border-2 border-[#1b981b] p-8 md:p-12">
+        <div className="bg-white rounded-2xl shadow-xl border-2 border-brand p-8 md:p-12">
           {/* Back button */}
           <button
             onClick={handleBack}
-            className="mb-6 flex items-center space-x-2 text-gray-600 hover:text-[#1b981b] transition-colors duration-200"
+            className="mb-6 flex items-center space-x-2 text-gray-600 hover:text-brand-700 transition-colors duration-200"
           >
             <ArrowLeft className="w-5 h-5" />
             <span className="text-sm font-medium">Back</span>
@@ -184,11 +185,7 @@ const AdminOTP: React.FC = () => {
           {/* Header */}
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center mb-4">
-              <img 
-                src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png" 
-                alt="Recycle My Device" 
-                className="h-16 w-auto"
-              />
+              <Logo className="h-20 w-auto" />
             </div>
             <h1 className="text-3xl font-bold text-gray-800 mb-2">Verify OTP</h1>
             <p className="text-gray-600">
@@ -211,7 +208,7 @@ const AdminOTP: React.FC = () => {
                   onChange={(e) => handleChange(index, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(index, e)}
                   disabled={isLoading}
-                  className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all duration-200 disabled:opacity-50"
+                  className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all duration-200 disabled:opacity-50"
                 />
               ))}
             </div>
@@ -223,7 +220,7 @@ const AdminOTP: React.FC = () => {
           {/* Loading state */}
           {isLoading && (
             <div className="flex items-center justify-center space-x-2 mb-6">
-              <div className="w-5 h-5 border-2 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-5 h-5 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
               <span className="text-gray-600">Verifying...</span>
             </div>
           )}
@@ -233,7 +230,7 @@ const AdminOTP: React.FC = () => {
             {canResend ? (
               <button
                 onClick={handleResend}
-                className="inline-flex items-center space-x-2 text-[#1b981b] hover:text-[#157a15] transition-colors duration-200 font-medium"
+                className="inline-flex items-center space-x-2 text-brand-700 hover:text-brand-800 transition-colors duration-200 font-medium"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Resend OTP</span>

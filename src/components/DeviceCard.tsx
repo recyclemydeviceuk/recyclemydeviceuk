@@ -22,7 +22,7 @@ export default function DeviceCard({ device }: DeviceCardProps) {
   return (
     <Link
       to={`/phone/${device._id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white transition-all duration-200 hover:border-ink-1000 hover:shadow-soft"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white transition-all duration-200 hover:border-brand hover:shadow-soft"
     >
       <div className="px-4 pt-4 sm:px-5 sm:pt-5">
         <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-ink-1000 sm:text-base">{device.name}</h3>
@@ -47,7 +47,7 @@ export default function DeviceCard({ device }: DeviceCardProps) {
         <span>Compare offers</span>
         <span
           aria-hidden="true"
-          className="flex h-6 w-6 items-center justify-center rounded-full bg-ink-100 transition-colors group-hover:bg-accent-700"
+          className="flex h-6 w-6 items-center justify-center rounded-full bg-ink-100 transition-colors group-hover:bg-brand group-hover:text-white"
         >
           →
         </span>

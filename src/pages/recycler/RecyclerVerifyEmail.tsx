@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle, MailCheck, RefreshCw } from 'lucide-react';
+import { ArrowLeft, CheckCircle, RefreshCw } from 'lucide-react';
 import { API_BASE_URL } from '../../services/config';
+import Logo from '../../components/Logo';
 
 const RESEND_SECONDS = 60;
 const EMPTY_CODE = ['', '', '', '', '', ''];
@@ -153,8 +154,8 @@ const RecyclerVerifyEmail: React.FC = () => {
         <div className="bg-white rounded-3xl shadow-xl border border-gray-200 p-8">
           {verified ? (
             <div className="text-center py-4">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
-                <CheckCircle className="w-9 h-9 text-[#1b981b]" />
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-brand-100 rounded-full mb-4">
+                <CheckCircle className="w-9 h-9 text-brand-700" />
               </div>
               <h1 className="text-2xl font-bold text-gray-800 mb-2">Email verified</h1>
               <p className="text-gray-600 mb-6">
@@ -165,12 +166,12 @@ const RecyclerVerifyEmail: React.FC = () => {
               {verified.canLogin ? (
                 <button
                   onClick={goToLogin}
-                  className="w-full py-4 bg-gradient-to-r from-[#1b981b] to-[#157a15] hover:from-[#157a15] hover:to-[#0d8a0d] text-white font-semibold rounded-xl shadow-lg transition-all duration-200"
+                  className="w-full py-4 bg-brand hover:bg-brand-600 text-white font-semibold rounded-xl shadow-lg transition-all duration-200"
                 >
                   Continue to login
                 </button>
               ) : (
-                <a href="/" className="text-[#1b981b] hover:text-[#157a15] font-medium">
+                <a href="/" className="text-brand-700 hover:text-brand-800 font-medium">
                   Back to home
                 </a>
               )}
@@ -179,16 +180,14 @@ const RecyclerVerifyEmail: React.FC = () => {
             <>
               <button
                 onClick={() => navigate(fromLogin ? '/recycler/login' : '/become-a-seller')}
-                className="mb-6 flex items-center space-x-2 text-gray-600 hover:text-[#1b981b] transition-colors duration-200"
+                className="mb-6 flex items-center space-x-2 text-gray-600 hover:text-brand-700 transition-colors duration-200"
               >
                 <ArrowLeft className="w-5 h-5" />
                 <span className="text-sm font-medium">Back</span>
               </button>
 
               <div className="text-center mb-8">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-2xl shadow-lg mb-4">
-                  <MailCheck className="w-8 h-8 text-white" />
-                </div>
+                <Logo className="h-20 w-auto mx-auto mb-5" />
                 <h1 className="text-3xl font-bold text-gray-800 mb-2">Verify your email</h1>
                 <p className="text-gray-600">
                   {fromLogin ? 'Before you can log in, enter' : 'Enter'} the 6-digit code we sent to
@@ -211,17 +210,17 @@ const RecyclerVerifyEmail: React.FC = () => {
                       onChange={(e) => handleChange(index, e.target.value)}
                       onKeyDown={(e) => handleKeyDown(index, e)}
                       disabled={isLoading}
-                      className="w-11 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all duration-200 disabled:opacity-50"
+                      className="w-11 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all duration-200 disabled:opacity-50"
                     />
                   ))}
                 </div>
                 {error && <p className="text-sm text-red-500 text-center">{error}</p>}
-                {notice && !error && <p className="text-sm text-[#1b981b] text-center">{notice}</p>}
+                {notice && !error && <p className="text-sm text-brand-700 text-center">{notice}</p>}
               </div>
 
               {isLoading && (
                 <div className="flex items-center justify-center space-x-2 mb-6">
-                  <div className="w-5 h-5 border-2 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-5 h-5 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
                   <span className="text-gray-600">Verifying...</span>
                 </div>
               )}
@@ -234,7 +233,7 @@ const RecyclerVerifyEmail: React.FC = () => {
                 ) : (
                   <button
                     onClick={handleResend}
-                    className="inline-flex items-center space-x-2 text-[#1b981b] hover:text-[#157a15] transition-colors duration-200 font-medium"
+                    className="inline-flex items-center space-x-2 text-brand-700 hover:text-brand-800 transition-colors duration-200 font-medium"
                   >
                     <RefreshCw className="w-4 h-4" />
                     <span>Resend code</span>

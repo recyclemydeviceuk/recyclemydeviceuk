@@ -80,10 +80,10 @@ const CustomerDetails: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     const colors = {
-      pending: 'bg-yellow-100 text-yellow-700',
-      confirmed: 'bg-blue-100 text-blue-700',
-      collected: 'bg-purple-100 text-purple-700',
-      completed: 'bg-green-100 text-green-700',
+      pending: 'bg-gray-100 text-gray-700',
+      confirmed: 'bg-brand-50 text-brand-700',
+      collected: 'bg-brand-100 text-brand-700',
+      completed: 'bg-brand-200 text-brand-800',
       cancelled: 'bg-red-100 text-red-700',
     };
     return colors[status as keyof typeof colors] || 'bg-gray-100 text-gray-700';
@@ -92,13 +92,13 @@ const CustomerDetails: React.FC = () => {
   const getFrequencyColor = (frequency: string) => {
     switch (frequency) {
       case 'Weekly':
-        return 'bg-green-100 text-green-700';
+        return 'bg-brand-200 text-brand-800';
       case 'Bi-weekly':
-        return 'bg-blue-100 text-blue-700';
+        return 'bg-brand-50 text-brand-700';
       case 'Monthly':
-        return 'bg-purple-100 text-purple-700';
+        return 'bg-brand-100 text-brand-700';
       case 'Occasionally':
-        return 'bg-yellow-100 text-yellow-700';
+        return 'bg-gray-100 text-gray-700';
       case 'First Time':
         return 'bg-gray-100 text-gray-700';
       default:
@@ -112,7 +112,7 @@ const CustomerDetails: React.FC = () => {
         <AdminSidebar />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="w-16 h-16 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
             <p className="text-gray-600">Loading customer details...</p>
           </div>
         </div>
@@ -164,43 +164,43 @@ const CustomerDetails: React.FC = () => {
           <div className="max-w-7xl mx-auto space-y-6">
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Total Orders</p>
                     <p className="text-3xl font-bold text-gray-800">{customerData.totalOrders}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <Package className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Total Earned</p>
                     <p className="text-3xl font-bold text-gray-800">£{Math.round(customerData.totalEarned).toLocaleString()}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <div className="text-white font-bold text-lg">£</div>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Avg Order Value</p>
                     <p className="text-3xl font-bold text-gray-800">£{averageOrderValue.toFixed(0)}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <TrendingUp className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Frequency</p>
@@ -214,7 +214,7 @@ const CustomerDetails: React.FC = () => {
 
             {/* Customer Information */}
             <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-[#1b981b] to-[#157a15] px-6 py-4">
+              <div className="bg-brand px-6 py-4">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
                     <User className="w-5 h-5 text-white" />
@@ -273,7 +273,7 @@ const CustomerDetails: React.FC = () => {
 
             {/* Order History */}
             <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+              <div className="bg-brand px-6 py-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
@@ -289,7 +289,7 @@ const CustomerDetails: React.FC = () => {
                   {customerData.orders.map((order) => (
                     <div
                       key={order.id}
-                      className="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl hover:border-[#1b981b] hover:shadow-md transition-all duration-200"
+                      className="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl hover:border-brand hover:shadow-md transition-all duration-200"
                     >
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
@@ -316,10 +316,10 @@ const CustomerDetails: React.FC = () => {
                         </div>
                       </div>
                       <div className="text-right ml-4">
-                        <p className="text-2xl font-bold text-[#1b981b]">£{order.amount?.toLocaleString() || 0}</p>
+                        <p className="text-2xl font-bold text-brand-700">£{order.amount?.toLocaleString() || 0}</p>
                         <button
                           onClick={() => navigate(`/panel/orders/${order.id}`)}
-                          className="text-sm text-blue-600 hover:text-blue-700 font-semibold mt-1"
+                          className="text-sm text-brand-700 hover:text-brand-700 font-semibold mt-1"
                         >
                           View Order
                         </button>

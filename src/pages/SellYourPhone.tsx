@@ -223,7 +223,7 @@ export default function SellYourPhone() {
       <div className="site-container pt-6 sm:pt-10">
         {/* Breadcrumb */}
         <nav className="mb-4 flex items-center gap-2 text-sm text-ink-500" aria-label="Breadcrumb">
-          <Link to="/" className="transition-colors hover:text-ink-1000">Home</Link>
+          <Link to="/" className="transition-colors hover:text-brand-700">Home</Link>
           <span>/</span>
           <span className="font-medium text-ink-1000">Sell Your Phone</span>
         </nav>
@@ -240,7 +240,7 @@ export default function SellYourPhone() {
 
           {/* Search + sort */}
           <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
-            <label className="flex h-12 flex-1 items-center gap-2 rounded-full border border-ink-200 bg-white px-5 transition-colors focus-within:border-ink-1000 lg:w-80 lg:flex-none">
+            <label className="flex h-12 flex-shrink-0 items-center gap-2 rounded-full border sm:flex-1 border-ink-200 bg-white px-5 transition-colors focus-within:border-brand lg:w-80 lg:flex-none">
               <Search className="h-4 w-4 flex-shrink-0 text-ink-400" />
               <input
                 type="text"
@@ -256,7 +256,7 @@ export default function SellYourPhone() {
               <button
                 type="button"
                 onClick={() => setIsSortOpen(!isSortOpen)}
-                className="flex h-12 w-full items-center justify-between gap-3 rounded-full border border-ink-200 bg-white px-5 text-sm font-medium text-ink-1000 transition-colors hover:border-ink-1000 sm:w-48"
+                className="flex h-12 w-full items-center justify-between gap-3 rounded-full border border-ink-200 bg-white px-5 text-sm font-medium text-ink-1000 transition-colors hover:border-brand sm:w-48"
                 aria-haspopup="listbox"
                 aria-expanded={isSortOpen}
               >
@@ -325,7 +325,7 @@ export default function SellYourPhone() {
                       onClick={() => setSelectedCategory(category)}
                       className={`pill whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm ${
                         selectedCategory === category
-                          ? 'border-accent-700 bg-accent-300 text-ink-1000'
+                          ? 'border-brand bg-brand-100 text-brand-700'
                           : 'border-transparent bg-ink-100 text-ink-700 hover:bg-ink-200'
                       }`}
                       aria-pressed={selectedCategory === category}

@@ -178,37 +178,37 @@ const Devices: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Total Devices</p>
                     <p className="text-3xl font-bold text-gray-800">{stats.totalDevices}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <Smartphone className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Total Recyclers</p>
                     <p className="text-3xl font-bold text-gray-800">{stats.totalRecyclers}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <div className="w-3 h-3 bg-white rounded-full"></div>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Total Orders</p>
                     <p className="text-3xl font-bold text-gray-800">{stats.totalOrders}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <div className="text-white font-bold text-lg">#</div>
                   </div>
                 </div>
@@ -226,7 +226,7 @@ const Devices: React.FC = () => {
                     placeholder="Search by device name or brand..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                   />
                 </div>
 
@@ -236,7 +236,7 @@ const Devices: React.FC = () => {
                   <select
                     value={selectedBrand}
                     onChange={(e) => setSelectedBrand(e.target.value)}
-                    className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all bg-white cursor-pointer"
+                    className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all bg-white cursor-pointer"
                   >
                     {uniqueBrands.map(brand => (
                       <option key={brand} value={brand}>{brand}</option>
@@ -248,7 +248,7 @@ const Devices: React.FC = () => {
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all bg-white cursor-pointer"
+                  className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all bg-white cursor-pointer"
                 >
                   <option value="All">All Status</option>
                   {statuses.slice(1).map(status => (
@@ -261,7 +261,7 @@ const Devices: React.FC = () => {
                 {/* Add Device Button */}
                 <button
                   onClick={() => navigate('/panel/devices/add')}
-                  className="flex items-center space-x-2 px-6 py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap"
+                  className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap"
                 >
                   <Plus className="w-5 h-5" />
                   <span>Add Device</span>
@@ -279,7 +279,7 @@ const Devices: React.FC = () => {
             {/* Loading State */}
             {loading && (
               <div className="bg-white rounded-xl border-2 border-gray-200 p-12 text-center">
-                <Loader2 className="w-12 h-12 text-[#1b981b] mx-auto mb-4 animate-spin" />
+                <Loader2 className="w-12 h-12 text-brand-700 mx-auto mb-4 animate-spin" />
                 <p className="text-gray-600">Loading devices...</p>
               </div>
             )}
@@ -309,7 +309,7 @@ const Devices: React.FC = () => {
                 {devices.map((device) => (
                 <div
                   key={device._id}
-                  className="bg-white rounded-xl border-2 border-gray-200 hover:border-[#1b981b] hover:shadow-lg transition-all duration-200 p-6"
+                  className="bg-white rounded-xl border-2 border-gray-200 hover:border-brand hover:shadow-lg transition-all duration-200 p-6"
                 >
                   <div className="flex items-center justify-between">
                     {/* Device Info */}
@@ -356,7 +356,7 @@ const Devices: React.FC = () => {
                         <span
                           className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${
                             device.status === 'active'
-                              ? 'bg-green-100 text-green-700'
+                              ? 'bg-brand-200 text-brand-800'
                               : 'bg-gray-100 text-gray-700'
                           }`}
                         >
@@ -369,7 +369,7 @@ const Devices: React.FC = () => {
                     <div className="flex items-center space-x-2 ml-6">
                       <button
                         onClick={() => navigate(`/panel/devices/edit/${device._id}`)}
-                        className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
+                        className="p-2 text-brand-700 hover:bg-brand-50 rounded-lg transition-all duration-200"
                         title="Edit device"
                       >
                         <Edit2 className="w-5 h-5" />

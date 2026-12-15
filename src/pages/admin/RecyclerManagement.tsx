@@ -93,9 +93,9 @@ const RecyclerManagement: React.FC = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'pending':
-        return 'bg-yellow-100 text-yellow-700 border-yellow-300';
+        return 'bg-gray-100 text-gray-700 border-gray-300';
       case 'approved':
-        return 'bg-green-100 text-green-700 border-green-300';
+        return 'bg-brand-200 text-brand-800 border-brand-300';
       case 'rejected':
         return 'bg-red-100 text-red-700 border-red-300';
       default:
@@ -144,39 +144,39 @@ const RecyclerManagement: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-              <div className="bg-white rounded-xl border-2 border-[#1b981b] p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Total Applications</p>
                     <p className="text-3xl font-bold text-gray-800">{totalApplications}</p>
                   </div>
-                  <div className="w-12 h-12 bg-[#1b981b] rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <Building2 className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-yellow-500 p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Pending Review</p>
                     <p className="text-3xl font-bold text-gray-800">{pendingApplications}</p>
-                    <p className="text-xs text-yellow-600 mt-1 font-semibold">Needs Attention</p>
+                    <p className="text-xs text-brand-700 mt-1 font-semibold">Needs Attention</p>
                   </div>
-                  <div className="w-12 h-12 bg-yellow-500 rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <Clock className="w-6 h-6 text-white" />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl border-2 border-green-500 p-6 shadow-lg">
+              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-gray-600 mb-1">Approved Partners</p>
                     <p className="text-3xl font-bold text-gray-800">{approvedRecyclers}</p>
-                    <p className="text-xs text-green-600 mt-1 font-semibold">Active</p>
+                    <p className="text-xs text-brand-700 mt-1 font-semibold">Active</p>
                   </div>
-                  <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
                     <CheckCircle className="w-6 h-6 text-white" />
                   </div>
                 </div>
@@ -206,7 +206,7 @@ const RecyclerManagement: React.FC = () => {
                     placeholder="Search by company name, contact, email, or phone..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                   />
                 </div>
 
@@ -216,7 +216,7 @@ const RecyclerManagement: React.FC = () => {
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all bg-white cursor-pointer"
+                    className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all bg-white cursor-pointer"
                   >
                     <option value="all">All Status</option>
                     <option value="pending">Pending</option>
@@ -226,7 +226,7 @@ const RecyclerManagement: React.FC = () => {
                 </div>
 
                 {/* Export Button */}
-                <button className="flex items-center space-x-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap">
+                <button className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap">
                   <Download className="w-5 h-5" />
                   <span>Export</span>
                 </button>
@@ -243,7 +243,7 @@ const RecyclerManagement: React.FC = () => {
             {/* Loading State */}
             {loading && (
               <div className="flex justify-center items-center py-12">
-                <div className="w-12 h-12 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-12 h-12 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
               </div>
             )}
 
@@ -253,7 +253,7 @@ const RecyclerManagement: React.FC = () => {
               {filteredApplications.map((application) => (
                 <div
                   key={application._id}
-                  className="bg-white rounded-xl border-2 border-gray-200 hover:border-[#1b981b] hover:shadow-lg transition-all duration-200 p-6"
+                  className="bg-white rounded-xl border-2 border-gray-200 hover:border-brand hover:shadow-lg transition-all duration-200 p-6"
                 >
                   <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                     {/* Application Info */}
@@ -261,7 +261,7 @@ const RecyclerManagement: React.FC = () => {
                       {/* Company Name and Status */}
                       <div className="flex items-center gap-3 flex-wrap">
                         <div className="flex items-center gap-2">
-                          <Building2 className="w-5 h-5 text-[#1b981b]" />
+                          <Building2 className="w-5 h-5 text-brand-700" />
                           <h3 className="text-xl font-bold text-gray-900">{application.companyName}</h3>
                         </div>
                         <span className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border-2 ${getStatusColor(application.status)}`}>
@@ -290,9 +290,9 @@ const RecyclerManagement: React.FC = () => {
                             <p className="font-medium text-gray-900 flex flex-wrap items-center gap-2">
                               {application.email}
                               {application.emailVerified ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800"><CheckCircle className="w-3 h-3" />Verified</span>
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-brand-200 text-brand-800"><CheckCircle className="w-3 h-3" />Verified</span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800"><XCircle className="w-3 h-3" />Not verified</span>
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700"><XCircle className="w-3 h-3" />Not verified</span>
                             )}
                             </p>
                           </div>
@@ -312,7 +312,7 @@ const RecyclerManagement: React.FC = () => {
                           </div>
                           <div>
                             <p className="text-xs text-gray-500">Website</p>
-                            <p className="font-medium text-blue-600">{application.website}</p>
+                            <p className="font-medium text-brand-700">{application.website}</p>
                           </div>
                         </div>
                       </div>
@@ -342,7 +342,7 @@ const RecyclerManagement: React.FC = () => {
                     <div className="flex items-center gap-2 lg:border-l-2 lg:pl-6 border-gray-200">
                       <button
                         onClick={() => navigate(`/panel/recyclers/${application._id}`)}
-                        className="flex items-center gap-2 px-6 py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap"
+                        className="flex items-center gap-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap"
                       >
                         <Eye className="w-5 h-5" />
                         <span>Review</span>

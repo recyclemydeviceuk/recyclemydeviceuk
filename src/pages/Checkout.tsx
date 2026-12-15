@@ -158,7 +158,7 @@ export default function Checkout() {
   const sectionHeading = (step: number, title: string, subtitle?: string) => (
     <div className="mb-5">
       <h2 className="flex items-center gap-3 text-xl font-bold text-ink-1000">
-        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-ink-1000 text-sm font-semibold text-white">
+        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
           {step}
         </span>
         {title}
@@ -233,9 +233,9 @@ export default function Checkout() {
 
             <section className="border-t border-ink-200 pt-10">
               {sectionHeading(3, 'Payment', "We'll send your payment directly to your UK bank account.")}
-              <div className="mb-4 flex items-center justify-between rounded-2xl border-2 border-ink-1000 bg-white p-4">
+              <div className="mb-4 flex items-center justify-between rounded-2xl border-2 border-brand bg-white p-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                     <Landmark className="h-5 w-5" />
                   </span>
                   <div>
@@ -243,7 +243,7 @@ export default function Checkout() {
                     <p className="text-sm text-ink-500">Paid straight into your account</p>
                   </div>
                 </div>
-                <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-ink-1000 bg-ink-1000">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-brand bg-brand">
                   <span className="h-2 w-2 rounded-full bg-white" />
                 </span>
               </div>
@@ -274,13 +274,13 @@ export default function Checkout() {
                       type="button"
                       onClick={() => setPostageOption(value)}
                       className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition-colors ${
-                        selected ? 'border-ink-1000 bg-white' : 'border-ink-200 bg-white hover:border-ink-400'
+                        selected ? 'border-brand bg-white' : 'border-ink-200 bg-white hover:border-ink-400'
                       }`}
                       aria-pressed={selected}
                     >
                       <span
                         className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${
-                          selected ? 'bg-accent-700 text-ink-1000' : 'bg-ink-100 text-ink-600'
+                          selected ? 'bg-brand text-white' : 'bg-ink-100 text-ink-600'
                         }`}
                       >
                         <Icon className="h-5 w-5" />
@@ -291,7 +291,7 @@ export default function Checkout() {
                       </span>
                       <span
                         className={`mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 ${
-                          selected ? 'border-ink-1000 bg-ink-1000' : 'border-ink-300 bg-white'
+                          selected ? 'border-brand bg-brand' : 'border-ink-300 bg-white'
                         }`}
                       >
                         {selected && <span className="h-2 w-2 rounded-full bg-white" />}
@@ -303,7 +303,7 @@ export default function Checkout() {
             </section>
 
             <div className="border-t border-ink-200 pt-8">
-              <button type="submit" disabled={submitting} className="btn-dark h-14 w-full text-base">
+              <button type="submit" disabled={submitting} className="btn-accent h-14 w-full text-base">
                 {submitting ? (
                   <>
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -387,7 +387,7 @@ export default function Checkout() {
                   { icon: ShieldCheck, title: 'Data securely wiped', text: 'To industry standards' },
                 ].map(({ icon: Icon, title, text }) => (
                   <li key={title} className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span>

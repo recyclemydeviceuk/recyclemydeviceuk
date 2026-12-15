@@ -4,28 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Admin + seller panels keep the original green.
-        primary: {
-          DEFAULT: '#1b981b',
-          dark: '#157a15',
-          light: '#20b020',
+        // The whole site and both panels use white plus the logo green.
+        // DEFAULT is the exact logo colour (fills, buttons, borders). Use 700+ for green text on white.
+        brand: {
+          DEFAULT: '#00bf63',
+          50: '#effbf5',
+          100: '#ddf7e9',
+          200: '#b9eed2',
+          300: '#84e0b0',
+          400: '#3fcf88',
+          600: '#00a756',
+          700: '#007f41',
+          800: '#006634',
+          900: '#004d27',
         },
-        secondary: {
-          DEFAULT: '#2D2D2D',
-          light: '#3D3D3D',
-        },
-        // Public site theme: warm amber accent on black / cool greys.
-        accent: {
-          100: '#fffcf3',
-          200: '#fffaec',
-          300: '#fff5d8',
-          400: '#ffe9a6',
-          500: '#ffde7a',
-          600: '#ffcf3f',
-          700: '#ffc107',
-          800: '#efb300',
-          900: '#dba400',
-        },
+        // Neutrals for text, lines and soft grey cards.
         ink: {
           50: '#fafafa',
           100: '#f6f7f9',
@@ -38,12 +31,6 @@ export default {
           800: '#383f45',
           900: '#24292e',
           1000: '#1a1d1f',
-        },
-        success: {
-          100: '#eefcf4',
-          200: '#d9f9e6',
-          500: '#3bb273',
-          700: '#2f9461',
         },
       },
       fontFamily: {

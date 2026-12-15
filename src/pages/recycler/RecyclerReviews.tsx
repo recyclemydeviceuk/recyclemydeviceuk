@@ -162,15 +162,15 @@ const RecyclerReviews: React.FC = () => {
   const excellentReviews = reviews.filter(r => r.rating === 5).length;
 
   const getRatingColor = (rating: number) => {
-    if (rating >= 4.5) return 'text-green-600';
-    if (rating >= 3.5) return 'text-yellow-600';
+    if (rating >= 4.5) return 'text-brand-700';
+    if (rating >= 3.5) return 'text-gray-700';
     return 'text-red-600';
   };
 
   const getSentimentBadge = (sentiment: string) => {
     switch (sentiment) {
       case 'positive':
-        return 'bg-green-100 text-green-700 border-green-200';
+        return 'bg-brand-200 text-brand-800 border-brand-200';
       case 'neutral':
         return 'bg-gray-100 text-gray-700 border-gray-200';
       case 'negative':
@@ -190,14 +190,14 @@ const RecyclerReviews: React.FC = () => {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-6">
                 <div className="relative">
-                  <div className="w-16 h-16 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform">
+                  <div className="w-16 h-16 bg-brand rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform">
                     <Star className="w-8 h-8 text-white fill-white" />
                   </div>
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">Customer Reviews</h1>
+                  <h1 className="text-3xl font-bold text-gray-900">Customer Reviews</h1>
                   <p className="text-sm text-gray-600 mt-1.5 flex items-center gap-2">
-                    <span className="w-2 h-2 bg-[#1b981b] rounded-full animate-pulse"></span>
+                    <span className="w-2 h-2 bg-brand rounded-full animate-pulse"></span>
                     Reviews from your customers
                   </p>
                 </div>
@@ -225,7 +225,7 @@ const RecyclerReviews: React.FC = () => {
             {isLoading && (
               <div className="flex items-center justify-center py-20">
                 <div className="flex flex-col items-center gap-4">
-                  <div className="w-16 h-16 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
                   <p className="text-gray-600 font-semibold">Loading reviews...</p>
                 </div>
               </div>
@@ -254,43 +254,43 @@ const RecyclerReviews: React.FC = () => {
             <>
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-              <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1">
+              <div className="bg-brand rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1">
                 <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4">
                   <MessageSquare className="w-6 h-6 text-white" />
                 </div>
-                <p className="text-sm text-blue-100 font-semibold mb-2">Total Reviews</p>
+                <p className="text-sm text-white font-semibold mb-2">Total Reviews</p>
                 <p className="text-4xl font-bold text-white">{totalReviews}</p>
               </div>
 
-              <div className="bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1">
+              <div className="bg-brand rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1">
                 <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4">
                   <Star className="w-6 h-6 text-white fill-white" />
                 </div>
-                <p className="text-sm text-yellow-100 font-semibold mb-2">Average Rating</p>
+                <p className="text-sm text-white font-semibold mb-2">Average Rating</p>
                 <p className="text-4xl font-bold text-white">{avgRating.toFixed(1)}</p>
               </div>
 
-              <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1">
+              <div className="bg-brand rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1">
                 <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4">
                   <TrendingUp className="w-6 h-6 text-white" />
                 </div>
-                <p className="text-sm text-green-100 font-semibold mb-2">Positive Reviews</p>
+                <p className="text-sm text-white font-semibold mb-2">Positive Reviews</p>
                 <p className="text-4xl font-bold text-white">{positivePercentage}%</p>
               </div>
 
-              <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1">
+              <div className="bg-brand rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1">
                 <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4">
                   <Award className="w-6 h-6 text-white" />
                 </div>
-                <p className="text-sm text-purple-100 font-semibold mb-2">Excellent (5★)</p>
+                <p className="text-sm text-white font-semibold mb-2">Excellent (5★)</p>
                 <p className="text-4xl font-bold text-white">{excellentReviews}</p>
               </div>
             </div>
 
             {/* Info Banner */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-6 border-2 border-blue-200 mb-8">
+            <div className="bg-brand-50 rounded-2xl p-6 border-2 border-brand-200 mb-8">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center flex-shrink-0">
                   <MessageSquare className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -313,7 +313,7 @@ const RecyclerReviews: React.FC = () => {
                     placeholder="Search by customer name, order number, or review..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm"
+                    className="w-full pl-12 pr-4 py-3.5 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm"
                   />
                 </div>
                 <div className="relative">
@@ -321,7 +321,7 @@ const RecyclerReviews: React.FC = () => {
                   <select
                     value={filterRating}
                     onChange={(e) => setFilterRating(e.target.value)}
-                    className="pl-10 pr-8 py-3.5 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all text-sm cursor-pointer appearance-none"
+                    className="pl-10 pr-8 py-3.5 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all text-sm cursor-pointer appearance-none"
                   >
                     <option value="all">All Ratings</option>
                     <option value="5">5 Stars</option>
@@ -343,7 +343,7 @@ const RecyclerReviews: React.FC = () => {
                 <div
                   key={review._id}
                   onClick={() => handleViewDetails(review)}
-                  className="bg-white rounded-3xl border-2 border-gray-200 hover:border-[#1b981b]/50 transition-all shadow-lg hover:shadow-2xl overflow-hidden cursor-pointer"
+                  className="bg-white rounded-3xl border-2 border-gray-200 hover:border-brand/50 transition-all shadow-lg hover:shadow-2xl overflow-hidden cursor-pointer"
                 >
                   <div className="p-8">
                     {/* Header */}
@@ -375,7 +375,7 @@ const RecyclerReviews: React.FC = () => {
                             key={star}
                             className={`w-6 h-6 ${
                               star <= review.rating
-                                ? 'fill-yellow-400 text-yellow-400'
+                                ? 'fill-brand-400 text-brand'
                                 : 'text-gray-300'
                             }`}
                           />
@@ -393,12 +393,12 @@ const RecyclerReviews: React.FC = () => {
 
                     {/* Recycler Response */}
                     {review.recyclerResponse && (
-                      <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 mb-5 border-2 border-green-200">
+                      <div className="bg-brand-50 rounded-2xl p-6 mb-5 border-2 border-brand-200">
                         <div className="flex items-center gap-2 mb-3">
-                          <div className="w-8 h-8 bg-[#1b981b] rounded-lg flex items-center justify-center">
+                          <div className="w-8 h-8 bg-brand rounded-lg flex items-center justify-center">
                             <Star className="w-4 h-4 text-white fill-white" />
                           </div>
-                          <span className="text-sm font-bold text-[#1b981b]">Your Response</span>
+                          <span className="text-sm font-bold text-brand-700">Your Response</span>
                         </div>
                         <p className="text-gray-700 leading-relaxed text-base">{review.recyclerResponse}</p>
                         <p className="text-xs text-gray-500 mt-2">
@@ -411,7 +411,7 @@ const RecyclerReviews: React.FC = () => {
                     <div className="flex items-center justify-between pt-5 border-t-2 border-gray-200">
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-gray-600">Order Number:</span>
-                        <span className="text-sm text-[#1b981b] font-bold bg-green-50 px-3 py-1.5 rounded-lg border border-green-200">
+                        <span className="text-sm text-brand-700 font-bold bg-brand-50 px-3 py-1.5 rounded-lg border border-brand-200">
                           {orderNumber}
                         </span>
                       </div>
@@ -444,7 +444,7 @@ const RecyclerReviews: React.FC = () => {
             {showModal && selectedReview && (
               <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
                 <div className="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-                  <div className="sticky top-0 bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white p-6 rounded-t-3xl">
+                  <div className="sticky top-0 bg-brand text-white p-6 rounded-t-3xl">
                     <div className="flex items-center justify-between">
                       <h2 className="text-2xl font-bold">Review Details</h2>
                       <button
@@ -471,7 +471,7 @@ const RecyclerReviews: React.FC = () => {
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-gray-600 text-sm font-semibold">Order:</span>
-                          <span className="text-[#1b981b] font-bold">{selectedReview.orderId?.orderNumber || 'N/A'}</span>
+                          <span className="text-brand-700 font-bold">{selectedReview.orderId?.orderNumber || 'N/A'}</span>
                         </div>
                       </div>
                     </div>
@@ -486,7 +486,7 @@ const RecyclerReviews: React.FC = () => {
                               key={star}
                               className={`w-8 h-8 ${
                                 star <= selectedReview.rating
-                                  ? 'fill-yellow-400 text-yellow-400'
+                                  ? 'fill-brand-400 text-brand'
                                   : 'text-gray-300'
                               }`}
                             />
@@ -510,12 +510,12 @@ const RecyclerReviews: React.FC = () => {
                     <div className="mb-6">
                       <h3 className="text-lg font-bold text-gray-800 mb-3">Your Response</h3>
                       {selectedReview.recyclerResponse ? (
-                        <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border-2 border-green-200">
+                        <div className="bg-brand-50 rounded-2xl p-6 border-2 border-brand-200">
                           <div className="flex items-center gap-2 mb-3">
-                            <div className="w-8 h-8 bg-[#1b981b] rounded-lg flex items-center justify-center">
+                            <div className="w-8 h-8 bg-brand rounded-lg flex items-center justify-center">
                               <Star className="w-4 h-4 text-white fill-white" />
                             </div>
-                            <span className="text-sm font-bold text-[#1b981b]">Your Response</span>
+                            <span className="text-sm font-bold text-brand-700">Your Response</span>
                           </div>
                           <p className="text-gray-700 leading-relaxed mb-2">{selectedReview.recyclerResponse}</p>
                           <p className="text-xs text-gray-500">
@@ -528,13 +528,13 @@ const RecyclerReviews: React.FC = () => {
                             value={responseText}
                             onChange={(e) => setResponseText(e.target.value)}
                             placeholder="Write your response to this review..."
-                            className="w-full px-4 py-3 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]/50 focus:border-[#1b981b] transition-all resize-none"
+                            className="w-full px-4 py-3 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand/50 focus:border-brand transition-all resize-none"
                             rows={4}
                           />
                           <button
                             onClick={handleSubmitResponse}
                             disabled={isSubmitting || !responseText.trim()}
-                            className="mt-3 px-6 py-3 bg-gradient-to-r from-[#1b981b] to-[#157a15] hover:from-[#157a15] hover:to-[#1b981b] text-white rounded-xl font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="mt-3 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             {isSubmitting ? 'Submitting...' : 'Submit Response'}
                           </button>

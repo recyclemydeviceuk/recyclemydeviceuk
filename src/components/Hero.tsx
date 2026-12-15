@@ -152,8 +152,8 @@ export default function Hero() {
   const nextOffer = featuredPrices[1];
 
   return (
-    // Pulls up underneath the floating header so the cream runs to the top of the page.
-    <section className="relative -mt-[76px] overflow-hidden bg-accent-300 pt-[76px] sm:-mt-20 sm:pt-20">
+    // Pulls up underneath the floating header so the soft green runs to the top of the page.
+    <section className="relative -mt-[76px] overflow-hidden bg-brand-100 pt-[76px] sm:-mt-20 sm:pt-20">
       <div className="site-container grid items-center gap-6 pb-12 pt-6 sm:pb-16 lg:grid-cols-[1.05fr,1fr] lg:gap-10 lg:pb-20 lg:pt-10">
         {/* Copy + search */}
         <div className="order-2 lg:order-1">
@@ -171,7 +171,7 @@ export default function Hero() {
           <div className="relative mt-7 max-w-xl sm:mt-8" ref={searchRef}>
             <form
               onSubmit={handleSubmit}
-              className="flex h-14 items-center rounded-full border-2 border-accent-700 bg-white pl-5 pr-1.5 shadow-soft focus-within:border-accent-800 sm:h-16 sm:pl-6"
+              className="flex h-14 items-center rounded-full border-2 border-brand bg-white pl-5 pr-1.5 shadow-soft focus-within:border-brand-600 sm:h-16 sm:pl-6"
             >
               <input
                 type="text"
@@ -184,7 +184,7 @@ export default function Hero() {
               />
               <button
                 type="submit"
-                className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-ink-1000 text-white transition-colors hover:bg-ink-800 sm:h-12 sm:w-auto sm:gap-2 sm:px-6"
+                className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand text-white transition-colors hover:bg-brand-600 sm:h-12 sm:w-auto sm:gap-2 sm:px-6"
                 aria-label="Search"
               >
                 {isSearching ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
@@ -233,7 +233,7 @@ export default function Hero() {
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-700">
             {TRUST_POINTS.map((point) => (
               <span key={point} className="inline-flex items-center gap-1.5">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink-1000 text-white">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-white">
                   <Check className="h-3 w-3" strokeWidth={3} />
                 </span>
                 {point}
@@ -249,7 +249,7 @@ export default function Hero() {
         <div className="relative order-1 flex justify-center lg:order-2">
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-600/50 blur-3xl sm:h-[380px] sm:w-[380px] lg:h-[460px] lg:w-[460px]"
+            className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-300/50 blur-3xl sm:h-[380px] sm:w-[380px] lg:h-[460px] lg:w-[460px]"
           />
           <div className="relative flex h-56 w-full items-center justify-center sm:h-80 sm:justify-end lg:h-[500px] lg:items-start lg:pl-24 lg:pt-4">
             {featuredDevice ? (
@@ -262,15 +262,15 @@ export default function Hero() {
                 }}
               />
             ) : (
-              <div className="h-full w-40 animate-pulse rounded-[2.5rem] bg-accent-400/60 sm:w-56" />
+              <div className="h-full w-40 animate-pulse rounded-[2.5rem] bg-brand-200/60 sm:w-56" />
             )}
           </div>
 
           {/* Live best-offer card */}
           <div className="absolute bottom-0 left-0 hidden w-[290px] rounded-3xl border border-ink-200 bg-white p-5 shadow-lift sm:block lg:bottom-2 lg:left-0">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-success-200 px-2.5 py-1 text-xs font-semibold text-success-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-success-700" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-2.5 py-1 text-xs font-semibold text-brand-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-700" />
                 Best offer today
               </span>
               <span className="text-xs text-ink-500">Good condition</span>

@@ -115,10 +115,10 @@ const OrderDetailsPage: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     const colors = {
-      pending: 'bg-yellow-100 text-yellow-700 border-yellow-300',
-      confirmed: 'bg-blue-100 text-blue-700 border-blue-300',
-      collected: 'bg-purple-100 text-purple-700 border-purple-300',
-      completed: 'bg-green-100 text-green-700 border-green-300',
+      pending: 'bg-gray-100 text-gray-700 border-gray-300',
+      confirmed: 'bg-brand-50 text-brand-700 border-brand-300',
+      collected: 'bg-brand-100 text-brand-700 border-brand-300',
+      completed: 'bg-brand-200 text-brand-800 border-brand-300',
       cancelled: 'bg-red-100 text-red-700 border-red-300',
     };
     return colors[status as keyof typeof colors] || 'bg-gray-100 text-gray-700';
@@ -126,8 +126,8 @@ const OrderDetailsPage: React.FC = () => {
 
   const getPaymentStatusColor = (status: string) => {
     const colors = {
-      pending: 'bg-yellow-100 text-yellow-700',
-      paid: 'bg-green-100 text-green-700',
+      pending: 'bg-gray-100 text-gray-700',
+      paid: 'bg-brand-200 text-brand-800',
       failed: 'bg-red-100 text-red-700',
     };
     return colors[status as keyof typeof colors] || 'bg-gray-100 text-gray-700';
@@ -139,7 +139,7 @@ const OrderDetailsPage: React.FC = () => {
         <AdminSidebar />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="w-16 h-16 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
             <p className="text-gray-600">Loading order details...</p>
           </div>
         </div>
@@ -184,7 +184,7 @@ const OrderDetailsPage: React.FC = () => {
                 {!isEditing ? (
                   <button
                     onClick={handleEdit}
-                    className="flex items-center space-x-2 px-6 py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-xl transition-all duration-200 font-semibold"
+                    className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold"
                   >
                     <Edit2 className="w-4 h-4" />
                     <span>Edit Order</span>
@@ -200,7 +200,7 @@ const OrderDetailsPage: React.FC = () => {
                     </button>
                     <button
                       onClick={handleSave}
-                      className="flex items-center space-x-2 px-6 py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-xl transition-all duration-200 font-semibold"
+                      className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold"
                     >
                       <Save className="w-4 h-4" />
                       <span>Save Changes</span>
@@ -219,7 +219,7 @@ const OrderDetailsPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Order Status */}
               <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-                <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+                <div className="bg-brand px-6 py-4">
                   <h2 className="text-lg font-bold text-white">Order Status</h2>
                 </div>
                 <div className="p-6">
@@ -227,7 +227,7 @@ const OrderDetailsPage: React.FC = () => {
                     <select
                       value={editData.status}
                       onChange={(e) => handleInputChange('status', e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] bg-white cursor-pointer"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand bg-white cursor-pointer"
                     >
                       {orderStatuses.map((status) => (
                         <option key={status.name} value={status.name}>
@@ -245,14 +245,14 @@ const OrderDetailsPage: React.FC = () => {
 
               {/* Payment Status */}
               <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-                <div className="bg-gradient-to-r from-green-600 to-green-700 px-6 py-4">
+                <div className="bg-brand px-6 py-4">
                   <h2 className="text-lg font-bold text-white">Payment Status</h2>
                 </div>
                 <div className="p-6">
                   <span className={`inline-flex px-4 py-2 rounded-full text-sm font-semibold ${getPaymentStatusColor(orderData.paymentStatus)}`}>
                     {orderData.paymentStatus.charAt(0).toUpperCase() + orderData.paymentStatus.slice(1)}
                   </span>
-                  <div className="mt-4 p-3 bg-blue-50 rounded-xl border border-blue-200">
+                  <div className="mt-4 p-3 bg-brand-50 rounded-xl border border-brand-200">
                     <p className="text-xs text-gray-600 leading-relaxed">
                       <strong>Note:</strong> Payment status is automatically set to "Paid" when order is "Completed", otherwise it's "Pending".
                     </p>
@@ -263,7 +263,7 @@ const OrderDetailsPage: React.FC = () => {
 
             {/* Customer Information */}
             <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-purple-600 to-purple-700 px-6 py-4">
+              <div className="bg-brand px-6 py-4">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
                     <User className="w-5 h-5 text-white" />
@@ -279,7 +279,7 @@ const OrderDetailsPage: React.FC = () => {
                       type="text"
                       value={editData.customerName}
                       onChange={(e) => handleInputChange('customerName', e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand"
                     />
                   ) : (
                     <div className="flex items-center space-x-2">
@@ -296,7 +296,7 @@ const OrderDetailsPage: React.FC = () => {
                       type="email"
                       value={editData.customerEmail}
                       onChange={(e) => handleInputChange('customerEmail', e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand"
                     />
                   ) : (
                     <div className="flex items-center space-x-2">
@@ -313,7 +313,7 @@ const OrderDetailsPage: React.FC = () => {
                       type="tel"
                       value={editData.customerPhone}
                       onChange={(e) => handleInputChange('customerPhone', e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand"
                     />
                   ) : (
                     <div className="flex items-center space-x-2">
@@ -338,7 +338,7 @@ const OrderDetailsPage: React.FC = () => {
                       value={editData.address}
                       onChange={(e) => handleInputChange('address', e.target.value)}
                       rows={2}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] resize-none"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand resize-none"
                     />
                   ) : (
                     <div className="flex items-start space-x-2">
@@ -352,7 +352,7 @@ const OrderDetailsPage: React.FC = () => {
 
             {/* Device Information */}
             <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-4">
+              <div className="bg-brand px-6 py-4">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
                     <Package className="w-5 h-5 text-white" />
@@ -368,7 +368,7 @@ const OrderDetailsPage: React.FC = () => {
                       type="text"
                       value={editData.device}
                       onChange={(e) => handleInputChange('device', e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand"
                     />
                   ) : (
                     <p className="text-gray-900 font-semibold">{orderData.device}</p>
@@ -384,8 +384,8 @@ const OrderDetailsPage: React.FC = () => {
                   <label className="block text-sm font-semibold text-gray-700 mb-2">Postage Option</label>
                   <span className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold ${
                     orderData.postageOption === 'send_pack'
-                      ? 'bg-blue-100 text-blue-700'
-                      : 'bg-green-100 text-green-700'
+                      ? 'bg-brand-50 text-brand-700'
+                      : 'bg-brand-200 text-brand-800'
                   }`}>
                     {orderData.postageOption === 'send_pack' ? '📦 Send a Pack From Us' : '🖨️ Print Our Label'}
                   </span>
@@ -397,7 +397,7 @@ const OrderDetailsPage: React.FC = () => {
                     <select
                       value={editData.condition}
                       onChange={(e) => handleInputChange('condition', e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] bg-white cursor-pointer"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand bg-white cursor-pointer"
                     >
                       <option value="Excellent">Excellent</option>
                       <option value="Good">Good</option>
@@ -416,7 +416,7 @@ const OrderDetailsPage: React.FC = () => {
                     <select
                       value={editData.recycler}
                       onChange={(e) => handleInputChange('recycler', e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] bg-white cursor-pointer"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand bg-white cursor-pointer"
                     >
                       <option value="GreenTech Recyclers">GreenTech Recyclers</option>
                       <option value="EcoMobile Solutions">EcoMobile Solutions</option>
@@ -438,11 +438,11 @@ const OrderDetailsPage: React.FC = () => {
                         type="number"
                         value={editData.offerPrice}
                         onChange={(e) => handleInputChange('offerPrice', parseFloat(e.target.value))}
-                        className="w-full pl-8 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b]"
+                        className="w-full pl-8 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand"
                       />
                     </div>
                   ) : (
-                    <p className="text-2xl font-bold text-[#1b981b]">£{Math.round(orderData.offerPrice)}</p>
+                    <p className="text-2xl font-bold text-brand-700">£{Math.round(orderData.offerPrice)}</p>
                   )}
                 </div>
               </div>
@@ -450,7 +450,7 @@ const OrderDetailsPage: React.FC = () => {
 
             {/* Order Notes */}
             <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-4">
+              <div className="bg-brand px-6 py-4">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
                     <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -467,10 +467,10 @@ const OrderDetailsPage: React.FC = () => {
                     onChange={(e) => handleInputChange('notes', e.target.value)}
                     rows={4}
                     placeholder="Add special instructions or notes about this order..."
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] resize-none bg-gray-50"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand resize-none bg-gray-50"
                   />
                 ) : orderData.notes ? (
-                  <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-4 border-2 border-amber-200">
+                  <div className="bg-brand-50 rounded-xl p-4 border-2 border-brand-200">
                     <p className="text-gray-800 leading-relaxed italic">"{orderData.notes}"</p>
                   </div>
                 ) : (

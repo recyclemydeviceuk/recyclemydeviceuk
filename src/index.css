@@ -32,7 +32,7 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* Public site theme: amber accent, black pills, soft grey cards       */
+/* Public site theme: white and logo green, soft grey cards            */
 /* ------------------------------------------------------------------ */
 @layer components {
   .site-container {
@@ -40,15 +40,16 @@ body {
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent-700 px-6 py-3 text-sm font-semibold text-ink-1000 transition-colors hover:bg-accent-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
-  .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-1000 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink-300 disabled:cursor-not-allowed disabled:opacity-60;
+  /* For use on top of solid green areas. */
+  .btn-white {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/60 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-200 bg-white px-6 py-3 text-sm font-semibold text-ink-1000 transition-colors hover:border-ink-1000 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink-200 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-200 bg-white px-6 py-3 text-sm font-semibold text-ink-1000 transition-colors hover:border-brand hover:text-brand-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .card {
@@ -64,15 +65,15 @@ body {
   }
 
   .pill-on {
-    @apply border-ink-1000 bg-ink-1000 text-white;
+    @apply border-brand bg-brand text-white;
   }
 
   .pill-off {
-    @apply border-ink-200 bg-white text-ink-1000 hover:border-ink-1000;
+    @apply border-ink-200 bg-white text-ink-1000 hover:border-brand;
   }
 
   .field {
-    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-1000 placeholder:text-ink-400 transition-colors focus:border-ink-1000 focus:outline-none focus:ring-0;
+    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-1000 placeholder:text-ink-400 transition-colors focus:border-brand focus:outline-none focus:ring-0;
   }
 
   .field-label {
@@ -80,7 +81,7 @@ body {
   }
 
   .tag {
-    @apply inline-flex items-center rounded-full bg-accent-300 px-3 py-1 text-xs font-semibold text-ink-1000;
+    @apply inline-flex items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-700;
   }
 
   .section-title {
@@ -88,7 +89,7 @@ body {
   }
 
   .link-underline {
-    @apply font-semibold text-ink-1000 underline decoration-1 underline-offset-4 transition-colors hover:decoration-2;
+    @apply font-semibold text-ink-1000 underline decoration-1 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-2;
   }
 
   .prose-site h2 {
@@ -115,7 +116,7 @@ body {
 }
 
 .giant-wordmark {
-  background: linear-gradient(180deg, #ffcf3f 0%, #ffe9a6 45%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(180deg, #00bf63 0%, #84e0b0 45%, rgba(255, 255, 255, 0) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

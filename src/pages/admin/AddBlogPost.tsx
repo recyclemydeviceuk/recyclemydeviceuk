@@ -254,14 +254,14 @@ const AddBlogPost: React.FC = () => {
                   <span>Save Draft</span>
                 </button>
                 <button
-                  className="flex items-center gap-2 px-5 py-2.5 bg-blue-100 hover:bg-blue-200 text-blue-700 rounded-xl transition-all duration-200 font-semibold border-2 border-blue-200"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-brand-100 hover:bg-brand-200 text-brand-700 rounded-xl transition-all duration-200 font-semibold border-2 border-brand-200"
                 >
                   <Eye className="w-4 h-4" />
                   <span>Preview</span>
                 </button>
                 <button
                   onClick={() => handleSave('published')}
-                  className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#1b981b] to-[#157a15] hover:shadow-lg text-white rounded-xl transition-all duration-200 font-semibold"
+                  className="flex items-center gap-2 px-6 py-2.5 bg-brand hover:shadow-lg text-white rounded-xl transition-all duration-200 font-semibold"
                 >
                   <FileText className="w-4 h-4" />
                   <span>Publish</span>
@@ -280,7 +280,7 @@ const AddBlogPost: React.FC = () => {
                 onClick={() => setActiveTab('content')}
                 className={`px-6 py-3 rounded-xl font-semibold transition-all ${
                   activeTab === 'content'
-                    ? 'bg-white text-[#1b981b] shadow-lg border-2 border-[#1b981b]'
+                    ? 'bg-white text-brand-700 shadow-lg border-2 border-brand'
                     : 'bg-white text-gray-600 hover:bg-gray-50 border-2 border-gray-200'
                 }`}
               >
@@ -293,7 +293,7 @@ const AddBlogPost: React.FC = () => {
                 onClick={() => setActiveTab('seo')}
                 className={`px-6 py-3 rounded-xl font-semibold transition-all ${
                   activeTab === 'seo'
-                    ? 'bg-white text-[#1b981b] shadow-lg border-2 border-[#1b981b]'
+                    ? 'bg-white text-brand-700 shadow-lg border-2 border-brand'
                     : 'bg-white text-gray-600 hover:bg-gray-50 border-2 border-gray-200'
                 }`}
               >
@@ -316,7 +316,7 @@ const AddBlogPost: React.FC = () => {
                     value={formData.title}
                     onChange={(e) => handleInputChange('title', e.target.value)}
                     placeholder="Enter your blog post title..."
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all text-lg font-semibold"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all text-lg font-semibold"
                   />
                 </div>
 
@@ -332,7 +332,7 @@ const AddBlogPost: React.FC = () => {
                       value={formData.slug}
                       onChange={(e) => handleInputChange('slug', e.target.value)}
                       placeholder="blog-post-slug"
-                      className="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                      className="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                     />
                   </div>
                 </div>
@@ -363,7 +363,7 @@ const AddBlogPost: React.FC = () => {
                       />
                     </div>
                   ) : (
-                    <div className="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-[#1b981b] transition-all">
+                    <div className="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-brand transition-all">
                       <input
                         type="file"
                         accept="image/*"
@@ -399,7 +399,7 @@ const AddBlogPost: React.FC = () => {
                     onChange={(e) => handleInputChange('excerpt', e.target.value)}
                     placeholder="Write a brief excerpt for your blog post..."
                     rows={3}
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all resize-none"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all resize-none"
                   />
                   <p className="text-xs text-gray-500 mt-2">
                     {formData.excerpt.length}/160 characters
@@ -486,7 +486,7 @@ const AddBlogPost: React.FC = () => {
                     onChange={(e) => handleInputChange('content', e.target.value)}
                     placeholder="Write your blog content here... Use the toolbar above for formatting."
                     rows={16}
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all resize-none font-mono text-sm"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all resize-none font-mono text-sm"
                   />
                   <p className="text-xs text-gray-500 mt-2">
                     Supports Markdown formatting
@@ -503,7 +503,7 @@ const AddBlogPost: React.FC = () => {
                     <select
                       value={formData.category}
                       onChange={(e) => handleInputChange('category', e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all cursor-pointer"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all cursor-pointer"
                     >
                       <option value="">Select category</option>
                       {categories.map(cat => (
@@ -521,7 +521,7 @@ const AddBlogPost: React.FC = () => {
                       type="text"
                       value={formData.author}
                       onChange={(e) => handleInputChange('author', e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                     />
                   </div>
                 </div>
@@ -538,11 +538,11 @@ const AddBlogPost: React.FC = () => {
                       onChange={(e) => setTagInput(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && addTag()}
                       placeholder="Add a tag..."
-                      className="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                      className="flex-1 px-4 py-2 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                     />
                     <button
                       onClick={addTag}
-                      className="px-5 py-2 bg-[#1b981b] text-white rounded-xl hover:bg-[#157a15] transition-colors font-semibold"
+                      className="px-5 py-2 bg-brand text-white rounded-xl hover:bg-brand-600 transition-colors font-semibold"
                     >
                       Add
                     </button>
@@ -580,7 +580,7 @@ const AddBlogPost: React.FC = () => {
                     value={formData.metaTitle}
                     onChange={(e) => handleInputChange('metaTitle', e.target.value)}
                     placeholder="SEO optimized title for search engines..."
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                   />
                   <p className="text-xs text-gray-500 mt-2">
                     {formData.metaTitle.length}/60 characters (optimal for Google)
@@ -597,7 +597,7 @@ const AddBlogPost: React.FC = () => {
                     onChange={(e) => handleInputChange('metaDescription', e.target.value)}
                     placeholder="SEO optimized description for search engines..."
                     rows={4}
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all resize-none"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all resize-none"
                   />
                   <p className="text-xs text-gray-500 mt-2">
                     {formData.metaDescription.length}/160 characters (optimal for Google)
@@ -614,7 +614,7 @@ const AddBlogPost: React.FC = () => {
                     value={formData.metaKeywords}
                     onChange={(e) => handleInputChange('metaKeywords', e.target.value)}
                     placeholder="keyword1, keyword2, keyword3..."
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all"
+                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
                   />
                   <p className="text-xs text-gray-500 mt-2">
                     Separate keywords with commas
@@ -622,16 +622,16 @@ const AddBlogPost: React.FC = () => {
                 </div>
 
                 {/* SEO Preview */}
-                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border-2 border-blue-200 p-6 shadow-lg">
+                <div className="bg-brand-50 rounded-2xl border-2 border-brand-200 p-6 shadow-lg">
                   <h3 className="text-sm font-bold text-gray-700 mb-4 flex items-center gap-2">
                     <Globe className="w-4 h-4" />
                     Google Search Preview
                   </h3>
                   <div className="bg-white p-4 rounded-xl border border-gray-200">
-                    <h4 className="text-blue-600 text-lg font-medium hover:underline cursor-pointer">
+                    <h4 className="text-brand-700 text-lg font-medium hover:underline cursor-pointer">
                       {formData.metaTitle || formData.title || 'Your blog post title'}
                     </h4>
-                    <p className="text-green-700 text-xs mt-1">
+                    <p className="text-brand-700 text-xs mt-1">
                       https://your-site.com/blog/{formData.slug || 'blog-post-slug'}
                     </p>
                     <p className="text-gray-600 text-sm mt-2">

@@ -81,9 +81,9 @@ const RecyclerDetails: React.FC = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'pending':
-        return 'bg-yellow-100 text-yellow-700 border-yellow-300';
+        return 'bg-gray-100 text-gray-700 border-gray-300';
       case 'approved':
-        return 'bg-green-100 text-green-700 border-green-300';
+        return 'bg-brand-200 text-brand-800 border-brand-300';
       case 'rejected':
         return 'bg-red-100 text-red-700 border-red-300';
       default:
@@ -97,7 +97,7 @@ const RecyclerDetails: React.FC = () => {
         <AdminSidebar />
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <div className="w-16 h-16 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
             <p className="text-gray-600">Loading application details...</p>
           </div>
         </div>
@@ -153,7 +153,7 @@ const RecyclerDetails: React.FC = () => {
           <div className="max-w-5xl mx-auto space-y-6">
             {/* Company Information */}
             <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-[#1b981b] to-[#157a15] px-6 py-4">
+              <div className="bg-brand px-6 py-4">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
                     <Building2 className="w-5 h-5 text-white" />
@@ -182,17 +182,17 @@ const RecyclerDetails: React.FC = () => {
                   <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
                   <div className="flex items-center space-x-2">
                     <Mail className="w-5 h-5 text-gray-400" />
-                    <a href={`mailto:${applicationData.email}`} className="text-blue-600 hover:text-blue-700 font-medium">
+                    <a href={`mailto:${applicationData.email}`} className="text-brand-700 hover:text-brand-700 font-medium">
                       {applicationData.email}
                     </a>
                     {applicationData.emailVerified ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800"><CheckCircle className="w-3 h-3" />Verified</span>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-brand-200 text-brand-800"><CheckCircle className="w-3 h-3" />Verified</span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800"><XCircle className="w-3 h-3" />Not verified</span>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700"><XCircle className="w-3 h-3" />Not verified</span>
                     )}
                   </div>
                   {!applicationData.emailVerified && applicationData.status === 'pending' && (
-                    <p className="mt-1 text-xs text-yellow-700">
+                    <p className="mt-1 text-xs text-gray-600">
                       The applicant has not entered the code sent to this email yet. If approved, they will be asked to verify it before their first login.
                     </p>
                   )}
@@ -216,7 +216,7 @@ const RecyclerDetails: React.FC = () => {
                       href={`https://${applicationData.website}`} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:text-blue-700 font-medium"
+                      className="text-brand-700 hover:text-brand-700 font-medium"
                     >
                       {applicationData.website}
                     </a>
@@ -227,7 +227,7 @@ const RecyclerDetails: React.FC = () => {
 
             {/* Business Description */}
             <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
+              <div className="bg-brand px-6 py-4">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
                     <Building2 className="w-5 h-5 text-white" />
@@ -246,7 +246,7 @@ const RecyclerDetails: React.FC = () => {
 
             {/* Application Timeline */}
             <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-              <div className="bg-gradient-to-r from-purple-600 to-purple-700 px-6 py-4">
+              <div className="bg-brand px-6 py-4">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
                     <Calendar className="w-5 h-5 text-white" />
@@ -256,8 +256,8 @@ const RecyclerDetails: React.FC = () => {
               </div>
               <div className="p-6 space-y-4">
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                    <Calendar className="w-6 h-6 text-blue-600" />
+                  <div className="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center">
+                    <Calendar className="w-6 h-6 text-brand-700" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-gray-700">Application Submitted</p>
@@ -268,10 +268,10 @@ const RecyclerDetails: React.FC = () => {
                 {applicationData.processedAt && (
                   <div className="flex items-center space-x-4">
                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                      applicationData.status === 'approved' ? 'bg-green-100' : 'bg-red-100'
+                      applicationData.status === 'approved' ? 'bg-brand-100' : 'bg-red-100'
                     }`}>
                       {applicationData.status === 'approved' ? (
-                        <CheckCircle className="w-6 h-6 text-green-600" />
+                        <CheckCircle className="w-6 h-6 text-brand-700" />
                       ) : (
                         <XCircle className="w-6 h-6 text-red-600" />
                       )}
@@ -304,7 +304,7 @@ const RecyclerDetails: React.FC = () => {
                 <div className="flex gap-4">
                   <button
                     onClick={() => setShowApproveModal(true)}
-                    className="flex-1 flex items-center justify-center gap-2 px-6 py-4 bg-green-600 hover:bg-green-700 text-white rounded-xl transition-all duration-200 font-semibold text-lg"
+                    className="flex-1 flex items-center justify-center gap-2 px-6 py-4 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold text-lg"
                   >
                     <CheckCircle className="w-6 h-6" />
                     <span>Approve Application</span>
@@ -328,8 +328,8 @@ const RecyclerDetails: React.FC = () => {
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                <CheckCircle className="w-6 h-6 text-green-600" />
+              <div className="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center">
+                <CheckCircle className="w-6 h-6 text-brand-700" />
               </div>
               <h3 className="text-xl font-bold text-gray-900">Approve Application</h3>
             </div>
@@ -346,7 +346,7 @@ const RecyclerDetails: React.FC = () => {
               </button>
               <button
                 onClick={handleApprove}
-                className="flex-1 px-4 py-3 bg-green-600 hover:bg-green-700 text-white rounded-xl font-semibold transition-all duration-200"
+                className="flex-1 px-4 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl font-semibold transition-all duration-200"
               >
                 Yes, Approve
               </button>

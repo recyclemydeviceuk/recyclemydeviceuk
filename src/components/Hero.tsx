@@ -152,8 +152,7 @@ export default function Hero() {
   const nextOffer = featuredPrices[1];
 
   return (
-    // Pulls up underneath the floating header so the soft green runs to the top of the page.
-    <section className="relative -mt-[76px] overflow-hidden bg-brand-100 pt-[76px] sm:-mt-20 sm:pt-20">
+    <section className="relative overflow-hidden bg-white">
       <div className="site-container grid items-center gap-6 pb-12 pt-6 sm:pb-16 lg:grid-cols-[1.05fr,1fr] lg:gap-10 lg:pb-20 lg:pt-10">
         {/* Copy + search */}
         <div className="order-2 lg:order-1">
@@ -247,10 +246,6 @@ export default function Hero() {
 
         {/* Product visual + live offer */}
         <div className="relative order-1 flex justify-center lg:order-2">
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-300/50 blur-3xl sm:h-[380px] sm:w-[380px] lg:h-[460px] lg:w-[460px]"
-          />
           <div className="relative flex h-56 w-full items-center justify-center sm:h-80 sm:justify-end lg:h-[500px] lg:items-start lg:pl-24 lg:pt-4">
             {featuredDevice ? (
               <img

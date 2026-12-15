@@ -55,10 +55,6 @@ export default function Home() {
       {/* Closing call to action */}
       <section className="site-container pt-6">
         <div className="relative overflow-hidden rounded-4xl bg-brand px-6 py-12 text-center sm:px-12 sm:py-16">
-          <div
-            aria-hidden="true"
-            className="absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-brand-700/25 blur-3xl"
-          />
           <h2 className="relative text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Ready to sell your old phone?
           </h2>

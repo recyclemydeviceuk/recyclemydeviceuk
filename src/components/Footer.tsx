@@ -146,7 +146,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Oversized faded wordmark */}
+        {/* Oversized wordmark */}
         <div aria-hidden="true" className="select-none overflow-hidden">
           <p className="giant-wordmark -mb-[0.18em] whitespace-nowrap text-center text-[12.5vw] font-extrabold leading-none tracking-tighter xl:text-[150px]">
             recyclemydevice

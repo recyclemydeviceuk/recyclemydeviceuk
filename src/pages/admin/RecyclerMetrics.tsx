@@ -209,7 +209,6 @@ const RecyclerMetrics: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-5 mb-8">
               {/* Active Partners */}
               <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <Building2 className="w-5 h-5 text-white" />
@@ -221,7 +220,6 @@ const RecyclerMetrics: React.FC = () => {
 
               {/* Total Customers */}
               <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <Users className="w-5 h-5 text-white" />
@@ -233,7 +231,6 @@ const RecyclerMetrics: React.FC = () => {
 
               {/* Devices Purchased */}
               <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <Smartphone className="w-5 h-5 text-white" />
@@ -245,7 +242,6 @@ const RecyclerMetrics: React.FC = () => {
 
               {/* Total Revenue */}
               <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <PoundSterling className="w-5 h-5 text-white" />
@@ -257,7 +253,6 @@ const RecyclerMetrics: React.FC = () => {
 
               {/* Avg Price */}
               <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <TrendingUp className="w-5 h-5 text-white" />
@@ -269,7 +264,6 @@ const RecyclerMetrics: React.FC = () => {
 
               {/* Avg Rating */}
               <div className="group relative overflow-hidden bg-brand rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
                 <div className="relative z-10">
                   <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mb-3">
                     <Star className="w-5 h-5 text-white" />

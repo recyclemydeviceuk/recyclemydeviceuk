@@ -53,9 +53,8 @@ export default function WhySellWithUs() {
 
         {/* Decorative coin */}
         <div aria-hidden="true" className="relative mx-auto flex aspect-square w-full max-w-[460px] items-center justify-center">
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(0,191,99,0.28)_0%,rgba(0,191,99,0.12)_40%,rgba(255,255,255,0)_70%)]" />
           <div className="absolute inset-[18%] rounded-full border border-dashed border-brand/60" />
-          <div className="relative flex h-44 w-44 items-center justify-center rounded-full bg-gradient-to-br from-brand-400 via-brand to-brand-600 shadow-[0_24px_48px_rgba(0,127,65,0.28),inset_0_-10px_0_rgba(0,0,0,0.08)] sm:h-56 sm:w-56">
+          <div className="relative flex h-44 w-44 items-center justify-center rounded-full bg-brand sm:h-56 sm:w-56">
             <div className="flex h-[82%] w-[82%] items-center justify-center rounded-full border-4 border-white/50">
               <span className="text-[88px] font-extrabold leading-none text-white drop-shadow-sm sm:text-[112px]">£</span>
             </div>

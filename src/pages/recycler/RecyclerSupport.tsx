@@ -70,7 +70,6 @@ const RecyclerSupport: React.FC = () => {
           <div className="max-w-5xl mx-auto">
             {/* Welcome Card */}
             <div className="relative overflow-hidden bg-brand rounded-3xl shadow-2xl p-8 mb-8">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
               <div className="relative z-10">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center border-2 border-white/30">
@@ -87,8 +86,7 @@ const RecyclerSupport: React.FC = () => {
             {/* Contact Methods Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
               {/* Phone Support */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-white to-brand-50 rounded-3xl shadow-xl border-2 border-brand-200 p-8">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-brand-400/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+              <div className="relative overflow-hidden bg-white rounded-3xl shadow-xl border-2 border-brand-200 p-8">
                 <div className="relative z-10">
                   <div className="w-16 h-16 bg-brand rounded-2xl flex items-center justify-center shadow-lg mb-4">
                     <Phone className="w-8 h-8 text-white" />
@@ -112,8 +110,7 @@ const RecyclerSupport: React.FC = () => {
               </div>
 
               {/* Email Support */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-white to-brand-50 rounded-3xl shadow-xl border-2 border-brand-200 p-8">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-brand-400/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+              <div className="relative overflow-hidden bg-white rounded-3xl shadow-xl border-2 border-brand-200 p-8">
                 <div className="relative z-10">
                   <div className="w-16 h-16 bg-brand rounded-2xl flex items-center justify-center shadow-lg mb-4">
                     <Mail className="w-8 h-8 text-white" />
@@ -138,8 +135,7 @@ const RecyclerSupport: React.FC = () => {
             </div>
 
             {/* Business Hours */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-white to-brand-50 rounded-3xl shadow-xl border-2 border-brand-200 p-8">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-brand/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+            <div className="relative overflow-hidden bg-white rounded-3xl shadow-xl border-2 border-brand-200 p-8">
               <div className="relative z-10">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-16 h-16 bg-brand rounded-2xl flex items-center justify-center shadow-lg">

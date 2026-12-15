@@ -196,8 +196,6 @@ const RecyclerDashboard: React.FC = () => {
             <>
             {/* Performance Overview Banner */}
             <div className="relative overflow-hidden bg-brand rounded-3xl p-8 shadow-2xl">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-black/10 rounded-full -ml-24 -mb-24 blur-3xl"></div>
               <div className="relative z-10">
                 <div className="flex items-center justify-between">
                   <div>
@@ -223,7 +221,6 @@ const RecyclerDashboard: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {/* Total Devices */}
                 <div className="group relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl border-2 border-brand-200 hover:border-brand-300 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
                   <div className="relative z-10 p-6">
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-lg">
@@ -242,7 +239,6 @@ const RecyclerDashboard: React.FC = () => {
 
                 {/* Total Payout */}
                 <div className="group relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl border-2 border-brand-200 hover:border-brand-300 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
                   <div className="relative z-10 p-6">
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-lg">
@@ -260,7 +256,6 @@ const RecyclerDashboard: React.FC = () => {
 
                 {/* Active Orders */}
                 <div className="group relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl border-2 border-brand-200 hover:border-brand-300 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
                   <div className="relative z-10 p-6">
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-lg">
@@ -279,7 +274,6 @@ const RecyclerDashboard: React.FC = () => {
 
                 {/* Pending Payments */}
                 <div className="group relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl border-2 border-brand-200 hover:border-brand-300 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full -mr-16 -mt-16 blur-2xl"></div>
                   <div className="relative z-10 p-6">
                     <div className="flex items-center justify-between mb-4">
                       <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-lg">
@@ -311,7 +305,6 @@ const RecyclerDashboard: React.FC = () => {
                   onClick={() => navigate('/recycler/devices-accepted')}
                   className="group relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl border-2 border-gray-200 hover:border-brand-300 hover:shadow-2xl transition-all duration-300 text-left transform hover:-translate-y-1"
                 >
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full -mr-16 -mt-16 blur-2xl transition-all"></div>
                   <div className="relative z-10 p-6">
                     <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center mb-4 shadow-lg group-hover:shadow-xl transition-shadow">
                       <Package className="w-7 h-7 text-white" />
@@ -329,7 +322,6 @@ const RecyclerDashboard: React.FC = () => {
                   onClick={() => navigate('/recycler/orders')}
                   className="group relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl border-2 border-gray-200 hover:border-brand-300 hover:shadow-2xl transition-all duration-300 text-left transform hover:-translate-y-1"
                 >
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full -mr-16 -mt-16 blur-2xl transition-all"></div>
                   <div className="relative z-10 p-6">
                     <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center mb-4 shadow-lg group-hover:shadow-xl transition-shadow">
                       <ShoppingBag className="w-7 h-7 text-white" />
@@ -347,7 +339,6 @@ const RecyclerDashboard: React.FC = () => {
                   onClick={() => navigate('/recycler/profile')}
                   className="group relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl border-2 border-gray-200 hover:border-brand-300 hover:shadow-2xl transition-all duration-300 text-left transform hover:-translate-y-1"
                 >
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full -mr-16 -mt-16 blur-2xl transition-all"></div>
                   <div className="relative z-10 p-6">
                     <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center mb-4 shadow-lg group-hover:shadow-xl transition-shadow">
                       <Users className="w-7 h-7 text-white" />

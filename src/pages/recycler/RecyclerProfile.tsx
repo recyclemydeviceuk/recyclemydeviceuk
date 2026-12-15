@@ -201,7 +201,6 @@ const RecyclerProfile: React.FC = () => {
 
             {/* Partner ID Card */}
             <div className="relative overflow-hidden bg-brand rounded-3xl shadow-2xl p-8 mb-6">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
               <div className="relative z-10 flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-3 mb-2">

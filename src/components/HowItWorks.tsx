@@ -22,7 +22,7 @@ const STEPS = [
 /** Four-step strip shown under the home hero. */
 export default function HowItWorks() {
   return (
-    <section className="border-b border-ink-200 bg-white" aria-labelledby="how-it-works-strip">
+    <section className="border-y border-ink-200 bg-white" aria-labelledby="how-it-works-strip">
       <h2 id="how-it-works-strip" className="sr-only">
         How it works
       </h2>

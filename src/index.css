@@ -116,8 +116,5 @@ body {
 }
 
 .giant-wordmark {
-  background: linear-gradient(180deg, #00bf63 0%, #84e0b0 45%, rgba(255, 255, 255, 0) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #00bf63;
 }

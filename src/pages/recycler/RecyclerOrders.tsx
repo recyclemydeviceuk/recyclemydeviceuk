@@ -600,7 +600,6 @@ const RecyclerOrders: React.FC = () => {
             {!isLoading && !error && (
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
               <div className="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-200 p-5">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-brand/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
                     <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">
@@ -613,7 +612,6 @@ const RecyclerOrders: React.FC = () => {
               </div>
 
               <div className="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-200 p-5">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-brand/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
                     <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">
@@ -626,7 +624,6 @@ const RecyclerOrders: React.FC = () => {
               </div>
 
               <div className="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-200 p-5">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-brand/10 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
                     <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">
@@ -639,7 +636,6 @@ const RecyclerOrders: React.FC = () => {
               </div>
 
               <div className="relative overflow-hidden bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-200 p-5">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-brand-50 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
                     <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">
@@ -652,7 +648,6 @@ const RecyclerOrders: React.FC = () => {
               </div>
 
               <div className="relative overflow-hidden bg-brand-50 rounded-2xl shadow-lg border-2 border-brand/30 p-5">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-brand-50 rounded-full -mr-10 -mt-10 blur-2xl"></div>
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
                     <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-md">

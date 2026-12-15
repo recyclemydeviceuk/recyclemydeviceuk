@@ -562,7 +562,6 @@ const RecyclerDevicesAccepted: React.FC = () => {
           <div className="max-w-7xl mx-auto">
             {/* Stats and Actions Bar */}
             <div className="relative overflow-hidden bg-gradient-to-br from-white via-gray-50 to-white rounded-3xl shadow-xl border border-gray-100 p-6 mb-6">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-50 rounded-full -mr-32 -mt-32 blur-3xl"></div>
               <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-8">
                   <div className="text-center">
@@ -637,8 +636,6 @@ const RecyclerDevicesAccepted: React.FC = () => {
             {/* Global Settings Panel */}
             {showSettings && (
               <div className="relative overflow-hidden bg-brand-50 rounded-3xl shadow-2xl border-2 border-brand-200 p-8 mb-6 animate-in slide-in-from-top-4 duration-300">
-                <div className="absolute top-0 right-0 w-40 h-40 bg-brand-400/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
-                <div className="absolute bottom-0 left-0 w-40 h-40 bg-brand/10 rounded-full -ml-20 -mb-20 blur-3xl"></div>
                 <div className="relative z-10">
                   <h3 className="text-2xl font-bold text-gray-800 mb-2 flex items-center gap-3">
                     <div className="w-10 h-10 bg-brand rounded-xl flex items-center justify-center shadow-lg">
@@ -843,9 +840,6 @@ const RecyclerDevicesAccepted: React.FC = () => {
                       : 'border-gray-200 hover:border-gray-300 hover:shadow-xl'
                   }`}
                 >
-                  {device.selected && (
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-full -mr-16 -mt-16 blur-2xl"></div>
-                  )}
                   {/* Device Header */}
                   <div className="relative z-10 p-6">
                     <div className="flex items-center gap-5">

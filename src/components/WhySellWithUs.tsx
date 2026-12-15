@@ -1,4 +1,5 @@
-import { BadgeCheck, Headphones, Search, Star, Truck, Zap } from 'lucide-react';
+import { BadgeCheck, Headphones, Search, Star } from 'lucide-react';
+import OfferPreview from './OfferPreview';
 
 const REASONS = [
   {
@@ -23,7 +24,7 @@ const REASONS = [
   },
 ];
 
-/** "Why choose us" — stacked reason cards beside a pound-coin illustration. */
+/** "Why choose us" — stacked reason cards beside a live price comparison. */
 export default function WhySellWithUs() {
   return (
     <section className="site-container py-14 sm:py-20" aria-labelledby="why-choose-us">
@@ -51,21 +52,7 @@ export default function WhySellWithUs() {
           </div>
         </div>
 
-        {/* Decorative coin */}
-        <div aria-hidden="true" className="relative mx-auto flex aspect-square w-full max-w-[460px] items-center justify-center">
-          <div className="absolute inset-[18%] rounded-full border border-dashed border-brand/60" />
-          <div className="relative flex h-44 w-44 items-center justify-center rounded-full bg-brand sm:h-56 sm:w-56">
-            <div className="flex h-[82%] w-[82%] items-center justify-center rounded-full border-4 border-white/50">
-              <span className="text-[88px] font-extrabold leading-none text-white drop-shadow-sm sm:text-[112px]">£</span>
-            </div>
-          </div>
-          <div className="absolute left-0 top-[18%] flex items-center gap-2 rounded-full border border-ink-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-1000 shadow-soft sm:left-2">
-            <Zap className="h-4 w-4 text-brand-700" /> Paid fast
-          </div>
-          <div className="absolute bottom-[16%] right-0 flex items-center gap-2 rounded-full border border-ink-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-1000 shadow-soft sm:right-2">
-            <Truck className="h-4 w-4 text-brand-700" /> Free postage
-          </div>
-        </div>
+        <OfferPreview />
       </div>
     </section>
   );

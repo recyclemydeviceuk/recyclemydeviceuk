@@ -88,6 +88,12 @@ export const customerAPI = {
   orders: {
     create: (orderData: any) => 
       api.post('/customer/orders', orderData),
+
+    sendEmailCode: (email: string) =>
+      api.post('/customer/orders/email/send-code', { email }),
+
+    verifyEmailCode: (email: string, code: string) =>
+      api.post('/customer/orders/email/verify-code', { email, code }),
     
     getById: (id: string) => 
       api.get(`/customer/orders/${id}`),
@@ -735,6 +741,12 @@ export const pricingAPI = {
 export const orderAPI = {
   createOrder: (orderData: any) => 
     customerAPI.orders.create(orderData),
+
+  sendEmailCode: (email: string) =>
+    customerAPI.orders.sendEmailCode(email),
+
+  verifyEmailCode: (email: string, code: string) =>
+    customerAPI.orders.verifyEmailCode(email, code),
   
   trackOrder: (orderNumber: string) => 
     api.get(`/customer/orders/${orderNumber}/track`),

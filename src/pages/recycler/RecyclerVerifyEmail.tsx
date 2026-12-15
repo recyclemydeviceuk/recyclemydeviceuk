@@ -1,11 +1,11 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle, RefreshCw } from 'lucide-react';
 import { API_BASE_URL } from '../../services/config';
+import CodeInput from '../../components/CodeInput';
 import Logo from '../../components/Logo';
 
 const RESEND_SECONDS = 60;
-const EMPTY_CODE = ['', '', '', '', '', ''];
 
 type VerifiedState = { canLogin: boolean; message: string };
 
@@ -19,7 +19,8 @@ const RecyclerVerifyEmail: React.FC = () => {
   const emailSent: boolean = location.state?.verificationEmailSent !== false;
   const fromLogin: boolean = Boolean(location.state?.fromLogin);
 
-  const [otp, setOtp] = useState<string[]>(EMPTY_CODE);
+  // Changing this clears the code boxes
+  const [attempt, setAttempt] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(
     emailSent ? '' : 'We could not send your verification code. Please request a new one.'
@@ -27,7 +28,6 @@ const RecyclerVerifyEmail: React.FC = () => {
   const [notice, setNotice] = useState('');
   const [resendTimer, setResendTimer] = useState(emailSent ? RESEND_SECONDS : 0);
   const [verified, setVerified] = useState<VerifiedState | null>(null);
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => {
     if (!email) navigate('/recycler/login', { replace: true });
@@ -38,10 +38,6 @@ const RecyclerVerifyEmail: React.FC = () => {
     const timer = setTimeout(() => setResendTimer((t) => t - 1), 1000);
     return () => clearTimeout(timer);
   }, [resendTimer]);
-
-  useEffect(() => {
-    inputRefs.current[0]?.focus();
-  }, []);
 
   const handleVerify = async (code: string) => {
     setIsLoading(true);
@@ -63,61 +59,17 @@ const RecyclerVerifyEmail: React.FC = () => {
       setVerified({ canLogin: Boolean(data.data?.canLogin), message: data.message });
     } catch (err) {
       setError((err instanceof Error && err.message) || 'Verification failed. Please try again.');
-      setOtp(EMPTY_CODE);
-      inputRefs.current[0]?.focus();
+      setAttempt((count) => count + 1);
     } finally {
       setIsLoading(false);
     }
-  };
-
-  // Fill the boxes from a whole code (paste or phone autofill)
-  const fillCode = (raw: string) => {
-    const digits = raw.replace(/\D/g, '').slice(0, 6);
-    if (!digits) return;
-
-    const next = digits.split('');
-    while (next.length < 6) next.push('');
-    setOtp(next);
-    setError('');
-    if (digits.length === 6) handleVerify(digits);
-    else inputRefs.current[digits.length]?.focus();
-  };
-
-  const handleChange = (index: number, value: string) => {
-    let digits = value.replace(/\D/g, '');
-    // Typing over a filled box gives two digits: keep the new one
-    if (digits.length === 2 && otp[index]) digits = digits.replace(otp[index], '');
-    if (digits.length > 1) {
-      fillCode(digits);
-      return;
-    }
-    if (value && !digits) return;
-
-    const next = [...otp];
-    next[index] = digits;
-    setOtp(next);
-    setError('');
-
-    if (digits && index < 5) inputRefs.current[index + 1]?.focus();
-    if (next.every((d) => d !== '')) handleVerify(next.join(''));
-  };
-
-  const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Backspace' && !otp[index] && index > 0) {
-      inputRefs.current[index - 1]?.focus();
-    }
-  };
-
-  const handlePaste = (e: React.ClipboardEvent) => {
-    e.preventDefault();
-    fillCode(e.clipboardData.getData('text'));
   };
 
   const handleResend = async () => {
     if (resendTimer > 0) return;
 
     setResendTimer(RESEND_SECONDS);
-    setOtp(EMPTY_CODE);
+    setAttempt((count) => count + 1);
     setError('');
     setNotice('');
 
@@ -139,7 +91,6 @@ const RecyclerVerifyEmail: React.FC = () => {
       }
 
       setNotice('A new code has been sent to your email.');
-      inputRefs.current[0]?.focus();
     } catch (err) {
       setError((err instanceof Error && err.message) || 'Failed to send a new code. Please try again.');
       setResendTimer(0);
@@ -197,22 +148,8 @@ const RecyclerVerifyEmail: React.FC = () => {
               </div>
 
               <div className="mb-6">
-                <div className="flex justify-center space-x-2 sm:space-x-3 mb-4" onPaste={handlePaste}>
-                  {otp.map((digit, index) => (
-                    <input
-                      key={index}
-                      ref={(el) => (inputRefs.current[index] = el)}
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete={index === 0 ? 'one-time-code' : 'off'}
-                      aria-label={`Digit ${index + 1}`}
-                      value={digit}
-                      onChange={(e) => handleChange(index, e.target.value)}
-                      onKeyDown={(e) => handleKeyDown(index, e)}
-                      disabled={isLoading}
-                      className="w-11 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all duration-200 disabled:opacity-50"
-                    />
-                  ))}
+                <div className="mb-4">
+                  <CodeInput key={attempt} onComplete={handleVerify} onEdit={() => setError('')} disabled={isLoading} />
                 </div>
                 {error && <p className="text-sm text-red-500 text-center">{error}</p>}
                 {notice && !error && <p className="text-sm text-brand-700 text-center">{notice}</p>}

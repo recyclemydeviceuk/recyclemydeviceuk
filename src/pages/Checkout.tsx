@@ -1,12 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Banknote, Landmark, Loader2, Package, Printer, ShieldCheck, Trash2, Truck } from 'lucide-react';
+import { Banknote, Check, Landmark, Loader2, Package, Printer, ShieldCheck, Trash2, Truck } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import CheckoutEmail from '../components/CheckoutEmail';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import { useCart } from '../contexts/CartContext';
 import { orderAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
+import { ApiFailure, loadVerifiedEmail, saveVerifiedEmail, VerifiedEmail } from '../services/checkoutEmail';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -15,7 +17,6 @@ export default function Checkout() {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
-    email: '',
     phoneNumber: '',
     streetAddress: '',
     city: '',
@@ -25,6 +26,11 @@ export default function Checkout() {
     sortCode: '',
     accountNumber: '',
   });
+
+  // Nothing past step 1 is shown until the email is verified
+  const [verifiedEmail, setVerifiedEmail] = useState<VerifiedEmail | null>(loadVerifiedEmail);
+  const errorRef = useRef<HTMLDivElement>(null);
+  const [lastEmail, setLastEmail] = useState(verifiedEmail?.email || '');
 
   const [postageOption, setPostageOption] = useState<'print_label' | 'send_pack'>('print_label');
   const [submitting, setSubmitting] = useState(false);
@@ -38,10 +44,27 @@ export default function Checkout() {
     });
   };
 
+  const handleVerified = (verified: VerifiedEmail) => {
+    saveVerifiedEmail(verified);
+    setVerifiedEmail(verified);
+    setLastEmail(verified.email);
+    setError(null);
+    // Carry on at the first field still to fill in
+    requestAnimationFrame(() => {
+      const inputs = document.querySelectorAll<HTMLInputElement>('#checkout-form input');
+      Array.from(inputs).find((input) => !input.value)?.focus();
+    });
+  };
+
+  const askForEmailAgain = () => {
+    saveVerifiedEmail(null);
+    setVerifiedEmail(null);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!cartItem) return;
-    
+    if (!cartItem || !verifiedEmail) return;
+
     setSubmitting(true);
     setError(null);
 
@@ -56,7 +79,8 @@ export default function Checkout() {
         postageOption,
         amount: cartItem.price,
         customerName: `${formData.firstName} ${formData.lastName}`,
-        customerEmail: formData.email,
+        customerEmail: verifiedEmail.email,
+        emailToken: verifiedEmail.emailToken,
         customerPhone: formData.phoneNumber,
         address: formData.streetAddress,
         city: formData.city,
@@ -70,8 +94,6 @@ export default function Checkout() {
         orderId: string;
       }>;
       
-      console.log('Order API Response:', response);
-
       if (response.success) {
         // Set flag to prevent useEffect from redirecting
         setOrderCompleted(true);
@@ -83,7 +105,7 @@ export default function Checkout() {
           deviceImage: cartItem.deviceImage,
           recyclerName: cartItem.recyclerName,
           price: cartItem.price,
-          email: formData.email,
+          email: verifiedEmail.email,
           customerName: `${formData.firstName} ${formData.lastName}`,
           storage: cartItem.storage,
           condition: cartItem.condition,
@@ -91,8 +113,6 @@ export default function Checkout() {
           customerPhone: formData.phoneNumber,
           shippingAddress: `${formData.streetAddress}, ${formData.city}, ${formData.postcode}`,
         };
-        
-        console.log('Navigating to order confirmation with state:', navigationState);
         
         // Navigate to order confirmation with backend data
         navigate('/order-confirmation', {
@@ -106,9 +126,17 @@ export default function Checkout() {
         console.error('Order creation failed:', response);
         setError(response.message || 'Failed to create order');
       }
-    } catch (err: any) {
-      console.error('Order submission error:', err);
-      setError(err.response?.data?.message || 'Failed to submit order. Please try again.');
+    } catch (err) {
+      const failure = err as ApiFailure;
+      if (failure.data?.code === 'EMAIL_NOT_VERIFIED') {
+        // The proof ran out while they were filling in the form. Everything typed so far is kept.
+        askForEmailAgain();
+        setError('Please confirm your email once more. Everything else you entered is saved.');
+      } else {
+        setError(failure.message || 'Failed to submit order. Please try again.');
+      }
+      // On phones the message sits below the device summary, so scroll to it rather than to the top
+      requestAnimationFrame(() => errorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
     } finally {
       setSubmitting(false);
     }
@@ -202,119 +230,163 @@ export default function Checkout() {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr),400px] lg:gap-12">
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="order-2 space-y-10 lg:order-1">
+          <div className="order-2 space-y-10 lg:order-1">
             {error && (
-              <div className="rounded-2xl border border-red-200 bg-red-50 p-4">
+              <div ref={errorRef} className="rounded-2xl border border-red-200 bg-red-50 p-4" role="alert">
                 <p className="text-sm text-red-600">{error}</p>
               </div>
             )}
 
             <section>
-              {sectionHeading(1, 'Enter your details')}
-              <div className="grid gap-4 sm:grid-cols-2">
-                {textField('firstName', 'First name', { autoComplete: 'given-name' })}
-                {textField('lastName', 'Last name', { autoComplete: 'family-name' })}
-                {textField('email', 'Email', { type: 'email', autoComplete: 'email' })}
-                {textField('phoneNumber', 'Phone number', { type: 'tel', autoComplete: 'tel' })}
-              </div>
-            </section>
-
-            <section className="border-t border-ink-200 pt-10">
-              {sectionHeading(2, 'Enter your address', 'Where we should send your postage label or pack.')}
-              <div className="grid gap-4">
-                {textField('streetAddress', 'Street address', { autoComplete: 'street-address' })}
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {textField('city', 'City', { autoComplete: 'address-level2' })}
-                  {textField('postcode', 'Postcode', { autoComplete: 'postal-code' })}
-                </div>
-              </div>
-            </section>
-
-            <section className="border-t border-ink-200 pt-10">
-              {sectionHeading(3, 'Payment', "We'll send your payment directly to your UK bank account.")}
-              <div className="mb-4 flex items-center justify-between rounded-2xl border-2 border-brand bg-white p-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-700">
-                    <Landmark className="h-5 w-5" />
+              {sectionHeading(
+                1,
+                'Confirm your email',
+                verifiedEmail ? undefined : 'We send your free postage label and payment updates here, so we check it first.',
+              )}
+              {verifiedEmail ? (
+                <div className="flex items-center gap-3 rounded-2xl border-2 border-brand bg-white p-4">
+                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                    <Check className="h-5 w-5" strokeWidth={3} />
                   </span>
-                  <div>
-                    <p className="font-semibold text-ink-1000">Bank transfer</p>
-                    <p className="text-sm text-ink-500">Paid straight into your account</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-semibold text-ink-1000">{verifiedEmail.email}</p>
+                    <p className="text-sm text-brand-700">Email confirmed</p>
                   </div>
+                  <button type="button" onClick={askForEmailAgain} className="link-underline text-sm">
+                    Change
+                  </button>
                 </div>
-                <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-brand bg-brand">
-                  <span className="h-2 w-2 rounded-full bg-white" />
-                </span>
-              </div>
-              <div className="grid gap-4">
-                {textField('accountHolderName', 'Account holder name', {
-                  placeholder: 'Name as shown on your bank account',
-                  autoComplete: 'name',
-                })}
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {textField('sortCode', 'Sort code', { placeholder: '00-00-00', maxLength: 8, inputMode: 'numeric' })}
-                  {textField('accountNumber', 'Account number', {
-                    placeholder: '8-digit account number',
-                    maxLength: 8,
-                    inputMode: 'numeric',
-                  })}
+              ) : (
+                <div className="card p-5 sm:p-6">
+                  <CheckoutEmail initialEmail={lastEmail} onVerified={handleVerified} />
                 </div>
-              </div>
+              )}
             </section>
 
-            <section className="border-t border-ink-200 pt-10">
-              {sectionHeading(4, 'Postage', 'How would you like to send your device?')}
-              <div className="grid gap-3 sm:grid-cols-2">
-                {postageChoices.map(({ value, icon: Icon, title, text }) => {
-                  const selected = postageOption === value;
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      onClick={() => setPostageOption(value)}
-                      className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition-colors ${
-                        selected ? 'border-brand bg-white' : 'border-ink-200 bg-white hover:border-ink-400'
-                      }`}
-                      aria-pressed={selected}
-                    >
-                      <span
-                        className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${
-                          selected ? 'bg-brand text-white' : 'bg-ink-100 text-ink-600'
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-semibold text-ink-1000">{title}</span>
-                        <span className="mt-0.5 block text-sm text-ink-500">{text}</span>
-                      </span>
-                      <span
-                        className={`mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 ${
-                          selected ? 'border-brand bg-brand' : 'border-ink-300 bg-white'
-                        }`}
-                      >
-                        {selected && <span className="h-2 w-2 rounded-full bg-white" />}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
+            {!verifiedEmail && (
+              <ol className="space-y-4 border-t border-ink-200 pt-8" aria-label="Next steps">
+                {['Your details', 'Your address', 'Payment', 'Postage'].map((title, index) => (
+                  <li key={title} className="flex items-center gap-3 text-lg font-semibold text-ink-400">
+                    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-ink-100 text-sm">
+                      {index + 2}
+                    </span>
+                    {title}
+                  </li>
+                ))}
+              </ol>
+            )}
 
-            <div className="border-t border-ink-200 pt-8">
-              <button type="submit" disabled={submitting} className="btn-accent h-14 w-full text-base">
-                {submitting ? (
-                  <>
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                    Processing order...
-                  </>
-                ) : (
-                  <>Complete Your Order · £{Math.round(cartItem.price)}</>
-                )}
-              </button>
-            </div>
-          </form>
+            {/* The rest of the form */}
+            {verifiedEmail && (
+              <form id="checkout-form" onSubmit={handleSubmit} className="space-y-10">
+                <section className="border-t border-ink-200 pt-10">
+                  {sectionHeading(2, 'Enter your details')}
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {textField('firstName', 'First name', { autoComplete: 'given-name' })}
+                    {textField('lastName', 'Last name', { autoComplete: 'family-name' })}
+                    <div className="sm:col-span-2">
+                      {textField('phoneNumber', 'Phone number', { type: 'tel', autoComplete: 'tel' })}
+                    </div>
+                  </div>
+                </section>
+
+                <section className="border-t border-ink-200 pt-10">
+                  {sectionHeading(3, 'Enter your address', 'Where we should send your postage label or pack.')}
+                  <div className="grid gap-4">
+                    {textField('streetAddress', 'Street address', { autoComplete: 'street-address' })}
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {textField('city', 'City', { autoComplete: 'address-level2' })}
+                      {textField('postcode', 'Postcode', { autoComplete: 'postal-code' })}
+                    </div>
+                  </div>
+                </section>
+
+                <section className="border-t border-ink-200 pt-10">
+                  {sectionHeading(4, 'Payment', "We'll send your payment directly to your UK bank account.")}
+                  <div className="mb-4 flex items-center justify-between rounded-2xl border-2 border-brand bg-white p-4">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                        <Landmark className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <p className="font-semibold text-ink-1000">Bank transfer</p>
+                        <p className="text-sm text-ink-500">Paid straight into your account</p>
+                      </div>
+                    </div>
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-brand bg-brand">
+                      <span className="h-2 w-2 rounded-full bg-white" />
+                    </span>
+                  </div>
+                  <div className="grid gap-4">
+                    {textField('accountHolderName', 'Account holder name', {
+                      placeholder: 'Name as shown on your bank account',
+                      autoComplete: 'name',
+                    })}
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {textField('sortCode', 'Sort code', { placeholder: '00-00-00', maxLength: 8, inputMode: 'numeric' })}
+                      {textField('accountNumber', 'Account number', {
+                        placeholder: '8-digit account number',
+                        maxLength: 8,
+                        inputMode: 'numeric',
+                      })}
+                    </div>
+                  </div>
+                </section>
+
+                <section className="border-t border-ink-200 pt-10">
+                  {sectionHeading(5, 'Postage', 'How would you like to send your device?')}
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {postageChoices.map(({ value, icon: Icon, title, text }) => {
+                      const selected = postageOption === value;
+                      return (
+                        <button
+                          key={value}
+                          type="button"
+                          onClick={() => setPostageOption(value)}
+                          className={`flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition-colors ${
+                            selected ? 'border-brand bg-white' : 'border-ink-200 bg-white hover:border-ink-400'
+                          }`}
+                          aria-pressed={selected}
+                        >
+                          <span
+                            className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${
+                              selected ? 'bg-brand text-white' : 'bg-ink-100 text-ink-600'
+                            }`}
+                          >
+                            <Icon className="h-5 w-5" />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-semibold text-ink-1000">{title}</span>
+                            <span className="mt-0.5 block text-sm text-ink-500">{text}</span>
+                          </span>
+                          <span
+                            className={`mt-1 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 ${
+                              selected ? 'border-brand bg-brand' : 'border-ink-300 bg-white'
+                            }`}
+                          >
+                            {selected && <span className="h-2 w-2 rounded-full bg-white" />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                <div className="border-t border-ink-200 pt-8">
+                  <button type="submit" disabled={submitting} className="btn-accent h-14 w-full text-base">
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-5 w-5 animate-spin" />
+                        Processing order...
+                      </>
+                    ) : (
+                      <>Complete Your Order · £{Math.round(cartItem.price)}</>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
 
           {/* Summary */}
           <aside className="order-1 lg:order-2">

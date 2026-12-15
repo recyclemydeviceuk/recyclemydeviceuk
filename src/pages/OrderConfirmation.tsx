@@ -1,27 +1,15 @@
 import { useState, useEffect } from 'react';
-import type { ReactNode } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
-import { Check, Mail, Loader2, AlertCircle, Package, Printer, ArrowRight } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { DeviceImage } from '../components/DeviceCard';
 import { orderAPI } from '../services/api';
 
 interface OrderResponse {
   success: boolean;
   message?: string;
   data?: any;
-}
-
-const FALLBACK_DEVICE_IMAGE =
-  'https://storage.googleapis.com/atomjuice-product-images/apple/iphone-16-pro/default.png';
-
-function DetailRow({ label, value }: { label: string; value: ReactNode }) {
-  return (
-    <div className="flex items-start justify-between gap-4 py-3">
-      <dt className="text-night-300">{label}</dt>
-      <dd className="min-w-0 text-right font-semibold text-white [overflow-wrap:anywhere]">{value}</dd>
-    </div>
-  );
 }
 
 export default function OrderConfirmation() {
@@ -71,9 +59,8 @@ export default function OrderConfirmation() {
       <div className="min-h-screen bg-night-950">
         <Header />
         <main className="site-container py-16">
-          <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
-            <Loader2 className="mb-4 h-10 w-10 animate-spin text-white" />
-            <p className="text-night-300">Loading order details...</p>
+          <div className="flex min-h-[400px] items-center justify-center">
+            <Loader2 className="h-8 w-8 animate-spin text-night-400" aria-label="Loading order" />
           </div>
         </main>
         <Footer />
@@ -87,16 +74,11 @@ export default function OrderConfirmation() {
       <div className="min-h-screen bg-night-950">
         <Header />
         <main className="site-container py-16">
-          <div className="mx-auto flex min-h-[400px] max-w-md flex-col items-center justify-center text-center">
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-500/10">
-              <AlertCircle className="h-8 w-8 text-red-400" />
-            </div>
-            <h1 className="mb-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Order Not Found</h1>
-            <p className="mb-8 text-night-300">{error || 'Unable to load order details'}</p>
-            <Link to="/sell-your-phone" className="btn-dark px-8">
-              Back to Home
-            </Link>
-          </div>
+          <h1 className="text-4xl font-bold tracking-tight text-white">Order not found</h1>
+          <p className="mt-3 text-night-300">{error || 'We couldn’t load this order.'}</p>
+          <Link to="/sell-your-phone" className="btn-accent mt-8">
+            Sell your phone
+          </Link>
         </main>
         <Footer />
       </div>
@@ -108,152 +90,56 @@ export default function OrderConfirmation() {
   const recycler = orderData.recyclerId;
   const isSendPack = orderData.postageOption === 'send_pack';
 
-  const steps: { title: ReactNode; detail?: string }[] = [
-    {
-      title: isSendPack
-        ? 'Wait for your free packaging kit to arrive, then pack your device'
-        : 'Print the label from your email and attach it to your parcel',
-      detail: isSendPack
-        ? 'Check your inbox for order details. Your packaging kit will arrive within 2-3 days.'
-        : 'Check your inbox for order details and your free shipping label.',
-    },
-    {
-      title: 'Drop off at any Royal Mail or collect point',
-    },
-    {
-      title: (
-        <>
-          Once received and inspected, payment will be sent within{' '}
-          <span className="font-bold underline decoration-brand decoration-[3px] underline-offset-4">1-3 days</span>
-        </>
-      ),
-    },
+  const steps = [
+    isSendPack
+      ? 'Pack your phone when our free kit arrives, in 2 to 3 days'
+      : 'Print the free label we’ve emailed you and attach it to your parcel',
+    'Drop it off at any Royal Mail point',
+    'Get paid 1 to 3 days after it’s checked',
   ];
 
   return (
     <div className="min-h-screen bg-night-950">
       <Header />
 
-      <main className="site-container py-10 sm:py-16">
-        {/* Success header */}
-        <section className="mx-auto max-w-2xl text-center">
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-brand/20 sm:h-24 sm:w-24">
-            <Check className="h-10 w-10 text-brand sm:h-12 sm:w-12" strokeWidth={3} />
+      <main className="site-container grid gap-12 py-12 sm:py-20 lg:grid-cols-[1.4fr,1fr] lg:gap-20">
+        <div>
+          <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">Order confirmed</h1>
+          <p className="mt-4 text-lg text-night-300 [overflow-wrap:anywhere]">
+            We’ve emailed the details to {orderData.customerEmail}.
+          </p>
+
+          <h2 className="mt-12 text-2xl font-bold text-white">What to do next</h2>
+          <ol className="mt-6 space-y-5">
+            {steps.map((step, index) => (
+              <li key={step} className="flex items-baseline gap-5 text-lg text-night-100">
+                <span className="font-display text-2xl font-bold text-brand">{index + 1}</span>
+                {step}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <aside className="h-fit rounded-3xl border border-white/[0.07] bg-night-900 p-6 sm:p-8">
+          <p className="select-all text-sm text-night-400 [overflow-wrap:anywhere]">Order {orderData.orderNumber}</p>
+          <div className="mt-5 flex items-center gap-4">
+            <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center">
+              <DeviceImage src={device?.image} alt="" className="h-full w-full object-contain" />
+            </div>
+            <div className="min-w-0">
+              <p className="font-semibold leading-snug text-white">{device?.name || 'Your phone'}</p>
+              <p className="mt-1 text-sm text-night-400">
+                {[orderData.storage, orderData.deviceCondition, orderData.network].filter(Boolean).join(' · ')}
+              </p>
+            </div>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Order Confirmed!
-          </h1>
-          <p className="mt-4 text-night-300 sm:text-lg">
-            Thank you for choosing Recycle My Device. Your order has been submitted successfully.
-          </p>
-          <p className="mt-3 text-sm text-night-300 [overflow-wrap:anywhere]">
-            <Mail className="-mt-0.5 mr-1.5 inline h-4 w-4 align-middle" />
-            Confirmation email sent to{' '}
-            <span className="font-semibold text-white">{orderData.customerEmail}</span>
-          </p>
-        </section>
-
-        {/* Order number */}
-        <div className="card-muted mx-auto mt-8 flex max-w-2xl flex-col items-center justify-between gap-1 px-5 py-4 sm:flex-row sm:gap-4 sm:px-6">
-          <span className="text-sm font-medium text-night-300">Order number</span>
-          <span className="select-all font-mono text-base font-semibold tracking-wide text-white sm:text-lg [overflow-wrap:anywhere]">
-            {orderData.orderNumber}
-          </span>
-        </div>
-
-        <div className="mx-auto mt-12 grid max-w-5xl gap-10 lg:mt-16 lg:grid-cols-2 lg:gap-12">
-          {/* What happens next */}
-          <section>
-            <h2 className="text-2xl font-bold tracking-tight text-white">What happens next?</h2>
-            <ol className="mt-6">
-              {steps.map((step, index) => (
-                <li key={index} className="relative flex gap-4 pb-8 last:pb-0">
-                  {index < steps.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-2 left-5 top-12 -ml-px border-l border-dashed border-white/[0.12]"
-                    />
-                  )}
-                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-night-950">
-                    {index + 1}
-                  </span>
-                  <div className="min-w-0 pt-2">
-                    <h3 className="font-semibold leading-snug text-white">{step.title}</h3>
-                    {step.detail && <p className="mt-1.5 text-sm text-night-300">{step.detail}</p>}
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            {/* Postage method */}
-            <div className="card mt-8 flex items-start gap-4 p-5">
-              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15">
-                {isSendPack ? (
-                  <Package className="h-5 w-5 text-white" />
-                ) : (
-                  <Printer className="h-5 w-5 text-white" />
-                )}
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm text-night-300">Postage method</p>
-                <p className="font-semibold text-white">
-                  {isSendPack ? 'Send a Pack From Us' : 'Print Our Label'}
-                </p>
-                <p className="mt-1 text-sm text-night-300">
-                  {isSendPack
-                    ? 'A free prepaid packaging kit will be posted to you'
-                    : 'A free prepaid label will be emailed to you'}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Device details */}
-          <aside className="card-muted h-fit p-5 sm:p-8">
-            <h2 className="text-2xl font-bold tracking-tight text-white">Device details</h2>
-
-            <div className="mt-6 flex items-center gap-4">
-              <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-xl bg-night-900 p-2 sm:h-24 sm:w-24">
-                <img
-                  src={device?.image || FALLBACK_DEVICE_IMAGE}
-                  alt={device?.name || 'Device'}
-                  className="h-full w-full object-contain"
-                  onError={(e) => {
-                    e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
-                  }}
-                />
-              </div>
-              <h3 className="min-w-0 text-lg font-bold leading-snug text-white sm:text-xl">
-                {device?.name || 'Device'}
-              </h3>
-            </div>
-
-            <dl className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08] text-sm">
-              <DetailRow label="Storage" value={orderData.storage} />
-              <DetailRow label="Condition" value={orderData.deviceCondition} />
-              <DetailRow label="Network" value={orderData.network || 'Unlocked'} />
-              <DetailRow label="Selling to" value={recycler?.companyName || recycler?.name} />
-            </dl>
-
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-              <span className="text-sm font-medium text-night-300">Offered price</span>
-              <span className="text-4xl font-bold tracking-tight text-white">
-                £{Number(orderData.amount).toFixed(2)}
-              </span>
-            </div>
-          </aside>
-        </div>
-
-        {/* Actions */}
-        <div className="mx-auto mt-12 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:mt-16">
-          <Link to="/sell-your-phone" className="btn-dark px-8">
-            Explore More
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link to="/faqs" className="btn-outline px-8">
-            FAQs
-          </Link>
-        </div>
+          <div className="mt-6 border-t border-white/[0.08] pt-5">
+            <p className="font-display text-4xl font-bold tracking-tight text-brand">
+              £{Number(orderData.amount).toFixed(2)}
+            </p>
+            <p className="mt-1 text-sm text-night-300">from {recycler?.companyName || recycler?.name}</p>
+          </div>
+        </aside>
       </main>
 
       <Footer />

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Trash2, AlertCircle, Camera } from 'lucide-react';
+import PanelModal from '../PanelModal';
 import { counterOfferAPI } from '../../services/api';
 
 interface CounterOfferModalProps {
@@ -137,159 +137,69 @@ const CounterOfferModal: React.FC<CounterOfferModalProps> = ({
     }
   };
 
+  const busy = isSubmitting || isUploading;
+
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-night-900 rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-        {/* Header */}
-        <div className="sticky top-0 bg-gradient-to-r from-brand/[0.16] via-night-900 to-night-900 border border-brand/20 px-8 py-6 rounded-t-3xl">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-bold text-white">Create Counter Offer</h2>
-              <p className="text-brand-200 text-sm mt-1">Order #{order.orderNumber}</p>
-            </div>
-            <button
-              onClick={onClose}
-              className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition-colors"
-            >
-              <X className="w-5 h-5 text-white" />
-            </button>
-          </div>
+    <PanelModal
+      title="Counter offer"
+      onClose={onClose}
+      closeDisabled={isSubmitting}
+      actions={
+        <button type="submit" form="counter-offer" disabled={busy} className="btn-accent !px-5 !py-2">
+          {isSubmitting ? 'Sending…' : 'Send offer'}
+        </button>
+      }
+    >
+      <form id="counter-offer" onSubmit={handleSubmit} className="space-y-5">
+        <p className="text-night-300">
+          {order.deviceName || 'Device'} from {order.customerName}, first offer £{order.amount.toFixed(2)}
+        </p>
+
+        {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+
+        <div>
+          <label htmlFor="new-price" className="field-label">New price (£)</label>
+          <input
+            id="new-price"
+            type="number"
+            step="0.01"
+            min="0"
+            value={amendedPrice}
+            onChange={(e) => setAmendedPrice(e.target.value)}
+            className="field"
+            required
+          />
         </div>
 
-        {/* Body */}
-        <form onSubmit={handleSubmit} className="p-8">
-          {error && (
-            <div className="mb-6 bg-red-500/10 border border-red-500/25 rounded-xl p-4 flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-              <p className="text-red-300 text-sm">{error}</p>
-            </div>
-          )}
+        <div>
+          <label htmlFor="offer-reason" className="field-label">Reason</label>
+          <textarea
+            id="offer-reason"
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            rows={4}
+            className="field resize-none"
+            required
+          />
+        </div>
 
-          {/* Order Details */}
-          <div className="mb-6 bg-gradient-to-r from-blue-500/10 to-indigo-500/5 border border-blue-400/25 rounded-xl p-6">
-            <h3 className="font-bold text-night-50 mb-3">Order Details</h3>
-            <div className="space-y-2 text-sm">
-              <p><span className="text-night-300">Customer:</span> <span className="font-semibold text-white">{order.customerName}</span></p>
-              <p><span className="text-night-300">Device:</span> <span className="font-semibold text-white">{order.deviceName || 'N/A'}</span></p>
-              <p><span className="text-night-300">Original Offer:</span> <span className="font-bold text-xl text-white">£{order.amount.toFixed(2)}</span></p>
-            </div>
-          </div>
-
-          {/* Amended Price */}
-          <div className="mb-6">
-            <label className="block text-sm font-bold text-night-200 mb-2">
-              Amended Price <span className="text-red-400">*</span>
+        <div>
+          <p className="field-label">Photos (optional)</p>
+          <div className="flex flex-wrap items-center gap-4">
+            {images.map((image, index) => (
+              <button key={image.url} type="button" onClick={() => removeImage(index)} className="text-xs text-night-400 hover:text-red-300">
+                <img src={image.url} alt={`Photo ${index + 1}`} className="mb-1 h-16 w-16 rounded-lg object-cover" />
+                Remove
+              </button>
+            ))}
+            <label className="cursor-pointer text-sm text-brand hover:text-brand-200">
+              {isUploading ? 'Adding…' : 'Add photos'}
+              <input type="file" multiple accept="image/*" onChange={handleImageUpload} className="sr-only" disabled={isUploading} />
             </label>
-            <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-night-400 font-semibold">£</span>
-              <input
-                type="number"
-                step="0.01"
-                min="0"
-                value={amendedPrice}
-                onChange={(e) => setAmendedPrice(e.target.value)}
-                className="w-full pl-8 pr-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-transparent"
-                placeholder="0.00"
-                required
-              />
-            </div>
-            {amendedPrice && parseFloat(amendedPrice) !== order.amount && (
-              <p className="mt-2 text-sm">
-                {parseFloat(amendedPrice) > order.amount ? (
-                  <span className="text-brand">↑ Increase of £{(parseFloat(amendedPrice) - order.amount).toFixed(2)}</span>
-                ) : (
-                  <span className="text-red-400">↓ Decrease of £{(order.amount - parseFloat(amendedPrice)).toFixed(2)}</span>
-                )}
-              </p>
-            )}
           </div>
-
-          {/* Reason */}
-          <div className="mb-6">
-            <label className="block text-sm font-bold text-night-200 mb-2">
-              Reason for Counter Offer <span className="text-red-400">*</span>
-            </label>
-            <textarea
-              value={reason}
-              onChange={(e) => setReason(e.target.value)}
-              rows={4}
-              className="w-full px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-transparent resize-none"
-              placeholder="Explain why the price has been adjusted after device collection/inspection (e.g., device condition, missing accessories, damage found, etc.)"
-              required
-            />
-            <p className="mt-2 text-xs text-night-400">{reason.length} characters</p>
-          </div>
-
-          {/* Image Upload */}
-          <div className="mb-8">
-            <label className="block text-sm font-bold text-night-200 mb-3">
-              Device Images (Optional)
-            </label>
-            <p className="text-xs text-night-400 mb-3">Upload images showing the device condition</p>
-
-            {/* Upload Button */}
-            <label className="cursor-pointer">
-              <div className="border border-dashed border-white/[0.12] rounded-xl p-6 text-center hover:border-brand/70 hover:bg-brand/20 transition-colors">
-                <Camera className="w-8 h-8 text-night-500 mx-auto mb-2" />
-                <p className="text-sm font-semibold text-night-200">
-                  {isUploading ? 'Processing...' : 'Click to upload images'}
-                </p>
-                <p className="text-xs text-night-400 mt-1">PNG, JPG up to 5MB each</p>
-              </div>
-              <input
-                type="file"
-                multiple
-                accept="image/*"
-                onChange={handleImageUpload}
-                className="hidden"
-                disabled={isUploading}
-              />
-            </label>
-
-            {/* Image Previews */}
-            {images.length > 0 && (
-              <div className="mt-4 grid grid-cols-3 gap-3">
-                {images.map((image, index) => (
-                  <div key={index} className="relative group">
-                    <img
-                      src={image.url}
-                      alt={`Preview ${index + 1}`}
-                      className="w-full h-32 object-cover rounded-xl border border-white/[0.08]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => removeImage(index)}
-                      className="absolute top-2 right-2 w-8 h-8 bg-red-500 hover:bg-red-600 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <Trash2 className="w-4 h-4 text-white" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Actions */}
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 px-6 py-3 bg-white/[0.05] hover:bg-white/10 text-night-200 rounded-xl font-bold transition-colors"
-              disabled={isSubmitting}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmitting || isUploading}
-              className="flex-1 px-6 py-3 bg-gradient-to-r from-brand to-brand-400 hover:from-brand hover:to-brand-400 text-night-950 rounded-xl font-bold transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? 'Sending...' : 'Send Counter Offer'}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+        </div>
+      </form>
+    </PanelModal>
   );
 };
 

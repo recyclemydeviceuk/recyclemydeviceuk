@@ -54,10 +54,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-white/[0.03] flex items-center justify-center">
+      <div className="min-h-screen bg-night-950 flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-night-300">Verifying session...</p>
+            <p className="text-night-400">Loading…</p>
         </div>
       </div>
     );

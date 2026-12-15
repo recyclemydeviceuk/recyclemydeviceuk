@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import AuthShell from '../../components/AuthShell';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle, MailCheck, RefreshCw } from 'lucide-react';
 import { API_BASE_URL } from '../../services/config';
 
 const RESEND_SECONDS = 60;
@@ -148,108 +147,65 @@ const RecyclerVerifyEmail: React.FC = () => {
 
   const goToLogin = () => navigate('/recycler/login', { state: { email } });
 
+  if (verified) {
+    return (
+      <AuthShell
+        title="Email verified"
+        text={
+          verified.canLogin
+            ? 'You can now sign in.'
+            : 'We will review your application and email you once it is approved, usually within 2 business days.'
+        }
+      >
+        {verified.canLogin ? (
+          <button type="button" onClick={goToLogin} className="btn-accent w-full">Sign in</button>
+        ) : (
+          <a href="/" className="link-underline text-sm">Back to home</a>
+        )}
+      </AuthShell>
+    );
+  }
+
   return (
-    <AuthShell variant="recycler">
-        <div className="rounded-4xl border border-white/[0.08] bg-night-900/80 p-7 shadow-lift backdrop-blur-xl sm:p-9">
-          {verified ? (
-            <div className="text-center py-4">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-brand/15 rounded-full mb-4">
-                <CheckCircle className="w-9 h-9 text-brand" />
-              </div>
-              <h1 className="text-2xl font-bold text-night-50 mb-2">Email verified</h1>
-              <p className="text-night-300 mb-6">
-                {verified.canLogin
-                  ? 'Your email is verified. You can now log in to the recycler portal.'
-                  : 'Your email is verified. Our team will review your application and email you once it is approved, usually within 2 business days.'}
-              </p>
-              {verified.canLogin ? (
-                <button
-                  onClick={goToLogin}
-                  className="w-full py-4 bg-gradient-to-r from-brand to-brand-400 hover:from-brand-200 hover:to-brand text-night-950 font-semibold rounded-xl shadow-lg transition-all duration-200"
-                >
-                  Continue to login
-                </button>
-              ) : (
-                <a href="/" className="text-brand hover:text-brand font-medium">
-                  Back to home
-                </a>
-              )}
-            </div>
-          ) : (
-            <>
-              <button
-                onClick={() => navigate(fromLogin ? '/recycler/login' : '/become-a-seller')}
-                className="mb-6 flex items-center space-x-2 text-night-300 hover:text-brand transition-colors duration-200"
-              >
-                <ArrowLeft className="w-5 h-5" />
-                <span className="text-sm font-medium">Back</span>
-              </button>
+    <AuthShell title="Verify your email" text={<>Enter the 6-digit code sent to <span className="break-all text-night-50">{email}</span>. It lasts 10 minutes.</>}>
+      <div className="grid grid-cols-6 gap-2" onPaste={handlePaste}>
+        {otp.map((digit, index) => (
+          <input
+            key={index}
+            ref={(el) => (inputRefs.current[index] = el)}
+            type="text"
+            inputMode="numeric"
+            autoComplete={index === 0 ? 'one-time-code' : 'off'}
+            aria-label={`Digit ${index + 1}`}
+            value={digit}
+            onChange={(e) => handleChange(index, e.target.value)}
+            onKeyDown={(e) => handleKeyDown(index, e)}
+            disabled={isLoading}
+            className="h-14 w-full min-w-0 rounded-xl border border-white/15 bg-night-900 text-center text-xl font-bold text-night-50 transition-colors focus:border-brand/70 focus:outline-none focus:ring-4 focus:ring-brand/10 disabled:opacity-50"
+          />
+        ))}
+      </div>
+      <p role="status" className={`mt-3 min-h-5 text-sm ${error ? 'text-red-400' : notice ? 'text-brand' : 'text-night-400'}`}>
+        {error || notice || (isLoading ? 'Checking…' : '')}
+      </p>
 
-              <div className="text-center mb-8">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-brand/10 ring-1 ring-inset ring-brand/20 rounded-2xl shadow-lg mb-4">
-                  <MailCheck className="w-8 h-8 text-brand" />
-                </div>
-                <h1 className="text-3xl font-bold text-night-50 mb-2">Verify your email</h1>
-                <p className="text-night-300">
-                  {fromLogin ? 'Before you can log in, enter' : 'Enter'} the 6-digit code we sent to
-                  <br />
-                  <span className="font-semibold text-night-50 break-all">{email}</span>
-                </p>
-              </div>
-
-              <div className="mb-6">
-                <div className="flex justify-center space-x-2 sm:space-x-3 mb-4" onPaste={handlePaste}>
-                  {otp.map((digit, index) => (
-                    <input
-                      key={index}
-                      ref={(el) => (inputRefs.current[index] = el)}
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete={index === 0 ? 'one-time-code' : 'off'}
-                      aria-label={`Digit ${index + 1}`}
-                      value={digit}
-                      onChange={(e) => handleChange(index, e.target.value)}
-                      onKeyDown={(e) => handleKeyDown(index, e)}
-                      disabled={isLoading}
-                      className="w-11 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-white/[0.03] border border-white/[0.08] rounded-xl text-night-50 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all duration-200 disabled:opacity-50"
-                    />
-                  ))}
-                </div>
-                {error && <p className="text-sm text-red-400 text-center">{error}</p>}
-                {notice && !error && <p className="text-sm text-brand text-center">{notice}</p>}
-              </div>
-
-              {isLoading && (
-                <div className="flex items-center justify-center space-x-2 mb-6">
-                  <div className="w-5 h-5 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
-                  <span className="text-night-300">Verifying...</span>
-                </div>
-              )}
-
-              <div className="text-center">
-                {resendTimer > 0 ? (
-                  <p className="text-sm text-night-300">
-                    Resend code in <span className="font-semibold text-night-50">{resendTimer}s</span>
-                  </p>
-                ) : (
-                  <button
-                    onClick={handleResend}
-                    className="inline-flex items-center space-x-2 text-brand hover:text-brand transition-colors duration-200 font-medium"
-                  >
-                    <RefreshCw className="w-4 h-4" />
-                    <span>Resend code</span>
-                  </button>
-                )}
-              </div>
-
-              <div className="mt-8 text-center">
-                <p className="text-xs text-night-400">
-                  The code expires after 10 minutes. Didn't receive it? Check your spam folder.
-                </p>
-              </div>
-            </>
-          )}
-        </div>
+      <div className="mt-5 flex items-center justify-between text-sm">
+        <button
+          type="button"
+          onClick={() => navigate(fromLogin ? '/recycler/login' : '/become-a-seller')}
+          className="text-night-300 hover:text-white"
+        >
+          Back
+        </button>
+        <button
+          type="button"
+          onClick={handleResend}
+          disabled={resendTimer > 0}
+          className="text-brand hover:text-brand-200 disabled:text-night-500"
+        >
+          {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend code'}
+        </button>
+      </div>
     </AuthShell>
   );
 };

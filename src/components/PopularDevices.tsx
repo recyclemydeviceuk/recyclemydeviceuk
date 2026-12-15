@@ -1,4 +1,4 @@
-import { ArrowRight, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { deviceAPI } from '../services/api';
@@ -9,7 +9,7 @@ interface PopularDevicesProps {
   brands: string[];
 }
 
-const DEVICES_SHOWN = 10;
+const DEVICES_SHOWN = 4;
 
 /** Popular phones with brand pill tabs (one section instead of one per brand). */
 export default function PopularDevices({ brands }: PopularDevicesProps) {
@@ -54,56 +54,51 @@ export default function PopularDevices({ brands }: PopularDevicesProps) {
   if (brands.length === 0) return null;
 
   return (
-    <section className="site-container pb-14 sm:pb-20" aria-labelledby="popular-phones">
-      <div className="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <span className="eyebrow">Trending</span>
-          <h2 id="popular-phones" className="section-title mt-4">
-            Popular <span className="text-gradient">phones</span>
-          </h2>
-          <p className="mt-3 text-night-400">The models people are selling right now.</p>
-        </div>
-        <div className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          <div className="flex min-w-max gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] p-1">
-            {brands.map((brand) => (
-              <button
-                key={brand}
-                type="button"
-                onClick={() => setActiveBrand(brand)}
-                className={`rounded-full px-5 py-2 text-sm font-semibold transition-all ${
-                  activeBrand === brand ? 'bg-brand text-night-950 shadow-[0_0_24px_rgba(197,237,136,0.35)]' : 'text-night-300 hover:text-white'
-                }`}
-                aria-pressed={activeBrand === brand}
-              >
-                {brand}
-              </button>
-            ))}
+    <section className="site-container py-8 sm:py-12" aria-labelledby="popular-phones">
+      <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <h2 id="popular-phones" className="section-title">
+          Popular phones
+        </h2>
+        {brands.length > 1 && (
+          <div className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+            <div className="flex min-w-max gap-6">
+              {brands.map((brand) => (
+                <button
+                  key={brand}
+                  type="button"
+                  onClick={() => setActiveBrand(brand)}
+                  className={`border-b-2 pb-1 font-medium transition-colors ${
+                    activeBrand === brand ? 'border-brand text-white' : 'border-transparent text-night-400 hover:text-white'
+                  }`}
+                  aria-pressed={activeBrand === brand}
+                >
+                  {brand}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center rounded-4xl border border-white/[0.07] py-24">
+        <div className="flex items-center justify-center py-24">
           <Loader2 className="h-7 w-7 animate-spin text-night-500" />
         </div>
       ) : devices.length === 0 ? (
-        <div className="rounded-4xl border border-white/[0.07] bg-white/[0.03] py-16 text-center text-night-300">No {activeBrand} devices yet.</div>
+        <p className="py-16 text-center text-night-300">No {activeBrand} phones yet.</p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {devices.map((device) => (
             <DeviceCard key={device._id} device={device} />
           ))}
         </div>
       )}
 
-      {activeBrand && (
-        <div className="mt-8 flex justify-center">
-          <Link to={`/sell-your-phone?brand=${encodeURIComponent(activeBrand)}`} className="btn-outline">
-            View all {activeBrand} phones
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      )}
+      <div className="mt-8 text-center">
+        <Link to="/sell-your-phone" className="link-underline">
+          View all phones
+        </Link>
+      </div>
     </section>
   );
 }

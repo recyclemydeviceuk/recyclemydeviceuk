@@ -17,7 +17,7 @@ const Customer: React.FC = () => {
   return (
     <div className="min-h-screen bg-night-950 flex">
       <AdminSidebar />
-      <div className="flex-1 flex flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night-950/75 backdrop-blur-xl">
           <div className="px-8 py-4">
             <div className="flex items-center justify-between">
@@ -35,7 +35,7 @@ const Customer: React.FC = () => {
             </div>
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-8">
+        <main className="flex-1 px-4 py-6 md:p-8">
           <ComingSoon
             title="Customer Management"
             description="View and manage customer accounts, track purchases, handle support requests, and analyze customer data."

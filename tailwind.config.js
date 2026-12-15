@@ -62,30 +62,6 @@ export default {
         glow: '0 0 0 1px rgba(197,237,136,0.35), 0 12px 40px rgba(197,237,136,0.18)',
         'glow-lg': '0 0 80px rgba(197,237,136,0.25)',
       },
-      keyframes: {
-        marquee: {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-50%)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        'fade-up': {
-          from: { opacity: '0', transform: 'translateY(16px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
-        'pulse-ring': {
-          '0%': { transform: 'scale(0.9)', opacity: '0.7' },
-          '100%': { transform: 'scale(1.6)', opacity: '0' },
-        },
-      },
-      animation: {
-        marquee: 'marquee 40s linear infinite',
-        float: 'float 6s ease-in-out infinite',
-        'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
-        'pulse-ring': 'pulse-ring 1.8s ease-out infinite',
-      },
     },
   },
   plugins: [],

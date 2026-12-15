@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
-import { Search, ChevronDown, Check, Loader2 } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Search, Loader2 } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import PageIntro from '../components/PageIntro';
 import DeviceCard from '../components/DeviceCard';
 import { deviceAPI, brandAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
@@ -21,11 +22,9 @@ interface Phone {
 
 export default function SellYourPhone() {
   const [searchParams] = useSearchParams();
-  const [selectedBrand, setSelectedBrand] = useState('All');
+  const [selectedBrand, setSelectedBrand] = useState(searchParams.get('brand') || 'All');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [sortBy, setSortBy] = useState('name');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isSortOpen, setIsSortOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('search') || '');
   const [phones, setPhones] = useState<Phone[]>([]);
   const [brands, setBrands] = useState<string[]>(['All']);
   const [categories, setCategories] = useState<string[]>(['All']);
@@ -34,11 +33,9 @@ export default function SellYourPhone() {
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
-  const [totalDevices, setTotalDevices] = useState(0);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const observerTarget = useRef<HTMLDivElement>(null);
   
-  const DEVICES_PER_PAGE = 18; // 3 rows × 6 devices
+  const DEVICES_PER_PAGE = 20; // 5 rows × 4 devices
 
   // Set search query and brand from URL parameters on mount
   useEffect(() => {
@@ -88,12 +85,11 @@ export default function SellYourPhone() {
           brand: selectedBrand !== 'All' ? selectedBrand : undefined,
           category: selectedCategory !== 'All' ? selectedCategory : undefined,
           search: searchQuery || undefined,
-          sortBy,
+          sortBy: 'name',
         });
 
         if (devicesResponse.success) {
           setPhones(devicesResponse.data);
-          setTotalDevices(devicesResponse.pagination?.total || 0);
           setHasMore(devicesResponse.data.length === DEVICES_PER_PAGE);
         }
       } catch (err: any) {
@@ -123,13 +119,12 @@ export default function SellYourPhone() {
           brand: selectedBrand !== 'All' ? selectedBrand : undefined,
           category: selectedCategory !== 'All' ? selectedCategory : undefined,
           search: searchQuery || undefined,
-          sortBy,
+          sortBy: 'name',
         })) as unknown as ApiResult<Phone[]>;
 
         if (devicesResponse.success) {
           const list = devicesResponse.data || [];
           setPhones(list);
-          setTotalDevices(devicesResponse.pagination?.total || 0);
           setHasMore(list.length === DEVICES_PER_PAGE);
         }
       } catch (err: any) {
@@ -146,7 +141,7 @@ export default function SellYourPhone() {
     }, searchQuery ? 500 : 0);
 
     return () => clearTimeout(timeoutId);
-  }, [selectedBrand, selectedCategory, searchQuery, sortBy]);
+  }, [selectedBrand, selectedCategory, searchQuery]);
 
   // Load more devices
   const loadMoreDevices = async () => {
@@ -162,7 +157,7 @@ export default function SellYourPhone() {
         brand: selectedBrand !== 'All' ? selectedBrand : undefined,
         category: selectedCategory !== 'All' ? selectedCategory : undefined,
         search: searchQuery || undefined,
-        sortBy,
+        sortBy: 'name',
       });
 
       if (devicesResponse.success) {
@@ -198,198 +193,92 @@ export default function SellYourPhone() {
         observer.unobserve(currentTarget);
       }
     };
-  }, [hasMore, loading, loadingMore, page, selectedBrand, searchQuery, sortBy]);
+  }, [hasMore, loading, loadingMore, page, selectedBrand, searchQuery]);
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsSortOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-
-  // No client-side filtering - backend handles it
-  const displayedPhones = phones;
-
-  const sortLabel = sortBy === 'name-desc' ? 'Name (Z-A)' : 'Name (A-Z)';
+  const filterClass = (active: boolean) =>
+    `flex-shrink-0 whitespace-nowrap border-b-2 pb-1 font-medium transition-colors ${
+      active ? 'border-brand text-white' : 'border-transparent text-night-400 hover:text-white'
+    }`;
 
   return (
     <div className="min-h-screen bg-night-950">
       <Header />
 
-      <div className="site-container pt-6 sm:pt-10">
-        {/* Breadcrumb */}
-        <nav className="mb-4 flex items-center gap-2 text-sm text-night-400" aria-label="Breadcrumb">
-          <Link to="/" className="transition-colors hover:text-white">Home</Link>
-          <span>/</span>
-          <span className="font-medium text-white">Sell Your Phone</span>
-        </nav>
+      <main>
+        <PageIntro title="Which phone are you selling?" />
 
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Sell Your Phone
-            </h1>
-            <p className="mt-3 max-w-xl text-night-300">
-              Choose your model to compare live offers from trusted UK recyclers.
-            </p>
-          </div>
+        <div className="site-container pt-8 sm:pt-10">
+          <label className="flex h-14 max-w-lg items-center gap-3 rounded-full border border-white/10 bg-night-900 px-6 transition-colors focus-within:border-brand/60">
+            <Search className="h-5 w-5 flex-shrink-0 text-night-400" />
+            <input
+              type="text"
+              placeholder="Search by model"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-transparent text-white placeholder:text-night-400 focus:outline-none"
+              aria-label="Search phones"
+            />
+          </label>
 
-          {/* Search + sort */}
-          <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
-            <label className="flex h-12 flex-1 items-center gap-2 rounded-full border border-white/[0.08] bg-night-900 px-5 transition-colors focus-within:border-brand/60 lg:w-80 lg:flex-none">
-              <Search className="h-4 w-4 flex-shrink-0 text-night-500" />
-              <input
-                type="text"
-                placeholder="Search phones..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent text-sm text-white placeholder:text-night-500 focus:outline-none"
-                aria-label="Search phones"
-              />
-            </label>
-
-            <div className="relative" ref={dropdownRef}>
+          <div className="scrollbar-hide -mx-4 mt-8 flex gap-6 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+            {brands.map((brand) => (
               <button
+                key={brand}
                 type="button"
-                onClick={() => setIsSortOpen(!isSortOpen)}
-                className="flex h-12 w-full items-center justify-between gap-3 rounded-full border border-white/[0.08] bg-night-900 px-5 text-sm font-medium text-white transition-colors hover:border-brand/60 sm:w-48"
-                aria-haspopup="listbox"
-                aria-expanded={isSortOpen}
+                onClick={() => setSelectedBrand(brand)}
+                className={filterClass(selectedBrand === brand)}
+                aria-pressed={selectedBrand === brand}
               >
-                <span>
-                  <span className="text-night-400">Sort: </span>
-                  {sortLabel}
-                </span>
-                <ChevronDown className={`h-4 w-4 text-night-400 transition-transform ${isSortOpen ? 'rotate-180' : ''}`} />
+                {brand}
               </button>
-
-              {isSortOpen && (
-                <div className="absolute right-0 top-full z-20 mt-2 w-full min-w-[12rem] overflow-hidden rounded-2xl border border-white/[0.08] bg-night-900 p-1.5 shadow-lift">
-                  {[
-                    { value: 'name', label: 'Name (A-Z)' },
-                    { value: 'name-desc', label: 'Name (Z-A)' },
-                  ].map((option) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => {
-                        setSortBy(option.value);
-                        setIsSortOpen(false);
-                      }}
-                      className="flex w-full items-center justify-between rounded-xl px-4 py-2.5 text-sm text-white transition-colors hover:bg-white/[0.07]"
-                    >
-                      <span>{option.label}</span>
-                      {sortBy === option.value && <Check className="h-4 w-4" />}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Filters */}
-        <div className="mt-8 space-y-4 border-y border-white/[0.08] py-5">
-          <div className="flex items-center gap-4">
-            <span className="hidden w-20 flex-shrink-0 text-sm font-semibold text-white sm:block">Brand</span>
-            <div className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-              <div className="flex min-w-max gap-2 sm:min-w-0 sm:flex-wrap">
-                {brands.map((brand) => (
-                  <button
-                    key={brand}
-                    type="button"
-                    onClick={() => setSelectedBrand(brand)}
-                    className={`pill whitespace-nowrap ${selectedBrand === brand ? 'pill-on' : 'pill-off'}`}
-                    aria-pressed={selectedBrand === brand}
-                  >
-                    {brand === 'All' ? 'All brands' : brand}
-                  </button>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
 
-          {categories.length > 1 && (
-            <div className="flex items-center gap-4">
-              <span className="hidden w-20 flex-shrink-0 text-sm font-semibold text-white sm:block">Category</span>
-              <div className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-                <div className="flex min-w-max gap-2 sm:min-w-0 sm:flex-wrap">
-                  {categories.map((category) => (
-                    <button
-                      key={category}
-                      type="button"
-                      onClick={() => setSelectedCategory(category)}
-                      className={`pill whitespace-nowrap px-3.5 py-1.5 text-xs sm:text-sm ${
-                        selectedCategory === category
-                          ? 'border-brand bg-brand/15 text-white'
-                          : 'border-transparent bg-white/[0.04] text-night-200 hover:bg-white/10'
-                      }`}
-                      aria-pressed={selectedCategory === category}
-                    >
-                      {category === 'All' ? 'All categories' : category}
-                    </button>
-                  ))}
-                </div>
-              </div>
+          {/* Only useful once the catalogue has more than one category */}
+          {categories.length > 2 && (
+            <div className="scrollbar-hide -mx-4 mt-5 flex gap-6 overflow-x-auto px-4 text-sm sm:mx-0 sm:px-0">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  className={filterClass(selectedCategory === category)}
+                  aria-pressed={selectedCategory === category}
+                >
+                  {category === 'All' ? 'All types' : category}
+                </button>
+              ))}
             </div>
           )}
-        </div>
 
-        {/* Loading */}
-        {loading && (
-          <div className="flex items-center justify-center py-20">
-            <Loader2 className="h-7 w-7 animate-spin text-night-500" />
-            <span className="ml-3 text-night-300">Loading devices...</span>
-          </div>
-        )}
-
-        {/* Error */}
-        {error && (
-          <div className="mt-6 rounded-2xl border border-red-500/25 bg-red-500/10 p-5">
-            <p className="text-red-400">{error}</p>
-          </div>
-        )}
-
-        {/* Results count */}
-        {!loading && !error && (
-          <p className="mb-5 mt-6 text-sm text-night-300">
-            Showing <span className="font-semibold text-white">{phones.length}</span>
-            {totalDevices > 0 ? ` of ${totalDevices}` : ''} phones
-          </p>
-        )}
-
-        {/* Grid */}
-        {!loading && !error && (
-          <>
-            {displayedPhones.length > 0 ? (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-                {displayedPhones.map((phone) => (
+          <div className="mt-8">
+            {loading ? (
+              <div className="flex justify-center py-24">
+                <Loader2 className="h-8 w-8 animate-spin text-night-500" aria-label="Loading phones" />
+              </div>
+            ) : error ? (
+              <p className="py-12 text-red-300">{error}</p>
+            ) : phones.length === 0 ? (
+              <p className="py-12 text-lg text-night-300">No phones found. Try another name.</p>
+            ) : (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+                {phones.map((phone) => (
                   <DeviceCard key={phone._id} device={phone} />
                 ))}
-              </div>
-            ) : (
-              <div className="rounded-3xl bg-white/[0.04] px-6 py-16 text-center">
-                <p className="text-lg font-semibold text-white">No devices found</p>
-                <p className="mt-1 text-sm text-night-300">Try another search term, brand or category.</p>
               </div>
             )}
 
             {loadingMore && (
-              <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-5 w-5 animate-spin text-night-500" />
-                <span className="ml-2 text-sm text-night-300">Loading more devices...</span>
+              <div className="flex justify-center py-8">
+                <Loader2 className="h-6 w-6 animate-spin text-night-500" aria-label="Loading more phones" />
               </div>
             )}
 
             {/* Infinite scroll trigger */}
             <div ref={observerTarget} className="h-10" />
-          </>
-        )}
-      </div>
+          </div>
+        </div>
+      </main>
 
       <Footer />
     </div>

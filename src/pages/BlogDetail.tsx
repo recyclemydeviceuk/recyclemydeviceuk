@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { Calendar, Clock, ArrowLeft, ArrowUpRight, ChevronRight, Share2, Loader, User } from 'lucide-react';
+import { useParams, Link } from 'react-router-dom';
+import { Loader } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { blogAPI } from '../services/api';
@@ -22,7 +22,6 @@ interface BlogPost {
 
 export default function BlogDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
   const [blog, setBlog] = useState<BlogPost | null>(null);
   const [relatedBlogs, setRelatedBlogs] = useState<BlogPost[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -100,16 +99,10 @@ export default function BlogDetail() {
       <div className="min-h-screen bg-night-950">
         <Header />
         <div className="site-container py-12 sm:py-16">
-          <div className="mx-auto max-w-2xl rounded-4xl border border-red-500/25 bg-red-500/10 px-6 py-12 text-center sm:px-12">
-            <h2 className="text-2xl font-bold tracking-tight text-red-200 sm:text-3xl">Blog Post Not Found</h2>
-            <p className="mt-3 text-sm text-red-300 sm:text-base">
-              {error || 'The blog post you are looking for does not exist.'}
-            </p>
-            <Link to="/blog" className="btn-dark mt-6">
-              <ArrowLeft className="h-4 w-4" />
-              <span>Back to Blog</span>
-            </Link>
-          </div>
+          <h1 className="text-4xl font-bold tracking-tight text-white">Article not found</h1>
+          <Link to="/blog" className="btn-accent mt-8">
+            Back to blog
+          </Link>
         </div>
         <Footer />
       </div>
@@ -123,75 +116,17 @@ export default function BlogDetail() {
       <Header />
 
       <main>
-        {/* Intro */}
-        <section className="site-container pt-6">
-          <div className="rounded-4xl bg-brand/15 px-6 py-12 sm:px-12 sm:py-16">
-            <nav aria-label="Breadcrumb" className="text-sm text-night-300">
-              <ol className="flex min-w-0 flex-wrap items-center gap-1">
-                <li>
-                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-white">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true">
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </li>
-                <li>
-                  <Link to="/blog" className="inline-flex min-h-10 items-center transition-colors hover:text-white">
-                    Blog
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="hidden sm:block">
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </li>
-                <li aria-current="page" className="hidden min-w-0 max-w-xs truncate font-medium text-white sm:block">
-                  {blog.title}
-                </li>
-              </ol>
-            </nav>
-
-            <div className="mt-4 max-w-4xl">
-              <span className="tag bg-night-900">{blog.category}</span>
-
-              <h1 className="mt-4 break-words text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-                {blog.title}
-              </h1>
-
-              {/* Meta Information */}
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-night-400">
-                {blog.author && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <User className="h-4 w-4" />
-                    <span className="font-medium text-night-100">{blog.author}</span>
-                  </span>
-                )}
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-4 w-4" />
-                  <time dateTime={blog.publishedAt}>{prettyDate}</time>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-4 w-4" />
-                  {blog.readTime} min read
-                </span>
-                {blog.views !== undefined && <span>{blog.views.toLocaleString()} views</span>}
-
-                <button type="button" onClick={handleShare} className="btn-outline min-h-10 px-4 py-2 sm:ml-auto">
-                  <Share2 className="h-4 w-4" />
-                  <span>Share</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Featured Image */}
-        <div className="site-container pt-6">
-          <div className="overflow-hidden rounded-4xl bg-white/[0.04]">
-            <img
-              src={blog.image}
-              alt={blog.title}
-              className="h-56 w-full object-cover sm:h-80 md:h-96 lg:h-[28rem]"
-            />
+        <div className="site-container pt-12 sm:pt-20">
+          <div className="mx-auto max-w-3xl">
+            <h1 className="break-words font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl">
+              {blog.title}
+            </h1>
+            <p className="mt-4 text-night-400">
+              <time dateTime={blog.publishedAt}>{prettyDate}</time>
+            </p>
+            {blog.image && (
+              <img src={blog.image} alt="" className="mt-8 aspect-[16/9] w-full rounded-3xl object-cover" />
+            )}
           </div>
         </div>
 
@@ -215,88 +150,31 @@ export default function BlogDetail() {
               dangerouslySetInnerHTML={{ __html: blog.content }}
             />
 
-            {/* Tags */}
-            {blog.tags && blog.tags.length > 0 && (
-              <div className="mt-10 border-t border-white/[0.08] pt-8">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-night-400">Tags</h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {blog.tags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="inline-flex items-center rounded-full border border-white/[0.08] bg-night-900 px-3 py-1.5 text-sm font-medium text-night-100"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-8">
-              <button type="button" onClick={() => navigate('/blog')} className="btn-outline">
-                <ArrowLeft className="h-4 w-4" />
-                <span>Back to Blog</span>
-              </button>
-              <button type="button" onClick={handleShare} className="btn-outline">
-                <Share2 className="h-4 w-4" />
-                <span>Share</span>
-              </button>
-            </div>
+            <button type="button" onClick={handleShare} className="btn-outline mt-10">
+              Share
+            </button>
           </article>
         </section>
 
-        {/* Related Posts */}
         {relatedBlogs.length > 0 && (
-          <section className="site-container pb-12 sm:pb-16">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="section-title">Related articles</h2>
-              <Link to="/blog" className="link-underline inline-flex min-h-10 items-center text-sm">
-                View all articles
-              </Link>
-            </div>
-
-            <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <section className="site-container" aria-labelledby="related-articles">
+            <h2 id="related-articles" className="text-2xl font-bold text-white sm:text-3xl">
+              Read next
+            </h2>
+            <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {relatedBlogs.map((post) => (
-                <Link
-                  key={post._id}
-                  to={`/blog/${post.slug || post._id}`}
-                  className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 focus-visible:ring-offset-4"
-                >
-                  <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-white/[0.04] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-soft">
-                    <img src={post.image} alt={post.title} className="h-full w-full object-cover" loading="lazy" />
+                <Link key={post._id} to={`/blog/${post.slug || post._id}`} className="group block">
+                  <div className="aspect-[16/10] overflow-hidden rounded-3xl bg-white/[0.04]">
+                    <img src={post.image} alt="" className="h-full w-full object-cover" loading="lazy" />
                   </div>
-
-                  <div className="mt-4 flex flex-1 flex-col">
-                    <span className="tag self-start">{post.category}</span>
-
-                    <h3 className="mt-3 flex items-start justify-between gap-3 text-lg font-bold leading-snug tracking-tight text-white">
-                      <span className="line-clamp-2">{post.title}</span>
-                      <ArrowUpRight className="mt-0.5 h-5 w-5 flex-shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </h3>
-
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-night-300">{post.excerpt}</p>
-                  </div>
+                  <h3 className="mt-4 text-lg font-bold leading-snug text-white transition-colors group-hover:text-brand">
+                    {post.title}
+                  </h3>
                 </Link>
               ))}
             </div>
           </section>
         )}
-
-        {/* Call to Action */}
-        <section className="site-container pb-12 sm:pb-16">
-          <div className="flex flex-col items-start gap-6 rounded-4xl bg-brand px-6 py-12 text-night-950 sm:px-12 sm:py-16 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">Ready to recycle your device?</h2>
-              <p className="mt-3 text-sm text-night-600 sm:text-base">
-                Get an instant quote for your old phone and help create a more sustainable future.
-              </p>
-            </div>
-            <Link to="/sell-your-phone" className="btn-accent flex-shrink-0 px-8 py-3.5 text-base">
-              Get Instant Quote
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </section>
       </main>
 
       <Footer />

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Search, Filter, Download, Mail, Calendar, Users, CheckCircle, XCircle, Trash2, Loader2, AlertCircle } from 'lucide-react';
 import AdminSidebar from '../../components/AdminSidebar';
+import PanelStats from '../../components/PanelStats';
+import PanelHeader from '../../components/PanelHeader';
 import Pagination from '../../components/Pagination';
 import { adminAPI } from '../../services/api';
 
@@ -241,279 +242,115 @@ const NewsletterSubscriptions: React.FC = () => {
   return (
     <div className="min-h-screen bg-night-950 flex">
       <AdminSidebar />
-      <div className="flex-1 flex flex-col">
-        {/* Header */}
-        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night-950/75 backdrop-blur-xl">
-          <div className="px-4 sm:px-6 md:px-8 py-3 sm:py-4">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex-1 min-w-0">
-                <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-night-50 truncate">Newsletter Subscriptions</h1>
-                <p className="text-xs sm:text-sm text-night-300 mt-0.5 sm:mt-1 hidden sm:block">Manage your newsletter subscribers</p>
-              </div>
-              <button
-                onClick={handleLogout}
-                className="border border-white/10 bg-white/[0.03] text-night-200 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 flex items-center space-x-1.5 sm:space-x-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium sm:px-4 transition-all duration-200"
-              >
-                <LogOut className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                <span className="text-xs sm:text-sm font-medium">Logout</span>
-              </button>
-            </div>
-          </div>
-        </header>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <PanelHeader title="Newsletter" onLogout={handleLogout} />
 
         {/* Main Content */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8">
-          <div className="max-w-7xl mx-auto">
-            {/* Stats Cards */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8">
-              <div className="bg-night-900 rounded-lg sm:rounded-xl border border-brand p-4 sm:p-5 md:p-6 shadow-lg">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs sm:text-sm text-night-300 mb-0.5 sm:mb-1">Total Subscribers</p>
-                    <p className="text-2xl sm:text-3xl font-bold text-night-50">{stats.totalSubscribers}</p>
-                  </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand/15 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Users className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                  </div>
-                </div>
-              </div>
+        <main className="flex-1 px-4 py-6 md:p-8">
+          <div className="max-w-5xl">
+            <PanelStats
+              items={[
+                { label: 'Active', value: stats.activeSubscribers },
+                { label: 'Last 30 days', value: stats.recentSubscriptions },
+                { label: 'Unsubscribed', value: stats.unsubscribedCount },
+              ]}
+            />
 
-              <div className="bg-night-900 rounded-lg sm:rounded-xl border border-brand p-4 sm:p-5 md:p-6 shadow-lg">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs sm:text-sm text-night-300 mb-0.5 sm:mb-1">Active</p>
-                    <p className="text-2xl sm:text-3xl font-bold text-night-50">{stats.activeSubscribers}</p>
-                  </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand/15 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-                    <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-night-900 rounded-lg sm:rounded-xl border border-blue-400/60 p-4 sm:p-5 md:p-6 shadow-lg">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs sm:text-sm text-night-300 mb-0.5 sm:mb-1">Recent (30d)</p>
-                    <p className="text-2xl sm:text-3xl font-bold text-night-50">{stats.recentSubscriptions}</p>
-                  </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-brand/15 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-night-900 rounded-lg sm:rounded-xl border border-red-500 p-4 sm:p-5 md:p-6 shadow-lg">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs sm:text-sm text-night-300 mb-0.5 sm:mb-1">Unsubscribed</p>
-                    <p className="text-2xl sm:text-3xl font-bold text-night-50">{stats.unsubscribedCount}</p>
-                  </div>
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-500/15 ring-1 ring-inset ring-red-500/25 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0">
-                    <XCircle className="w-5 h-5 sm:w-6 sm:h-6 text-red-300" />
-                  </div>
-                </div>
-              </div>
+            <div className="flex flex-col gap-3 md:flex-row">
+              <input
+                type="text"
+                placeholder="Search by email"
+                aria-label="Search by email"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="field flex-1"
+              />
+              <select
+                value={statusFilter}
+                aria-label="Status"
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="field md:w-44"
+              >
+                <option value="all">All statuses</option>
+                <option value="active">Active</option>
+                <option value="unsubscribed">Unsubscribed</option>
+              </select>
+              <button type="button" onClick={handleExport} disabled={actionLoading} className="btn-outline">
+                Export
+              </button>
             </div>
 
-            {/* Actions Bar */}
-            <div className="bg-night-900 rounded-lg sm:rounded-xl border border-white/[0.08] shadow-sm p-4 sm:p-5 md:p-6 mb-4 sm:mb-6">
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                {/* Search Bar */}
-                <div className="flex-1 relative">
-                  <Search className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-night-500" />
-                  <input
-                    type="text"
-                    placeholder="Search by email..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-white/[0.08] rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all"
-                  />
-                </div>
+            {loading && <p className="py-16 text-center text-night-400">Loading subscribers…</p>}
 
-                {/* Filter & Actions */}
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="flex items-center gap-2">
-                    <Filter className="w-4 h-4 sm:w-5 sm:h-5 text-night-400" />
-                    <select
-                      value={statusFilter}
-                      onChange={(e) => setStatusFilter(e.target.value)}
-                      className="px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base border border-white/[0.08] rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all bg-night-900 cursor-pointer"
-                    >
-                      <option value="all">All Status</option>
-                      <option value="active">Active</option>
-                      <option value="unsubscribed">Unsubscribed</option>
-                    </select>
-                  </div>
+            {error && !loading && (
+              <div role="alert" className="py-16 text-center">
+                <p className="text-red-300">{error}</p>
+                <button type="button" onClick={() => fetchSubscriptions()} className="btn-outline mt-5">Try again</button>
+              </div>
+            )}
 
-                  <button
-                    onClick={handleExport}
-                    disabled={actionLoading}
-                    className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-brand hover:bg-brand-200 disabled:bg-night-500 text-night-950 rounded-lg sm:rounded-xl transition-all duration-200 whitespace-nowrap text-sm sm:text-base font-semibold"
-                  >
-                    <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    <span className="hidden sm:inline">Export CSV</span>
-                  </button>
+            {!loading && !error && filteredSubscriptions.length === 0 && <p className="py-16 text-center text-night-400">No subscribers found.</p>}
 
+            {!loading && !error && filteredSubscriptions.length > 0 && (
+              <>
+                <div className="mt-5 flex min-h-10 items-center justify-between text-sm text-night-400">
+                  <label className="flex cursor-pointer items-center gap-4">
+                    <input
+                      type="checkbox"
+                      checked={selectedSubscriptions.length === subscriptions.length}
+                      onChange={handleSelectAll}
+                      className="h-4 w-4 cursor-pointer accent-brand"
+                    />
+                    {selectedSubscriptions.length > 0 ? `${selectedSubscriptions.length} selected` : 'Select all'}
+                  </label>
                   {selectedSubscriptions.length > 0 && (
-                    <button
-                      onClick={handleBulkDelete}
-                      disabled={actionLoading}
-                      className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-red-600 hover:bg-red-700 disabled:bg-night-500 text-white rounded-lg sm:rounded-xl transition-all duration-200 whitespace-nowrap text-sm sm:text-base font-semibold"
-                    >
-                      <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                      <span className="hidden sm:inline">Delete ({selectedSubscriptions.length})</span>
-                      <span className="sm:hidden">{selectedSubscriptions.length}</span>
+                    <button type="button" onClick={handleBulkDelete} disabled={actionLoading} className="text-red-300 hover:text-red-200">
+                      Delete selected
                     </button>
                   )}
                 </div>
-              </div>
-            </div>
 
-            {/* Results Count */}
-            <div className="mb-3 sm:mb-4">
-              <p className="text-xs sm:text-sm text-night-300">
-                Showing <span className="font-semibold text-white">{filteredSubscriptions.length}</span> of <span className="font-semibold text-white">{stats.totalSubscribers}</span> subscriptions
-              </p>
-            </div>
-
-            {/* Loading State */}
-            {loading && (
-              <div className="bg-night-900 rounded-lg sm:rounded-xl border border-white/[0.08] p-12 text-center">
-                <Loader2 className="w-12 h-12 sm:w-16 sm:h-16 text-brand mx-auto mb-4 animate-spin" />
-                <h3 className="text-base sm:text-lg font-bold text-white mb-2">Loading subscriptions...</h3>
-                <p className="text-sm sm:text-base text-night-300">Please wait while we fetch the data</p>
-              </div>
+                <ul className="mt-2 divide-y divide-white/[0.06] border-t border-white/[0.06]">
+                  {filteredSubscriptions.map((subscription) => (
+                    <li key={subscription._id} className="flex flex-wrap items-center gap-x-4 gap-y-1.5 py-4 sm:flex-nowrap">
+                      <input
+                        type="checkbox"
+                        checked={selectedSubscriptions.includes(subscription._id)}
+                        onChange={() => handleSelectOne(subscription._id)}
+                        aria-label={`Select ${subscription.email}`}
+                        className="h-4 w-4 flex-shrink-0 cursor-pointer accent-brand"
+                      />
+                      <p className="min-w-[80%] flex-1 sm:min-w-0 truncate text-white">{subscription.email}</p>
+                      <p className="hidden text-sm text-night-400 md:block">{formatDate(subscription.createdAt)}</p>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleUpdateStatus(subscription._id, subscription.status === 'active' ? 'unsubscribed' : 'active')
+                        }
+                        disabled={actionLoading}
+                        className="text-sm text-brand hover:text-brand-200 disabled:opacity-50"
+                      >
+                        {subscription.status === 'active' ? 'Unsubscribe' : 'Reactivate'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(subscription._id)}
+                        disabled={actionLoading}
+                        className="text-sm text-night-400 hover:text-red-300 disabled:opacity-50"
+                      >
+                        Delete
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
 
-            {/* Error State */}
-            {error && !loading && (
-              <div className="bg-night-900 rounded-lg sm:rounded-xl border border-red-500/25 p-8 sm:p-12 text-center">
-                <AlertCircle className="w-12 h-12 sm:w-16 sm:h-16 text-red-400 mx-auto mb-3 sm:mb-4" />
-                <h3 className="text-base sm:text-lg font-bold text-white mb-1.5 sm:mb-2">Failed to load subscriptions</h3>
-                <p className="text-sm sm:text-base text-night-300 mb-4">{error}</p>
-                <button
-                  onClick={() => fetchSubscriptions()}
-                  className="px-6 py-2.5 bg-brand hover:bg-brand-200 text-night-950 rounded-lg font-semibold transition-all duration-200"
-                >
-                  Try Again
-                </button>
-              </div>
-            )}
-
-            {/* Subscriptions Table */}
-            {!loading && !error && (
-              <div className="bg-night-900 rounded-lg sm:rounded-xl border border-white/[0.08] shadow-sm overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead className="bg-white/[0.03] border-b border-white/[0.08]">
-                      <tr>
-                        <th className="p-3 sm:p-4 text-left">
-                          <input
-                            type="checkbox"
-                            checked={selectedSubscriptions.length === subscriptions.length && subscriptions.length > 0}
-                            onChange={handleSelectAll}
-                            className="w-4 h-4 sm:w-5 sm:h-5 rounded border-white/[0.12] text-brand focus:ring-brand/40 cursor-pointer"
-                          />
-                        </th>
-                        <th className="p-3 sm:p-4 text-left text-xs sm:text-sm font-semibold text-night-200">Email</th>
-                        <th className="p-3 sm:p-4 text-left text-xs sm:text-sm font-semibold text-night-200">Status</th>
-                        <th className="p-3 sm:p-4 text-left text-xs sm:text-sm font-semibold text-night-200 hidden md:table-cell">Subscribed</th>
-                        <th className="p-3 sm:p-4 text-left text-xs sm:text-sm font-semibold text-night-200">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/[0.08]">
-                      {filteredSubscriptions.map((subscription) => (
-                        <tr key={subscription._id} className="hover:bg-white/[0.04] transition-colors">
-                          <td className="p-3 sm:p-4">
-                            <input
-                              type="checkbox"
-                              checked={selectedSubscriptions.includes(subscription._id)}
-                              onChange={() => handleSelectOne(subscription._id)}
-                              className="w-4 h-4 sm:w-5 sm:h-5 rounded border-white/[0.12] text-brand focus:ring-brand/40 cursor-pointer"
-                            />
-                          </td>
-                          <td className="p-3 sm:p-4">
-                            <div className="flex items-center gap-2">
-                              <Mail className="w-4 h-4 text-night-500 flex-shrink-0" />
-                              <span className="text-xs sm:text-sm text-white font-medium truncate max-w-[150px] sm:max-w-none">{subscription.email}</span>
-                            </div>
-                          </td>
-                          <td className="p-3 sm:p-4">
-                            <span className={`inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold ${
-                              subscription.status === 'active' 
-                                ? 'bg-brand/15 text-brand border border-brand/35' 
-                                : 'bg-red-500/15 text-red-300 border border-red-500/35'
-                            }`}>
-                              {subscription.status === 'active' ? <CheckCircle className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
-                              {subscription.status.charAt(0).toUpperCase() + subscription.status.slice(1)}
-                            </span>
-                          </td>
-                          <td className="p-3 sm:p-4 hidden md:table-cell">
-                            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-night-300">
-                              <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                              <span>{formatDate(subscription.createdAt)}</span>
-                            </div>
-                          </td>
-                          <td className="p-3 sm:p-4">
-                            <div className="flex items-center gap-1.5 sm:gap-2">
-                              {subscription.status === 'active' ? (
-                                <button
-                                  onClick={() => handleUpdateStatus(subscription._id, 'unsubscribed')}
-                                  disabled={actionLoading}
-                                  className="p-1.5 sm:p-2 text-red-400 hover:bg-red-500/20 rounded-lg transition-colors disabled:opacity-50"
-                                  title="Unsubscribe"
-                                >
-                                  <XCircle className="w-4 h-4 sm:w-5 sm:h-5" />
-                                </button>
-                              ) : (
-                                <button
-                                  onClick={() => handleUpdateStatus(subscription._id, 'active')}
-                                  disabled={actionLoading}
-                                  className="p-1.5 sm:p-2 text-brand hover:bg-brand/20 rounded-lg transition-colors disabled:opacity-50"
-                                  title="Reactivate"
-                                >
-                                  <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
-                                </button>
-                              )}
-                              <button
-                                onClick={() => handleDelete(subscription._id)}
-                                disabled={actionLoading}
-                                className="p-1.5 sm:p-2 text-red-400 hover:bg-red-500/20 rounded-lg transition-colors disabled:opacity-50"
-                                title="Delete"
-                              >
-                                <Trash2 className="w-4 h-4 sm:w-5 sm:h-5" />
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* Empty State */}
-            {!loading && !error && filteredSubscriptions.length === 0 && (
-              <div className="bg-night-900 rounded-lg sm:rounded-xl border border-white/[0.08] p-8 sm:p-12 text-center">
-                <Mail className="w-12 h-12 sm:w-16 sm:h-16 text-night-600 mx-auto mb-3 sm:mb-4" />
-                <h3 className="text-base sm:text-lg font-bold text-white mb-1.5 sm:mb-2">No subscriptions found</h3>
-                <p className="text-sm sm:text-base text-night-300">Try adjusting your search or filter criteria</p>
-              </div>
-            )}
-
-            {/* Pagination */}
-            {!loading && !error && filteredSubscriptions.length > 0 && pagination.pages > 1 && (
-              <div className="mt-6">
-                <Pagination
-                  currentPage={pagination.page}
-                  totalPages={pagination.pages}
-                  totalItems={pagination.total}
-                  itemsPerPage={pagination.limit}
-                  onPageChange={(page) => setPagination(prev => ({ ...prev, page }))}
-                />
-              </div>
-            )}
+            <Pagination
+              currentPage={pagination.page}
+              totalPages={pagination.pages}
+              onPageChange={(page) => setPagination((prev) => ({ ...prev, page }))}
+            />
           </div>
         </main>
       </div>

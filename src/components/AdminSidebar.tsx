@@ -89,9 +89,8 @@ const AdminSidebar: React.FC = () => {
   };
 
   return (
-    <aside className="sticky top-0 flex h-screen w-64 flex-shrink-0 flex-col self-start border-r border-white/[0.06] bg-night-900/70">
-      {/* Logo Section */}
-      <div className="flex items-center justify-between gap-2 px-5 pb-5 pt-6">
+    <aside className="sticky top-0 flex h-screen w-14 flex-shrink-0 flex-col self-start border-r border-white/[0.06] md:w-64">
+      <div className="hidden px-5 pb-6 pt-6 md:block">
         <Link to="/panel" aria-label="Admin dashboard">
           <img
             src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png"
@@ -99,48 +98,29 @@ const AdminSidebar: React.FC = () => {
             className="h-10 w-auto"
           />
         </Link>
-        <span className="rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand">
-          Admin
-        </span>
       </div>
 
-      {/* Navigation Menu */}
-      <nav className="flex-1 overflow-y-auto px-3 pb-4">
-        <p className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-night-500">Manage</p>
+      <nav className="flex-1 overflow-y-auto px-1.5 py-4 md:px-3 md:pt-0">
         <ul className="space-y-0.5">
           {menuItems.map((item) => (
             <li key={item.path}>
               <Link
                 to={item.path}
-                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all duration-200 ${
+                className={`flex items-center justify-center gap-3 rounded-xl px-3 md:justify-start py-2.5 text-sm transition-all duration-200 ${
                   isActive(item.path)
-                    ? 'bg-brand font-semibold text-night-950 shadow-[0_0_24px_rgba(197,237,136,0.25)]'
+                    ? 'bg-white/[0.06] font-semibold text-white'
                     : 'font-medium text-night-300 hover:bg-white/[0.05] hover:text-white'
                 }`}
               >
-                <span className={isActive(item.path) ? 'text-night-950' : 'text-night-500 transition-colors group-hover:text-brand'}>
+                <span className={isActive(item.path) ? 'text-brand' : 'text-night-500'}>
                   {item.icon}
                 </span>
-                <span>{item.name}</span>
+                <span className="sr-only md:not-sr-only">{item.name}</span>
               </Link>
             </li>
           ))}
         </ul>
       </nav>
-
-      {/* Footer Section */}
-      <div className="border-t border-white/[0.06] p-4">
-        <div className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.03] p-3">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-brand" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
-          </span>
-          <div className="text-xs">
-            <p className="font-semibold text-night-100">Admin Panel</p>
-            <p className="text-night-500">v1.0.0</p>
-          </div>
-        </div>
-      </div>
     </aside>
   );
 };

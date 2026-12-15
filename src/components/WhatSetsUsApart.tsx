@@ -34,25 +34,31 @@ const POINTS = [
   },
 ];
 
-/** 3×2 grid of bordered feature cards with a faint icon in the corner. */
+/** 3×2 grid of feature cards with lime icon chips. */
 export default function WhatSetsUsApart() {
   return (
-    <section className="site-container py-14 sm:py-20" aria-labelledby="what-sets-us-apart">
-      <div className="mx-auto mb-10 max-w-2xl text-center">
-        <h2 id="what-sets-us-apart" className="section-title">
-          What Sets Us Apart
-        </h2>
-        <p className="mt-3 text-ink-600">Everything you need to sell your phone safely, for the best price.</p>
-      </div>
+    <section className="relative py-14 sm:py-20" aria-labelledby="what-sets-us-apart">
+      <div aria-hidden="true" className="bg-dots pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000,transparent)]" />
+      <div className="site-container relative">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <span className="eyebrow">Our promise</span>
+          <h2 id="what-sets-us-apart" className="section-title mt-4">
+            What sets us <span className="text-gradient">apart</span>
+          </h2>
+          <p className="mt-4 text-night-400">Everything you need to sell your phone safely, for the best price.</p>
+        </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        {POINTS.map(({ icon: Icon, title, description }) => (
-          <div key={title} className="card relative overflow-hidden p-6 sm:p-7">
-            <Icon aria-hidden="true" className="absolute right-5 top-5 h-12 w-12 text-ink-200" strokeWidth={1.5} />
-            <h3 className="pr-14 text-lg font-bold text-ink-1000">{title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-600">{description}</p>
-          </div>
-        ))}
+        <div className="grid gap-px overflow-hidden rounded-4xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-3">
+          {POINTS.map(({ icon: Icon, title, description }) => (
+            <div key={title} className="group relative bg-night-950 p-7 transition-colors duration-300 hover:bg-night-900 sm:p-8">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-night-200 transition-all duration-300 group-hover:border-brand/40 group-hover:bg-brand/10 group-hover:text-brand">
+                <Icon className="h-5 w-5" strokeWidth={1.75} />
+              </span>
+              <h3 className="mt-6 text-lg font-bold text-white">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-night-400">{description}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

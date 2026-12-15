@@ -24,32 +24,32 @@ const RecyclerSidebar: React.FC = () => {
     {
       name: 'Dashboard',
       path: '/recycler/dashboard',
-      icon: <LayoutDashboard className="w-5 h-5" />
+      icon: <LayoutDashboard className="w-[18px] h-[18px]" />
     },
     {
       name: 'Devices We Accept',
       path: '/recycler/devices-accepted',
-      icon: <Package className="w-5 h-5" />
+      icon: <Package className="w-[18px] h-[18px]" />
     },
     {
       name: 'Orders',
       path: '/recycler/orders',
-      icon: <ShoppingBag className="w-5 h-5" />
+      icon: <ShoppingBag className="w-[18px] h-[18px]" />
     },
     {
       name: 'Reviews',
       path: '/recycler/reviews',
-      icon: <Star className="w-5 h-5" />
+      icon: <Star className="w-[18px] h-[18px]" />
     },
     {
       name: 'Profile',
       path: '/recycler/profile',
-      icon: <User className="w-5 h-5" />
+      icon: <User className="w-[18px] h-[18px]" />
     },
     {
       name: 'Help & Support',
       path: '/recycler/support',
-      icon: <HelpCircle className="w-5 h-5" />
+      icon: <HelpCircle className="w-[18px] h-[18px]" />
     }
   ];
 
@@ -58,37 +58,39 @@ const RecyclerSidebar: React.FC = () => {
   };
 
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 h-screen flex flex-col sticky top-0">
+    <aside className="sticky top-0 flex h-screen w-64 flex-shrink-0 flex-col self-start border-r border-white/[0.06] bg-night-900/70">
       {/* Logo Section */}
-      <div className="p-6 border-b border-gray-200 flex-shrink-0">
-        <div className="flex items-center gap-3">
-          <img 
-            src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png" 
-            alt="Recycle My Device" 
+      <div className="flex items-center justify-between gap-2 px-5 pb-5 pt-6">
+        <Link to="/recycler/dashboard" aria-label="Recycler dashboard">
+          <img
+            src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png"
+            alt="Recycle My Device"
             className="h-10 w-auto"
           />
-          <div>
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Recycler</p>
-            <p className="text-xs text-gray-400">Portal</p>
-          </div>
-        </div>
+        </Link>
+        <span className="rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand">
+          Partner
+        </span>
       </div>
 
       {/* Navigation Menu */}
-      <nav className="flex-1 p-4 overflow-y-auto">
-        <ul className="space-y-1">
+      <nav className="flex-1 overflow-y-auto px-3 pb-4">
+        <p className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-night-500">Menu</p>
+        <ul className="space-y-0.5">
           {menuItems.map((item) => (
             <li key={item.path}>
               <Link
                 to={item.path}
-                className={`flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
+                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all duration-200 ${
                   isActive(item.path)
-                    ? 'bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white shadow-md'
-                    : 'text-gray-700 hover:bg-gray-50'
+                    ? 'bg-brand font-semibold text-night-950 shadow-[0_0_24px_rgba(197,237,136,0.25)]'
+                    : 'font-medium text-night-300 hover:bg-white/[0.05] hover:text-white'
                 }`}
               >
-                {item.icon}
-                <span className="font-medium text-sm">{item.name}</span>
+                <span className={isActive(item.path) ? 'text-night-950' : 'text-night-500 transition-colors group-hover:text-brand'}>
+                  {item.icon}
+                </span>
+                <span>{item.name}</span>
               </Link>
             </li>
           ))}
@@ -96,15 +98,12 @@ const RecyclerSidebar: React.FC = () => {
       </nav>
 
       {/* Footer Section - Always at bottom */}
-      <div className="p-4 border-t border-gray-200 flex-shrink-0 mt-auto">
-        <div className="bg-gradient-to-br from-[#1b981b]/10 to-[#157a15]/5 rounded-xl p-4 border border-[#1b981b]/20">
-          <p className="text-xs font-semibold text-gray-700 mb-1">Partner ID</p>
-          <p className="text-sm font-mono font-bold text-[#1b981b]">
-            {isLoading ? (
-              <span className="animate-pulse">Loading...</span>
-            ) : (
-              partnerId
-            )}
+      <div className="mt-auto flex-shrink-0 border-t border-white/[0.06] p-4">
+        <div className="relative overflow-hidden rounded-2xl border border-brand/20 bg-gradient-to-br from-brand/[0.12] to-brand/[0.02] p-4">
+          <div aria-hidden="true" className="glow-lime absolute -right-10 -top-10 h-24 w-24 opacity-60" />
+          <p className="relative text-[11px] font-semibold uppercase tracking-[0.14em] text-night-400">Partner ID</p>
+          <p className="relative mt-1 font-mono text-base font-bold text-brand">
+            {isLoading ? <span className="animate-pulse">Loading...</span> : partnerId}
           </p>
         </div>
       </div>

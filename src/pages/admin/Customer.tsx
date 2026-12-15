@@ -15,19 +15,19 @@ const Customer: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-night-950 flex">
       <AdminSidebar />
       <div className="flex-1 flex flex-col">
-        <header className="bg-white border-b-2 border-gray-200 shadow-sm">
+        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night-950/75 backdrop-blur-xl">
           <div className="px-8 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-2xl font-bold text-gray-800">Customer</h1>
-                <p className="text-sm text-gray-600 mt-1">Manage customer accounts and data</p>
+                <h1 className="text-2xl font-bold text-night-50">Customer</h1>
+                <p className="text-sm text-night-300 mt-1">Manage customer accounts and data</p>
               </div>
               <button
                 onClick={handleLogout}
-                className="flex items-center space-x-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-all duration-200"
+                className="border border-white/10 bg-white/[0.03] text-night-200 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 flex items-center space-x-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200"
               >
                 <LogOut className="w-4 h-4" />
                 <span className="font-medium">Logout</span>

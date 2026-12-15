@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,10 +10,101 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ------------------------------------------------------------------ */
+/* Dark base: near-black page, light text, lime #c5ed88 accent         */
+/* ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #080907;
+  }
+
+  body {
+    @apply bg-night-950 text-night-100;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(197, 237, 136, 0.85);
+    color: #080907;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #5f6559;
+    opacity: 1;
+  }
+
+  input,
+  textarea,
+  select {
+    color: inherit;
+  }
+
+  /* Fields without their own background stay dark instead of the browser's white. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+  textarea,
+  select {
+    background-color: transparent;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: #c5ed88;
+  }
+
+  select option,
+  select optgroup {
+    background-color: #151713;
+    color: #e7e9e4;
+  }
+
+  /* Browser autofill keeps the dark field colours. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f5f6f3;
+    -webkit-box-shadow: 0 0 0 1000px #151713 inset;
+    caret-color: #f5f6f3;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+
+  /* Slim dark scrollbars. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2e322b transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2e322b;
+    border-radius: 9999px;
+    border: 2px solid #080907;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #43483f;
+  }
 }
 
 @keyframes slide-in {
@@ -32,31 +123,42 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* Public site theme: amber accent, black pills, soft grey cards       */
+/* Shared components                                                   */
 /* ------------------------------------------------------------------ */
 @layer components {
   .site-container {
     @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
   }
 
+  /* Solid lime call to action. */
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent-700 px-6 py-3 text-sm font-semibold text-ink-1000 transition-colors hover:bg-accent-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-400 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-night-950 shadow-[0_8px_24px_rgba(197,237,136,0.18)] transition-all duration-200 hover:bg-brand-200 hover:shadow-[0_10px_32px_rgba(197,237,136,0.32)] focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
+  /* Light secondary action (white on dark). */
   .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-1000 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink-300 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-night-50 px-6 py-3 text-sm font-semibold text-night-950 transition-colors hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-white/20 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-200 bg-white px-6 py-3 text-sm font-semibold text-ink-1000 transition-colors hover:border-ink-1000 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink-200 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-night-50 transition-colors hover:border-brand/60 hover:bg-brand/10 hover:text-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-night-200 transition-colors hover:bg-white/[0.06] hover:text-white;
   }
 
   .card {
-    @apply rounded-2xl border border-ink-200 bg-white;
+    @apply rounded-2xl border border-white/[0.08] bg-night-900;
   }
 
   .card-muted {
-    @apply rounded-2xl bg-ink-100;
+    @apply rounded-2xl border border-white/[0.06] bg-white/[0.03];
+  }
+
+  /* Card with a faint lime-tinted top edge. */
+  .card-glass {
+    @apply rounded-3xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-xl;
   }
 
   .pill {
@@ -64,47 +166,71 @@ body {
   }
 
   .pill-on {
-    @apply border-ink-1000 bg-ink-1000 text-white;
+    @apply border-brand bg-brand text-night-950;
   }
 
   .pill-off {
-    @apply border-ink-200 bg-white text-ink-1000 hover:border-ink-1000;
+    @apply border-white/10 bg-white/[0.03] text-night-100 hover:border-brand/50 hover:text-brand;
   }
 
   .field {
-    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-1000 placeholder:text-ink-400 transition-colors focus:border-ink-1000 focus:outline-none focus:ring-0;
+    @apply w-full rounded-xl border border-white/10 bg-night-950/60 px-4 py-3 text-sm text-night-50 placeholder:text-night-500 transition-colors focus:border-brand/70 focus:outline-none focus:ring-4 focus:ring-brand/10;
   }
 
   .field-label {
-    @apply mb-1.5 block text-sm font-medium text-ink-800;
+    @apply mb-1.5 block text-sm font-medium text-night-200;
   }
 
   .tag {
-    @apply inline-flex items-center rounded-full bg-accent-300 px-3 py-1 text-xs font-semibold text-ink-1000;
+    @apply inline-flex items-center rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand;
   }
 
   .section-title {
-    @apply text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl lg:text-[40px] lg:leading-[1.15];
+    @apply font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[48px] lg:leading-[1.05];
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-200 via-brand to-brand-500 bg-clip-text text-transparent;
   }
 
   .link-underline {
-    @apply font-semibold text-ink-1000 underline decoration-1 underline-offset-4 transition-colors hover:decoration-2;
+    @apply font-semibold text-brand underline decoration-brand/40 decoration-1 underline-offset-4 transition-colors hover:decoration-brand;
   }
 
   .prose-site h2 {
-    @apply mb-3 mt-8 text-xl font-bold text-ink-1000 sm:text-2xl;
+    @apply mb-3 mt-8 text-xl font-bold text-white sm:text-2xl;
   }
 
   .prose-site h3 {
-    @apply mb-2 mt-6 text-lg font-bold text-ink-1000;
+    @apply mb-2 mt-6 text-lg font-bold text-white;
   }
 
   .prose-site p,
   .prose-site li {
-    @apply leading-relaxed text-ink-600;
+    @apply leading-relaxed text-night-300;
+  }
+
+  .prose-site a {
+    @apply text-brand underline decoration-brand/40 underline-offset-4;
+  }
+
+  /* Admin / recycler panel building blocks. */
+  .panel-card {
+    @apply rounded-2xl border border-white/[0.07] bg-night-900;
+  }
+
+  .panel-input {
+    @apply w-full rounded-xl border border-white/10 bg-night-950/60 px-4 py-2.5 text-sm text-night-50 placeholder:text-night-500 focus:border-brand/60 focus:outline-none focus:ring-4 focus:ring-brand/10;
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Decorative utilities                                                */
+/* ------------------------------------------------------------------ */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -114,9 +240,60 @@ body {
   display: none;
 }
 
+/* Faint square grid that fades out towards the edges. */
+.bg-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+}
+
+.bg-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Soft lime spotlight, place inside a relative parent. */
+.glow-lime {
+  background: radial-gradient(closest-side, rgba(197, 237, 136, 0.28), rgba(197, 237, 136, 0.06) 55%, transparent 100%);
+}
+
+/* Gradient hairline border for highlighted cards. */
+.border-gradient {
+  position: relative;
+}
+
+.border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgba(197, 237, 136, 0.7), rgba(255, 255, 255, 0.06) 40%, rgba(255, 255, 255, 0.04) 60%, rgba(197, 237, 136, 0.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
 .giant-wordmark {
-  background: linear-gradient(180deg, #ffcf3f 0%, #ffe9a6 45%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(180deg, rgba(197, 237, 136, 0.9) 0%, rgba(197, 237, 136, 0.25) 55%, rgba(197, 237, 136, 0) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float,
+  .animate-fade-up,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
 }

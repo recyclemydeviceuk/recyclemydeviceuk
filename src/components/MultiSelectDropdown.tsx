@@ -71,22 +71,22 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
         type="button"
         onClick={() => !disabled && setIsOpen(!isOpen)}
         disabled={disabled}
-        className={`w-full min-h-[48px] flex items-center justify-between px-4 py-2.5 bg-white border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] transition-all ${
+        className={`w-full min-h-[48px] flex items-center justify-between px-4 py-2.5 bg-night-900 border rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 transition-all ${
           error 
-            ? 'border-red-300 bg-red-50' 
+            ? 'border-red-500/35 bg-red-500/10' 
             : isOpen 
-            ? 'border-[#1b981b]' 
-            : 'border-gray-200 hover:border-gray-300'
-        } ${disabled ? 'opacity-50 cursor-not-allowed bg-gray-50' : 'cursor-pointer'}`}
+            ? 'border-brand' 
+            : 'border-white/[0.08] hover:border-white/20'
+        } ${disabled ? 'opacity-50 cursor-not-allowed bg-white/[0.03]' : 'cursor-pointer'}`}
       >
         <div className="flex-1 flex flex-wrap gap-2 items-center">
           {selectedOptions.length === 0 ? (
-            <span className="text-sm text-gray-500">{placeholder}</span>
+            <span className="text-sm text-night-400">{placeholder}</span>
           ) : (
             selectedOptions.map((option) => (
               <span
                 key={option.value}
-                className="inline-flex items-center px-3 py-1 bg-[#1b981b] text-white rounded-lg text-sm font-medium"
+                className="inline-flex items-center px-3 py-1 bg-brand text-night-950 rounded-lg text-sm font-medium"
               >
                 {option.label}
                 <button
@@ -101,7 +101,7 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
           )}
         </div>
         <ChevronDown 
-          className={`w-5 h-5 text-gray-500 transition-transform duration-200 ml-2 flex-shrink-0 ${
+          className={`w-5 h-5 text-night-400 transition-transform duration-200 ml-2 flex-shrink-0 ${
             isOpen ? 'rotate-180' : ''
           }`} 
         />
@@ -109,15 +109,15 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
 
       {/* Dropdown Menu */}
       {isOpen && !disabled && (
-        <div className="absolute top-full mt-2 w-full bg-white border-2 border-gray-200 rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto">
+        <div className="absolute top-full mt-2 w-full bg-night-900 border border-white/[0.08] rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto">
           {options.length === 0 ? (
-            <div className="px-4 py-3 text-sm text-gray-500 text-center">
+            <div className="px-4 py-3 text-sm text-night-400 text-center">
               No options available
             </div>
           ) : (
             <>
               {/* Select/Deselect All */}
-              <div className="sticky top-0 bg-gray-50 border-b-2 border-gray-200">
+              <div className="sticky top-0 bg-white/[0.03] border-b border-white/[0.08]">
                 <button
                   type="button"
                   onClick={() => {
@@ -127,7 +127,7 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
                       onChange(options.map(opt => opt.value));
                     }
                   }}
-                  className="w-full px-4 py-2.5 text-left text-sm font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
+                  className="w-full px-4 py-2.5 text-left text-sm font-semibold text-night-200 hover:bg-white/[0.07] transition-colors"
                 >
                   {value.length === options.length ? 'Deselect All' : 'Select All'}
                 </button>
@@ -143,15 +143,15 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
                     onClick={() => handleToggleOption(option.value)}
                     className={`w-full px-4 py-3 text-left transition-colors flex items-center justify-between ${
                       isSelected
-                        ? 'bg-[#1b981b]/10 text-[#1b981b] hover:bg-[#1b981b]/20'
-                        : 'text-gray-900 hover:bg-gray-50'
+                        ? 'bg-brand/10 text-brand hover:bg-brand/20'
+                        : 'text-white hover:bg-white/[0.04]'
                     }`}
                   >
                     <span className="font-medium text-sm">{option.label}</span>
-                    <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
+                    <div className={`w-5 h-5 rounded border flex items-center justify-center transition-all ${
                       isSelected 
-                        ? 'bg-[#1b981b] border-[#1b981b]' 
-                        : 'border-gray-300'
+                        ? 'bg-brand/15 border-brand' 
+                        : 'border-white/[0.12]'
                     }`}>
                       {isSelected && <Check className="w-3.5 h-3.5 text-white" />}
                     </div>
@@ -165,7 +165,7 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
 
       {/* Selection Count */}
       {selectedOptions.length > 0 && !isOpen && (
-        <div className="absolute -top-2 right-12 bg-[#1b981b] text-white text-xs font-bold px-2 py-0.5 rounded-full">
+        <div className="absolute -top-2 right-12 bg-brand text-night-950 text-xs font-bold px-2 py-0.5 rounded-full">
           {selectedOptions.length}
         </div>
       )}

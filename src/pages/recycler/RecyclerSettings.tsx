@@ -7,7 +7,7 @@ const RecyclerSettings: React.FC = () => {
     <RecyclerComingSoon 
       pageName="Settings"
       description="Configure your account preferences, notification settings, and system configurations to customize your experience."
-      icon={<Settings className="w-12 h-12 text-[#1b981b]" />}
+      icon={<Settings className="w-12 h-12 text-brand" />}
     />
   );
 };

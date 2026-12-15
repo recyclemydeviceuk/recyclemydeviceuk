@@ -1,4 +1,5 @@
-import { BadgeCheck, Headphones, Search, Star, Truck, Zap } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Headphones, Search, Star, Truck, Zap } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const REASONS = [
   {
@@ -23,50 +24,61 @@ const REASONS = [
   },
 ];
 
-/** "Why choose us" — stacked reason cards beside a pound-coin illustration. */
+/** "Why choose us" bento: a lime feature card beside four reason cards. */
 export default function WhySellWithUs() {
   return (
     <section className="site-container py-14 sm:py-20" aria-labelledby="why-choose-us">
-      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 id="why-choose-us" className="section-title">
-            Why Choose Recycle My Device?
+      <div className="grid gap-4 lg:grid-cols-4 lg:grid-rows-2">
+        {/* Feature card */}
+        <div className="relative flex min-h-[380px] flex-col overflow-hidden rounded-4xl bg-brand p-7 text-night-950 sm:p-10 lg:col-span-2 lg:row-span-2">
+          <div aria-hidden="true" className="absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-white/40 blur-3xl" />
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-10 -right-6 select-none font-display text-[260px] font-extrabold leading-none text-night-950/[0.07] sm:text-[320px]"
+          >
+            £
+          </div>
+          <span className="relative inline-flex w-fit items-center gap-2 rounded-full bg-night-950/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em]">
+            Why choose us
+          </span>
+          <h2 id="why-choose-us" className="relative mt-5 max-w-md font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
+            More money for your phone, less hassle.
           </h2>
-          <p className="mt-3 max-w-lg text-ink-600">
+          <p className="relative mt-4 max-w-md text-base leading-relaxed text-night-800">
             We do the legwork of finding who will pay the most for your phone, so you can sell it in minutes.
           </p>
-
-          <div className="mt-8 space-y-3">
-            {REASONS.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="card flex gap-4 p-5 transition-colors hover:border-ink-1000">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="font-bold text-ink-1000">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-ink-600">{description}</p>
-                </div>
-              </div>
-            ))}
+          <div className="relative mt-auto flex flex-wrap items-center gap-3 pt-8">
+            <Link
+              to="/sell-your-phone"
+              className="inline-flex items-center gap-2 rounded-full bg-night-950 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-night-800"
+            >
+              Get my quote <ArrowRight className="h-4 w-4" />
+            </Link>
+            <span className="inline-flex items-center gap-2 rounded-full border border-night-950/15 px-4 py-2.5 text-sm font-semibold">
+              <Zap className="h-4 w-4" /> Paid fast
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-night-950/15 px-4 py-2.5 text-sm font-semibold">
+              <Truck className="h-4 w-4" /> Free postage
+            </span>
           </div>
         </div>
 
-        {/* Decorative coin */}
-        <div aria-hidden="true" className="relative mx-auto flex aspect-square w-full max-w-[460px] items-center justify-center">
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,207,63,0.55)_0%,rgba(255,233,166,0.35)_40%,rgba(255,255,255,0)_70%)]" />
-          <div className="absolute inset-[18%] rounded-full border border-dashed border-accent-700/60" />
-          <div className="relative flex h-44 w-44 items-center justify-center rounded-full bg-gradient-to-br from-accent-500 via-accent-700 to-accent-900 shadow-[0_24px_48px_rgba(219,164,0,0.35),inset_0_-10px_0_rgba(0,0,0,0.08)] sm:h-56 sm:w-56">
-            <div className="flex h-[82%] w-[82%] items-center justify-center rounded-full border-4 border-white/50">
-              <span className="text-[88px] font-extrabold leading-none text-white drop-shadow-sm sm:text-[112px]">£</span>
-            </div>
+        {REASONS.map(({ icon: Icon, title, description }) => (
+          <div
+            key={title}
+            className="group relative overflow-hidden rounded-4xl border border-white/[0.07] bg-gradient-to-b from-white/[0.05] to-white/[0.01] p-6 transition-colors duration-300 hover:border-brand/30 sm:p-7"
+          >
+            <div
+              aria-hidden="true"
+              className="glow-lime absolute -right-16 -top-16 h-48 w-48 opacity-0 transition-opacity duration-500 group-hover:opacity-60"
+            />
+            <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 text-brand ring-1 ring-brand/20">
+              <Icon className="h-5 w-5" />
+            </span>
+            <h3 className="relative mt-6 text-lg font-bold text-white">{title}</h3>
+            <p className="relative mt-2 text-sm leading-relaxed text-night-400">{description}</p>
           </div>
-          <div className="absolute left-0 top-[18%] flex items-center gap-2 rounded-full border border-ink-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-1000 shadow-soft sm:left-2">
-            <Zap className="h-4 w-4 text-accent-900" /> Paid fast
-          </div>
-          <div className="absolute bottom-[16%] right-0 flex items-center gap-2 rounded-full border border-ink-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-1000 shadow-soft sm:right-2">
-            <Truck className="h-4 w-4 text-accent-900" /> Free postage
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );

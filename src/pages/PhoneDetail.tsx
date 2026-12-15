@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
-import { Check, Landmark, Loader2, ShieldCheck, Star, Trophy, Truck } from 'lucide-react';
+import { ArrowRight, Check, Landmark, Loader2, ShieldCheck, Star, Trophy, Truck } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { FALLBACK_DEVICE_IMAGE } from '../components/DeviceCard';
+import { DeviceImage, FALLBACK_DEVICE_IMAGE } from '../components/DeviceCard';
 import { useCart } from '../contexts/CartContext';
 import { deviceAPI, pricingAPI, customerAPI } from '../services/api';
 
@@ -205,7 +205,7 @@ export default function PhoneDetail() {
         <Star
           key={star}
           className={`${size} ${
-            star <= Math.round(rating) ? 'fill-accent-700 text-accent-700' : 'fill-ink-200 text-ink-200'
+            star <= Math.round(rating) ? 'fill-brand text-brand' : 'fill-night-700 text-night-700'
           }`}
         />
       ))}
@@ -214,12 +214,12 @@ export default function PhoneDetail() {
 
   const renderLogo = (offer: Offer, sizeClass: string) => (
     <span
-      className={`flex flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink-200 bg-white ${sizeClass}`}
+      className={`flex flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-white ${sizeClass}`}
     >
       {offer.recycler.logo ? (
         <img src={offer.recycler.logo} alt="" className="h-full w-full object-contain" />
       ) : (
-        <span className="text-sm font-bold text-ink-1000">
+        <span className="text-sm font-bold text-night-950">
           {offer.recycler.name
             .split(' ')
             .map((w: string) => w[0])
@@ -233,13 +233,13 @@ export default function PhoneDetail() {
 
   const renderRating = (offer: Offer) =>
     offer.recycler.rating && offer.recycler.reviewCount && offer.recycler.reviewCount > 0 ? (
-      <span className="flex items-center gap-1.5 text-xs text-ink-600">
+      <span className="flex items-center gap-1.5 text-xs text-night-300">
         {renderStars(offer.recycler.rating)}
-        <span className="font-semibold text-ink-1000">{offer.recycler.rating}</span>
+        <span className="font-semibold text-white">{offer.recycler.rating}</span>
         <span>({offer.recycler.reviewCount})</span>
       </span>
     ) : (
-      <span className="text-xs text-ink-500">Verified recycler</span>
+      <span className="text-xs text-night-400">Verified recycler</span>
     );
 
   const optionGroup = (
@@ -249,7 +249,7 @@ export default function PhoneDetail() {
     onSelect: (value: string) => void,
   ) => (
     <div>
-      <p className="mb-2.5 text-sm font-semibold text-ink-1000">{label}</p>
+      <p className="mb-2.5 text-sm font-semibold text-white">{label}</p>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => (
           <button
@@ -268,10 +268,10 @@ export default function PhoneDetail() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-night-950">
         <Header />
         <div className="flex items-center justify-center py-32">
-          <Loader2 className="h-10 w-10 animate-spin text-ink-400" />
+          <Loader2 className="h-10 w-10 animate-spin text-night-500" />
         </div>
       </div>
     );
@@ -279,11 +279,11 @@ export default function PhoneDetail() {
 
   if (error || !device) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-night-950">
         <Header />
         <div className="site-container py-24 text-center">
-          <h2 className="mb-3 text-2xl font-bold text-ink-1000">Device Not Found</h2>
-          <p className="mb-6 text-ink-600">We couldn&apos;t find that device. It may have been removed.</p>
+          <h2 className="mb-3 text-2xl font-bold text-white">Device Not Found</h2>
+          <p className="mb-6 text-night-300">We couldn&apos;t find that device. It may have been removed.</p>
           <Link to="/sell-your-phone" className="btn-dark">
             ← Back to all devices
           </Link>
@@ -294,37 +294,32 @@ export default function PhoneDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-night-950">
       <Header />
 
       <div className="site-container pt-6 sm:pt-10">
         {/* Breadcrumb */}
-        <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-ink-500" aria-label="Breadcrumb">
-          <Link to="/" className="transition-colors hover:text-ink-1000">Home</Link>
+        <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-night-400" aria-label="Breadcrumb">
+          <Link to="/" className="transition-colors hover:text-white">Home</Link>
           <span>/</span>
-          <Link to="/sell-your-phone" className="transition-colors hover:text-ink-1000">Sell Your Phone</Link>
+          <Link to="/sell-your-phone" className="transition-colors hover:text-white">Sell Your Phone</Link>
           <span>/</span>
-          <span className="font-medium text-ink-1000">{device.name}</span>
+          <span className="font-medium text-white">{device.name}</span>
         </nav>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr),minmax(0,1.1fr)] xl:grid-cols-[minmax(0,0.85fr),minmax(0,1fr),380px] xl:gap-8">
           {/* Product image */}
-          <div className="flex aspect-[4/3] items-center justify-center rounded-3xl bg-ink-100 p-8 sm:aspect-square lg:sticky lg:top-28 lg:self-start">
-            <img
-              src={deviceImage}
-              alt={device.name}
-              className="h-full max-h-[420px] w-full object-contain mix-blend-multiply"
-              onError={(e) => {
-                e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
-              }}
-            />
+          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-4xl border border-white/[0.07] bg-gradient-to-b from-white/[0.06] to-white/[0.01] p-8 sm:aspect-square lg:sticky lg:top-28 lg:self-start">
+            <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-50" />
+            <div aria-hidden="true" className="glow-lime absolute left-1/2 top-1/2 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2" />
+            <DeviceImage src={deviceImage} alt={device.name} className="relative h-full max-h-[420px] w-full object-contain" />
           </div>
 
           {/* Title + options */}
           <div>
-            {device.brand?.name && <p className="text-sm font-medium text-ink-500">{device.brand.name}</p>}
-            <h1 className="mt-1 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl">{device.name}</h1>
-            <p className="mt-2 text-ink-600">Pick your options to see what recyclers will pay today.</p>
+            {device.brand?.name && <span className="eyebrow">{device.brand.name}</span>}
+            <h1 className="mt-4 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">{device.name}</h1>
+            <p className="mt-3 text-night-400">Pick your options to see what recyclers will pay today.</p>
 
             <div className="mt-8 space-y-6">
               {device.storageOptions?.length > 0 &&
@@ -335,8 +330,8 @@ export default function PhoneDetail() {
                 <div>
                   {optionGroup('Condition', device.conditionOptions, selectedCondition, setSelectedCondition)}
                   {conditionDescriptions[selectedCondition] && (
-                    <p className="mt-3 rounded-xl bg-ink-100 px-4 py-3 text-sm text-ink-700">
-                      <span className="font-semibold text-ink-1000">{selectedCondition}:</span>{' '}
+                    <p className="mt-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] px-4 py-3 text-sm text-night-300">
+                      <span className="font-semibold text-white">{selectedCondition}:</span>{' '}
                       {conditionDescriptions[selectedCondition]}
                     </p>
                   )}
@@ -347,26 +342,27 @@ export default function PhoneDetail() {
 
           {/* Highest price offer */}
           <aside className="lg:col-span-2 xl:col-span-1">
-            <div className="rounded-3xl border border-ink-200 p-5 sm:p-6 xl:sticky xl:top-28">
+            <div className="border-gradient relative overflow-hidden rounded-4xl bg-night-900 p-5 shadow-lift sm:p-6 xl:sticky xl:top-28">
+              <div aria-hidden="true" className="glow-lime pointer-events-none absolute -right-24 -top-24 h-64 w-64 opacity-50" />
               {bestOffer ? (
                 <>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-200 px-3 py-1 text-xs font-semibold text-success-700">
+                  <span className="relative inline-flex items-center gap-1.5 rounded-full bg-brand/15 px-3 py-1 text-xs font-semibold text-brand">
                     <Trophy className="h-3.5 w-3.5" />
                     Highest price offer
                   </span>
                   <div className="mt-5 flex items-center gap-3">
                     {renderLogo(bestOffer, 'h-12 w-12')}
                     <div className="min-w-0">
-                      <p className="truncate font-bold text-ink-1000">{bestOffer.recycler.name}</p>
+                      <p className="truncate font-bold text-white">{bestOffer.recycler.name}</p>
                       {renderRating(bestOffer)}
                     </div>
                   </div>
-                  <div className="mt-5 flex items-end justify-between gap-3 border-t border-ink-200 pt-5">
+                  <div className="mt-5 flex items-end justify-between gap-3 border-t border-white/[0.08] pt-5">
                     <div>
-                      <p className="text-sm text-ink-500">You&apos;ll get</p>
-                      <p className="text-4xl font-bold tracking-tight text-ink-1000">£{Math.round(bestOffer.price)}</p>
+                      <p className="text-sm text-night-400">You&apos;ll get</p>
+                      <p className="font-display text-5xl font-bold tracking-tight text-brand">£{Math.round(bestOffer.price)}</p>
                     </div>
-                    <p className="text-right text-xs text-ink-500">
+                    <p className="text-right text-xs text-night-400">
                       {selectedStorage} · {selectedNetwork}
                       <br />
                       {selectedCondition} condition
@@ -374,27 +370,28 @@ export default function PhoneDetail() {
                   </div>
                   <button type="button" onClick={() => handleSellNow(bestOffer)} className="btn-accent mt-5 w-full py-3.5 text-base">
                     Sell Now
+                    <ArrowRight className="h-4 w-4" />
                   </button>
                 </>
               ) : (
                 <div className="py-6 text-center">
-                  <p className="font-semibold text-ink-1000">No offers for this combination</p>
-                  <p className="mt-1 text-sm text-ink-500">Try another storage, network or condition.</p>
+                  <p className="font-semibold text-white">No offers for this combination</p>
+                  <p className="mt-1 text-sm text-night-400">Try another storage, network or condition.</p>
                 </div>
               )}
 
-              <ul className="mt-5 space-y-3 border-t border-ink-200 pt-5">
+              <ul className="mt-5 space-y-3 border-t border-white/[0.08] pt-5">
                 {[
                   { icon: Truck, title: 'Free postage', text: 'Prepaid label or postage pack' },
                   { icon: ShieldCheck, title: 'Secure and simple', text: 'Data wiped, payment within 24 hours' },
                 ].map(({ icon: Icon, title, text }) => (
                   <li key={title} className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand ring-1 ring-brand/20">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span>
-                      <span className="block text-sm font-semibold text-ink-1000">{title}</span>
-                      <span className="block text-xs text-ink-500">{text}</span>
+                      <span className="block text-sm font-semibold text-white">{title}</span>
+                      <span className="block text-xs text-night-400">{text}</span>
                     </span>
                   </li>
                 ))}
@@ -407,29 +404,29 @@ export default function PhoneDetail() {
         <section className="mt-14 sm:mt-20" aria-labelledby="offers-heading">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 id="offers-heading" className="text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl">
-                Offers
+              <h2 id="offers-heading" className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                All <span className="text-gradient">offers</span>
               </h2>
-              <p className="mt-1 text-sm text-ink-600">
-                <span className="font-semibold text-ink-1000">{offers.length}</span>{' '}
+              <p className="mt-1 text-sm text-night-300">
+                <span className="font-semibold text-white">{offers.length}</span>{' '}
                 {offers.length === 1 ? 'offer' : 'offers'} for {device.name} {selectedStorage}, {selectedCondition}
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-3 py-1.5 text-xs font-medium text-ink-600">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-success-500" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] px-3 py-1.5 text-xs font-medium text-night-300">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-brand" />
               Prices updated live
             </span>
           </div>
 
           {offers.length === 0 ? (
-            <div className="rounded-3xl bg-ink-100 px-6 py-16 text-center">
-              <p className="text-lg font-semibold text-ink-1000">No offers available</p>
-              <p className="mt-1 text-sm text-ink-600">Try adjusting your storage, network or condition.</p>
+            <div className="rounded-4xl border border-white/[0.07] bg-white/[0.03] px-6 py-16 text-center">
+              <p className="text-lg font-semibold text-white">No offers available</p>
+              <p className="mt-1 text-sm text-night-300">Try adjusting your storage, network or condition.</p>
             </div>
           ) : (
             <>
               {/* Column headings (desktop) */}
-              <div className="hidden grid-cols-[1.4fr,1.6fr,0.8fr,0.9fr,auto] gap-6 px-6 pb-3 text-xs font-semibold uppercase tracking-wide text-ink-500 lg:grid">
+              <div className="hidden grid-cols-[1.4fr,1.6fr,0.8fr,0.9fr,auto] gap-6 px-6 pb-3 text-xs font-semibold uppercase tracking-wide text-night-400 lg:grid">
                 <span>Recycler</span>
                 <span>Services</span>
                 <span>Postage</span>
@@ -443,19 +440,21 @@ export default function PhoneDetail() {
                   return (
                     <div
                       key={offer.recycler.id}
-                      className={`rounded-2xl border p-4 sm:p-5 lg:grid lg:grid-cols-[1.4fr,1.6fr,0.8fr,0.9fr,auto] lg:items-center lg:gap-6 lg:px-6 ${
-                        isBest ? 'border-accent-700 bg-accent-200' : 'border-transparent bg-ink-100'
+                      className={`rounded-3xl border p-4 transition-colors sm:p-5 lg:grid lg:grid-cols-[1.4fr,1.6fr,0.8fr,0.9fr,auto] lg:items-center lg:gap-6 lg:px-6 ${
+                        isBest
+                          ? 'border-brand/60 bg-gradient-to-r from-brand/[0.14] to-brand/[0.03] shadow-[0_0_40px_-10px_rgba(197,237,136,0.35)]'
+                          : 'border-white/[0.06] bg-white/[0.03] hover:border-white/15'
                       }`}
                     >
                       {/* Recycler */}
                       <div className="flex items-center gap-3">
                         {renderLogo(offer, 'h-12 w-12')}
                         <div className="min-w-0">
-                          <p className="truncate font-bold text-ink-1000">{offer.recycler.name}</p>
+                          <p className="truncate font-bold text-white">{offer.recycler.name}</p>
                           {renderRating(offer)}
                         </div>
                         {isBest && (
-                          <span className="ml-auto rounded-full bg-ink-1000 px-2.5 py-1 text-[11px] font-semibold text-white lg:hidden">
+                          <span className="ml-auto rounded-full bg-brand px-2.5 py-1 text-[11px] font-semibold text-night-950 lg:hidden">
                             Best price
                           </span>
                         )}
@@ -466,37 +465,37 @@ export default function PhoneDetail() {
                         {offer.recycler.usps && offer.recycler.usps.length > 0 ? (
                           <ul className="space-y-1">
                             {offer.recycler.usps.slice(0, 2).map((usp: string, i: number) => (
-                              <li key={i} className="flex items-start gap-2 text-sm text-ink-700">
-                                <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-success-700" />
+                              <li key={i} className="flex items-start gap-2 text-sm text-night-200">
+                                <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" />
                                 <span className="line-clamp-1">{usp}</span>
                               </li>
                             ))}
                           </ul>
                         ) : (
-                          <span className="text-sm text-ink-500">Standard service</span>
+                          <span className="text-sm text-night-400">Standard service</span>
                         )}
                       </div>
 
                       {/* Postage + payment (stacked chips on mobile) */}
                       <div className="mt-3 flex flex-wrap gap-2 lg:contents">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium text-ink-700 lg:bg-transparent lg:p-0 lg:text-sm">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-3 py-1 text-xs font-medium text-night-200 lg:bg-transparent lg:p-0 lg:text-sm">
                           <Truck className="h-3.5 w-3.5 lg:hidden" /> Free
                         </span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium text-ink-700 lg:bg-transparent lg:p-0 lg:text-sm">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-3 py-1 text-xs font-medium text-night-200 lg:bg-transparent lg:p-0 lg:text-sm">
                           <Landmark className="h-3.5 w-3.5 lg:hidden" /> Bank transfer
                         </span>
                       </div>
 
                       {/* Price + CTA */}
-                      <div className="mt-4 flex items-center justify-between gap-4 border-t border-ink-200 pt-4 lg:mt-0 lg:w-[220px] lg:justify-end lg:border-0 lg:pt-0">
+                      <div className="mt-4 flex items-center justify-between gap-4 border-t border-white/[0.08] pt-4 lg:mt-0 lg:w-[220px] lg:justify-end lg:border-0 lg:pt-0">
                         <div className="lg:text-right">
-                          {isBest && <p className="hidden text-[11px] font-semibold uppercase tracking-wide text-ink-600 lg:block">Best price</p>}
-                          <p className="text-2xl font-bold tracking-tight text-ink-1000">£{Math.round(offer.price)}</p>
+                          {isBest && <p className="hidden text-[11px] font-semibold uppercase tracking-wide text-night-300 lg:block">Best price</p>}
+                          <p className={`font-display text-3xl font-bold tracking-tight ${isBest ? 'text-brand' : 'text-white'}`}>£{Math.round(offer.price)}</p>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleSellNow(offer)}
-                          className={isBest ? 'btn-dark px-5 py-2.5' : 'btn-outline px-5 py-2.5'}
+                          className={isBest ? 'btn-accent px-5 py-2.5' : 'btn-outline px-5 py-2.5'}
                         >
                           Sell Now
                         </button>

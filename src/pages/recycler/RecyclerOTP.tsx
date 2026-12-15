@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import AuthShell from '../../components/AuthShell';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, RefreshCw, Recycle } from 'lucide-react';
 import { recyclerAuthService } from '../../services/recyclerAuth';
@@ -159,13 +160,12 @@ const RecyclerOTP: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="bg-white rounded-3xl shadow-xl border border-gray-200 p-8">
+    <AuthShell variant="recycler">
+        <div className="rounded-4xl border border-white/[0.08] bg-night-900/80 p-7 shadow-lift backdrop-blur-xl sm:p-9">
           {/* Back button */}
           <button
             onClick={handleBack}
-            className="mb-6 flex items-center space-x-2 text-gray-600 hover:text-[#1b981b] transition-colors duration-200"
+            className="mb-6 flex items-center space-x-2 text-night-300 hover:text-brand transition-colors duration-200"
           >
             <ArrowLeft className="w-5 h-5" />
             <span className="text-sm font-medium">Back</span>
@@ -173,17 +173,17 @@ const RecyclerOTP: React.FC = () => {
 
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-2xl shadow-lg mb-4">
-              <Recycle className="w-8 h-8 text-white" />
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand shadow-[0_0_40px_rgba(197,237,136,0.35)] mb-4">
+              <Recycle className="w-8 h-8 text-night-950" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-800 mb-2">Verify OTP</h1>
-            <p className="text-gray-600">
+            <h1 className="text-3xl font-bold text-night-50 mb-2">Verify OTP</h1>
+            <p className="text-night-300">
               Enter the code sent to
               <br />
-              <span className="font-semibold text-gray-800">{email}</span>
+              <span className="font-semibold text-night-50">{email}</span>
             </p>
             {(recyclerName || companyName) && (
-              <p className="text-sm text-gray-500 mt-2">
+              <p className="text-sm text-night-400 mt-2">
                 Welcome back, <span className="font-semibold">{recyclerName || companyName}</span>
               </p>
             )}
@@ -202,20 +202,20 @@ const RecyclerOTP: React.FC = () => {
                   onChange={(e) => handleChange(index, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(index, e)}
                   disabled={isLoading}
-                  className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all duration-200 disabled:opacity-50"
+                  className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-white/[0.03] border border-white/[0.08] rounded-xl text-night-50 focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-brand/60 transition-all duration-200 disabled:opacity-50"
                 />
               ))}
             </div>
             {error && (
-              <p className="text-sm text-red-500 text-center">{error}</p>
+              <p className="text-sm text-red-400 text-center">{error}</p>
             )}
           </div>
 
           {/* Loading state */}
           {isLoading && (
             <div className="flex items-center justify-center space-x-2 mb-6">
-              <div className="w-5 h-5 border-2 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
-              <span className="text-gray-600">Verifying...</span>
+              <div className="w-5 h-5 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
+              <span className="text-night-300">Verifying...</span>
             </div>
           )}
 
@@ -224,27 +224,26 @@ const RecyclerOTP: React.FC = () => {
             {canResend ? (
               <button
                 onClick={handleResend}
-                className="inline-flex items-center space-x-2 text-[#1b981b] hover:text-[#157a15] transition-colors duration-200 font-medium"
+                className="inline-flex items-center space-x-2 text-brand hover:text-brand transition-colors duration-200 font-medium"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Resend OTP</span>
               </button>
             ) : (
-              <p className="text-sm text-gray-600">
-                Resend OTP in <span className="font-semibold text-gray-800">{resendTimer}s</span>
+              <p className="text-sm text-night-300">
+                Resend OTP in <span className="font-semibold text-night-50">{resendTimer}s</span>
               </p>
             )}
           </div>
 
           {/* Info */}
           <div className="mt-8 text-center">
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-night-400">
               Didn't receive the code? Check your spam folder
             </p>
           </div>
         </div>
-      </div>
-    </div>
+    </AuthShell>
   );
 };
 

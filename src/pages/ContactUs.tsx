@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 import { customerAPI } from '../services/api';
 
 const quickLinkClass =
-  'flex min-h-11 items-center gap-3 rounded-full border border-transparent bg-white px-4 text-sm font-medium text-ink-1000 transition-colors hover:border-ink-1000';
+  'flex min-h-11 items-center gap-3 rounded-full border border-transparent bg-night-900 px-4 text-sm font-medium text-white transition-colors hover:border-brand/60';
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({
@@ -84,33 +84,35 @@ export default function ContactUs() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-night-950">
       <Header />
 
       <main>
         {/* Intro banner */}
         <section className="site-container pt-6">
-          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
-            <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
+          <div className="relative isolate overflow-hidden rounded-4xl border border-white/[0.07] bg-night-900 px-6 py-12 sm:px-12 sm:py-16">
+            <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-80" />
+            <div aria-hidden="true" className="glow-lime absolute -right-32 -top-48 -z-10 h-[480px] w-[480px]" />
+            <nav aria-label="Breadcrumb" className="text-sm text-night-300">
               <ol className="-my-2 flex flex-wrap items-center gap-1">
                 <li>
-                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-white">
                     Home
                   </Link>
                 </li>
                 <li aria-hidden="true">
                   <ChevronRight className="h-3.5 w-3.5" />
                 </li>
-                <li aria-current="page" className="font-medium text-ink-1000">
+                <li aria-current="page" className="font-medium text-white">
                   Contact Us
                 </li>
               </ol>
             </nav>
 
-            <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
-              Contact <span className="text-ink-800">us</span>
+            <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Contact <span className="text-night-100">us</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-night-300 sm:text-lg">
               Have a question about your order or need help? We're here to assist you.
             </p>
           </div>
@@ -123,26 +125,26 @@ export default function ContactUs() {
               role={submitStatus.type === 'success' ? 'status' : 'alert'}
               className={`flex items-start gap-3 rounded-2xl border p-4 sm:p-5 ${
                 submitStatus.type === 'success'
-                  ? 'border-success-200 bg-success-200 text-success-700'
-                  : 'border-red-200 bg-red-50 text-red-700'
+                  ? 'border-brand/25 bg-brand/20 text-brand'
+                  : 'border-red-500/25 bg-red-500/10 text-red-300'
               }`}
             >
               {submitStatus.type === 'success' ? (
                 <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
               ) : (
-                <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-600" />
+                <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-400" />
               )}
               <div className="min-w-0 flex-1">
                 <p
                   className={`text-sm font-semibold sm:text-base ${
-                    submitStatus.type === 'success' ? 'text-success-700' : 'text-red-900'
+                    submitStatus.type === 'success' ? 'text-brand' : 'text-red-200'
                   }`}
                 >
                   {submitStatus.type === 'success' ? 'Success!' : 'Error'}
                 </p>
                 <p
                   className={`mt-1 text-sm ${
-                    submitStatus.type === 'success' ? 'text-ink-800' : 'text-red-700'
+                    submitStatus.type === 'success' ? 'text-night-100' : 'text-red-300'
                   }`}
                 >
                   {submitStatus.message}
@@ -159,46 +161,46 @@ export default function ContactUs() {
             <div className="grid content-start gap-4 md:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
               {/* Phone Support */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15 text-white">
                   <Phone className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Phone Support</h2>
+                  <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">Phone Support</h2>
                   <a
                     href="tel:03301234567"
-                    className="inline-block py-2.5 text-base font-semibold text-ink-1000 underline-offset-4 hover:underline"
+                    className="inline-block py-2.5 text-base font-semibold text-white underline-offset-4 hover:underline"
                   >
                     0330 123 4567
                   </a>
-                  <p className="text-sm text-ink-600">Mon-Fri: 9am - 6pm</p>
+                  <p className="text-sm text-night-300">Mon-Fri: 9am - 6pm</p>
                 </div>
               </div>
 
               {/* Email Us */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15 text-white">
                   <Mail className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Email Us</h2>
+                  <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">Email Us</h2>
                   <a
                     href="mailto:support@recyclemydevice.co.uk"
-                    className="inline-block break-words py-2.5 text-sm font-semibold text-ink-1000 underline-offset-4 hover:underline"
+                    className="inline-block break-words py-2.5 text-sm font-semibold text-white underline-offset-4 hover:underline"
                   >
                     support@recyclemydevice.co.uk
                   </a>
-                  <p className="text-sm text-ink-600">We reply within 24 hours</p>
+                  <p className="text-sm text-night-300">We reply within 24 hours</p>
                 </div>
               </div>
 
               {/* Business Hours */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15 text-white">
                   <Clock className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Business Hours</h2>
-                  <div className="mt-2 space-y-1 text-sm text-ink-600">
+                  <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">Business Hours</h2>
+                  <div className="mt-2 space-y-1 text-sm text-night-300">
                     <p>Mon-Fri: 9am-6pm</p>
                     <p>Sat: 10am-4pm</p>
                   </div>
@@ -208,24 +210,24 @@ export default function ContactUs() {
               {/* Quick Help */}
               <div className="card-muted p-5 sm:p-6">
                 <div className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300 text-ink-1000">
+                  <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15 text-white">
                     <HelpCircle className="h-5 w-5" />
                   </span>
-                  <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Quick Help</h2>
+                  <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">Quick Help</h2>
                 </div>
                 <ul className="mt-4 space-y-2">
                   <li>
                     <Link to="/faqs" className={quickLinkClass}>
-                      <HelpCircle className="h-4 w-4 flex-shrink-0 text-ink-600" />
+                      <HelpCircle className="h-4 w-4 flex-shrink-0 text-night-300" />
                       <span className="flex-1">Frequently Asked Questions</span>
-                      <ChevronRight className="h-4 w-4 flex-shrink-0 text-ink-400" />
+                      <ChevronRight className="h-4 w-4 flex-shrink-0 text-night-500" />
                     </Link>
                   </li>
                   <li>
                     <Link to="/how-it-works" className={quickLinkClass}>
-                      <FileText className="h-4 w-4 flex-shrink-0 text-ink-600" />
+                      <FileText className="h-4 w-4 flex-shrink-0 text-night-300" />
                       <span className="flex-1">How It Works</span>
-                      <ChevronRight className="h-4 w-4 flex-shrink-0 text-ink-400" />
+                      <ChevronRight className="h-4 w-4 flex-shrink-0 text-night-500" />
                     </Link>
                   </li>
                   <li>
@@ -235,9 +237,9 @@ export default function ContactUs() {
                       rel="noopener noreferrer"
                       className={quickLinkClass}
                     >
-                      <Package className="h-4 w-4 flex-shrink-0 text-ink-600" />
+                      <Package className="h-4 w-4 flex-shrink-0 text-night-300" />
                       <span className="flex-1">Track Your Order</span>
-                      <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-ink-400" />
+                      <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-night-500" />
                     </a>
                   </li>
                 </ul>
@@ -247,9 +249,9 @@ export default function ContactUs() {
             {/* Contact Form */}
             <div className="lg:col-span-3">
               <div className="card p-6 sm:p-8 lg:p-10">
-                <h2 className="text-2xl font-bold tracking-tight text-ink-1000">Send us a message</h2>
-                <p className="mt-2 text-sm text-ink-600">
-                  Fields marked <span className="text-red-500">*</span> are required.
+                <h2 className="text-2xl font-bold tracking-tight text-white">Send us a message</h2>
+                <p className="mt-2 text-sm text-night-300">
+                  Fields marked <span className="text-red-400">*</span> are required.
                 </p>
 
                 <form onSubmit={handleSubmit} className="mt-6 space-y-5">
@@ -257,7 +259,7 @@ export default function ContactUs() {
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="fullName" className="field-label">
-                        Full Name <span className="text-red-500">*</span>
+                        Full Name <span className="text-red-400">*</span>
                       </label>
                       <input
                         type="text"
@@ -272,7 +274,7 @@ export default function ContactUs() {
                     </div>
                     <div>
                       <label htmlFor="email" className="field-label">
-                        Email Address <span className="text-red-500">*</span>
+                        Email Address <span className="text-red-400">*</span>
                       </label>
                       <input
                         type="email"
@@ -305,7 +307,7 @@ export default function ContactUs() {
                     </div>
                     <div>
                       <label htmlFor="subject" className="field-label">
-                        Subject <span className="text-red-500">*</span>
+                        Subject <span className="text-red-400">*</span>
                       </label>
                       <input
                         type="text"
@@ -323,7 +325,7 @@ export default function ContactUs() {
                   {/* Message */}
                   <div>
                     <label htmlFor="message" className="field-label">
-                      Message <span className="text-red-500">*</span>
+                      Message <span className="text-red-400">*</span>
                     </label>
                     <textarea
                       id="message"

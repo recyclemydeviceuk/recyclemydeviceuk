@@ -27,57 +27,57 @@ const AdminSidebar: React.FC = () => {
     {
       name: 'Dashboard',
       path: '/panel',
-      icon: <Home className="w-5 h-5" />
+      icon: <Home className="w-[18px] h-[18px]" />
     },
     {
       name: 'Devices',
       path: '/panel/devices',
-      icon: <Smartphone className="w-5 h-5" />
+      icon: <Smartphone className="w-[18px] h-[18px]" />
     },
     {
       name: 'Orders',
       path: '/panel/orders',
-      icon: <ShoppingBag className="w-5 h-5" />
+      icon: <ShoppingBag className="w-[18px] h-[18px]" />
     },
     {
       name: 'Utilities',
       path: '/panel/utilities',
-      icon: <Wrench className="w-5 h-5" />
+      icon: <Wrench className="w-[18px] h-[18px]" />
     },
     {
       name: 'Recyclers',
       path: '/panel/recyclers',
-      icon: <Recycle className="w-5 h-5" />
+      icon: <Recycle className="w-[18px] h-[18px]" />
     },
     {
       name: 'Recycler Metrics',
       path: '/panel/recycler-metrics',
-      icon: <BarChart3 className="w-5 h-5" />
+      icon: <BarChart3 className="w-[18px] h-[18px]" />
     },
     {
       name: 'Customer',
       path: '/panel/customers',
-      icon: <Users className="w-5 h-5" />
+      icon: <Users className="w-[18px] h-[18px]" />
     },
     {
       name: 'Reviews',
       path: '/panel/reviews',
-      icon: <Star className="w-5 h-5" />
+      icon: <Star className="w-[18px] h-[18px]" />
     },
     {
       name: 'Content',
       path: '/panel/content',
-      icon: <FileText className="w-5 h-5" />
+      icon: <FileText className="w-[18px] h-[18px]" />
     },
     {
       name: 'Contact Forms',
       path: '/panel/contact-submissions',
-      icon: <MessageSquare className="w-5 h-5" />
+      icon: <MessageSquare className="w-[18px] h-[18px]" />
     },
     {
       name: 'Newsletter',
       path: '/panel/newsletter-subscriptions',
-      icon: <Mail className="w-5 h-5" />
+      icon: <Mail className="w-[18px] h-[18px]" />
     }
   ];
 
@@ -89,31 +89,39 @@ const AdminSidebar: React.FC = () => {
   };
 
   return (
-    <aside className="w-64 bg-white border-r-2 border-gray-200 min-h-screen flex flex-col">
+    <aside className="sticky top-0 flex h-screen w-64 flex-shrink-0 flex-col self-start border-r border-white/[0.06] bg-night-900/70">
       {/* Logo Section */}
-      <div className="p-6 border-b-2 border-gray-200">
-        <img 
-          src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png" 
-          alt="Recycle My Device" 
-          className="h-12 w-auto mx-auto"
-        />
+      <div className="flex items-center justify-between gap-2 px-5 pb-5 pt-6">
+        <Link to="/panel" aria-label="Admin dashboard">
+          <img
+            src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png"
+            alt="Recycle My Device"
+            className="h-10 w-auto"
+          />
+        </Link>
+        <span className="rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand">
+          Admin
+        </span>
       </div>
 
       {/* Navigation Menu */}
-      <nav className="flex-1 p-4">
-        <ul className="space-y-2">
+      <nav className="flex-1 overflow-y-auto px-3 pb-4">
+        <p className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-night-500">Manage</p>
+        <ul className="space-y-0.5">
           {menuItems.map((item) => (
             <li key={item.path}>
               <Link
                 to={item.path}
-                className={`flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
+                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all duration-200 ${
                   isActive(item.path)
-                    ? 'bg-[#1b981b] text-white shadow-lg'
-                    : 'text-gray-700 hover:bg-gray-100'
+                    ? 'bg-brand font-semibold text-night-950 shadow-[0_0_24px_rgba(197,237,136,0.25)]'
+                    : 'font-medium text-night-300 hover:bg-white/[0.05] hover:text-white'
                 }`}
               >
-                {item.icon}
-                <span className="font-medium">{item.name}</span>
+                <span className={isActive(item.path) ? 'text-night-950' : 'text-night-500 transition-colors group-hover:text-brand'}>
+                  {item.icon}
+                </span>
+                <span>{item.name}</span>
               </Link>
             </li>
           ))}
@@ -121,10 +129,16 @@ const AdminSidebar: React.FC = () => {
       </nav>
 
       {/* Footer Section */}
-      <div className="p-4 border-t-2 border-gray-200">
-        <div className="text-center text-xs text-gray-500">
-          <p>Admin Panel</p>
-          <p className="mt-1">v1.0.0</p>
+      <div className="border-t border-white/[0.06] p-4">
+        <div className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.03] p-3">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-brand" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+          </span>
+          <div className="text-xs">
+            <p className="font-semibold text-night-100">Admin Panel</p>
+            <p className="text-night-500">v1.0.0</p>
+          </div>
         </div>
       </div>
     </aside>

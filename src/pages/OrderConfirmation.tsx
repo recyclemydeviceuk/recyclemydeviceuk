@@ -18,8 +18,8 @@ const FALLBACK_DEVICE_IMAGE =
 function DetailRow({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4 py-3">
-      <dt className="text-ink-600">{label}</dt>
-      <dd className="min-w-0 text-right font-semibold text-ink-1000 [overflow-wrap:anywhere]">{value}</dd>
+      <dt className="text-night-300">{label}</dt>
+      <dd className="min-w-0 text-right font-semibold text-white [overflow-wrap:anywhere]">{value}</dd>
     </div>
   );
 }
@@ -68,12 +68,12 @@ export default function OrderConfirmation() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-night-950">
         <Header />
         <main className="site-container py-16">
           <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
-            <Loader2 className="mb-4 h-10 w-10 animate-spin text-ink-1000" />
-            <p className="text-ink-600">Loading order details...</p>
+            <Loader2 className="mb-4 h-10 w-10 animate-spin text-white" />
+            <p className="text-night-300">Loading order details...</p>
           </div>
         </main>
         <Footer />
@@ -84,15 +84,15 @@ export default function OrderConfirmation() {
   // Error state
   if (error || !orderData) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-night-950">
         <Header />
         <main className="site-container py-16">
           <div className="mx-auto flex min-h-[400px] max-w-md flex-col items-center justify-center text-center">
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-50">
-              <AlertCircle className="h-8 w-8 text-red-600" />
+            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-500/10">
+              <AlertCircle className="h-8 w-8 text-red-400" />
             </div>
-            <h1 className="mb-2 text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl">Order Not Found</h1>
-            <p className="mb-8 text-ink-600">{error || 'Unable to load order details'}</p>
+            <h1 className="mb-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Order Not Found</h1>
+            <p className="mb-8 text-night-300">{error || 'Unable to load order details'}</p>
             <Link to="/sell-your-phone" className="btn-dark px-8">
               Back to Home
             </Link>
@@ -124,39 +124,39 @@ export default function OrderConfirmation() {
       title: (
         <>
           Once received and inspected, payment will be sent within{' '}
-          <span className="font-bold underline decoration-accent-700 decoration-[3px] underline-offset-4">1-3 days</span>
+          <span className="font-bold underline decoration-brand decoration-[3px] underline-offset-4">1-3 days</span>
         </>
       ),
     },
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-night-950">
       <Header />
 
       <main className="site-container py-10 sm:py-16">
         {/* Success header */}
         <section className="mx-auto max-w-2xl text-center">
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-success-200 sm:h-24 sm:w-24">
-            <Check className="h-10 w-10 text-success-700 sm:h-12 sm:w-12" strokeWidth={3} />
+          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-brand/20 sm:h-24 sm:w-24">
+            <Check className="h-10 w-10 text-brand sm:h-12 sm:w-12" strokeWidth={3} />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
+          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             Order Confirmed!
           </h1>
-          <p className="mt-4 text-ink-600 sm:text-lg">
+          <p className="mt-4 text-night-300 sm:text-lg">
             Thank you for choosing Recycle My Device. Your order has been submitted successfully.
           </p>
-          <p className="mt-3 text-sm text-ink-600 [overflow-wrap:anywhere]">
+          <p className="mt-3 text-sm text-night-300 [overflow-wrap:anywhere]">
             <Mail className="-mt-0.5 mr-1.5 inline h-4 w-4 align-middle" />
             Confirmation email sent to{' '}
-            <span className="font-semibold text-ink-1000">{orderData.customerEmail}</span>
+            <span className="font-semibold text-white">{orderData.customerEmail}</span>
           </p>
         </section>
 
         {/* Order number */}
         <div className="card-muted mx-auto mt-8 flex max-w-2xl flex-col items-center justify-between gap-1 px-5 py-4 sm:flex-row sm:gap-4 sm:px-6">
-          <span className="text-sm font-medium text-ink-600">Order number</span>
-          <span className="select-all font-mono text-base font-semibold tracking-wide text-ink-1000 sm:text-lg [overflow-wrap:anywhere]">
+          <span className="text-sm font-medium text-night-300">Order number</span>
+          <span className="select-all font-mono text-base font-semibold tracking-wide text-white sm:text-lg [overflow-wrap:anywhere]">
             {orderData.orderNumber}
           </span>
         </div>
@@ -164,22 +164,22 @@ export default function OrderConfirmation() {
         <div className="mx-auto mt-12 grid max-w-5xl gap-10 lg:mt-16 lg:grid-cols-2 lg:gap-12">
           {/* What happens next */}
           <section>
-            <h2 className="text-2xl font-bold tracking-tight text-ink-1000">What happens next?</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-white">What happens next?</h2>
             <ol className="mt-6">
               {steps.map((step, index) => (
                 <li key={index} className="relative flex gap-4 pb-8 last:pb-0">
                   {index < steps.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-2 left-5 top-12 -ml-px border-l-2 border-dashed border-ink-300"
+                      className="absolute bottom-2 left-5 top-12 -ml-px border-l border-dashed border-white/[0.12]"
                     />
                   )}
-                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-ink-1000 text-sm font-bold text-white">
+                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-night-950">
                     {index + 1}
                   </span>
                   <div className="min-w-0 pt-2">
-                    <h3 className="font-semibold leading-snug text-ink-1000">{step.title}</h3>
-                    {step.detail && <p className="mt-1.5 text-sm text-ink-600">{step.detail}</p>}
+                    <h3 className="font-semibold leading-snug text-white">{step.title}</h3>
+                    {step.detail && <p className="mt-1.5 text-sm text-night-300">{step.detail}</p>}
                   </div>
                 </li>
               ))}
@@ -187,19 +187,19 @@ export default function OrderConfirmation() {
 
             {/* Postage method */}
             <div className="card mt-8 flex items-start gap-4 p-5">
-              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent-300">
+              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand/15">
                 {isSendPack ? (
-                  <Package className="h-5 w-5 text-ink-1000" />
+                  <Package className="h-5 w-5 text-white" />
                 ) : (
-                  <Printer className="h-5 w-5 text-ink-1000" />
+                  <Printer className="h-5 w-5 text-white" />
                 )}
               </div>
               <div className="min-w-0">
-                <p className="text-sm text-ink-600">Postage method</p>
-                <p className="font-semibold text-ink-1000">
+                <p className="text-sm text-night-300">Postage method</p>
+                <p className="font-semibold text-white">
                   {isSendPack ? 'Send a Pack From Us' : 'Print Our Label'}
                 </p>
-                <p className="mt-1 text-sm text-ink-600">
+                <p className="mt-1 text-sm text-night-300">
                   {isSendPack
                     ? 'A free prepaid packaging kit will be posted to you'
                     : 'A free prepaid label will be emailed to you'}
@@ -210,10 +210,10 @@ export default function OrderConfirmation() {
 
           {/* Device details */}
           <aside className="card-muted h-fit p-5 sm:p-8">
-            <h2 className="text-2xl font-bold tracking-tight text-ink-1000">Device details</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-white">Device details</h2>
 
             <div className="mt-6 flex items-center gap-4">
-              <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-xl bg-white p-2 sm:h-24 sm:w-24">
+              <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-xl bg-night-900 p-2 sm:h-24 sm:w-24">
                 <img
                   src={device?.image || FALLBACK_DEVICE_IMAGE}
                   alt={device?.name || 'Device'}
@@ -223,12 +223,12 @@ export default function OrderConfirmation() {
                   }}
                 />
               </div>
-              <h3 className="min-w-0 text-lg font-bold leading-snug text-ink-1000 sm:text-xl">
+              <h3 className="min-w-0 text-lg font-bold leading-snug text-white sm:text-xl">
                 {device?.name || 'Device'}
               </h3>
             </div>
 
-            <dl className="mt-6 divide-y divide-ink-200 border-y border-ink-200 text-sm">
+            <dl className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08] text-sm">
               <DetailRow label="Storage" value={orderData.storage} />
               <DetailRow label="Condition" value={orderData.deviceCondition} />
               <DetailRow label="Network" value={orderData.network || 'Unlocked'} />
@@ -236,8 +236,8 @@ export default function OrderConfirmation() {
             </dl>
 
             <div className="mt-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-              <span className="text-sm font-medium text-ink-600">Offered price</span>
-              <span className="text-4xl font-bold tracking-tight text-ink-1000">
+              <span className="text-sm font-medium text-night-300">Offered price</span>
+              <span className="text-4xl font-bold tracking-tight text-white">
                 £{Number(orderData.amount).toFixed(2)}
               </span>
             </div>

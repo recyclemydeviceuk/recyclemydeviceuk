@@ -7,7 +7,7 @@ const RecyclerAnalytics: React.FC = () => {
     <RecyclerComingSoon 
       pageName="Analytics"
       description="Get detailed insights into your performance metrics. Track revenue, device trends, and customer patterns with comprehensive analytics."
-      icon={<TrendingUp className="w-12 h-12 text-[#1b981b]" />}
+      icon={<TrendingUp className="w-12 h-12 text-brand" />}
     />
   );
 };

@@ -36,10 +36,11 @@ export default function LatestArticles() {
     <section className="site-container py-14 sm:py-20" aria-labelledby="latest-articles">
       <div className="mb-8 flex items-end justify-between gap-4">
         <div>
-          <h2 id="latest-articles" className="section-title">
-            Resources and Insights
+          <span className="eyebrow">Blog</span>
+          <h2 id="latest-articles" className="section-title mt-4">
+            Resources and <span className="text-gradient">insights</span>
           </h2>
-          <p className="mt-2 text-ink-600">Tips and guides to help you get more for your old tech.</p>
+          <p className="mt-3 text-night-400">Tips and guides to help you get more for your old tech.</p>
         </div>
         <Link to="/blog" className="link-underline hidden whitespace-nowrap text-sm sm:inline">
           View all articles
@@ -48,8 +49,12 @@ export default function LatestArticles() {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
-          <Link key={post._id} to={`/blog/${post.slug || post._id}`} className="group block">
-            <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100">
+          <Link
+            key={post._id}
+            to={`/blog/${post.slug || post._id}`}
+            className="group block rounded-4xl border border-white/[0.07] bg-white/[0.02] p-3 pb-5 transition-colors hover:border-brand/30"
+          >
+            <div className="aspect-[16/10] overflow-hidden rounded-3xl bg-white/[0.04]">
               {post.image && (
                 <img
                   src={post.image}
@@ -59,12 +64,12 @@ export default function LatestArticles() {
                 />
               )}
             </div>
-            {post.category && <span className="tag mt-4">{post.category}</span>}
-            <h3 className="mt-3 flex items-start justify-between gap-3 text-lg font-bold leading-snug text-ink-1000">
+            {post.category && <span className="tag mx-2 mt-4">{post.category}</span>}
+            <h3 className="mx-2 mt-3 flex items-start justify-between gap-3 text-lg font-bold leading-snug text-white">
               <span className="line-clamp-2">{post.title}</span>
-              <ArrowUpRight className="mt-0.5 h-5 w-5 flex-shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </h3>
-            {post.excerpt && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-600">{post.excerpt}</p>}
+            {post.excerpt && <p className="mx-2 mt-2 line-clamp-2 text-sm leading-relaxed text-night-400">{post.excerpt}</p>}
           </Link>
         ))}
       </div>

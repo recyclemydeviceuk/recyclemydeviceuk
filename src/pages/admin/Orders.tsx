@@ -242,32 +242,32 @@ const Orders: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     const colors: any = {
-      pending: 'bg-yellow-100 text-yellow-700',
-      confirmed: 'bg-blue-100 text-blue-700',
-      collected: 'bg-purple-100 text-purple-700',
-      completed: 'bg-green-100 text-green-700',
-      cancelled: 'bg-red-100 text-red-700',
+      pending: 'bg-yellow-500/15 text-yellow-300',
+      confirmed: 'bg-blue-500/15 text-blue-300',
+      collected: 'bg-purple-500/15 text-purple-300',
+      completed: 'bg-brand/15 text-brand',
+      cancelled: 'bg-red-500/15 text-red-300',
     };
-    return colors[status] || 'bg-gray-100 text-gray-700';
+    return colors[status] || 'bg-white/[0.05] text-night-200';
   };
 
   const getPaymentColor = (status: string) => {
     const colors: any = {
-      pending: 'bg-yellow-100 text-yellow-700',
-      paid: 'bg-green-100 text-green-700',
-      failed: 'bg-red-100 text-red-700',
+      pending: 'bg-yellow-500/15 text-yellow-300',
+      paid: 'bg-brand/15 text-brand',
+      failed: 'bg-red-500/15 text-red-300',
     };
-    return colors[status] || 'bg-gray-100 text-gray-700';
+    return colors[status] || 'bg-white/[0.05] text-night-200';
   };
 
   const getCounterOfferColor = (status: string) => {
     const colors: any = {
-      pending: 'bg-amber-100 text-amber-700 border-amber-300',
-      accepted: 'bg-green-100 text-green-700 border-green-300',
-      declined: 'bg-red-100 text-red-700 border-red-300',
-      expired: 'bg-gray-100 text-gray-700 border-gray-300',
+      pending: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+      accepted: 'bg-brand/15 text-brand border-brand/35',
+      declined: 'bg-red-500/15 text-red-300 border-red-500/35',
+      expired: 'bg-white/[0.05] text-night-200 border-white/[0.12]',
     };
-    return colors[status] || 'bg-gray-100 text-gray-700 border-gray-300';
+    return colors[status] || 'bg-white/[0.05] text-night-200 border-white/[0.12]';
   };
 
   const getCounterOfferLabel = (status: string) => {
@@ -281,20 +281,20 @@ const Orders: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-night-950 flex">
       <AdminSidebar />
       <div className="flex-1 flex flex-col">
         {/* Header */}
-        <header className="bg-white border-b-2 border-gray-200 shadow-sm">
+        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night-950/75 backdrop-blur-xl">
           <div className="px-8 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-2xl font-bold text-gray-800">Orders</h1>
-                <p className="text-sm text-gray-600 mt-1">Manage orders and transactions</p>
+                <h1 className="text-2xl font-bold text-night-50">Orders</h1>
+                <p className="text-sm text-night-300 mt-1">Manage orders and transactions</p>
               </div>
               <button
                 onClick={handleLogout}
-                className="flex items-center space-x-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-all duration-200"
+                className="border border-white/10 bg-white/[0.03] text-night-200 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 flex items-center space-x-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200"
               >
                 <LogOut className="w-4 h-4" />
                 <span className="font-medium">Logout</span>
@@ -307,38 +307,38 @@ const Orders: React.FC = () => {
         <main className="flex-1 overflow-y-auto p-8">
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div className="bg-white rounded-2xl border-2 border-gray-200 p-6 shadow-lg">
+            <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-600 font-medium">Total Orders</p>
-                  <p className="text-3xl font-bold text-gray-900 mt-2">{stats.total}</p>
+                  <p className="text-sm text-night-300 font-medium">Total Orders</p>
+                  <p className="text-3xl font-bold text-white mt-2">{stats.total}</p>
                 </div>
-                <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
-                  <Package className="w-7 h-7 text-[#1b981b]" />
+                <div className="w-14 h-14 bg-brand/15 rounded-xl flex items-center justify-center">
+                  <Package className="w-7 h-7 text-brand" />
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border-2 border-gray-200 p-6 shadow-lg">
+            <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-600 font-medium">Pending Orders</p>
-                  <p className="text-3xl font-bold text-gray-900 mt-2">{stats.pending}</p>
+                  <p className="text-sm text-night-300 font-medium">Pending Orders</p>
+                  <p className="text-3xl font-bold text-white mt-2">{stats.pending}</p>
                 </div>
-                <div className="w-14 h-14 bg-yellow-100 rounded-xl flex items-center justify-center">
-                  <Package className="w-7 h-7 text-yellow-600" />
+                <div className="w-14 h-14 bg-yellow-500/15 rounded-xl flex items-center justify-center">
+                  <Package className="w-7 h-7 text-yellow-400" />
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border-2 border-gray-200 p-6 shadow-lg">
+            <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 shadow-lg">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-600 font-medium">Total Revenue</p>
-                  <p className="text-3xl font-bold text-gray-900 mt-2">£{Math.floor(stats.revenue).toLocaleString()}</p>
+                  <p className="text-sm text-night-300 font-medium">Total Revenue</p>
+                  <p className="text-3xl font-bold text-white mt-2">£{Math.floor(stats.revenue).toLocaleString()}</p>
                 </div>
-                <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center">
-                  <span className="text-2xl font-bold text-[#1b981b]">£</span>
+                <div className="w-14 h-14 bg-brand/15 rounded-xl flex items-center justify-center">
+                  <span className="text-2xl font-bold text-brand">£</span>
                 </div>
               </div>
             </div>
@@ -346,22 +346,22 @@ const Orders: React.FC = () => {
 
           {/* Bulk Actions Toolbar */}
           {selectedOrders.length > 0 && (
-            <div className="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 mb-6 shadow-lg">
+            <div className="bg-blue-500/10 border border-blue-400/25 rounded-2xl p-4 mb-6 shadow-lg">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                  <div className="w-10 h-10 bg-brand/15 rounded-full flex items-center justify-center">
                     <span className="text-white font-bold text-sm">{selectedOrders.length}</span>
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-gray-900">{selectedOrders.length} {selectedOrders.length === 1 ? 'order' : 'orders'} selected</p>
-                    <p className="text-xs text-gray-600">Choose an action below</p>
+                    <p className="text-sm font-bold text-white">{selectedOrders.length} {selectedOrders.length === 1 ? 'order' : 'orders'} selected</p>
+                    <p className="text-xs text-night-300">Choose an action below</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-3 w-full sm:w-auto">
                   <select
                     value={bulkStatus}
                     onChange={(e) => setBulkStatus(e.target.value)}
-                    className="px-4 py-2 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-sm font-medium"
+                    className="px-4 py-2 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-transparent bg-night-900 text-sm font-medium"
                   >
                     <option value="">Select Status</option>
                     {orderStatuses.map((status) => (
@@ -373,13 +373,13 @@ const Orders: React.FC = () => {
                   <button
                     onClick={handleBulkUpdate}
                     disabled={!bulkStatus || isBulkUpdating}
-                    className="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all text-sm whitespace-nowrap"
+                    className="px-6 py-2 bg-brand hover:bg-brand-200 text-night-950 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all text-sm whitespace-nowrap"
                   >
                     {isBulkUpdating ? 'Updating...' : 'Update Status'}
                   </button>
                   <button
                     onClick={() => setSelectedOrders([])}
-                    className="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-xl font-semibold transition-all text-sm"
+                    className="px-4 py-2 bg-white/[0.08] hover:bg-white/[0.14] text-night-200 rounded-xl font-semibold transition-all text-sm"
                   >
                     Clear
                   </button>
@@ -389,18 +389,18 @@ const Orders: React.FC = () => {
           )}
 
           {/* Filters and Search */}
-          <div className="bg-white rounded-2xl border-2 border-gray-200 p-6 mb-6 shadow-lg">
+          <div className="bg-night-900 rounded-2xl border border-white/[0.08] p-6 mb-6 shadow-lg">
             <div className="flex flex-col md:flex-row gap-4">
               {/* Search */}
               <div className="flex-1">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-night-500" />
                   <input
                     type="text"
                     placeholder="Search by order number, customer name, email, or device..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-transparent"
+                    className="w-full pl-10 pr-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-transparent"
                   />
                 </div>
               </div>
@@ -409,7 +409,7 @@ const Orders: React.FC = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-transparent bg-white min-w-[160px]"
+                className="px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-transparent bg-night-900 min-w-[160px]"
               >
                 <option value="all">All Status</option>
                 {orderStatuses.map((status) => (
@@ -423,7 +423,7 @@ const Orders: React.FC = () => {
               <select
                 value={paymentFilter}
                 onChange={(e) => setPaymentFilter(e.target.value)}
-                className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-transparent bg-white min-w-[180px]"
+                className="px-4 py-3 border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/40 focus:border-transparent bg-night-900 min-w-[180px]"
               >
                 <option value="all">Payment Status</option>
                 {paymentStatuses.map((status) => (
@@ -436,7 +436,7 @@ const Orders: React.FC = () => {
               {/* Export Button */}
               <button
                 onClick={handleExport}
-                className="flex items-center space-x-2 px-6 py-3 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-xl transition-all duration-200 font-semibold"
+                className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-200 text-night-950 rounded-xl transition-all duration-200 font-semibold"
               >
                 <Download className="w-4 h-4" />
                 <span>Export</span>
@@ -445,75 +445,75 @@ const Orders: React.FC = () => {
           </div>
 
           {/* Orders Table */}
-          <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-            <div className="px-6 py-4 border-b-2 border-gray-200">
-              <p className="text-sm text-gray-600">Showing <span className="font-semibold text-gray-900">{orders.length}</span> of <span className="font-semibold text-gray-900">{stats.total}</span> orders</p>
+          <div className="bg-night-900 rounded-2xl border border-white/[0.08] shadow-lg overflow-hidden">
+            <div className="px-6 py-4 border-b border-white/[0.08]">
+              <p className="text-sm text-night-300">Showing <span className="font-semibold text-white">{orders.length}</span> of <span className="font-semibold text-white">{stats.total}</span> orders</p>
             </div>
 
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <div className="w-12 h-12 border-4 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-12 h-12 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
               </div>
             ) : orders.length === 0 ? (
               <div className="text-center py-12">
-                <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-600">No orders found</p>
+                <Package className="w-16 h-16 text-night-600 mx-auto mb-4" />
+                <p className="text-night-300">No orders found</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-gray-50">
+                  <thead className="bg-white/[0.03]">
                     <tr>
                       <th className="px-6 py-4 text-left">
                         <input
                           type="checkbox"
                           checked={selectedOrders.length === orders.length && orders.length > 0}
                           onChange={handleSelectAll}
-                          className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                          className="w-4 h-4 text-blue-400 border-white/[0.12] rounded focus:ring-brand/40 cursor-pointer"
                         />
                       </th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Order ID</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Customer</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Device</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Recycler</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Offer Price</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Status</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Payment</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Counter Offer</th>
-                      <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Actions</th>
+                      <th className="px-6 py-4 text-left text-xs font-bold text-night-200 uppercase tracking-wider">Order ID</th>
+                      <th className="px-6 py-4 text-left text-xs font-bold text-night-200 uppercase tracking-wider">Customer</th>
+                      <th className="px-6 py-4 text-left text-xs font-bold text-night-200 uppercase tracking-wider">Device</th>
+                      <th className="px-6 py-4 text-left text-xs font-bold text-night-200 uppercase tracking-wider">Recycler</th>
+                      <th className="px-6 py-4 text-left text-xs font-bold text-night-200 uppercase tracking-wider">Offer Price</th>
+                      <th className="px-6 py-4 text-left text-xs font-bold text-night-200 uppercase tracking-wider">Status</th>
+                      <th className="px-6 py-4 text-left text-xs font-bold text-night-200 uppercase tracking-wider">Payment</th>
+                      <th className="px-6 py-4 text-left text-xs font-bold text-night-200 uppercase tracking-wider">Counter Offer</th>
+                      <th className="px-6 py-4 text-left text-xs font-bold text-night-200 uppercase tracking-wider">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y-2 divide-gray-200">
+                  <tbody className="bg-night-900 divide-y-2 divide-white/[0.08]">
                     {orders.map((order) => (
-                      <tr key={order._id} className="hover:bg-gray-50 transition-colors">
+                      <tr key={order._id} className="hover:bg-white/[0.04] transition-colors">
                         <td className="px-6 py-4">
                           <input
                             type="checkbox"
                             checked={selectedOrders.includes(order._id)}
                             onChange={() => handleSelectOrder(order._id)}
-                            className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                            className="w-4 h-4 text-blue-400 border-white/[0.12] rounded focus:ring-brand/40 cursor-pointer"
                           />
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="text-sm font-semibold text-[#1b981b]">{order.orderNumber}</span>
+                          <span className="text-sm font-semibold text-brand">{order.orderNumber}</span>
                         </td>
                         <td className="px-6 py-4">
                           <div className="text-sm">
-                            <div className="font-semibold text-gray-900">{order.customerName}</div>
-                            <div className="text-gray-500">{order.customerEmail}</div>
+                            <div className="font-semibold text-white">{order.customerName}</div>
+                            <div className="text-night-400">{order.customerEmail}</div>
                           </div>
                         </td>
                         <td className="px-6 py-4">
                           <div className="text-sm">
-                            <div className="font-semibold text-gray-900">{order.deviceId?.name || 'N/A'}</div>
-                            <div className="text-gray-500">{order.deviceCondition} {order.storage && `| ${order.storage}`}</div>
+                            <div className="font-semibold text-white">{order.deviceId?.name || 'N/A'}</div>
+                            <div className="text-night-400">{order.deviceCondition} {order.storage && `| ${order.storage}`}</div>
                           </div>
                         </td>
                         <td className="px-6 py-4">
-                          <span className="text-sm text-gray-900">{order.recyclerId?.companyName || 'Not Assigned'}</span>
+                          <span className="text-sm text-white">{order.recyclerId?.companyName || 'Not Assigned'}</span>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="text-sm font-bold text-[#1b981b]">£{Math.floor(order.amount)}</span>
+                          <span className="text-sm font-bold text-brand">£{Math.floor(order.amount)}</span>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusColor(order.status)}`}>
@@ -528,32 +528,32 @@ const Orders: React.FC = () => {
                         <td className="px-6 py-4 whitespace-nowrap">
                           {order.counterOffer ? (
                             <div className="flex flex-col gap-1">
-                              <span className={`px-3 py-1 rounded-lg text-xs font-semibold border-2 ${getCounterOfferColor(order.counterOffer.status)}`}>
+                              <span className={`px-3 py-1 rounded-lg text-xs font-semibold border ${getCounterOfferColor(order.counterOffer.status)}`}>
                                 {getCounterOfferLabel(order.counterOffer.status)}
                               </span>
-                              <span className="text-xs text-gray-500">
+                              <span className="text-xs text-night-400">
                                 £{order.counterOffer.amendedPrice.toFixed(2)}
                               </span>
                             </div>
                           ) : (
-                            <span className="text-xs text-gray-400">-</span>
+                            <span className="text-xs text-night-500">-</span>
                           )}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex items-center space-x-2">
                             <button
                               onClick={() => navigate(`/panel/orders/${order._id}`)}
-                              className="p-2 hover:bg-blue-50 rounded-lg transition-colors"
+                              className="p-2 hover:bg-blue-500/20 rounded-lg transition-colors"
                               title="View Details"
                             >
-                              <Eye className="w-4 h-4 text-blue-600" />
+                              <Eye className="w-4 h-4 text-blue-400" />
                             </button>
                             <button
                               onClick={() => handleDelete(order._id)}
-                              className="p-2 hover:bg-red-50 rounded-lg transition-colors"
+                              className="p-2 hover:bg-red-500/20 rounded-lg transition-colors"
                               title="Delete Order"
                             >
-                              <Trash2 className="w-4 h-4 text-red-600" />
+                              <Trash2 className="w-4 h-4 text-red-400" />
                             </button>
                           </div>
                         </td>

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { customerAPI } from '../services/api';
+import Seo from '../seo/Seo';
 
 const quickLinkClass =
   'flex min-h-11 items-center gap-3 rounded-full border border-transparent bg-white px-4 text-sm font-medium text-ink-1000 transition-colors hover:border-brand';
@@ -85,6 +86,15 @@ export default function ContactUs() {
 
   return (
     <div className="min-h-screen bg-white">
+      <Seo
+        title="Contact Us | Recycle My Device"
+        description="Questions about selling your phone or an order you’ve already placed? Send the Recycle My Device team a message and we’ll get back to you."
+        path="/contact"
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ]}
+      />
       <Header />
 
       <main>

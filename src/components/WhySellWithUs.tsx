@@ -1,5 +1,5 @@
 import { BadgeCheck, Headphones, Search, Star } from 'lucide-react';
-import OfferPreview from './OfferPreview';
+import OfferPreview, { OfferPreviewProps } from './OfferPreview';
 
 const REASONS = [
   {
@@ -25,7 +25,7 @@ const REASONS = [
 ];
 
 /** "Why choose us" — stacked reason cards beside a live price comparison. */
-export default function WhySellWithUs() {
+export default function WhySellWithUs({ devices, prices }: OfferPreviewProps) {
   return (
     <section className="site-container py-14 sm:py-20" aria-labelledby="why-choose-us">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -52,7 +52,7 @@ export default function WhySellWithUs() {
           </div>
         </div>
 
-        <OfferPreview />
+        <OfferPreview devices={devices} prices={prices} />
       </div>
     </section>
   );

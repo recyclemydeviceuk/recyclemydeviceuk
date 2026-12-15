@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Banknote, Check, Landmark, Loader2, Package, Printer, ShieldCheck, Trash2, Truck } from 'lucide-react';
 import Header from '../components/Header';
+import { phonePath } from '../seo/phones';
 import Footer from '../components/Footer';
 import CheckoutEmail from '../components/CheckoutEmail';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
@@ -9,6 +10,7 @@ import { useCart } from '../contexts/CartContext';
 import { orderAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
 import { ApiFailure, loadVerifiedEmail, saveVerifiedEmail, VerifiedEmail } from '../services/checkoutEmail';
+import Seo from '../seo/Seo';
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -212,6 +214,7 @@ export default function Checkout() {
 
   return (
     <div className="min-h-screen bg-white">
+      <Seo title="Checkout | Recycle My Device" description="Checkout" path="/checkout" noindex />
       <Header variant="minimal" />
 
       <div className="site-container pt-8 sm:pt-12">
@@ -222,7 +225,7 @@ export default function Checkout() {
           </div>
           <button
             type="button"
-            onClick={() => navigate(`/phone/${cartItem.deviceId}`)}
+            onClick={() => navigate(phonePath({ name: cartItem.deviceName }))}
             className="link-underline text-sm"
           >
             ← Back to offers

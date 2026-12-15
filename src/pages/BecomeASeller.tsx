@@ -4,6 +4,7 @@ import { Users, TrendingUp, Shield, Headphones, CheckCircle, Mail, Loader, Arrow
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { recyclerApplicationAPI } from '../services/api';
+import Seo from '../seo/Seo';
 
 export default function BecomeASeller() {
   const navigate = useNavigate();
@@ -131,6 +132,15 @@ export default function BecomeASeller() {
 
   return (
     <div className="min-h-screen bg-white">
+      <Seo
+        title="Become a Partner Recycler | Recycle My Device"
+        description="Buy phones in the UK? Apply to list your prices on Recycle My Device and receive orders from customers who are ready to sell."
+        path="/become-a-seller"
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Become a Seller', path: '/become-a-seller' },
+        ]}
+      />
       <Header />
 
       <main>

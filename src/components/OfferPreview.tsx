@@ -1,42 +1,25 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
-import { CatalogueDevice, CatalogueOffer, getCatalogue, getOffers, pickDevices } from '../services/catalogue';
+import { phonePath } from '../seo/phones';
+import { offersFor } from '../seo/prices';
+import { CatalogueDevice, pickDevices } from '../services/catalogue';
+import { AllPrices } from '../services/livePrices';
 
 // The hero shows an iPhone, so this card uses a Samsung: newest Ultra first.
 const PREFERRED = [/s26 ultra/i, /s25 ultra/i, /s24 ultra/i];
 const CONDITION = 'Good';
 
+export interface OfferPreviewProps {
+  /** Null while the phone list is loading. */
+  devices: CatalogueDevice[] | null;
+  prices: AllPrices;
+}
+
 /** A real phone with its live recycler offers, side by side. */
-export default function OfferPreview() {
-  const [device, setDevice] = useState<CatalogueDevice | null>(null);
-  const [offers, setOffers] = useState<CatalogueOffer[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const load = async () => {
-      try {
-        const devices = await getCatalogue();
-        const match = pickDevices(devices, PREFERRED)[0] || devices[0];
-        if (!match || cancelled) return;
-        setDevice(match);
-
-        const live = await getOffers(match._id, match.storageOptions?.[0], CONDITION);
-        if (!cancelled) setOffers(live.slice(0, 3));
-      } catch (error) {
-        console.error('Error loading the offer preview:', error);
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+export default function OfferPreview({ devices, prices }: OfferPreviewProps) {
+  const device = devices ? pickDevices(devices, PREFERRED)[0] || devices[0] : undefined;
+  const offers = device ? offersFor(prices[device._id], device.storageOptions?.[0], CONDITION).slice(0, 3) : [];
+  const loading = devices === null || (Boolean(device) && Object.keys(prices).length === 0);
 
   if (!loading && !device) {
     return (
@@ -113,7 +96,7 @@ export default function OfferPreview() {
         ) : null}
 
         {device && (
-          <Link to={`/phone/${device._id}`} className="btn-accent mt-4 w-full">
+          <Link to={phonePath(device)} className="btn-accent mt-4 w-full">
             Compare offers
           </Link>
         )}

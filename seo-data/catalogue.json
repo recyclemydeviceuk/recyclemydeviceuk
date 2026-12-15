@@ -1,0 +1,8375 @@
+{
+ "updated": "2026-12-15",
+ "devices": [
+  {
+   "_id": "6b19aaedf219dd5ca67b5741",
+   "name": "iPhone Duo",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-duo/iphone-duo-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB",
+    "2TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5740",
+   "name": "Samsung Galaxy S26 FE",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-s741blgdeub/gallery/uk-galaxy-s26-fe-sm-s741-sm-s741blgdeub-554390225?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b573f",
+   "name": "iPhone 18 Pro Max",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-18-pro-max-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB",
+    "2TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b573e",
+   "name": "iPhone 18 Pro",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-18-pro-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB",
+    "2TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b573d",
+   "name": "Samsung Galaxy Z Fold 8 Ultra",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2607/gallery/uk-galaxy-z-fold8-ultra-f976-598708-sm-f976bdgbeub-553683282?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b573c",
+   "name": "Samsung Galaxy Z Fold 8",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2607/gallery/uk-galaxy-z-fold8-f971-598719-sm-f971blvbeub-553684946?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b573b",
+   "name": "Samsung Galaxy Z Flip 8",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2607/gallery/uk-galaxy-zflip8-f776-598745-sm-f776blggeub-553689155?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b573a",
+   "name": "Samsung Galaxy S26 Ultra",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/s2602/gallery/uk-galaxy-s26-ultra-s948-577114-sm-s948blbdeub-550747115?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5739",
+   "name": "Samsung Galaxy S26 Plus",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/s2602/gallery/uk-galaxy-s26-s947-578750-sm-s947blbdeub-550901625?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5738",
+   "name": "Samsung Galaxy S26",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/s2602/gallery/uk-galaxy-s26-s942-578733-sm-s942blbgeub-550898986?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5737",
+   "name": "iPhone 17e",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-17e/iphone-17e-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5736",
+   "name": "Samsung Galaxy S25 FE",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-s731bdbdeub/gallery/uk-galaxy-s25-fe-sm-s731-sm-s731bdbdeub-548911024?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5735",
+   "name": "iPhone 17 Pro Max",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-17-pro-max-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB",
+    "2TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5734",
+   "name": "iPhone 17 Pro",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-17-pro-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5733",
+   "name": "iPhone Air",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-air-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5732",
+   "name": "iPhone 17",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-17-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5731",
+   "name": "Samsung Galaxy Z Fold 7",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2507/gallery/uk-galaxy-z-fold7-f966-558765-sm-f966bdb4eub-547953055?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5730",
+   "name": "Samsung Galaxy Z Flip 7",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2507/gallery/uk-galaxy-zflip7-f766-sm-f766bdbgeub-547697669?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b572f",
+   "name": "Samsung Galaxy Z Flip 7 FE",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/f2507/gallery/uk-galaxy-z-flip7-fe-f761-sm-f761bzkgeub-547699792?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b572e",
+   "name": "Samsung Galaxy S25 Edge",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/ps_2504/gallery/uk-galaxy-s25-s937-sm-s937blbdeub-546085673?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b572d",
+   "name": "Samsung Galaxy S25 Ultra",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-s938bakdeub/gallery/uk-galaxy-s-sm-s938bakdeub-front-titanium-jetblack-548354855?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b572c",
+   "name": "Samsung Galaxy S25 Plus",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2501/gallery/uk-galaxy-s25-s936-sm-s936bdbdeub-544652201?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b572b",
+   "name": "Samsung Galaxy S25",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2501/gallery/uk-galaxy-s25-s931-534000-sm-s931bdbdeub-544938716?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b572a",
+   "name": "iPhone 16e",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-16e/iphone-16e-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5729",
+   "name": "Samsung Galaxy S24 FE",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-s721blbdeub/gallery/uk-galaxy-s24-fe-s721-sm-s721blbdeub-543678888?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5728",
+   "name": "iPhone 16 Pro Max",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-16-pro-max-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5727",
+   "name": "iPhone 16 Pro",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-16-pro-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5726",
+   "name": "iPhone 16 Plus",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-16-plus-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5725",
+   "name": "iPhone 16",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-16-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5724",
+   "name": "Samsung Galaxy Z Fold 6",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2407/gallery/uk-galaxy-z-fold6-f956-512611-sm-f956bakbeub-542668080?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5723",
+   "name": "Samsung Galaxy Z Flip 6",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2407/gallery/uk-galaxy-zflip6-f741-512601-sm-f741bakgeub-542660293?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5722",
+   "name": "Samsung Galaxy S24 Ultra",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2401/gallery/uk-galaxy-s24-ultra-online-exclusive-491397-sm-s928blbgeub-539464566?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5721",
+   "name": "Samsung Galaxy S24 Plus",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2401/gallery/uk-galaxy-s24--online-exclusive-491391-sm-s926blbdeub-539463838?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5720",
+   "name": "Samsung Galaxy S24",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2401/gallery/uk-galaxy-s24-online-exclusive-491388-sm-s921blbdeub-539463040?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b571f",
+   "name": "Samsung Galaxy S23 FE",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-s711blgdeub/gallery/uk-galaxy-s23-fe-s711-sm-s711blgdeub-538686399?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b571e",
+   "name": "iPhone 15 Pro Max",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/fall-2023-iphone-colors-iphone-15-pro-max.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b571d",
+   "name": "iPhone 15 Pro",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/fall-2023-iphone-colors-iphone-15-pro.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b571c",
+   "name": "iPhone 15 Plus",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/fall-2023-iphone-colors-iphone-15-plus.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b571b",
+   "name": "iPhone 15",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/fall-2023-iphone-colors-iphone-15.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b571a",
+   "name": "Samsung Galaxy Z Fold 5",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2307/gallery/uk-galaxy-z-fold5-f946-466188-sm-f946blbbeub-537168146?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5719",
+   "name": "Samsung Galaxy Z Flip 5",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2307/gallery/uk-galaxy-z-flip5-f731-sm-f731blggeub-537163284?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5718",
+   "name": "Samsung Galaxy S23 Ultra",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2302/gallery/uk-galaxy-s23-s918-447009-sm-s918blbdeub-534886675?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5717",
+   "name": "Samsung Galaxy S23 Plus",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2302/gallery/uk-galaxy-s23-s916-447004-sm-s916blgdeub-534886211?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5716",
+   "name": "Samsung Galaxy S23",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2302/gallery/uk-galaxy-s23-s911-447000-sm-s911blgdeub-534885942?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5715",
+   "name": "iPhone 14 Plus",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-14-plus-colors-spring-2023.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5714",
+   "name": "iPhone 14 Pro Max",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-14-pro-max-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5713",
+   "name": "iPhone 14 Pro",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-14-pro-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5712",
+   "name": "iPhone 14",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-14-colors-spring-2023.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5711",
+   "name": "Samsung Galaxy Z Fold 4",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2208/gallery/uk-galaxy-z-fold4-f936-430727-sm-f936bdrbeub-533325693?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5710",
+   "name": "Samsung Galaxy Z Flip 4",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-f721blbgeub/gallery/uk-galaxy-z-flip4-f721-sm-f721blbgeub-534229960?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b570f",
+   "name": "Samsung Galaxy S22 Ultra",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2202/gallery/uk-galaxy-s22-ultra-s908-sm-s908bdrdeub-530846360?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b570e",
+   "name": "Samsung Galaxy S22 Plus",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2202/gallery/uk-galaxy-s22-plus-s906-sm-s906biddeub-530845400?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b570d",
+   "name": "Samsung Galaxy S22",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/2202/gallery/uk-galaxy-s22-s901-sm-s901biddeub-530845872?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b570c",
+   "name": "Samsung Galaxy S21 FE 5G",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/sm-g990blgdeua/gallery/uk-galaxy-s21-fe-g990-sm-g990blgdeua-530600269?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b570b",
+   "name": "iPhone 13 Pro Max",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/2022-spring-iphone13-pro-max-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b570a",
+   "name": "iPhone 13 Pro",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/2022-spring-iphone13-pro-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5709",
+   "name": "iPhone 13 mini",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/2022-iphone13-mini-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5708",
+   "name": "iPhone 13",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/2022-spring-iphone13-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5707",
+   "name": "Samsung Galaxy S21 Ultra",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/galaxy-s21/gallery/uk-galaxy-s21-ultra-5g-g988-sm-g998bdbdeua-368887859?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5706",
+   "name": "Samsung Galaxy S21 Plus",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/galaxy-s21/gallery/uk-galaxy-s21-5g-g996-sm-g996biddeua-368889243?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5705",
+   "name": "Samsung Galaxy S21 5G",
+   "image": "https://images.samsung.com/is/image/samsung/p6pim/uk/galaxy-s21/gallery/uk-galaxy-s21-5g-g991-371424-sm-g991bzadeea-368871638?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5704",
+   "name": "iPhone 12 Pro Max",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-12-pro-max/iphone12-pro-max-colors.jpg",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5703",
+   "name": "iPhone 12 mini",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/2021-iphone12-mini-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "64GB",
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5702",
+   "name": "iPhone 12 Pro",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-12-pro/iphone12-pro-colors.jpg",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5701",
+   "name": "iPhone 12",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/2021-iphone12-colors.png",
+   "category": "smartphone",
+   "storageOptions": [
+    "64GB",
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b5700",
+   "name": "Samsung Galaxy Note 20 Ultra",
+   "image": "https://images.samsung.com/is/image/samsung/uk-galaxy-note20-ultra-5g-256gb-sm-n986-sm-n986bzkgeua-frontmysticblack-288381518?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b56ff",
+   "name": "Samsung Galaxy Note 20",
+   "image": "https://images.samsung.com/is/image/samsung/uk/galaxy-note20/gallery/uk-galaxy-note20-sm-n980-sm-n980fzageua-frontmysticgray-272499343?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b56fe",
+   "name": "Samsung Galaxy S20 Ultra",
+   "image": "https://images.samsung.com/is/image/samsung/uk-galaxy-s20-ultra-sm-g988-5g-sm-g988bzadeua-frontcosmicgray-214107267?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b56fd",
+   "name": "Samsung Galaxy S20",
+   "image": "https://images.samsung.com/is/image/samsung/uk-galaxy-s20-sm-g980-sm-g980flbdeua-frontcloudblue-214107534?$624_624_PNG$",
+   "category": "smartphone",
+   "storageOptions": [
+    "128GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56da",
+    "name": "Samsung"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b56fc",
+   "name": "iPhone 11 Pro Max",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/identify-iphone-11pro-max.jpg",
+   "category": "smartphone",
+   "storageOptions": [
+    "64GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b56fb",
+   "name": "iPhone 11 Pro",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/identify-iphone-11pro.jpg",
+   "category": "smartphone",
+   "storageOptions": [
+    "64GB",
+    "256GB",
+    "512GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  },
+  {
+   "_id": "6b19aaedf219dd5ca67b56fa",
+   "name": "iPhone 11",
+   "image": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/identify-iphone-11-colors.jpg",
+   "category": "smartphone",
+   "storageOptions": [
+    "64GB",
+    "128GB",
+    "256GB"
+   ],
+   "conditionOptions": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor"
+   ],
+   "brand": {
+    "_id": "6b19aaedf219dd5ca67b56d9",
+    "name": "Apple"
+   }
+  }
+ ],
+ "pricing": [
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5700",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 93,
+        "good": 84,
+        "fair": 67,
+        "poor": 46
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 105,
+        "good": 94,
+        "fair": 75,
+        "poor": 52
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 115,
+        "good": 105,
+        "fair": 83,
+        "poor": 57
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 94,
+        "good": 87,
+        "fair": 72,
+        "poor": 45
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 105,
+        "good": 97,
+        "fair": 80,
+        "poor": 51
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 115,
+        "good": 110,
+        "fair": 88,
+        "poor": 56
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b571e",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 485,
+        "good": 440,
+        "fair": 350,
+        "poor": 240
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 515,
+        "good": 470,
+        "fair": 375,
+        "poor": 260
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 565,
+        "good": 515,
+        "fair": 410,
+        "poor": 280
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 480,
+        "good": 445,
+        "fair": 365,
+        "poor": 230
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 510,
+        "good": 475,
+        "fair": 390,
+        "poor": 245
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 560,
+        "good": 520,
+        "fair": 425,
+        "poor": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b56fd",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 48,
+        "good": 44,
+        "fair": 35,
+        "poor": 24
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 47,
+        "good": 44,
+        "fair": 36,
+        "poor": 23
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b56fe",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 76,
+        "good": 69,
+        "fair": 55,
+        "poor": 38
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 87,
+        "good": 79,
+        "fair": 63,
+        "poor": 43
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 97,
+        "good": 89,
+        "fair": 71,
+        "poor": 49
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 76,
+        "good": 70,
+        "fair": 57,
+        "poor": 36
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 86,
+        "good": 80,
+        "fair": 66,
+        "poor": 42
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 97,
+        "good": 90,
+        "fair": 74,
+        "poor": 47
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b570a",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 230,
+        "good": 210,
+        "fair": 165,
+        "poor": 115
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 250,
+        "good": 225,
+        "fair": 180,
+        "poor": 125
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 270,
+        "good": 245,
+        "fair": 200,
+        "poor": 135
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 305,
+        "good": 275,
+        "fair": 220,
+        "poor": 150
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 220,
+        "good": 205,
+        "fair": 170,
+        "poor": 105
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 245,
+        "good": 225,
+        "fair": 185,
+        "poor": 115
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 265,
+        "good": 245,
+        "fair": 200,
+        "poor": 130
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 295,
+        "good": 275,
+        "fair": 225,
+        "poor": 145
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b571d",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 420,
+        "good": 380,
+        "fair": 305,
+        "poor": 210
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 450,
+        "good": 405,
+        "fair": 325,
+        "poor": 225
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 475,
+        "good": 435,
+        "fair": 345,
+        "poor": 240
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 520,
+        "good": 470,
+        "fair": 375,
+        "poor": 260
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 415,
+        "good": 385,
+        "fair": 315,
+        "poor": 200
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 445,
+        "good": 410,
+        "fair": 335,
+        "poor": 215
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 470,
+        "good": 435,
+        "fair": 360,
+        "poor": 225
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 515,
+        "good": 475,
+        "fair": 390,
+        "poor": 245
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b572e",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 355,
+        "good": 325,
+        "fair": 260,
+        "poor": 180
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 380,
+        "good": 350,
+        "fair": 280,
+        "poor": 190
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 355,
+        "good": 330,
+        "fair": 270,
+        "poor": 170
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 380,
+        "good": 355,
+        "fair": 290,
+        "poor": 185
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b573b",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 560,
+        "good": 510,
+        "fair": 410,
+        "poor": 280
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 600,
+        "good": 545,
+        "fair": 435,
+        "poor": 300
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 525,
+        "good": 485,
+        "fair": 400,
+        "poor": 255
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 560,
+        "good": 520,
+        "fair": 425,
+        "poor": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b56fc",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "64GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 115,
+        "good": 105,
+        "fair": 85,
+        "poor": 59
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 130,
+        "good": 115,
+        "fair": 93,
+        "poor": 64
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 140,
+        "good": 125,
+        "fair": 100,
+        "poor": 69
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "64GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 125,
+        "good": 115,
+        "fair": 93,
+        "poor": 59
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 135,
+        "good": 125,
+        "fair": 100,
+        "poor": 65
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 145,
+        "good": 135,
+        "fair": 110,
+        "poor": 70
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5712",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 230,
+        "good": 210,
+        "fair": 170,
+        "poor": 115
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 250,
+        "good": 225,
+        "fair": 180,
+        "poor": 125
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 265,
+        "good": 240,
+        "fair": 195,
+        "poor": 130
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 220,
+        "good": 200,
+        "fair": 165,
+        "poor": 105
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 235,
+        "good": 215,
+        "fair": 180,
+        "poor": 115
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 250,
+        "good": 230,
+        "fair": 190,
+        "poor": 120
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5737",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 430,
+        "good": 390,
+        "fair": 310,
+        "poor": 215
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 470,
+        "good": 430,
+        "fair": 345,
+        "poor": 235
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 450,
+        "good": 415,
+        "fair": 340,
+        "poor": 215
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 495,
+        "good": 460,
+        "fair": 375,
+        "poor": 240
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5738",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 430,
+        "good": 395,
+        "fair": 315,
+        "poor": 215
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 465,
+        "good": 425,
+        "fair": 340,
+        "poor": 235
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 500,
+        "good": 455,
+        "fair": 365,
+        "poor": 250
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 415,
+        "good": 385,
+        "fair": 315,
+        "poor": 200
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 445,
+        "good": 415,
+        "fair": 340,
+        "poor": 215
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 480,
+        "good": 445,
+        "fair": 365,
+        "poor": 230
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5706",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 150,
+        "good": 135,
+        "fair": 110,
+        "poor": 75
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 160,
+        "good": 145,
+        "fair": 115,
+        "poor": 80
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 145,
+        "good": 135,
+        "fair": 110,
+        "poor": 69
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 155,
+        "good": 145,
+        "fair": 120,
+        "poor": 75
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b570f",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 220,
+        "good": 200,
+        "fair": 160,
+        "poor": 110
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 235,
+        "good": 215,
+        "fair": 170,
+        "poor": 120
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 250,
+        "good": 230,
+        "fair": 185,
+        "poor": 125
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 275,
+        "good": 250,
+        "fair": 200,
+        "poor": 140
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 210,
+        "good": 195,
+        "fair": 160,
+        "poor": 100
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 225,
+        "good": 210,
+        "fair": 170,
+        "poor": 110
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 245,
+        "good": 225,
+        "fair": 185,
+        "poor": 115
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 265,
+        "good": 245,
+        "fair": 200,
+        "poor": 130
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b572c",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 420,
+        "good": 385,
+        "fair": 305,
+        "poor": 210
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 455,
+        "good": 410,
+        "fair": 330,
+        "poor": 225
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 435,
+        "good": 405,
+        "fair": 330,
+        "poor": 210
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 470,
+        "good": 435,
+        "fair": 355,
+        "poor": 225
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5736",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 240,
+        "good": 215,
+        "fair": 175,
+        "poor": 120
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 260,
+        "good": 240,
+        "fair": 190,
+        "poor": 130
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 285,
+        "good": 260,
+        "fair": 205,
+        "poor": 140
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 225,
+        "good": 205,
+        "fair": 170,
+        "poor": 105
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 245,
+        "good": 225,
+        "fair": 185,
+        "poor": 120
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 265,
+        "good": 245,
+        "fair": 200,
+        "poor": 130
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5707",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 185,
+        "good": 170,
+        "fair": 135,
+        "poor": 93
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 200,
+        "good": 180,
+        "fair": 145,
+        "poor": 100
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 215,
+        "good": 195,
+        "fair": 155,
+        "poor": 105
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 170,
+        "good": 160,
+        "fair": 130,
+        "poor": 83
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 185,
+        "good": 170,
+        "fair": 140,
+        "poor": 89
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 195,
+        "good": 180,
+        "fair": 150,
+        "poor": 95
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b570b",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 275,
+        "good": 250,
+        "fair": 200,
+        "poor": 135
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 295,
+        "good": 270,
+        "fair": 215,
+        "poor": 150
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 320,
+        "good": 290,
+        "fair": 230,
+        "poor": 160
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 350,
+        "good": 320,
+        "fair": 255,
+        "poor": 175
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 265,
+        "good": 245,
+        "fair": 200,
+        "poor": 130
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 285,
+        "good": 265,
+        "fair": 215,
+        "poor": 140
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 305,
+        "good": 285,
+        "fair": 235,
+        "poor": 150
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 340,
+        "good": 315,
+        "fair": 255,
+        "poor": 165
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5725",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 425,
+        "good": 385,
+        "fair": 310,
+        "poor": 215
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 455,
+        "good": 415,
+        "fair": 330,
+        "poor": 225
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 480,
+        "good": 440,
+        "fair": 350,
+        "poor": 240
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 420,
+        "good": 390,
+        "fair": 320,
+        "poor": 205
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 450,
+        "good": 415,
+        "fair": 340,
+        "poor": 215
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 480,
+        "good": 440,
+        "fair": 365,
+        "poor": 230
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5705",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 120,
+        "good": 110,
+        "fair": 86,
+        "poor": 59
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 130,
+        "good": 120,
+        "fair": 94,
+        "poor": 65
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 125,
+        "good": 115,
+        "fair": 93,
+        "poor": 59
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 135,
+        "good": 125,
+        "fair": 100,
+        "poor": 65
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5711",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 240,
+        "good": 215,
+        "fair": 175,
+        "poor": 120
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 260,
+        "good": 235,
+        "fair": 190,
+        "poor": 130
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 290,
+        "good": 265,
+        "fair": 210,
+        "poor": 145
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 235,
+        "good": 215,
+        "fair": 180,
+        "poor": 115
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 255,
+        "good": 235,
+        "fair": 195,
+        "poor": 125
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 290,
+        "good": 265,
+        "fair": 220,
+        "poor": 140
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5717",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 250,
+        "good": 230,
+        "fair": 185,
+        "poor": 125
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 265,
+        "good": 245,
+        "fair": 195,
+        "poor": 135
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 255,
+        "good": 235,
+        "fair": 195,
+        "poor": 125
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 270,
+        "good": 250,
+        "fair": 205,
+        "poor": 130
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5729",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 210,
+        "good": 190,
+        "fair": 150,
+        "poor": 105
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 225,
+        "good": 205,
+        "fair": 165,
+        "poor": 110
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 205,
+        "good": 190,
+        "fair": 155,
+        "poor": 99
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 220,
+        "good": 205,
+        "fair": 170,
+        "poor": 105
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b572b",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 350,
+        "good": 320,
+        "fair": 255,
+        "poor": 175
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 380,
+        "good": 345,
+        "fair": 275,
+        "poor": 190
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 405,
+        "good": 370,
+        "fair": 295,
+        "poor": 205
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 345,
+        "good": 320,
+        "fair": 265,
+        "poor": 165
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 375,
+        "good": 345,
+        "fair": 285,
+        "poor": 180
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 400,
+        "good": 370,
+        "fair": 305,
+        "poor": 195
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5732",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 500,
+        "good": 455,
+        "fair": 365,
+        "poor": 250
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 545,
+        "good": 495,
+        "fair": 395,
+        "poor": 270
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 495,
+        "good": 460,
+        "fair": 375,
+        "poor": 240
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 540,
+        "good": 500,
+        "fair": 410,
+        "poor": 260
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b573e",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 820,
+        "good": 745,
+        "fair": 595,
+        "poor": 410
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 870,
+        "good": 795,
+        "fair": 635,
+        "poor": 435
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 950,
+        "good": 865,
+        "fair": 690,
+        "poor": 475
+       }
+      },
+      {
+       "storage": "2TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1055,
+        "good": 960,
+        "fair": 770,
+        "poor": 530
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 850,
+        "good": 785,
+        "fair": 645,
+        "poor": 410
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 905,
+        "good": 835,
+        "fair": 685,
+        "poor": 435
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 985,
+        "good": 915,
+        "fair": 750,
+        "poor": 475
+       }
+      },
+      {
+       "storage": "2TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1095,
+        "good": 1015,
+        "fair": 830,
+        "poor": 525
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b56fa",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "64GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 58,
+        "good": 53,
+        "fair": 42,
+        "poor": 29
+       }
+      },
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 66,
+        "good": 60,
+        "fair": 48,
+        "poor": 33
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 73,
+        "good": 66,
+        "fair": 53,
+        "poor": 37
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "64GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 60,
+        "good": 55,
+        "fair": 45,
+        "poor": 29
+       }
+      },
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 67,
+        "good": 62,
+        "fair": 51,
+        "poor": 32
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 75,
+        "good": 69,
+        "fair": 57,
+        "poor": 36
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5710",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 125,
+        "good": 115,
+        "fair": 90,
+        "poor": 62
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 135,
+        "good": 125,
+        "fair": 99,
+        "poor": 68
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 145,
+        "good": 135,
+        "fair": 105,
+        "poor": 73
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 120,
+        "good": 115,
+        "fair": 93,
+        "poor": 59
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 135,
+        "good": 125,
+        "fair": 100,
+        "poor": 64
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 145,
+        "good": 135,
+        "fair": 110,
+        "poor": 70
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b571c",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 335,
+        "good": 305,
+        "fair": 245,
+        "poor": 170
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 360,
+        "good": 325,
+        "fair": 260,
+        "poor": 180
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 380,
+        "good": 345,
+        "fair": 275,
+        "poor": 190
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 320,
+        "good": 295,
+        "fair": 240,
+        "poor": 155
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 340,
+        "good": 315,
+        "fair": 260,
+        "poor": 165
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 360,
+        "good": 335,
+        "fair": 275,
+        "poor": 175
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b571f",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 150,
+        "good": 140,
+        "fair": 110,
+        "poor": 76
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 165,
+        "good": 150,
+        "fair": 120,
+        "poor": 81
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 150,
+        "good": 140,
+        "fair": 115,
+        "poor": 72
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 160,
+        "good": 150,
+        "fair": 120,
+        "poor": 77
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5723",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 275,
+        "good": 250,
+        "fair": 200,
+        "poor": 140
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 295,
+        "good": 270,
+        "fair": 215,
+        "poor": 150
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 285,
+        "good": 265,
+        "fair": 215,
+        "poor": 135
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 305,
+        "good": 285,
+        "fair": 235,
+        "poor": 150
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b572f",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 295,
+        "good": 265,
+        "fair": 215,
+        "poor": 145
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 320,
+        "good": 290,
+        "fair": 235,
+        "poor": 160
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 285,
+        "good": 265,
+        "fair": 215,
+        "poor": 135
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 315,
+        "good": 290,
+        "fair": 235,
+        "poor": 150
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5733",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 550,
+        "good": 500,
+        "fair": 400,
+        "poor": 275
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 595,
+        "good": 540,
+        "fair": 430,
+        "poor": 295
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 660,
+        "good": 600,
+        "fair": 480,
+        "poor": 330
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 540,
+        "good": 500,
+        "fair": 410,
+        "poor": 260
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 580,
+        "good": 540,
+        "fair": 440,
+        "poor": 280
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 645,
+        "good": 600,
+        "fair": 490,
+        "poor": 310
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b573f",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 935,
+        "good": 850,
+        "fair": 680,
+        "poor": 465
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 990,
+        "good": 900,
+        "fair": 720,
+        "poor": 495
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1080,
+        "good": 980,
+        "fair": 785,
+        "poor": 540
+       }
+      },
+      {
+       "storage": "2TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1195,
+        "good": 1090,
+        "fair": 870,
+        "poor": 600
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 940,
+        "good": 870,
+        "fair": 715,
+        "poor": 455
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1000,
+        "good": 925,
+        "fair": 760,
+        "poor": 480
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1090,
+        "good": 1010,
+        "fair": 825,
+        "poor": 525
+       }
+      },
+      {
+       "storage": "2TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1205,
+        "good": 1120,
+        "fair": 915,
+        "poor": 580
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5703",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "64GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 72,
+        "good": 65,
+        "fair": 52,
+        "poor": 36
+       }
+      },
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 80,
+        "good": 73,
+        "fair": 58,
+        "poor": 40
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 89,
+        "good": 81,
+        "fair": 65,
+        "poor": 45
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "64GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 71,
+        "good": 66,
+        "fair": 54,
+        "poor": 34
+       }
+      },
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 80,
+        "good": 74,
+        "fair": 61,
+        "poor": 38
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 89,
+        "good": 82,
+        "fair": 67,
+        "poor": 43
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5704",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 205,
+        "good": 190,
+        "fair": 150,
+        "poor": 105
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 225,
+        "good": 205,
+        "fair": 160,
+        "poor": 110
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 240,
+        "good": 220,
+        "fair": 175,
+        "poor": 120
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 205,
+        "good": 190,
+        "fair": 155,
+        "poor": 99
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 225,
+        "good": 205,
+        "fair": 170,
+        "poor": 105
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 240,
+        "good": 220,
+        "fair": 180,
+        "poor": 115
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5715",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 245,
+        "good": 225,
+        "fair": 180,
+        "poor": 125
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 265,
+        "good": 240,
+        "fair": 190,
+        "poor": 130
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 280,
+        "good": 255,
+        "fair": 205,
+        "poor": 140
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 240,
+        "good": 220,
+        "fair": 180,
+        "poor": 115
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 255,
+        "good": 235,
+        "fair": 195,
+        "poor": 125
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 270,
+        "good": 250,
+        "fair": 205,
+        "poor": 130
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b571b",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 315,
+        "good": 290,
+        "fair": 230,
+        "poor": 160
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 340,
+        "good": 310,
+        "fair": 245,
+        "poor": 170
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 360,
+        "good": 330,
+        "fair": 265,
+        "poor": 180
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 325,
+        "good": 300,
+        "fair": 245,
+        "poor": 155
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 345,
+        "good": 320,
+        "fair": 265,
+        "poor": 165
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 370,
+        "good": 340,
+        "fair": 280,
+        "poor": 180
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5735",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 755,
+        "good": 685,
+        "fair": 550,
+        "poor": 380
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 805,
+        "good": 730,
+        "fair": 585,
+        "poor": 400
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 875,
+        "good": 795,
+        "fair": 640,
+        "poor": 440
+       }
+      },
+      {
+       "storage": "2TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 975,
+        "good": 885,
+        "fair": 710,
+        "poor": 485
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 765,
+        "good": 710,
+        "fair": 585,
+        "poor": 370
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 815,
+        "good": 755,
+        "fair": 620,
+        "poor": 395
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 890,
+        "good": 825,
+        "fair": 675,
+        "poor": 430
+       }
+      },
+      {
+       "storage": "2TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 990,
+        "good": 915,
+        "fair": 750,
+        "poor": 475
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b573d",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 970,
+        "good": 885,
+        "fair": 705,
+        "poor": 485
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1030,
+        "good": 935,
+        "fair": 750,
+        "poor": 515
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1115,
+        "good": 1015,
+        "fair": 810,
+        "poor": 555
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 890,
+        "good": 825,
+        "fair": 675,
+        "poor": 430
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 940,
+        "good": 870,
+        "fair": 715,
+        "poor": 455
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1020,
+        "good": 945,
+        "fair": 775,
+        "poor": 490
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b570c",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 99,
+        "good": 90,
+        "fair": 72,
+        "poor": 50
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 110,
+        "good": 100,
+        "fair": 80,
+        "poor": 55
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 95,
+        "good": 88,
+        "fair": 72,
+        "poor": 46
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 105,
+        "good": 98,
+        "fair": 80,
+        "poor": 51
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b570e",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 200,
+        "good": 180,
+        "fair": 145,
+        "poor": 99
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 210,
+        "good": 195,
+        "fair": 155,
+        "poor": 105
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 200,
+        "good": 185,
+        "fair": 150,
+        "poor": 96
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 210,
+        "good": 195,
+        "fair": 160,
+        "poor": 100
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5718",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 360,
+        "good": 330,
+        "fair": 265,
+        "poor": 180
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 385,
+        "good": 350,
+        "fair": 280,
+        "poor": 190
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 420,
+        "good": 380,
+        "fair": 305,
+        "poor": 210
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 340,
+        "good": 315,
+        "fair": 260,
+        "poor": 165
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 360,
+        "good": 335,
+        "fair": 275,
+        "poor": 175
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 395,
+        "good": 365,
+        "fair": 300,
+        "poor": 190
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5728",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 650,
+        "good": 595,
+        "fair": 475,
+        "poor": 325
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 690,
+        "good": 625,
+        "fair": 500,
+        "poor": 345
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 745,
+        "good": 680,
+        "fair": 545,
+        "poor": 375
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 625,
+        "good": 575,
+        "fair": 475,
+        "poor": 300
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 660,
+        "good": 610,
+        "fair": 500,
+        "poor": 320
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 715,
+        "good": 660,
+        "fair": 540,
+        "poor": 345
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b572d",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 550,
+        "good": 500,
+        "fair": 400,
+        "poor": 275
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 585,
+        "good": 535,
+        "fair": 425,
+        "poor": 295
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 645,
+        "good": 585,
+        "fair": 470,
+        "poor": 325
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 535,
+        "good": 495,
+        "fair": 405,
+        "poor": 260
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 575,
+        "good": 530,
+        "fair": 435,
+        "poor": 275
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 630,
+        "good": 585,
+        "fair": 480,
+        "poor": 305
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b56ff",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 54,
+        "good": 49,
+        "fair": 39,
+        "poor": 27
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 62,
+        "good": 57,
+        "fair": 45,
+        "poor": 31
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 53,
+        "good": 49,
+        "fair": 40,
+        "poor": 26
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 62,
+        "good": 57,
+        "fair": 47,
+        "poor": 30
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5708",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 185,
+        "good": 165,
+        "fair": 135,
+        "poor": 92
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 200,
+        "good": 180,
+        "fair": 145,
+        "poor": 100
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 215,
+        "good": 195,
+        "fair": 155,
+        "poor": 110
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 180,
+        "good": 170,
+        "fair": 140,
+        "poor": 87
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 200,
+        "good": 185,
+        "fair": 150,
+        "poor": 95
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 215,
+        "good": 200,
+        "fair": 160,
+        "poor": 105
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5720",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 280,
+        "good": 255,
+        "fair": 205,
+        "poor": 140
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 300,
+        "good": 275,
+        "fair": 220,
+        "poor": 150
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 275,
+        "good": 255,
+        "fair": 210,
+        "poor": 135
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 300,
+        "good": 275,
+        "fair": 225,
+        "poor": 145
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5727",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 520,
+        "good": 475,
+        "fair": 380,
+        "poor": 260
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 555,
+        "good": 500,
+        "fair": 400,
+        "poor": 275
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 585,
+        "good": 530,
+        "fair": 425,
+        "poor": 295
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 635,
+        "good": 575,
+        "fair": 460,
+        "poor": 315
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 535,
+        "good": 495,
+        "fair": 405,
+        "poor": 260
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 570,
+        "good": 530,
+        "fair": 435,
+        "poor": 275
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 605,
+        "good": 560,
+        "fair": 460,
+        "poor": 290
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 655,
+        "good": 605,
+        "fair": 495,
+        "poor": 315
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b56fb",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "64GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 90,
+        "good": 82,
+        "fair": 66,
+        "poor": 45
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 100,
+        "good": 92,
+        "fair": 73,
+        "poor": 50
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 110,
+        "good": 100,
+        "fair": 81,
+        "poor": 56
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "64GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 92,
+        "good": 86,
+        "fair": 70,
+        "poor": 45
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 105,
+        "good": 96,
+        "fair": 78,
+        "poor": 50
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 115,
+        "good": 105,
+        "fair": 87,
+        "poor": 55
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5702",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 165,
+        "good": 150,
+        "fair": 120,
+        "poor": 83
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 180,
+        "good": 165,
+        "fair": 130,
+        "poor": 90
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 195,
+        "good": 175,
+        "fair": 140,
+        "poor": 96
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 165,
+        "good": 155,
+        "fair": 125,
+        "poor": 79
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 180,
+        "good": 165,
+        "fair": 135,
+        "poor": 86
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 190,
+        "good": 175,
+        "fair": 145,
+        "poor": 92
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5716",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 220,
+        "good": 200,
+        "fair": 160,
+        "poor": 110
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 230,
+        "good": 210,
+        "fair": 170,
+        "poor": 115
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 210,
+        "good": 195,
+        "fair": 160,
+        "poor": 100
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 220,
+        "good": 205,
+        "fair": 170,
+        "poor": 105
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5724",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 440,
+        "good": 400,
+        "fair": 320,
+        "poor": 220
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 470,
+        "good": 430,
+        "fair": 345,
+        "poor": 235
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 520,
+        "good": 475,
+        "fair": 380,
+        "poor": 260
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 420,
+        "good": 390,
+        "fair": 320,
+        "poor": 200
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 450,
+        "good": 415,
+        "fair": 340,
+        "poor": 215
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 500,
+        "good": 460,
+        "fair": 380,
+        "poor": 240
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b573c",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 745,
+        "good": 675,
+        "fair": 540,
+        "poor": 370
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 790,
+        "good": 720,
+        "fair": 575,
+        "poor": 395
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 865,
+        "good": 785,
+        "fair": 630,
+        "poor": 430
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 770,
+        "good": 715,
+        "fair": 585,
+        "poor": 370
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 820,
+        "good": 760,
+        "fair": 620,
+        "poor": 395
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 895,
+        "good": 825,
+        "fair": 680,
+        "poor": 430
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5740",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 360,
+        "good": 325,
+        "fair": 260,
+        "poor": 180
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 395,
+        "good": 355,
+        "fair": 285,
+        "poor": 195
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 425,
+        "good": 390,
+        "fair": 310,
+        "poor": 215
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 340,
+        "good": 315,
+        "fair": 260,
+        "poor": 165
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 375,
+        "good": 345,
+        "fair": 285,
+        "poor": 180
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 405,
+        "good": 375,
+        "fair": 310,
+        "poor": 195
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5741",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1005,
+        "good": 915,
+        "fair": 730,
+        "poor": 505
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1105,
+        "good": 1005,
+        "fair": 805,
+        "poor": 550
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1235,
+        "good": 1125,
+        "fair": 900,
+        "poor": 620
+       }
+      },
+      {
+       "storage": "2TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1420,
+        "good": 1290,
+        "fair": 1035,
+        "poor": 710
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 970,
+        "good": 900,
+        "fair": 735,
+        "poor": 465
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1065,
+        "good": 985,
+        "fair": 810,
+        "poor": 515
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1190,
+        "good": 1105,
+        "fair": 905,
+        "poor": 575
+       }
+      },
+      {
+       "storage": "2TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 1370,
+        "good": 1270,
+        "fair": 1040,
+        "poor": 660
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5701",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "64GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 87,
+        "good": 79,
+        "fair": 63,
+        "poor": 43
+       }
+      },
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 96,
+        "good": 87,
+        "fair": 69,
+        "poor": 48
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 105,
+        "good": 95,
+        "fair": 76,
+        "poor": 52
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "64GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 86,
+        "good": 80,
+        "fair": 65,
+        "poor": 41
+       }
+      },
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 95,
+        "good": 88,
+        "fair": 72,
+        "poor": 46
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 105,
+        "good": 96,
+        "fair": 78,
+        "poor": 50
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5709",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 125,
+        "good": 115,
+        "fair": 91,
+        "poor": 63
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 140,
+        "good": 125,
+        "fair": 100,
+        "poor": 69
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 155,
+        "good": 140,
+        "fair": 110,
+        "poor": 76
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 115,
+        "good": 105,
+        "fair": 88,
+        "poor": 56
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 130,
+        "good": 120,
+        "fair": 98,
+        "poor": 62
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 140,
+        "good": 130,
+        "fair": 105,
+        "poor": 68
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5714",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 345,
+        "good": 315,
+        "fair": 250,
+        "poor": 175
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 370,
+        "good": 335,
+        "fair": 270,
+        "poor": 185
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 390,
+        "good": 355,
+        "fair": 285,
+        "poor": 195
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 425,
+        "good": 385,
+        "fair": 305,
+        "poor": 210
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 340,
+        "good": 315,
+        "fair": 255,
+        "poor": 165
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 360,
+        "good": 335,
+        "fair": 275,
+        "poor": 175
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 380,
+        "good": 350,
+        "fair": 290,
+        "poor": 185
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 410,
+        "good": 380,
+        "fair": 315,
+        "poor": 200
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5722",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 455,
+        "good": 415,
+        "fair": 330,
+        "poor": 230
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 490,
+        "good": 445,
+        "fair": 355,
+        "poor": 245
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 540,
+        "good": 490,
+        "fair": 390,
+        "poor": 270
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 460,
+        "good": 425,
+        "fair": 350,
+        "poor": 220
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 495,
+        "good": 455,
+        "fair": 375,
+        "poor": 235
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 545,
+        "good": 505,
+        "fair": 415,
+        "poor": 260
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5730",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 385,
+        "good": 350,
+        "fair": 280,
+        "poor": 190
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 415,
+        "good": 380,
+        "fair": 305,
+        "poor": 210
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 395,
+        "good": 370,
+        "fair": 300,
+        "poor": 190
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 430,
+        "good": 400,
+        "fair": 325,
+        "poor": 205
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5734",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 705,
+        "good": 640,
+        "fair": 510,
+        "poor": 350
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 755,
+        "good": 685,
+        "fair": 550,
+        "poor": 375
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 830,
+        "good": 755,
+        "fair": 605,
+        "poor": 415
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 685,
+        "good": 635,
+        "fair": 520,
+        "poor": 330
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 735,
+        "good": 680,
+        "fair": 555,
+        "poor": 355
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 810,
+        "good": 750,
+        "fair": 615,
+        "poor": 390
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5739",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 520,
+        "good": 475,
+        "fair": 380,
+        "poor": 260
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 560,
+        "good": 510,
+        "fair": 405,
+        "poor": 280
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 525,
+        "good": 490,
+        "fair": 400,
+        "poor": 255
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 565,
+        "good": 525,
+        "fair": 430,
+        "poor": 270
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5719",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 195,
+        "good": 175,
+        "fair": 140,
+        "poor": 97
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 210,
+        "good": 190,
+        "fair": 155,
+        "poor": 105
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 190,
+        "good": 175,
+        "fair": 145,
+        "poor": 92
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 205,
+        "good": 190,
+        "fair": 155,
+        "poor": 100
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5726",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 465,
+        "good": 420,
+        "fair": 335,
+        "poor": 230
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 490,
+        "good": 445,
+        "fair": 355,
+        "poor": 245
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 520,
+        "good": 470,
+        "fair": 380,
+        "poor": 260
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 450,
+        "good": 415,
+        "fair": 340,
+        "poor": 215
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 475,
+        "good": 440,
+        "fair": 360,
+        "poor": 230
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 505,
+        "good": 465,
+        "fair": 380,
+        "poor": 240
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b570d",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 175,
+        "good": 160,
+        "fair": 125,
+        "poor": 87
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 185,
+        "good": 170,
+        "fair": 135,
+        "poor": 93
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 165,
+        "good": 155,
+        "fair": 125,
+        "poor": 80
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 180,
+        "good": 165,
+        "fair": 135,
+        "poor": 86
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b571a",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 340,
+        "good": 305,
+        "fair": 245,
+        "poor": 170
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 365,
+        "good": 330,
+        "fair": 265,
+        "poor": 180
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 405,
+        "good": 370,
+        "fair": 295,
+        "poor": 205
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 335,
+        "good": 310,
+        "fair": 255,
+        "poor": 160
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 360,
+        "good": 335,
+        "fair": 275,
+        "poor": 175
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 400,
+        "good": 370,
+        "fair": 305,
+        "poor": 195
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b572a",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 295,
+        "good": 270,
+        "fair": 215,
+        "poor": 150
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 325,
+        "good": 295,
+        "fair": 235,
+        "poor": 160
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 355,
+        "good": 320,
+        "fair": 255,
+        "poor": 175
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 275,
+        "good": 255,
+        "fair": 210,
+        "poor": 130
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 300,
+        "good": 280,
+        "fair": 230,
+        "poor": 145
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 325,
+        "good": 305,
+        "fair": 250,
+        "poor": 155
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5713",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 315,
+        "good": 285,
+        "fair": 230,
+        "poor": 155
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 335,
+        "good": 305,
+        "fair": 245,
+        "poor": 170
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 360,
+        "good": 325,
+        "fair": 260,
+        "poor": 180
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 390,
+        "good": 355,
+        "fair": 285,
+        "poor": 195
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "128GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 305,
+        "good": 285,
+        "fair": 230,
+        "poor": 145
+       }
+      },
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 330,
+        "good": 305,
+        "fair": 250,
+        "poor": 160
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 350,
+        "good": 325,
+        "fair": 265,
+        "poor": 170
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 385,
+        "good": 355,
+        "fair": 290,
+        "poor": 185
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5721",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 355,
+        "good": 320,
+        "fair": 260,
+        "poor": 175
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 385,
+        "good": 350,
+        "fair": 280,
+        "poor": 190
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 325,
+        "good": 300,
+        "fair": 245,
+        "poor": 155
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 350,
+        "good": 325,
+        "fair": 265,
+        "poor": 170
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b5731",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 555,
+        "good": 505,
+        "fair": 400,
+        "poor": 275
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 585,
+        "good": 535,
+        "fair": 425,
+        "poor": 295
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 635,
+        "good": 580,
+        "fair": 465,
+        "poor": 320
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 530,
+        "good": 490,
+        "fair": 400,
+        "poor": 255
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 560,
+        "good": 520,
+        "fair": 425,
+        "poor": 270
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 605,
+        "good": 560,
+        "fair": 460,
+        "poor": 290
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "deviceId": "6b19aaedf219dd5ca67b573a",
+   "pricing": [
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55991e4",
+      "name": "Cash My Device",
+      "city": "Preston",
+      "logo": "https://cashmydevice.co.uk/wp-content/uploads/2026/04/cropped-Black-and-Orange-Mobile-Services-Shop-Logo-4-192x192.png",
+      "usps": [
+       "Cash within 24 hours",
+       "Free postage",
+       "Instant quotes",
+       "Secure transactions",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 635,
+        "good": 580,
+        "fair": 460,
+        "poor": 320
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 680,
+        "good": 615,
+        "fair": 495,
+        "poor": 340
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 740,
+        "good": 675,
+        "fair": 540,
+        "poor": 370
+       }
+      }
+     ]
+    },
+    {
+     "recycler": {
+      "id": "6b1c55fa447fbb33e55992b7",
+      "name": "Sell Your Fone",
+      "city": "Preston",
+      "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png",
+      "usps": [
+       "Free postage",
+       "Highest prices",
+       "24/7 support",
+       "Fast payments",
+       "UK based"
+      ]
+     },
+     "storagePricing": [
+      {
+       "storage": "256GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 650,
+        "good": 605,
+        "fair": 495,
+        "poor": 315
+       }
+      },
+      {
+       "storage": "512GB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 695,
+        "good": 645,
+        "fair": 525,
+        "poor": 335
+       }
+      },
+      {
+       "storage": "1TB",
+       "network": "Unlocked",
+       "conditions": {
+        "excellent": 760,
+        "good": 705,
+        "fair": 575,
+        "poor": 365
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "articles": []
+}

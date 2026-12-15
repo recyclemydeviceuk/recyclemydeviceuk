@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import Seo from '../seo/Seo';
 
 const listClass = 'list-disc space-y-2 pl-5 marker:text-ink-400';
 
@@ -170,6 +171,15 @@ const sections: TermsSection[] = [
 export default function TermsAndConditions() {
   return (
     <div className="min-h-screen bg-white">
+      <Seo
+        title="Terms and Conditions | Recycle My Device"
+        description="The terms that apply when you use Recycle My Device to compare phone recycling prices and place an order."
+        path="/terms-and-conditions"
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Terms and Conditions', path: '/terms-and-conditions' },
+        ]}
+      />
       <Header />
 
       <main>

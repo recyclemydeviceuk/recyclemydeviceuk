@@ -1,0 +1,166 @@
+import { ArrowRight, Check } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import Breadcrumbs from '../components/Breadcrumbs';
+import Footer from '../components/Footer';
+import Header from '../components/Header';
+import { Guide, guidePath, GUIDES, GUIDES_UPDATED, GuideSection } from '../seo/guides';
+import Seo, { Crumb } from '../seo/Seo';
+import { absoluteUrl, SITE_URL } from '../seo/site';
+import NotFound from './NotFound';
+
+const CRUMBS: Crumb[] = [
+  { name: 'Home', path: '/' },
+  { name: 'Guides', path: '/guides' },
+];
+
+function GuideCard({ guide }: { guide: Guide }) {
+  return (
+    <Link to={guidePath(guide.slug)} className="group block">
+      <img
+        src={guide.image}
+        alt=""
+        width={1000}
+        height={750}
+        loading="lazy"
+        className="aspect-[4/3] w-full rounded-3xl object-cover"
+      />
+      <h3 className="mt-5 text-xl font-bold leading-snug text-ink-1000 transition-colors group-hover:text-brand-700">
+        {guide.title}
+      </h3>
+      <p className="mt-2 leading-relaxed text-ink-600">{guide.description}</p>
+    </Link>
+  );
+}
+
+export function GuidesIndex() {
+  return (
+    <div className="min-h-screen bg-white">
+      <Seo
+        title="Phone Selling Guides | Recycle My Device"
+        description="Short, practical guides to selling an old phone: wiping it, checking its condition, finding the IMEI and posting it safely."
+        path="/guides"
+        crumbs={CRUMBS}
+      />
+      <Header />
+      <main className="site-container pt-6 sm:pt-10">
+        <Breadcrumbs crumbs={CRUMBS} />
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
+          Guides to selling your phone
+        </h1>
+        <p className="mt-4 max-w-2xl text-ink-600 sm:text-lg">What to do before you post it, and how to get the price you were quoted.</p>
+        <div className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6">
+          {GUIDES.map((guide) => (
+            <GuideCard key={guide.slug} guide={guide} />
+          ))}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function Section({ section }: { section: GuideSection }) {
+  return (
+    <section className="mt-10 sm:mt-12">
+      <h2 className="text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl">{section.heading}</h2>
+      {section.text && <p className="mt-3 leading-relaxed text-ink-700 sm:text-lg">{section.text}</p>}
+      {section.steps && (
+        <ol className="mt-5 space-y-3">
+          {section.steps.map((step, index) => (
+            <li key={step} className="flex gap-4 rounded-2xl bg-ink-100 p-4 sm:p-5">
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
+                {index + 1}
+              </span>
+              <p className="self-center leading-relaxed text-ink-700">{step}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+      {section.points && (
+        <ul className="mt-5 space-y-3">
+          {section.points.map((point) => (
+            <li key={point} className="flex gap-3 leading-relaxed text-ink-700 sm:text-lg">
+              <Check aria-hidden="true" className="mt-1 h-5 w-5 flex-shrink-0 text-brand-700" />
+              {point}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+export default function GuidePage() {
+  const { slug } = useParams<{ slug: string }>();
+  const guide = GUIDES.find((candidate) => candidate.slug === slug);
+  if (!guide) return <NotFound />;
+
+  const path = guidePath(guide.slug);
+  const crumbs = [...CRUMBS, { name: guide.title, path }];
+  const index = GUIDES.indexOf(guide);
+  const more = [1, 2, 3].map((step) => GUIDES[(index + step) % GUIDES.length]);
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Seo
+        title={guide.seoTitle}
+        description={guide.description}
+        path={path}
+        type="article"
+        crumbs={crumbs}
+        schema={[
+          {
+            '@type': 'Article',
+            headline: guide.title,
+            description: guide.description,
+            image: `${SITE_URL}${guide.image}`,
+            datePublished: GUIDES_UPDATED,
+            dateModified: GUIDES_UPDATED,
+            author: { '@id': `${SITE_URL}/#organization` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+            mainEntityOfPage: absoluteUrl(path),
+          },
+        ]}
+      />
+      <Header />
+      <main className="site-container pt-6 sm:pt-10">
+        <Breadcrumbs crumbs={crumbs} />
+        <article className="mx-auto mt-6 max-w-3xl">
+          <h1 className="text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">{guide.title}</h1>
+          <p className="mt-5 text-lg leading-relaxed text-ink-600 sm:text-xl">{guide.intro}</p>
+          <img
+            src={guide.image}
+            alt={guide.imageAlt}
+            width={1200}
+            height={800}
+            fetchPriority="high"
+            className="mt-8 aspect-[3/2] w-full rounded-4xl object-cover"
+          />
+          {guide.sections.map((section) => (
+            <Section key={section.heading} section={section} />
+          ))}
+          <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+            {guide.links.map((link, position) => (
+              <Link key={link.to} to={link.to} className={position === 0 ? 'btn-accent' : 'btn-outline'}>
+                {link.label}
+                {position === 0 && <ArrowRight aria-hidden="true" className="h-4 w-4" />}
+              </Link>
+            ))}
+          </div>
+        </article>
+
+        <section className="pt-16 sm:pt-24" aria-labelledby="more-guides">
+          <h2 id="more-guides" className="section-title mb-8">
+            More guides
+          </h2>
+          <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6">
+            {more.map((other) => (
+              <GuideCard key={other.slug} guide={other} />
+            ))}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}

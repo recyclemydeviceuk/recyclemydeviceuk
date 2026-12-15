@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import { orderAPI } from '../services/api';
+import Seo from '../seo/Seo';
 
 interface OrderResponse {
   success: boolean;
@@ -130,6 +131,7 @@ export default function OrderConfirmation() {
 
   return (
     <div className="min-h-screen bg-white">
+      <Seo title="Order Confirmed | Recycle My Device" description="Order Confirmed" path="/order-confirmation" noindex />
       <Header />
 
       <main className="site-container py-10 sm:py-16">

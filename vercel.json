@@ -1,5 +1,104 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+    {
+      "source": "/checkout",
+      "destination": "/app"
+    },
+    {
+      "source": "/order-confirmation",
+      "destination": "/app"
+    },
+    {
+      "source": "/review",
+      "destination": "/app"
+    },
+    {
+      "source": "/review-recycler",
+      "destination": "/app"
+    },
+    {
+      "source": "/counter-offer/:token",
+      "destination": "/app"
+    },
+    {
+      "source": "/recycler/:path*",
+      "destination": "/app"
+    },
+    {
+      "source": "/panel",
+      "destination": "/app"
+    },
+    {
+      "source": "/panel/:path*",
+      "destination": "/app"
+    },
+    {
+      "source": "/sell/:slug",
+      "destination": "/app"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/app"
+    },
+    {
+      "source": "/phone/:id",
+      "destination": "/app"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(checkout|order-confirmation|review|review-recycler|app)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(counter-offer|recycler|panel|data)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "recyclemydeviceuk.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(devices|images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
   ]
 }

@@ -1,63 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
-import { CatalogueDevice, getCatalogue, getOffers, pickDevices } from '../services/catalogue';
+import { phonePath } from '../seo/phones';
+import { bestPrice, CONDITION_MEANING, CONDITIONS } from '../seo/prices';
+import { CatalogueDevice, pickDevices } from '../services/catalogue';
+import { AllPrices } from '../services/livePrices';
 
 const FEATURED = [/^iphone 16 pro$/i, /^iphone 15$/i, /galaxy s24$/i, /galaxy z flip 7$/i];
 
-const CONDITIONS = [
-  { name: 'Excellent', description: 'Perfect, no signs of use' },
-  { name: 'Good', description: 'Minor scratches, fully working' },
-  { name: 'Fair', description: 'Visible wear but functional' },
-  { name: 'Poor', description: 'Heavy wear or minor damage' },
-];
-
 /** Pick a phone and see today's best live offer for each condition. */
-export default function PriceByCondition() {
-  const [devices, setDevices] = useState<CatalogueDevice[]>([]);
+export default function PriceByCondition({ devices: catalogue, prices }: { devices: CatalogueDevice[]; prices: AllPrices }) {
   const [activeId, setActiveId] = useState('');
-  const [failed, setFailed] = useState(false);
-  // Best price per condition, kept per phone so switching back is instant. Null means no offer.
-  const [prices, setPrices] = useState<Record<string, (number | null)[]>>({});
-
-  useEffect(() => {
-    getCatalogue()
-      .then((catalogue) => {
-        const picked = pickDevices(catalogue, FEATURED);
-        const shown = picked.length > 0 ? picked : catalogue.slice(0, 4);
-        setDevices(shown);
-        setActiveId(shown[0]?._id || '');
-        setFailed(shown.length === 0);
-      })
-      .catch((error) => {
-        console.error('Error loading prices by condition:', error);
-        setFailed(true);
-      });
-  }, []);
-
-  const active = devices.find((device) => device._id === activeId);
-  const activePrices = prices[activeId];
-
-  useEffect(() => {
-    if (!active || activePrices) return;
-    let cancelled = false;
-
-    Promise.all(
-      CONDITIONS.map(({ name }) =>
-        getOffers(active._id, active.storageOptions?.[0], name)
-          .then((offers) => offers[0]?.price ?? null)
-          .catch(() => null),
-      ),
-    ).then((best) => {
-      if (!cancelled) setPrices((current) => ({ ...current, [active._id]: best }));
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [active, activePrices]);
-
-  if (failed) return null;
+  const picked = pickDevices(catalogue, FEATURED);
+  const devices = picked.length > 0 ? picked : catalogue.slice(0, 4);
+  const active = devices.find((device) => device._id === activeId) || devices[0];
 
   // Hold the space while loading so the page does not jump.
   if (!active) {
@@ -70,7 +26,11 @@ export default function PriceByCondition() {
     );
   }
 
-  const highest = Math.max(1, ...(activePrices || []).map((price) => price || 0));
+  const pricesLoaded = Object.keys(prices).length > 0;
+  const pricesFor = (device: CatalogueDevice) =>
+    CONDITIONS.map((name) => bestPrice(prices[device._id], device.storageOptions?.[0], name)?.price || 0);
+  const activePrices = devices.map(pricesFor)[devices.indexOf(active)];
+  const highest = Math.max(1, ...activePrices);
 
   return (
     <section className="bg-ink-100 py-16 sm:py-24" aria-labelledby="price-by-condition">
@@ -91,7 +51,7 @@ export default function PriceByCondition() {
           </div>
           <div className="mt-2 grid grid-cols-4 gap-2 sm:gap-3" role="group" aria-label="Choose a phone">
             {devices.map((device) => {
-              const selected = device._id === activeId;
+              const selected = device._id === active._id;
               return (
                 <button
                   key={device._id}
@@ -131,16 +91,16 @@ export default function PriceByCondition() {
           </p>
 
           <ul className="mt-8 divide-y divide-ink-200 border-y border-ink-200">
-            {CONDITIONS.map(({ name, description }, index) => {
-              const price = activePrices?.[index];
+            {CONDITIONS.map((name, index) => {
+              const price = activePrices[index];
               return (
                 <li key={name} className="py-4 sm:py-5">
                   <div className="flex items-end justify-between gap-4">
                     <div>
                       <p className="text-lg font-bold text-ink-1000">{name}</p>
-                      <p className="text-sm text-ink-600">{description}</p>
+                      <p className="text-sm text-ink-600">{CONDITION_MEANING[name]}</p>
                     </div>
-                    {activePrices ? (
+                    {pricesLoaded ? (
                       <p className="text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl">
                         {price ? `£${Math.round(price)}` : <span className="text-sm text-ink-500">No offer today</span>}
                       </p>
@@ -151,7 +111,7 @@ export default function PriceByCondition() {
                   <div className="mt-3 h-2 overflow-hidden rounded-full bg-ink-200" aria-hidden="true">
                     <div
                       className="h-full rounded-full bg-brand transition-all duration-500"
-                      style={{ width: `${((price || 0) / highest) * 100}%` }}
+                      style={{ width: `${(price / highest) * 100}%` }}
                     />
                   </div>
                 </li>
@@ -160,7 +120,7 @@ export default function PriceByCondition() {
           </ul>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link to={`/phone/${active._id}`} className="btn-accent">
+            <Link to={phonePath(active)} className="btn-accent">
               See all offers
             </Link>
             <Link to="/sell-your-phone" className="btn-outline">

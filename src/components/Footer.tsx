@@ -1,49 +1,62 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
-import { customerAPI } from '../services/api';
-import { ApiResult } from '../services/apiTypes';
+import { FOOTER_CITIES, FOOTER_REGIONS } from '../data/footerPlaces';
+import phoneNames from '../data/phoneNames.json';
+import { brandPath, phoneGroups, shortName } from '../seo/phones';
+import { placePath, PLACES_PATH } from '../seo/places';
 import Logo from './Logo';
 
-interface Brand {
-  _id: string;
-  name: string;
-}
-
 const QUICK_LINKS = [
+  { to: '/', label: 'Home' },
   { to: '/sell-your-phone', label: 'Sell Your Phone' },
   { to: '/how-it-works', label: 'How It Works' },
+  { to: '/guides', label: 'Guides' },
   { to: '/blog', label: 'Blog' },
   { to: '/faqs', label: 'FAQs' },
   { to: '/contact', label: 'Contact Us' },
   { to: '/become-a-seller', label: 'Become a Seller' },
 ];
 
+// One column per maker: the full list first, then each series
+const GROUPS = phoneGroups(phoneNames);
+const PHONE_COLUMNS = GROUPS.filter((group) => group.kind === 'brand').map((brand) => ({
+  title: `Sell ${shortName(brand.name)}`,
+  links: [
+    { to: brandPath(brand.brand), label: 'All models' },
+    ...GROUPS.filter((group) => group.kind === 'series' && group.brand === brand.brand).map((series) => ({
+      to: `/sell/${series.slug}`,
+      label: shortName(series.name).replace(/ series$/, ''),
+    })),
+  ],
+}));
+
+const linkClass = 'inline-flex min-h-8 items-center text-sm text-ink-600 transition-colors hover:text-brand-700';
+
+function LinkGrid({ title, links, className }: { title: string; links: { to: string; label: string }[]; className: string }) {
+  return (
+    <div>
+      <h2 className="mb-3 text-base font-bold text-ink-1000">{title}</h2>
+      <ul className={`grid gap-x-6 ${className}`}>
+        {links.map((link) => (
+          <li key={link.to}>
+            <Link to={link.to} className={linkClass}>
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const placeLinks = (places: [string, string][]) => places.map(([label, slug]) => ({ to: placePath(slug), label }));
+
 export default function Footer() {
-  const [topBrands, setTopBrands] = useState<Brand[]>([]);
-
-  useEffect(() => {
-    const fetchBrands = async () => {
-      try {
-        const response = (await customerAPI.devices.getBrands()) as unknown as ApiResult<Brand[]>;
-        if (response?.success && Array.isArray(response?.data)) {
-          setTopBrands(response.data.slice(0, 4));
-        }
-      } catch (error) {
-        console.error('Failed to fetch brands:', error);
-      }
-    };
-
-    fetchBrands();
-  }, []);
-
-  const linkClass = 'text-sm text-ink-600 transition-colors hover:text-brand-700';
-
   return (
     <footer className="mt-16 px-3 pb-0 sm:mt-24 sm:px-4">
       <div className="mx-auto max-w-site">
         <div className="rounded-4xl border border-ink-200 bg-ink-100 px-6 py-10 sm:rounded-5xl sm:px-10 sm:py-14 lg:px-14">
-          <div className="grid gap-10 lg:grid-cols-[1.4fr,1fr,1fr,1.2fr]">
+          <div className="grid gap-10 lg:grid-cols-[1.5fr,1.3fr,1.2fr]">
             {/* Brand */}
             <div>
               <Link to="/" aria-label="Recycle My Device home">
@@ -71,44 +84,11 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Links */}
-            <div>
-              <h4 className="mb-4 text-base font-bold text-ink-1000">Links</h4>
-              <ul className="space-y-3">
-                {QUICK_LINKS.map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className={linkClass}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Brands */}
-            <div>
-              <h4 className="mb-4 text-base font-bold text-ink-1000">Popular Brands</h4>
-              <ul className="space-y-3">
-                {(topBrands.length > 0 ? topBrands : [{ _id: 'apple', name: 'Apple' }, { _id: 'samsung', name: 'Samsung' }]).map(
-                  (brand) => (
-                    <li key={brand._id}>
-                      <Link to={`/sell-your-phone?brand=${encodeURIComponent(brand.name)}`} className={linkClass}>
-                        Sell {brand.name}
-                      </Link>
-                    </li>
-                  ),
-                )}
-                <li>
-                  <Link to="/sell-your-phone" className={linkClass}>
-                    All Phones
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            <LinkGrid title="Links" links={QUICK_LINKS} className="grid-cols-2" />
 
             {/* Contact */}
             <div>
-              <h4 className="mb-4 text-base font-bold text-ink-1000">Contact</h4>
+              <h2 className="mb-4 text-base font-bold text-ink-1000">Contact</h2>
               <ul className="space-y-3 text-sm text-ink-600">
                 <li className="flex items-center gap-3">
                   <Phone className="h-4 w-4 flex-shrink-0 text-ink-1000" />
@@ -131,6 +111,19 @@ export default function Footer() {
                 </li>
               </ul>
             </div>
+          </div>
+
+          {/* Phones and places: every series, region and major city is one click from any page */}
+          <div className="mt-10 grid gap-10 border-t border-ink-200 pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {PHONE_COLUMNS.map((column) => (
+              <LinkGrid key={column.title} title={column.title} links={column.links} className="grid-cols-2" />
+            ))}
+            <LinkGrid
+              title="Sell by region"
+              links={[...placeLinks(FOOTER_REGIONS), { to: PLACES_PATH, label: 'All UK locations' }]}
+              className="grid-cols-2"
+            />
+            <LinkGrid title="Sell by city" links={placeLinks(FOOTER_CITIES)} className="grid-cols-2" />
           </div>
 
           <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-ink-200 pt-6 text-sm text-ink-600 sm:flex-row">

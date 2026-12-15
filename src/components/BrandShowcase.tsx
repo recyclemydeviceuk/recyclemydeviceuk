@@ -1,11 +1,12 @@
 import { ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
-import { CatalogueDevice, getCatalogue, pickDevices } from '../services/catalogue';
+import { brandPath } from '../seo/phones';
+import { CatalogueDevice, pickDevices } from '../services/catalogue';
 
 interface BrandShowcaseProps {
   brands: string[];
+  devices: CatalogueDevice[];
 }
 
 // Recognisable recent phones for the artwork. Brands without a list use their newest models.
@@ -15,15 +16,7 @@ const BRAND_ARTWORK: Record<string, RegExp[]> = {
 };
 
 /** "Sell by brand" cards: brand name on the left, two of its phones on the right. */
-export default function BrandShowcase({ brands }: BrandShowcaseProps) {
-  const [devices, setDevices] = useState<CatalogueDevice[]>([]);
-
-  useEffect(() => {
-    getCatalogue()
-      .then(setDevices)
-      .catch((error) => console.error('Error loading the brand cards:', error));
-  }, []);
-
+export default function BrandShowcase({ brands, devices }: BrandShowcaseProps) {
   if (brands.length === 0) return null;
 
   return (
@@ -48,7 +41,7 @@ export default function BrandShowcase({ brands }: BrandShowcaseProps) {
           return (
             <Link
               key={brand}
-              to={`/sell-your-phone?brand=${encodeURIComponent(brand)}`}
+              to={brandPath(brand)}
               className="group relative flex h-56 overflow-hidden rounded-3xl border border-transparent bg-ink-100 p-6 transition-colors hover:border-brand sm:h-72 sm:p-8 lg:h-80"
             >
               <div className="relative z-10 flex flex-col">

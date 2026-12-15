@@ -1,10 +1,13 @@
 import { Check, Loader2, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { deviceAPI, pricingAPI } from '../services/api';
+import { deviceAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
 import { deviceImage, FALLBACK_DEVICE_IMAGE, onDeviceImageError } from '../data/deviceImages';
-import { getCatalogue } from '../services/catalogue';
+import { phonePath } from '../seo/phones';
+import { offersFor } from '../seo/prices';
+import { CatalogueDevice } from '../services/catalogue';
+import { AllPrices } from '../services/livePrices';
 
 interface Device {
   _id: string;
@@ -17,38 +20,30 @@ interface Device {
   storageOptions?: string[];
 }
 
-interface PricingOffer {
-  recycler: {
-    id: string;
-    name: string;
-    logo: string;
-    city: string;
-  };
-  price: number;
-}
-
-// Newer flagships make the best hero; fall back to a random device.
+// Newer flagships make the best hero; fall back to the newest one.
 const HERO_PREFERENCE = [/iphone 17 pro max/i, /iphone 17 pro/i, /iphone 16 pro max/i, /iphone 16 pro/i, /galaxy s25 ultra/i];
 
-function pickFeaturedDevice(devices: Device[]): Device {
+function pickFeaturedDevice(devices: CatalogueDevice[]): CatalogueDevice | undefined {
   for (const pattern of HERO_PREFERENCE) {
     const match = devices.find((d) => pattern.test(d.name));
     if (match) return match;
   }
-  return devices[Math.floor(Math.random() * devices.length)];
+  return devices[0];
 }
 
 const TRUST_POINTS = ['Free postage', 'Fast payment', 'Verified UK recyclers'];
 
-export default function Hero() {
+interface HeroProps {
+  /** Null while the phone list is loading. */
+  devices: CatalogueDevice[] | null;
+  prices: AllPrices;
+}
+
+export default function Hero({ devices, prices }: HeroProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<Device[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [showResults, setShowResults] = useState(false);
-  const [featuredDevice, setFeaturedDevice] = useState<Device | null>(null);
-  const [featuredPrices, setFeaturedPrices] = useState<PricingOffer[]>([]);
-  const [isLoadingPrices, setIsLoadingPrices] = useState(true);
-  const [searchPlaceholder, setSearchPlaceholder] = useState('Search e.g. iPhone 15, Galaxy S24');
   const searchRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
@@ -100,56 +95,26 @@ export default function Hero() {
       return;
     }
     if (searchResults.length === 1) {
-      handleDeviceClick(searchResults[0]._id);
+      handleDeviceClick(searchResults[0]);
       return;
     }
     navigate(`/sell-your-phone?search=${encodeURIComponent(term)}`);
   };
 
-  const handleDeviceClick = (deviceId: string) => {
-    navigate(`/phone/${deviceId}`);
+  const handleDeviceClick = (device: Device) => {
+    navigate(phonePath(device));
     setShowResults(false);
     setSearchQuery('');
   };
 
-  // Featured device, live offers and a placeholder built from real catalogue names
-  useEffect(() => {
-    const fetchFeaturedDevice = async () => {
-      try {
-        const devices: Device[] = await getCatalogue();
-        if (devices.length === 0) return;
-
-        // Short placeholder from a real catalogue name so it never gets cut off.
-        const sample = devices.find((d) => d.name.length <= 18);
-        if (sample) {
-          setSearchPlaceholder(`Search e.g. ${sample.name}`);
-        }
-
-        const device = pickFeaturedDevice(devices);
-        setFeaturedDevice(device);
-
-        const storage = device.storageOptions?.[0] || '256GB';
-        const pricingResponse = (await pricingAPI.getDevicePrices(device._id, storage, 'Good')) as unknown as ApiResult<{
-          offers?: PricingOffer[];
-        }>;
-        const offers: PricingOffer[] = (pricingResponse.data?.offers || []).filter(
-          (offer: PricingOffer) => offer.price > 0,
-        );
-        if (offers.length > 0) {
-          setFeaturedPrices([...offers].sort((a, b) => b.price - a.price).slice(0, 2));
-        }
-      } catch (error) {
-        console.error('Error fetching featured device:', error);
-      } finally {
-        setIsLoadingPrices(false);
-      }
-    };
-
-    fetchFeaturedDevice();
-  }, []);
-
-  const bestOffer = featuredPrices[0];
-  const nextOffer = featuredPrices[1];
+  const featuredDevice = devices ? pickFeaturedDevice(devices) : undefined;
+  const [bestOffer, nextOffer] = featuredDevice
+    ? offersFor(prices[featuredDevice._id], featuredDevice.storageOptions?.[0], 'Good')
+    : [];
+  const isLoadingPrices = devices === null || (Boolean(featuredDevice) && Object.keys(prices).length === 0);
+  // Short placeholder from a real catalogue name so it never gets cut off.
+  const sample = devices?.find((device) => device.name.length <= 18);
+  const searchPlaceholder = sample ? `Search e.g. ${sample.name}` : 'Search e.g. iPhone 15, Galaxy S24';
 
   return (
     <section className="relative overflow-hidden bg-white">
@@ -198,7 +163,7 @@ export default function Hero() {
                   <button
                     key={device._id}
                     type="button"
-                    onClick={() => handleDeviceClick(device._id)}
+                    onClick={() => handleDeviceClick(device)}
                     className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-ink-100"
                   >
                     <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-ink-100">
@@ -249,6 +214,7 @@ export default function Hero() {
               <img
                 src={featuredDevice.image || FALLBACK_DEVICE_IMAGE}
                 alt={featuredDevice.name}
+                fetchPriority="high"
                 className="h-full w-auto max-w-full object-contain mix-blend-multiply drop-shadow-xl sm:h-[85%] lg:h-[88%]"
                 onError={onDeviceImageError}
               />
@@ -305,14 +271,9 @@ export default function Hero() {
               <p className="mt-3 text-sm text-ink-500">Search your device to see live offers.</p>
             )}
 
-            <button
-              type="button"
-              onClick={() => featuredDevice && navigate(`/phone/${featuredDevice._id}`)}
-              disabled={!featuredDevice}
-              className="btn-accent mt-4 w-full"
-            >
+            <Link to={featuredDevice ? phonePath(featuredDevice) : '/sell-your-phone'} className="btn-accent mt-4 w-full">
               Compare all offers
-            </button>
+            </Link>
           </div>
         </div>
       </div>

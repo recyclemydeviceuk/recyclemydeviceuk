@@ -1,0 +1,292 @@
+/** Plain how-to guides. Each one is linked from the phone and location pages where it helps. */
+
+export interface GuideSection {
+  heading: string;
+  text?: string;
+  steps?: string[];
+  points?: string[];
+}
+
+export interface Guide {
+  slug: string;
+  title: string;
+  /** Browser and search title */
+  seoTitle: string;
+  description: string;
+  intro: string;
+  image: string;
+  imageAlt: string;
+  sections: GuideSection[];
+  links: { to: string; label: string }[];
+}
+
+export const GUIDES_UPDATED = '2026-12-16';
+
+export const guidePath = (slug: string) => `/guides/${slug}`;
+
+export const GUIDES: Guide[] = [
+  {
+    slug: 'wipe-iphone-before-selling',
+    title: 'How to wipe your iPhone before you sell it',
+    seoTitle: 'How to Wipe an iPhone Before Selling It',
+    description:
+      'Back up, sign out of your Apple Account, erase your iPhone and check Activation Lock is off. The exact settings to tap, in the right order.',
+    intro:
+      'Set aside about half an hour and do these in order. The step people miss is signing out, and a recycler can’t buy an iPhone that’s still locked to someone’s account.',
+    image: '/images/home/phone-reset.webp',
+    imageAlt: 'A freshly reset phone showing the Hello screen',
+    sections: [
+      {
+        heading: 'Save what you want to keep',
+        steps: [
+          'Connect to Wi-Fi and plug the phone in.',
+          'Open Settings, tap your name, then iCloud, then iCloud Backup.',
+          'Tap Back Up Now and wait for it to finish. If you don’t have enough iCloud space, back up to a Mac or PC with a cable instead.',
+          'If you use an Apple Watch, unpair it in the Watch app first. That backs the watch up too.',
+        ],
+      },
+      {
+        heading: 'Sign out and erase',
+        steps: [
+          'Open Settings, tap your name, scroll down and tap Sign Out. Enter your password when asked. This turns off Find My.',
+          'Go to Settings, General, Transfer or Reset iPhone.',
+          'Tap Erase All Content and Settings and follow the prompts.',
+          'If you have an eSIM and you’re moving to a new phone, transfer it before you choose to delete it.',
+        ],
+      },
+      {
+        heading: 'Check it worked',
+        text: 'The phone should restart to the Hello screen. Go as far as choosing a language and joining Wi-Fi. If it asks for an Apple Account that was used on it before, Activation Lock is still on and you need to sign out properly.',
+      },
+      {
+        heading: 'Already erased it, or the screen is broken?',
+        text: 'Sign in at icloud.com/find on any browser, choose the phone, erase it if you haven’t already, then choose Remove This Device. That takes it off your account without needing the phone in your hand.',
+      },
+      {
+        heading: 'Before it goes in the box',
+        points: ['Take out the SIM card, if it has one.', 'Keep your case, charger and cable. You don’t need to send them.', 'Switch the phone off.'],
+      },
+    ],
+    links: [
+      { to: '/sell/iphone', label: 'See what your iPhone is worth' },
+      { to: '/guides/post-a-phone-safely', label: 'How to post it safely' },
+    ],
+  },
+  {
+    slug: 'wipe-samsung-galaxy-before-selling',
+    title: 'How to wipe your Samsung Galaxy before you sell it',
+    seoTitle: 'How to Wipe a Samsung Phone Before Selling It',
+    description:
+      'Back up your Galaxy, remove your Google and Samsung accounts, then factory reset it. The right order matters, and here’s why.',
+    intro:
+      'Remove your accounts before you reset. Android locks a phone to the last Google account if you reset it the wrong way round, and then nobody else can use it.',
+    image: '/images/home/phone-repair.webp',
+    imageAlt: 'Technician repairing an opened phone',
+    sections: [
+      {
+        heading: 'Save what you want to keep',
+        steps: [
+          'Open Settings, then Accounts and backup.',
+          'Back up to Samsung Cloud, Google Drive or both. Check your photos have finished uploading.',
+          'Move anything you need out of Secure Folder. A reset deletes it for good.',
+          'Moving to another Galaxy? Smart Switch copies everything across directly.',
+        ],
+      },
+      {
+        heading: 'Remove your accounts',
+        steps: [
+          'Go to Settings, Accounts and backup, Manage accounts.',
+          'Tap your Google account, then Remove account. Repeat for any others.',
+          'Do the same for your Samsung account.',
+        ],
+      },
+      {
+        heading: 'Reset the phone',
+        steps: [
+          'Go to Settings, General management, Reset.',
+          'Tap Factory data reset, scroll down and tap Reset.',
+          'Enter your PIN if asked, then confirm. The phone restarts when it’s done.',
+        ],
+      },
+      {
+        heading: 'Check it worked',
+        text: 'You should see the Welcome screen. If it asks you to verify a Google account that was on the phone before, sign in with it, remove the account in Settings and reset again.',
+      },
+      {
+        heading: 'Before it goes in the box',
+        points: ['Take out the SIM and any microSD card. They can’t be returned.', 'Leave the S Pen in its slot if you have an Ultra or a Note.', 'Switch the phone off.'],
+      },
+    ],
+    links: [
+      { to: '/sell/samsung-galaxy', label: 'See what your Galaxy is worth' },
+      { to: '/guides/post-a-phone-safely', label: 'How to post it safely' },
+    ],
+  },
+  {
+    slug: 'check-phone-condition',
+    title: 'What condition is your phone in?',
+    seoTitle: 'Phone Condition Guide: Excellent, Good, Fair or Poor?',
+    description:
+      'What recyclers mean by Excellent, Good, Fair and Poor, plus a five-minute check to pick the right one and avoid a lower offer later.',
+    intro:
+      'Getting this right is the best way to be paid the price you were quoted. Clean the phone, take the case and screen protector off, and look at it under a bright light.',
+    image: '/images/home/postage-label.webp',
+    imageAlt: 'Laptop and phone on a tidy white desk',
+    sections: [
+      {
+        heading: 'The four conditions',
+        points: [
+          'Excellent: perfect, no signs of use. If you can find a mark, it isn’t this one.',
+          'Good: minor scratches and fully working. Most phones that have lived in a case are Good.',
+          'Fair: visible wear but functional. Think scuffed corners and scratches you can feel.',
+          'Poor: heavy wear or minor damage, such as a cracked screen or back.',
+        ],
+      },
+      {
+        heading: 'A five-minute check',
+        steps: [
+          'Turn the screen off and tilt it under a light to find scratches.',
+          'Turn it on with a plain white picture and look for lines, dark spots or ghost images.',
+          'Run your finger around the frame and the camera glass.',
+          'Try every button, both cameras, the speaker, the microphone and charging.',
+          'Test Face ID or the fingerprint reader.',
+          'On an iPhone, open Settings, Battery, then Battery Health to see how worn the battery is.',
+        ],
+      },
+      {
+        heading: 'Not sure between two?',
+        text: 'Choose the lower one. If the phone arrives in worse condition than you said, the recycler can offer less. You’re free to say no and ask for it back, but you’ll have lost time and may have to pay the return postage.',
+      },
+    ],
+    links: [
+      { to: '/sell-your-phone', label: 'Compare prices for your phone' },
+      { to: '/guides/find-imei-number', label: 'How to find your IMEI number' },
+    ],
+  },
+  {
+    slug: 'find-imei-number',
+    title: 'How to find your phone’s IMEI number',
+    seoTitle: 'How to Find Your IMEI Number (iPhone and Android)',
+    description:
+      'Dial *#06# to see your IMEI in seconds, or find it in Settings. What the 15-digit number is for and why buyers check it before they pay.',
+    intro:
+      'Dial *#06# on the keypad. You don’t need to press call. A 15-digit number appears, and that’s your IMEI. Phones with two SIMs show two.',
+    image: '/images/home/phone-reset.webp',
+    imageAlt: 'A freshly reset phone showing the Hello screen',
+    sections: [
+      {
+        heading: 'Other ways to find it',
+        points: [
+          'iPhone: Settings, General, About, then scroll down to IMEI.',
+          'Samsung Galaxy: Settings, About phone.',
+          'Phone won’t turn on: check the original box, your network’s paperwork or, on many iPhones, the SIM tray.',
+          'Lost the phone too: Apple and Google both list your devices and their IMEI numbers when you sign in to your account on the web.',
+        ],
+      },
+      {
+        heading: 'Why buyers check it',
+        text: 'Every phone has its own IMEI. When a phone is reported lost or stolen, UK networks block that number so it can’t make calls. Recyclers look it up before they pay, and they can’t buy a phone that’s been blocked.',
+      },
+      {
+        heading: 'What if mine comes up as blocked?',
+        text: 'It can happen to a phone you own, usually because it was reported lost and then found again, or because money is still owed on a contract. Speak to the network that blocked it. They’re the only ones who can lift it.',
+      },
+      {
+        heading: 'Write it down before you post',
+        text: 'Keep a note of the IMEI with your proof of postage. If anything goes missing in the post, it proves exactly which phone you sent.',
+      },
+    ],
+    links: [
+      { to: '/sell-your-phone', label: 'Compare prices for your phone' },
+      { to: '/guides/post-a-phone-safely', label: 'How to post it safely' },
+    ],
+  },
+  {
+    slug: 'post-a-phone-safely',
+    title: 'How to post a phone safely',
+    seoTitle: 'How to Post a Phone Safely in the UK',
+    description:
+      'Pack your phone so it arrives in the condition it left in. What box to use, the rules on batteries, and the receipt you should keep.',
+    intro:
+      'A phone that arrives with a new crack is worth less than the one you sent. Five minutes of careful packing sorts that out.',
+    image: '/images/home/postage-pack.webp',
+    imageAlt: 'Someone packing a small cardboard box at a table',
+    sections: [
+      {
+        heading: 'Pack it',
+        steps: [
+          'Wipe the phone, take out the SIM and switch it off.',
+          'Wrap it in two or three layers of bubble wrap and tape it closed.',
+          'Put it in a small, rigid box. Padded envelopes bend, so avoid them.',
+          'Fill the gaps with paper until nothing moves when you shake it.',
+          'Tape every opening and stick the label flat on the biggest side. Cover up any old labels.',
+        ],
+      },
+      {
+        heading: 'Mind the battery',
+        text: 'Royal Mail accepts phones with the battery fitted inside. Don’t post a loose battery, and don’t post a phone with a swollen, leaking or damaged battery. Take that to a household recycling centre and tell the staff what’s wrong with it.',
+      },
+      {
+        heading: 'Hand it over and keep the receipt',
+        text: 'Take it to a Post Office counter or another Royal Mail drop-off point and ask for proof of postage. Take a photo of the receipt and the tracking number, and keep both until you’ve been paid.',
+      },
+      {
+        heading: 'Take two photos first',
+        text: 'One of the front with the screen on, one of the back. If the recycler disagrees about the condition, you’ll have something to show them.',
+      },
+    ],
+    links: [
+      { to: '/sell-my-phone', label: 'Find your nearest Post Office branch' },
+      { to: '/faqs', label: 'What if it gets lost in the post?' },
+    ],
+  },
+  {
+    slug: 'sell-or-recycle-old-phone',
+    title: 'Should you sell your old phone or recycle it?',
+    seoTitle: 'Sell or Recycle an Old Phone? How to Decide',
+    description:
+      'Most phones from the last few years are worth selling, even with a cracked screen. How to check, and where to recycle one that has no value left.',
+    intro:
+      'If it turns on, get a price before you do anything else. Even phones in poor condition sell, because the parts inside are worth reusing.',
+    image: '/images/home/forest.webp',
+    imageAlt: 'Path winding through a green woodland',
+    sections: [
+      {
+        heading: 'Sell it if',
+        points: [
+          'You can find the model in our list. That means at least one recycler may make an offer.',
+          'It works but looks tired. Wear lowers the price, it doesn’t remove it.',
+          'The screen is cracked but the phone still turns on. Choose Poor as the condition.',
+        ],
+      },
+      {
+        heading: 'Recycle it if',
+        points: [
+          'Nobody makes an offer for the model.',
+          'It’s locked to an account you can’t get into.',
+          'The battery is swollen or damaged. Don’t post it or put it in a bin.',
+        ],
+      },
+      {
+        heading: 'Where to recycle it',
+        points: [
+          'Household recycling centres take phones with other small electricals.',
+          'Shops that sell electricals have to help you get rid of your old one for free when you buy a like-for-like replacement.',
+          'Many charities accept old phones and raise money from them.',
+        ],
+      },
+      {
+        heading: 'Never put it in the bin',
+        text: 'Phone batteries can catch fire when they’re crushed in a bin lorry, and the gold, copper and cobalt inside are lost. Wipe the phone first, whichever way it goes.',
+      },
+      {
+        heading: 'Don’t leave it in a drawer',
+        text: 'Phones usually lose value as newer models come out, so the best time to sell a spare one is now.',
+      },
+    ],
+    links: [
+      { to: '/sell-your-phone', label: 'Check what yours is worth' },
+      { to: '/sell-my-phone', label: 'Find a recycling centre near you' },
+    ],
+  },
+];

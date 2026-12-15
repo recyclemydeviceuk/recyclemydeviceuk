@@ -1,4 +1,3 @@
-import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
@@ -14,48 +13,45 @@ import PreparePhone from '../components/PreparePhone';
 import SecondLife from '../components/SecondLife';
 import LatestArticles from '../components/LatestArticles';
 import Footer from '../components/Footer';
-import { brandAPI } from '../services/api';
-import { ApiResult } from '../services/apiTypes';
-
-interface Brand {
-  _id: string;
-  name: string;
-}
-
-const FALLBACK_BRANDS = ['Apple', 'Samsung', 'Google', 'OnePlus'];
+import Seo from '../seo/Seo';
+import { useBuiltPageData } from '../seo/pageData';
+import { SITE_NAME, SITE_URL } from '../seo/site';
+import { useCatalogue } from '../services/catalogue';
+import { useLivePrices } from '../services/livePrices';
 
 export default function Home() {
-  const [brands, setBrands] = useState<string[]>([]);
-  const showcaseBrands = useMemo(() => brands.slice(0, 4), [brands]);
-
-  useEffect(() => {
-    const fetchBrands = async () => {
-      try {
-        const response = (await brandAPI.getAllBrands()) as unknown as ApiResult<Brand[]>;
-        if (response.success && Array.isArray(response.data) && response.data.length > 0) {
-          setBrands(response.data.slice(0, 6).map((brand: Brand) => brand.name));
-          return;
-        }
-        setBrands(FALLBACK_BRANDS);
-      } catch (error) {
-        console.error('Error fetching brands:', error);
-        setBrands(FALLBACK_BRANDS);
-      }
-    };
-
-    fetchBrands();
-  }, []);
+  const built = useBuiltPageData('/');
+  const { devices: loaded, failed } = useCatalogue(built?.devices);
+  const devices = loaded || (failed ? [] : null);
+  const phones = devices || [];
+  const prices = useLivePrices(built?.prices);
+  const brands = [...new Set(phones.map((device) => device.brand?.name).filter(Boolean))].slice(0, 4);
 
   return (
     <div className="min-h-screen bg-white">
+      <Seo
+        title="Sell My Phone | Compare UK Phone Recycling Prices"
+        description="Sell your old iPhone or Samsung for the best price. Compare offers from verified UK recyclers, post it free and get paid by bank transfer."
+        path="/"
+        schema={[
+          {
+            '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
+            name: SITE_NAME,
+            url: `${SITE_URL}/`,
+            inLanguage: 'en-GB',
+            publisher: { '@id': `${SITE_URL}/#organization` },
+          },
+        ]}
+      />
       <Header />
-      <Hero />
+      <Hero devices={devices} prices={prices} />
       <HowItWorks />
-      <BrandShowcase brands={showcaseBrands} />
-      <PopularDevices brands={brands} />
-      <PriceByCondition />
-      <WhySellWithUs />
-      <PhoneRanges />
+      <BrandShowcase brands={brands} devices={phones} />
+      <PopularDevices brands={brands} devices={phones} />
+      <PriceByCondition devices={phones} prices={prices} />
+      <WhySellWithUs devices={devices} prices={prices} />
+      <PhoneRanges devices={phones} prices={prices} />
       <FreePostage />
       <PreparePhone />
       <WhatSetsUsApart />

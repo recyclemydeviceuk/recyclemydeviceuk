@@ -4,20 +4,14 @@ import { Link, useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import DeviceCard from '../components/DeviceCard';
-import { deviceAPI, brandAPI } from '../services/api';
-import { ApiResult } from '../services/apiTypes';
+import Seo from '../seo/Seo';
+import { useBuiltPageData } from '../seo/pageData';
+import { phoneGroups, phonePath, shortName } from '../seo/phones';
+import { absoluteUrl } from '../seo/site';
+import { useCatalogue } from '../services/catalogue';
 
-interface Phone {
-  _id: string;
-  name: string;
-  brand: {
-    _id: string;
-    name: string;
-  };
-  image: string;
-  category: string;
-  storageOptions: string[];
-}
+const PATH = '/sell-your-phone';
+const unique = (values: (string | undefined)[]) => [...new Set(values.filter((value): value is string => Boolean(value)))];
 
 export default function SellYourPhone() {
   const [searchParams] = useSearchParams();
@@ -26,154 +20,14 @@ export default function SellYourPhone() {
   const [sortBy, setSortBy] = useState('name');
   const [searchQuery, setSearchQuery] = useState(() => searchParams.get('search') || '');
   const [isSortOpen, setIsSortOpen] = useState(false);
-  const [phones, setPhones] = useState<Phone[]>([]);
-  const [brands, setBrands] = useState<string[]>(['All']);
-  const [categories, setCategories] = useState<string[]>(['All']);
-  const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
-  const [totalDevices, setTotalDevices] = useState(0);
+  const { devices, failed } = useCatalogue(useBuiltPageData(PATH)?.devices);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const observerTarget = useRef<HTMLDivElement>(null);
-  
-  const DEVICES_PER_PAGE = 18; // 3 rows × 6 devices
 
   // Follow the link when it changes while this page is already open
   useEffect(() => {
     setSearchQuery(searchParams.get('search') || '');
     setSelectedBrand(searchParams.get('brand') || 'All');
   }, [searchParams]);
-
-  // Fetch brands and categories for the filters on mount
-  useEffect(() => {
-    const fetchInitialData = async () => {
-      try {
-        // Fetch brands
-        const brandsResponse: any = await brandAPI.getAllBrands();
-        if (brandsResponse.success) {
-          const brandNames = brandsResponse.data.map((b: any) => b.name);
-          setBrands(['All', ...brandNames]);
-        }
-
-        // Fetch categories from utilities
-        try {
-          const categoriesResponse: any = await deviceAPI.getCategories();
-          if (categoriesResponse.success && categoriesResponse.data) {
-            // Backend returns array of strings directly
-            setCategories(['All', ...categoriesResponse.data]);
-          }
-        } catch (err) {
-          console.error('Error fetching categories:', err);
-          // Set default categories as fallback
-          setCategories(['All', 'Smartphone', 'Tablet', 'Laptop', 'Smartwatch', 'Console']);
-        }
-      } catch (err) {
-        console.error('Error fetching filters:', err);
-      }
-    };
-
-    fetchInitialData();
-  }, []);
-
-  // Fetch the first page on mount and again whenever a filter changes. A newer change replaces an older one.
-  const isFirstLoad = useRef(true);
-  useEffect(() => {
-    let cancelled = false;
-
-    const fetchFilteredDevices = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        setPage(1);
-
-        const devicesResponse = (await deviceAPI.getAllDevices({
-          page: 1,
-          limit: DEVICES_PER_PAGE,
-          brand: selectedBrand !== 'All' ? selectedBrand : undefined,
-          category: selectedCategory !== 'All' ? selectedCategory : undefined,
-          search: searchQuery || undefined,
-          sortBy,
-        })) as unknown as ApiResult<Phone[]>;
-
-        if (!cancelled && devicesResponse.success) {
-          const list = devicesResponse.data || [];
-          setPhones(list);
-          setTotalDevices(devicesResponse.pagination?.total || 0);
-          setHasMore(list.length === DEVICES_PER_PAGE);
-        }
-      } catch (err: any) {
-        console.error('Error fetching devices:', err);
-        if (!cancelled) setError(err.response?.data?.message || 'Failed to load devices');
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-
-    // Debounce for search query
-    const timeoutId = setTimeout(() => {
-      isFirstLoad.current = false;
-      fetchFilteredDevices();
-    }, searchQuery && !isFirstLoad.current ? 500 : 0);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timeoutId);
-    };
-  }, [selectedBrand, selectedCategory, searchQuery, sortBy]);
-
-  // Load more devices
-  const loadMoreDevices = async () => {
-    if (loadingMore || !hasMore) return;
-
-    try {
-      setLoadingMore(true);
-      const nextPage = page + 1;
-
-      const devicesResponse: any = await deviceAPI.getAllDevices({
-        page: nextPage,
-        limit: DEVICES_PER_PAGE,
-        brand: selectedBrand !== 'All' ? selectedBrand : undefined,
-        category: selectedCategory !== 'All' ? selectedCategory : undefined,
-        search: searchQuery || undefined,
-        sortBy,
-      });
-
-      if (devicesResponse.success) {
-        setPhones(prev => [...prev, ...devicesResponse.data]);
-        setPage(nextPage);
-        setHasMore(devicesResponse.data.length === DEVICES_PER_PAGE);
-      }
-    } catch (err: any) {
-      console.error('Error loading more devices:', err);
-    } finally {
-      setLoadingMore(false);
-    }
-  };
-
-  // Infinite scroll observer
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && hasMore && !loading && !loadingMore) {
-          loadMoreDevices();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    const currentTarget = observerTarget.current;
-    if (currentTarget) {
-      observer.observe(currentTarget);
-    }
-
-    return () => {
-      if (currentTarget) {
-        observer.unobserve(currentTarget);
-      }
-    };
-  }, [hasMore, loading, loadingMore, page, selectedBrand, searchQuery, sortBy]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -185,17 +39,51 @@ export default function SellYourPhone() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const catalogue = devices || [];
+  const loading = !devices && !failed;
+  const brands = ['All', ...unique(catalogue.map((phone) => phone.brand?.name))];
+  const categories = ['All', ...unique(catalogue.map((phone) => phone.category))];
+  const series = phoneGroups(catalogue).filter((group) => group.kind === 'series');
 
-  // No client-side filtering - backend handles it
-  const displayedPhones = phones;
+  const words = searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
+  const phones = catalogue
+    .filter((phone) => selectedBrand === 'All' || phone.brand?.name.toLowerCase() === selectedBrand.toLowerCase())
+    .filter((phone) => selectedCategory === 'All' || phone.category === selectedCategory)
+    .filter((phone) => {
+      const text = `${phone.brand?.name} ${phone.name}`.toLowerCase();
+      return words.every((word) => text.includes(word));
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }) * (sortBy === 'name-desc' ? -1 : 1));
 
   const sortLabel = sortBy === 'name-desc' ? 'Name (Z-A)' : 'Name (A-Z)';
 
   return (
     <div className="min-h-screen bg-white">
+      <Seo
+        title="Sell Your Phone | Compare iPhone and Samsung Prices"
+        description={`Choose from ${catalogue.length > 0 ? `${catalogue.length} iPhone and Samsung Galaxy models` : 'iPhone and Samsung Galaxy models'} and compare what UK recyclers will pay today. Free postage and bank transfer payment.`}
+        path={PATH}
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Sell Your Phone', path: PATH },
+        ]}
+        schema={[
+          {
+            '@type': 'ItemList',
+            name: 'Phones you can sell',
+            numberOfItems: catalogue.length,
+            itemListElement: catalogue.map((phone, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: phone.name,
+              url: absoluteUrl(phonePath(phone)),
+            })),
+          },
+        ]}
+      />
       <Header />
 
-      <div className="site-container pt-6 sm:pt-10">
+      <main className="site-container pt-6 sm:pt-10">
         {/* Breadcrumb */}
         <nav className="mb-4 flex items-center gap-2 text-sm text-ink-500" aria-label="Breadcrumb">
           <Link to="/" className="transition-colors hover:text-brand-700">Home</Link>
@@ -288,7 +176,7 @@ export default function SellYourPhone() {
             </div>
           </div>
 
-          {categories.length > 1 && (
+          {categories.length > 2 && (
             <div className="flex items-center gap-4">
               <span className="hidden w-20 flex-shrink-0 text-sm font-semibold text-ink-1000 sm:block">Category</span>
               <div className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
@@ -323,26 +211,25 @@ export default function SellYourPhone() {
         )}
 
         {/* Error */}
-        {error && (
+        {failed && (
           <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-5">
-            <p className="text-red-600">{error}</p>
+            <p className="text-red-600">We couldn’t load the phones. Please refresh the page to try again.</p>
           </div>
         )}
 
         {/* Results count */}
-        {!loading && !error && (
+        {devices && (
           <p className="mb-5 mt-6 text-sm text-ink-600">
-            Showing <span className="font-semibold text-ink-1000">{phones.length}</span>
-            {totalDevices > 0 ? ` of ${totalDevices}` : ''} phones
+            Showing <span className="font-semibold text-ink-1000">{phones.length}</span> of {catalogue.length} phones
           </p>
         )}
 
         {/* Grid */}
-        {!loading && !error && (
+        {devices && (
           <>
-            {displayedPhones.length > 0 ? (
+            {phones.length > 0 ? (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-                {displayedPhones.map((phone) => (
+                {phones.map((phone) => (
                   <DeviceCard key={phone._id} device={phone} />
                 ))}
               </div>
@@ -353,18 +240,21 @@ export default function SellYourPhone() {
               </div>
             )}
 
-            {loadingMore && (
-              <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-5 w-5 animate-spin text-ink-400" />
-                <span className="ml-2 text-sm text-ink-600">Loading more devices...</span>
+            <section className="pt-16 sm:pt-24" aria-labelledby="browse-series">
+              <h2 id="browse-series" className="section-title mb-6">
+                Browse by series
+              </h2>
+              <div className="flex flex-wrap gap-2 sm:gap-3">
+                {series.map((group) => (
+                  <Link key={group.slug} to={`/sell/${group.slug}`} className="pill pill-off min-h-11">
+                    {shortName(group.name)}
+                  </Link>
+                ))}
               </div>
-            )}
-
-            {/* Infinite scroll trigger */}
-            <div ref={observerTarget} className="h-10" />
+            </section>
           </>
         )}
-      </div>
+      </main>
 
       <Footer />
     </div>

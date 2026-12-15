@@ -70,7 +70,10 @@ export default function PreparePhone() {
             ))}
           </ol>
 
-          <Link to="/how-it-works" className="link-underline mt-6 inline-block text-sm">
+          <Link
+            to={guide === 'iPhone' ? '/guides/wipe-iphone-before-selling' : '/guides/wipe-samsung-galaxy-before-selling'}
+            className="link-underline mt-6 inline-block text-sm"
+          >
             Read the full guide
           </Link>
         </div>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { phonePath } from '../seo/phones';
 
 export interface DeviceCardData {
   _id: string;
@@ -19,7 +20,7 @@ export default function DeviceCard({ device }: DeviceCardProps) {
 
   return (
     <Link
-      to={`/phone/${device._id}`}
+      to={phonePath(device)}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white transition-all duration-200 hover:border-brand hover:shadow-soft"
     >
       <div className="aspect-square overflow-hidden bg-ink-100 p-1.5 sm:p-2">

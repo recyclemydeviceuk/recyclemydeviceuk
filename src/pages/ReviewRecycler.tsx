@@ -4,6 +4,7 @@ import { Star, Send, ArrowLeft, CheckCircle2, Building2, Award, MessageSquare, L
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { customerAPI } from '../services/api';
+import Seo from '../seo/Seo';
 
 interface OrderData {
   orderNumber: string;
@@ -227,6 +228,7 @@ export default function ReviewRecycler() {
 
   return (
     <div className="min-h-screen bg-white">
+      <Seo title="Leave a Review | Recycle My Device" description="Leave a Review" path="/review" noindex />
       <Header />
 
       <main className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 sm:py-12">

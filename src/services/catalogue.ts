@@ -1,4 +1,5 @@
-import { deviceAPI, pricingAPI } from './api';
+import { useEffect, useState } from 'react';
+import { deviceAPI } from './api';
 import { ApiResult } from './apiTypes';
 
 export interface CatalogueDevice {
@@ -6,12 +7,10 @@ export interface CatalogueDevice {
   name: string;
   image: string;
   brand: { _id: string; name: string };
+  category?: string;
   storageOptions?: string[];
-}
-
-export interface CatalogueOffer {
-  recycler: { id: string; name: string; logo: string; city: string };
-  price: number;
+  conditionOptions?: string[];
+  networkOptions?: string[];
 }
 
 let catalogue: Promise<CatalogueDevice[]> | null = null;
@@ -20,7 +19,7 @@ let catalogue: Promise<CatalogueDevice[]> | null = null;
 export function getCatalogue(): Promise<CatalogueDevice[]> {
   if (!catalogue) {
     catalogue = deviceAPI
-      .getAllDevices({ limit: 100 })
+      .getAllDevices({ limit: 500 })
       .then((response) => {
         const result = response as unknown as ApiResult<CatalogueDevice[]>;
         return result?.success ? result.data || [] : [];
@@ -33,12 +32,23 @@ export function getCatalogue(): Promise<CatalogueDevice[]> {
   return catalogue;
 }
 
-/** Live offers for one phone, best price first. */
-export async function getOffers(deviceId: string, storage: string | undefined, condition: string) {
-  const response = (await pricingAPI.getDevicePrices(deviceId, storage, condition)) as unknown as ApiResult<{
-    offers?: CatalogueOffer[];
-  }>;
-  return (response?.data?.offers || []).filter((offer) => offer.price > 0).sort((a, b) => b.price - a.price);
+/** The phone list, starting with the one built into the page when there is one. */
+export function useCatalogue(built?: CatalogueDevice[]) {
+  const [fetched, setFetched] = useState<CatalogueDevice[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (built) return;
+    let cancelled = false;
+    getCatalogue()
+      .then((devices) => !cancelled && setFetched(devices))
+      .catch(() => !cancelled && setFailed(true));
+    return () => {
+      cancelled = true;
+    };
+  }, [built]);
+
+  return { devices: built || fetched, failed };
 }
 
 /** First phone whose name matches each pattern, skipping any the catalogue does not have. */

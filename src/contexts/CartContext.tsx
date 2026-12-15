@@ -25,23 +25,33 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-export function CartProvider({ children }: { children: ReactNode }) {
-  // Initialize cart from localStorage
-  const [cartItem, setCartItem] = useState<CartItem | null>(() => {
-    try {
-      const savedCart = localStorage.getItem(CART_STORAGE_KEY);
-      if (!savedCart) return null;
-      const parsed = JSON.parse(savedCart);
-      // Ensure network field exists for carts saved before this field was added
-      return { network: 'Unlocked', ...parsed };
-    } catch (error) {
-      console.error('Error loading cart from localStorage:', error);
-      return null;
-    }
-  });
+function readSavedCart(): CartItem | null {
+  try {
+    const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+    if (!savedCart) return null;
+    const parsed = JSON.parse(savedCart);
+    // Ensure network field exists for carts saved before this field was added
+    return { network: 'Unlocked', ...parsed };
+  } catch (error) {
+    console.error('Error loading cart from localStorage:', error);
+    return null;
+  }
+}
+
+export function CartProvider({ children, startEmpty = false }: { children: ReactNode; startEmpty?: boolean }) {
+  const [cartItem, setCartItem] = useState<CartItem | null>(startEmpty ? null : readSavedCart);
+  const [ready, setReady] = useState(!startEmpty);
+
+  // Pages built in advance always start with an empty basket, so the saved one is added once they are running
+  useEffect(() => {
+    if (ready) return;
+    setCartItem(readSavedCart());
+    setReady(true);
+  }, [ready]);
 
   // Save to localStorage whenever cart changes
   useEffect(() => {
+    if (!ready) return;
     try {
       if (cartItem) {
         localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItem));
@@ -51,7 +61,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       console.error('Error saving cart to localStorage:', error);
     }
-  }, [cartItem]);
+  }, [cartItem, ready]);
 
   const addToCart = (item: CartItem) => {
     setCartItem(item);

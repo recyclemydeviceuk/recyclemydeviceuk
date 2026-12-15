@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import Seo from '../seo/Seo';
 
 const listClass = 'list-disc space-y-2 pl-5 marker:text-ink-400';
 
@@ -224,6 +225,15 @@ const sections: PolicySection[] = [
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-white">
+      <Seo
+        title="Privacy Policy | Recycle My Device"
+        description="How Recycle My Device collects, uses and protects your personal information when you compare prices or sell your phone."
+        path="/privacy-policy"
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Privacy Policy', path: '/privacy-policy' },
+        ]}
+      />
       <Header />
 
       <main>

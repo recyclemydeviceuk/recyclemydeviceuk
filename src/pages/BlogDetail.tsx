@@ -3,36 +3,26 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Calendar, Clock, ArrowLeft, ArrowUpRight, ChevronRight, Share2, Loader, User } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { BlogArticle, BlogPost, blogPath } from '../data/blog';
+import Seo from '../seo/Seo';
+import { useBuiltPageData } from '../seo/pageData';
+import { SITE_URL } from '../seo/site';
 import { blogAPI } from '../services/api';
-
-interface BlogPost {
-  _id: string;
-  title: string;
-  excerpt: string;
-  content: string;
-  category: string;
-  image: string;
-  publishedAt: string;
-  readTime: number;
-  slug: string;
-  author?: string;
-  tags?: string[];
-  views?: number;
-}
 
 export default function BlogDetail() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const [blog, setBlog] = useState<BlogPost | null>(null);
+  const built = useBuiltPageData(`/blog/${slug}`)?.article;
+  const [blog, setBlog] = useState<BlogArticle | null>(built || null);
   const [relatedBlogs, setRelatedBlogs] = useState<BlogPost[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(!built);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchBlog = async () => {
       if (!slug) return;
       
-      setIsLoading(true);
+      setIsLoading(!built);
       setError(null);
       
       try {
@@ -58,11 +48,11 @@ export default function BlogDetail() {
 
     fetchBlog();
     window.scrollTo(0, 0);
-  }, [slug]);
+  }, [slug, built]);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+    return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   };
 
   const handleShare = async () => {
@@ -117,9 +107,33 @@ export default function BlogDetail() {
   }
 
   const prettyDate = formatDate(blog.publishedAt);
+  const path = blogPath(blog);
 
   return (
     <div className="min-h-screen bg-white">
+      <Seo
+        title={blog.title}
+        description={blog.excerpt}
+        path={path}
+        type="article"
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog' },
+          { name: blog.title, path },
+        ]}
+        schema={[
+          {
+            '@type': 'BlogPosting',
+            headline: blog.title,
+            description: blog.excerpt,
+            image: blog.image,
+            datePublished: blog.publishedAt,
+            dateModified: blog.updatedAt || blog.publishedAt,
+            author: blog.author ? { '@type': 'Person', name: blog.author } : { '@id': `${SITE_URL}/#organization` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+          },
+        ]}
+      />
       <Header />
 
       <main>
@@ -259,7 +273,7 @@ export default function BlogDetail() {
               {relatedBlogs.map((post) => (
                 <Link
                   key={post._id}
-                  to={`/blog/${post.slug || post._id}`}
+                  to={blogPath(post)}
                   className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 focus-visible:ring-offset-4"
                 >
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-soft">

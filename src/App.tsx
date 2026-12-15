@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import SellYourPhone from './pages/SellYourPhone';
@@ -5,57 +6,68 @@ import HowItWorks from './pages/HowItWorks';
 import ContactUs from './pages/ContactUs';
 import FAQs from './pages/FAQs';
 import BecomeASeller from './pages/BecomeASeller';
-import PhoneDetail from './pages/PhoneDetail';
-import Checkout from './pages/Checkout';
-import OrderConfirmation from './pages/OrderConfirmation';
-import ReviewRecycler from './pages/ReviewRecycler';
+import SellPage, { OldPhoneAddress } from './pages/SellPage';
+import PlacePage from './pages/PlacePage';
+import GuidePage, { GuidesIndex } from './pages/Guides';
+import NotFound from './pages/NotFound';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
 import Blog from './pages/Blog';
 import BlogDetail from './pages/BlogDetail';
-import AdminPanel from './pages/AdminPanel';
-import AdminLogin from './pages/AdminLogin';
-import AdminOTP from './pages/AdminOTP';
-import Devices from './pages/admin/Devices';
-import AddDevice from './pages/admin/AddDevice';
-import EditDevice from './pages/admin/EditDevice';
-import Orders from './pages/admin/Orders';
-import OrderDetails from './pages/admin/OrderDetails';
-import UtilitiesManagement from './pages/admin/UtilitiesManagement';
-import RecyclerManagement from './pages/admin/RecyclerManagement';
-import RecyclerDetails from './pages/admin/RecyclerDetails';
-import RecyclerMetrics from './pages/admin/RecyclerMetrics';
-import CustomerManagement from './pages/admin/CustomerManagement';
-import CustomerDetails from './pages/admin/CustomerDetails';
-import ContentManagement from './pages/admin/ContentManagement';
-import ContactSubmissions from './pages/admin/ContactSubmissions';
-import NewsletterSubscriptions from './pages/admin/NewsletterSubscriptions';
 import ProtectedRoute from './components/ProtectedRoute';
 import ProtectedRecyclerRoute from './components/ProtectedRecyclerRoute';
-import RecyclerLogin from './pages/recycler/RecyclerLogin';
-import RecyclerOTP from './pages/recycler/RecyclerOTP';
-import RecyclerVerifyEmail from './pages/recycler/RecyclerVerifyEmail';
-import RecyclerDashboard from './pages/recycler/RecyclerDashboard';
-import RecyclerOrders from './pages/recycler/RecyclerOrders';
-import RecyclerProfile from './pages/recycler/RecyclerProfile';
-import RecyclerSupport from './pages/recycler/RecyclerSupport';
-import RecyclerDevicesAccepted from './pages/recycler/RecyclerDevicesAccepted';
-import RecyclerReviews from './pages/recycler/RecyclerReviews';
-import AdminReviews from './pages/admin/AdminReviews';
-import AddBlogPost from './pages/admin/AddBlogPost';
-import EditBlogPost from './pages/admin/EditBlogPost';
-import CounterOffer from './pages/CounterOffer';
 import ScrollToTop from './components/ScrollToTop';
 import { RecyclerProvider } from './contexts/RecyclerContext';
+
+// Not needed by shoppers reading the public pages, so these load when opened
+const Checkout = lazy(() => import('./pages/Checkout'));
+const OrderConfirmation = lazy(() => import('./pages/OrderConfirmation'));
+const ReviewRecycler = lazy(() => import('./pages/ReviewRecycler'));
+const AdminPanel = lazy(() => import('./pages/AdminPanel'));
+const AdminLogin = lazy(() => import('./pages/AdminLogin'));
+const AdminOTP = lazy(() => import('./pages/AdminOTP'));
+const Devices = lazy(() => import('./pages/admin/Devices'));
+const AddDevice = lazy(() => import('./pages/admin/AddDevice'));
+const EditDevice = lazy(() => import('./pages/admin/EditDevice'));
+const Orders = lazy(() => import('./pages/admin/Orders'));
+const OrderDetails = lazy(() => import('./pages/admin/OrderDetails'));
+const UtilitiesManagement = lazy(() => import('./pages/admin/UtilitiesManagement'));
+const RecyclerManagement = lazy(() => import('./pages/admin/RecyclerManagement'));
+const RecyclerDetails = lazy(() => import('./pages/admin/RecyclerDetails'));
+const RecyclerMetrics = lazy(() => import('./pages/admin/RecyclerMetrics'));
+const CustomerManagement = lazy(() => import('./pages/admin/CustomerManagement'));
+const CustomerDetails = lazy(() => import('./pages/admin/CustomerDetails'));
+const ContentManagement = lazy(() => import('./pages/admin/ContentManagement'));
+const ContactSubmissions = lazy(() => import('./pages/admin/ContactSubmissions'));
+const NewsletterSubscriptions = lazy(() => import('./pages/admin/NewsletterSubscriptions'));
+const RecyclerLogin = lazy(() => import('./pages/recycler/RecyclerLogin'));
+const RecyclerOTP = lazy(() => import('./pages/recycler/RecyclerOTP'));
+const RecyclerVerifyEmail = lazy(() => import('./pages/recycler/RecyclerVerifyEmail'));
+const RecyclerDashboard = lazy(() => import('./pages/recycler/RecyclerDashboard'));
+const RecyclerOrders = lazy(() => import('./pages/recycler/RecyclerOrders'));
+const RecyclerProfile = lazy(() => import('./pages/recycler/RecyclerProfile'));
+const RecyclerSupport = lazy(() => import('./pages/recycler/RecyclerSupport'));
+const RecyclerDevicesAccepted = lazy(() => import('./pages/recycler/RecyclerDevicesAccepted'));
+const RecyclerReviews = lazy(() => import('./pages/recycler/RecyclerReviews'));
+const AdminReviews = lazy(() => import('./pages/admin/AdminReviews'));
+const AddBlogPost = lazy(() => import('./pages/admin/AddBlogPost'));
+const EditBlogPost = lazy(() => import('./pages/admin/EditBlogPost'));
+const CounterOffer = lazy(() => import('./pages/CounterOffer'));
 
 function App() {
   return (
     <>
       <ScrollToTop />
+      <Suspense fallback={<div className="min-h-screen bg-white" />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/sell-your-phone" element={<SellYourPhone />} />
-        <Route path="/phone/:id" element={<PhoneDetail />} />
+        <Route path="/sell/:slug" element={<SellPage />} />
+        <Route path="/sell-my-phone" element={<PlacePage />} />
+        <Route path="/sell-my-phone/:slug" element={<PlacePage />} />
+        <Route path="/guides" element={<GuidesIndex />} />
+        <Route path="/guides/:slug" element={<GuidePage />} />
+        <Route path="/phone/:id" element={<OldPhoneAddress />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/order-confirmation" element={<OrderConfirmation />} />
         <Route path="/review" element={<ReviewRecycler />} />
@@ -282,7 +294,9 @@ function App() {
             </ProtectedRoute>
           } 
         />
+        <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </>
   );
 }

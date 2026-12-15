@@ -1,55 +1,22 @@
-import { Loader2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { deviceAPI } from '../services/api';
-import { ApiResult } from '../services/apiTypes';
-import DeviceCard, { DeviceCardData } from './DeviceCard';
+import { brandPath } from '../seo/phones';
+import { CatalogueDevice } from '../services/catalogue';
+import DeviceCard from './DeviceCard';
 
 interface PopularDevicesProps {
   brands: string[];
+  /** Newest first */
+  devices: CatalogueDevice[];
 }
 
 const DEVICES_SHOWN = 10;
 
 /** Popular phones with brand pill tabs (one section instead of one per brand). */
-export default function PopularDevices({ brands }: PopularDevicesProps) {
-  const [activeBrand, setActiveBrand] = useState<string>('');
-  const [devices, setDevices] = useState<DeviceCardData[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  // Default to the first brand once the list arrives.
-  useEffect(() => {
-    if (brands.length > 0 && !brands.includes(activeBrand)) {
-      setActiveBrand(brands[0]);
-    }
-  }, [brands, activeBrand]);
-
-  useEffect(() => {
-    if (!activeBrand) return;
-    let cancelled = false;
-
-    const fetchDevices = async () => {
-      try {
-        setLoading(true);
-        const response = (await deviceAPI.getAllDevices({ brand: activeBrand, limit: DEVICES_SHOWN })) as unknown as ApiResult<
-          DeviceCardData[]
-        >;
-        if (!cancelled && response.success && response.data) {
-          setDevices(response.data.slice(0, DEVICES_SHOWN));
-        }
-      } catch (error) {
-        console.error(`Error fetching ${activeBrand} devices:`, error);
-        if (!cancelled) setDevices([]);
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-
-    fetchDevices();
-    return () => {
-      cancelled = true;
-    };
-  }, [activeBrand]);
+export default function PopularDevices({ brands, devices }: PopularDevicesProps) {
+  const [chosenBrand, setActiveBrand] = useState('');
+  const activeBrand = chosenBrand || brands[0];
+  const shown = devices.filter((device) => device.brand?.name === activeBrand).slice(0, DEVICES_SHOWN);
 
   if (brands.length === 0) return null;
 
@@ -79,30 +46,20 @@ export default function PopularDevices({ brands }: PopularDevicesProps) {
         </div>
       </div>
 
-      {loading ? (
-        <div className="flex items-center justify-center rounded-2xl border border-ink-200 py-20">
-          <Loader2 className="h-7 w-7 animate-spin text-ink-400" />
-        </div>
-      ) : devices.length === 0 ? (
-        <div className="rounded-2xl bg-ink-100 py-16 text-center text-ink-600">No {activeBrand} devices yet.</div>
-      ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-          {devices.map((device, index) => (
-            // Six is plenty on a phone; the button below leads to the rest.
-            <div key={device._id} className={index >= 6 ? 'hidden sm:block' : ''}>
-              <DeviceCard device={device} />
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+        {shown.map((device, index) => (
+          // Six is plenty on a phone; the button below leads to the rest.
+          <div key={device._id} className={index >= 6 ? 'hidden sm:block' : ''}>
+            <DeviceCard device={device} />
+          </div>
+        ))}
+      </div>
 
-      {activeBrand && (
-        <div className="mt-8 flex justify-center">
-          <Link to={`/sell-your-phone?brand=${encodeURIComponent(activeBrand)}`} className="btn-outline">
-            View all {activeBrand} phones
-          </Link>
-        </div>
-      )}
+      <div className="mt-8 flex justify-center">
+        <Link to={brandPath(activeBrand)} className="btn-outline">
+          View all {activeBrand} phones
+        </Link>
+      </div>
     </section>
   );
 }

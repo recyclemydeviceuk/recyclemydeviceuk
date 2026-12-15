@@ -3,32 +3,23 @@ import { Calendar, Clock, ArrowUpRight, ChevronRight, Loader } from 'lucide-reac
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { BlogPost, blogPath } from '../data/blog';
+import Seo from '../seo/Seo';
+import { useBuiltPageData } from '../seo/pageData';
 import { blogAPI, customerAPI } from '../services/api';
-
-interface BlogPost {
-  _id: string;
-  title: string;
-  excerpt: string;
-  category: string;
-  image: string;
-  publishedAt: string;
-  readTime: number;
-  slug: string;
-  featured?: boolean;
-  author?: string;
-}
 
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
+  const builtPosts = useBuiltPageData('/blog')?.posts;
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>(builtPosts || []);
   const [categories, setCategories] = useState<string[]>(['All']);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(!builtPosts);
   const [error, setError] = useState<string | null>(null);
 
   // Fetch blogs and categories
   useEffect(() => {
     const fetchBlogs = async () => {
-      setIsLoading(true);
+      setIsLoading(selectedCategory !== 'All' || !builtPosts);
       setError(null);
 
       try {
@@ -44,7 +35,7 @@ export default function Blog() {
     };
 
     fetchBlogs();
-  }, [selectedCategory]);
+  }, [selectedCategory, builtPosts]);
 
   // Fetch categories
   useEffect(() => {
@@ -62,7 +53,7 @@ export default function Blog() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+    return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   };
 
   const featuredPost = blogPosts.find(post => post.featured);
@@ -102,6 +93,16 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-white">
+      <Seo
+        title="Phone Recycling Blog | Recycle My Device"
+        description="News and advice on selling, recycling and looking after your phone from the Recycle My Device team."
+        path="/blog"
+        noindex={!isLoading && blogPosts.length === 0}
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog' },
+        ]}
+      />
       <Header />
 
       <main>
@@ -174,7 +175,7 @@ export default function Blog() {
             {/* Featured Article */}
             {!isLoading && !error && featuredPost && selectedCategory === 'All' && (
               <Link
-                to={`/blog/${featuredPost.slug || featuredPost._id}`}
+                to={blogPath(featuredPost)}
                 className="card group mb-12 grid gap-6 p-4 transition-colors hover:border-ink-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 sm:mb-16 sm:p-5 md:grid-cols-2 md:gap-10"
               >
                 <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 md:aspect-auto md:min-h-[360px]">
@@ -232,7 +233,7 @@ export default function Blog() {
                     {(selectedCategory === 'All' ? latestPosts : blogPosts).map((post: BlogPost) => (
                       <Link
                         key={post._id}
-                        to={`/blog/${post.slug || post._id}`}
+                        to={blogPath(post)}
                         className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 focus-visible:ring-offset-4"
                       >
                         <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-soft">

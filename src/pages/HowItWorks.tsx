@@ -2,6 +2,7 @@ import { Search, BarChart3, Send, Wallet, Shield, Zap, Award, Package, CheckCirc
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import Seo from '../seo/Seo';
 
 export default function HowItWorks() {
   const steps = [
@@ -44,8 +45,8 @@ export default function HowItWorks() {
     },
     {
       icon: Award,
-      title: 'Best Prices Guaranteed',
-      description: 'We compare prices from 20+ recyclers so you always get the best value for your old phone.',
+      title: 'Every Price Side by Side',
+      description: 'See what each recycler will pay for your exact model and condition, with the highest offer first.',
     },
     {
       icon: Package,
@@ -89,6 +90,15 @@ export default function HowItWorks() {
 
   return (
     <div className="min-h-screen bg-white">
+      <Seo
+        title="How Selling Your Phone Works | Recycle My Device"
+        description="Find your phone, compare recyclers, post it free and get paid by bank transfer. The four steps to selling your old phone, with tips on getting it ready."
+        path="/how-it-works"
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'How It Works', path: '/how-it-works' },
+        ]}
+      />
       <Header />
 
       <main>

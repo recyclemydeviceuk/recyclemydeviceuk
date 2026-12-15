@@ -736,6 +736,9 @@ export const pricingAPI = {
     
     return api.get(`/customer/pricing/device/${deviceId}`, { params });
   },
+
+  /** Every phone's prices in one go */
+  getAllPrices: () => api.get('/customer/pricing'),
 };
 
 export const orderAPI = {

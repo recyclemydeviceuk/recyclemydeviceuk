@@ -4,50 +4,50 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Brand accent: lime #c5ed88. Use with dark text (night-950) on solid fills.
-        brand: {
-          DEFAULT: '#c5ed88',
-          50: '#f7fdee',
-          100: '#eefbdb',
-          200: '#ddf6b8',
-          300: '#c5ed88',
-          400: '#b0e163',
-          500: '#96cc45',
-          600: '#76a933',
-          700: '#5a822a',
-          800: '#466624',
-          900: '#3a5421',
-          950: '#1d2e0d',
-        },
-        // Dark neutrals with a faint olive tint. 950 is the page, 900 the cards, 50 the main text.
-        night: {
-          50: '#f5f6f3',
-          100: '#e7e9e4',
-          200: '#ccd0c7',
-          300: '#a6aba0',
-          400: '#80867a',
-          500: '#5f6559',
-          600: '#43483f',
-          700: '#2e322b',
-          800: '#1f221d',
-          850: '#181a16',
-          900: '#111310',
-          950: '#080907',
-        },
-        // Kept so any leftover `primary` usage picks up the new accent.
+        // Admin + seller panels keep the original green.
         primary: {
-          DEFAULT: '#c5ed88',
-          dark: '#b0e163',
-          light: '#ddf6b8',
+          DEFAULT: '#1b981b',
+          dark: '#157a15',
+          light: '#20b020',
         },
         secondary: {
-          DEFAULT: '#1f221d',
-          light: '#2e322b',
+          DEFAULT: '#2D2D2D',
+          light: '#3D3D3D',
+        },
+        // Public site theme: warm amber accent on black / cool greys.
+        accent: {
+          100: '#fffcf3',
+          200: '#fffaec',
+          300: '#fff5d8',
+          400: '#ffe9a6',
+          500: '#ffde7a',
+          600: '#ffcf3f',
+          700: '#ffc107',
+          800: '#efb300',
+          900: '#dba400',
+        },
+        ink: {
+          50: '#fafafa',
+          100: '#f6f7f9',
+          200: '#e5e7ea',
+          300: '#ced2d6',
+          400: '#9ea5ad',
+          500: '#676e76',
+          600: '#596066',
+          700: '#454c52',
+          800: '#383f45',
+          900: '#24292e',
+          1000: '#1a1d1f',
+        },
+        success: {
+          100: '#eefcf4',
+          200: '#d9f9e6',
+          500: '#3bb273',
+          700: '#2f9461',
         },
       },
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        display: ['"Bricolage Grotesque"', 'Inter', 'sans-serif'],
       },
       borderRadius: {
         '4xl': '2rem',
@@ -57,10 +57,8 @@ export default {
         site: '1240px',
       },
       boxShadow: {
-        soft: '0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 32px rgba(0,0,0,0.35)',
-        lift: '0 20px 48px rgba(0,0,0,0.55)',
-        glow: '0 0 0 1px rgba(197,237,136,0.35), 0 12px 40px rgba(197,237,136,0.18)',
-        'glow-lg': '0 0 80px rgba(197,237,136,0.25)',
+        soft: '0 1px 2px rgba(26, 29, 31, 0.04), 0 8px 24px rgba(26, 29, 31, 0.06)',
+        lift: '0 12px 32px rgba(26, 29, 31, 0.10)',
       },
     },
   },

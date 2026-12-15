@@ -16,19 +16,19 @@ const Recyclers: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-night-950 flex">
+    <div className="min-h-screen bg-gray-50 flex">
       <AdminSidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-night-950/75 backdrop-blur-xl">
+      <div className="flex-1 flex flex-col">
+        <header className="bg-white border-b-2 border-gray-200 shadow-sm">
           <div className="px-8 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-2xl font-bold text-night-50">Recyclers</h1>
-                <p className="text-sm text-night-300 mt-1">Manage recycler partners</p>
+                <h1 className="text-2xl font-bold text-gray-800">Recyclers</h1>
+                <p className="text-sm text-gray-600 mt-1">Manage recycler partners</p>
               </div>
               <button
                 onClick={handleLogout}
-                className="border border-white/10 bg-white/[0.03] text-night-200 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 flex items-center space-x-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200"
+                className="flex items-center space-x-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-all duration-200"
               >
                 <LogOut className="w-4 h-4" />
                 <span className="font-medium">Logout</span>
@@ -36,7 +36,7 @@ const Recyclers: React.FC = () => {
             </div>
           </div>
         </header>
-        <main className="flex-1 px-4 py-6 md:p-8">
+        <main className="flex-1 overflow-y-auto p-8">
           <ComingSoon
             title="Recyclers Management"
             description="Manage recycler partnerships, track device processing, and monitor environmental impact."

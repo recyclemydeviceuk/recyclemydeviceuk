@@ -11,58 +11,47 @@ export interface DeviceCardData {
   storageOptions?: string[];
 }
 
-/** JPGs carry a white background, so they are framed as a photo rather than floated on the dark. */
-const isOpaqueImage = (url?: string) => !!url && /\.(jpe?g)(\?|$)/i.test(url);
-
-interface DeviceImageProps {
-  src?: string;
-  alt: string;
-  className?: string;
-  loading?: 'lazy' | 'eager';
-}
-
-/** Product shot with a fallback image and dark-theme handling for white-background photos. */
-export function DeviceImage({ src, alt, className = '', loading }: DeviceImageProps) {
-  const opaque = isOpaqueImage(src);
-  return (
-    <img
-      src={src || FALLBACK_DEVICE_IMAGE}
-      alt={alt}
-      loading={loading}
-      className={
-        opaque
-          ? `${className} !h-auto !w-auto max-h-full max-w-full rounded-2xl bg-white p-1.5`
-          : `${className} drop-shadow-[0_18px_30px_rgba(0,0,0,0.55)]`
-      }
-      onError={(e) => {
-        e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
-      }}
-    />
-  );
-}
-
 interface DeviceCardProps {
   device: DeviceCardData;
 }
 
-/** Listing card: the phone and its name. */
+/** Listing card: name top-left, product shot anchored to the bottom. */
 export default function DeviceCard({ device }: DeviceCardProps) {
+  const storage = device.storageOptions?.filter(Boolean) ?? [];
+
   return (
     <Link
       to={`/phone/${device._id}`}
-      className="group flex h-full flex-col rounded-3xl border border-white/[0.07] bg-white/[0.03] p-5 transition-colors hover:border-brand/50 sm:p-6"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white transition-all duration-200 hover:border-ink-1000 hover:shadow-soft"
     >
-      <div className="flex aspect-square items-center justify-center">
-        <DeviceImage
-          src={device.image}
-          alt=""
+      <div className="px-4 pt-4 sm:px-5 sm:pt-5">
+        <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-ink-1000 sm:text-base">{device.name}</h3>
+        {storage.length > 0 && (
+          <p className="mt-1 truncate text-xs text-ink-500">
+            {storage.length > 3 ? `${storage[0]} – ${storage[storage.length - 1]}` : storage.join(' · ')}
+          </p>
+        )}
+      </div>
+      <div className="mt-auto flex aspect-[5/4] items-end justify-center px-4 pt-3">
+        <img
+          src={device.image || FALLBACK_DEVICE_IMAGE}
+          alt={device.name}
           loading="lazy"
-          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-1.5"
+          onError={(e) => {
+            e.currentTarget.src = FALLBACK_DEVICE_IMAGE;
+          }}
         />
       </div>
-      <h3 className="mt-5 text-center font-sans text-sm font-semibold leading-snug tracking-normal text-white sm:text-base">
-        {device.name}
-      </h3>
+      <div className="flex items-center justify-between border-t border-ink-200 px-4 py-3 text-xs font-semibold text-ink-1000 sm:px-5">
+        <span>Compare offers</span>
+        <span
+          aria-hidden="true"
+          className="flex h-6 w-6 items-center justify-center rounded-full bg-ink-100 transition-colors group-hover:bg-accent-700"
+        >
+          →
+        </span>
+      </div>
     </Link>
   );
 }

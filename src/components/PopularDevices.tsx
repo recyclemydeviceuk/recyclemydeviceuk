@@ -9,7 +9,7 @@ interface PopularDevicesProps {
   brands: string[];
 }
 
-const DEVICES_SHOWN = 4;
+const DEVICES_SHOWN = 10;
 
 /** Popular phones with brand pill tabs (one section instead of one per brand). */
 export default function PopularDevices({ brands }: PopularDevicesProps) {
@@ -54,51 +54,52 @@ export default function PopularDevices({ brands }: PopularDevicesProps) {
   if (brands.length === 0) return null;
 
   return (
-    <section className="site-container py-8 sm:py-12" aria-labelledby="popular-phones">
-      <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <h2 id="popular-phones" className="section-title">
-          Popular phones
-        </h2>
-        {brands.length > 1 && (
-          <div className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-            <div className="flex min-w-max gap-6">
-              {brands.map((brand) => (
-                <button
-                  key={brand}
-                  type="button"
-                  onClick={() => setActiveBrand(brand)}
-                  className={`border-b-2 pb-1 font-medium transition-colors ${
-                    activeBrand === brand ? 'border-brand text-white' : 'border-transparent text-night-400 hover:text-white'
-                  }`}
-                  aria-pressed={activeBrand === brand}
-                >
-                  {brand}
-                </button>
-              ))}
-            </div>
+    <section className="site-container pb-14 sm:pb-20" aria-labelledby="popular-phones">
+      <div className="mb-6 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h2 id="popular-phones" className="section-title">
+            Popular Phones
+          </h2>
+          <p className="mt-2 text-ink-600">The models people are selling right now.</p>
+        </div>
+        <div className="scrollbar-hide -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <div className="flex min-w-max gap-2">
+            {brands.map((brand) => (
+              <button
+                key={brand}
+                type="button"
+                onClick={() => setActiveBrand(brand)}
+                className={`pill ${activeBrand === brand ? 'pill-on' : 'pill-off'}`}
+                aria-pressed={activeBrand === brand}
+              >
+                {brand}
+              </button>
+            ))}
           </div>
-        )}
+        </div>
       </div>
 
       {loading ? (
-        <div className="flex items-center justify-center py-24">
-          <Loader2 className="h-7 w-7 animate-spin text-night-500" />
+        <div className="flex items-center justify-center rounded-2xl border border-ink-200 py-20">
+          <Loader2 className="h-7 w-7 animate-spin text-ink-400" />
         </div>
       ) : devices.length === 0 ? (
-        <p className="py-16 text-center text-night-300">No {activeBrand} phones yet.</p>
+        <div className="rounded-2xl bg-ink-100 py-16 text-center text-ink-600">No {activeBrand} devices yet.</div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {devices.map((device) => (
             <DeviceCard key={device._id} device={device} />
           ))}
         </div>
       )}
 
-      <div className="mt-8 text-center">
-        <Link to="/sell-your-phone" className="link-underline">
-          View all phones
-        </Link>
-      </div>
+      {activeBrand && (
+        <div className="mt-8 flex justify-center">
+          <Link to={`/sell-your-phone?brand=${encodeURIComponent(activeBrand)}`} className="btn-outline">
+            View all {activeBrand} phones
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

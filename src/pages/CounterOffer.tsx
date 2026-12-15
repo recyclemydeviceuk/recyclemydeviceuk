@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { X, Loader, ZoomIn, ZoomOut, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, X, AlertCircle, Loader, ArrowRight, FileText, Calendar, Package, ZoomIn, ZoomOut, ChevronLeft, ChevronRight } from 'lucide-react';
 import { counterOfferAPI } from '../services/api';
 
 const CounterOffer: React.FC = () => {
@@ -140,20 +140,26 @@ const CounterOffer: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-night-950 p-4">
-        <Loader className="h-8 w-8 animate-spin text-night-400" aria-label="Loading offer" />
+      <div className="flex min-h-screen items-center justify-center bg-white p-4">
+        <div className="text-center">
+          <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-ink-1000 border-t-transparent"></div>
+          <p className="font-medium text-ink-600">Loading counter offer...</p>
+        </div>
       </div>
     );
   }
 
   if (error && !counterOffer) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-night-950 p-4">
-        <div className="w-full max-w-md text-center">
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-white">Offer not found</h2>
-          <p className="mb-6 text-night-300">{error}</p>
-          <button onClick={() => navigate('/')} className="btn-accent">
-            Go to home page
+      <div className="flex min-h-screen items-center justify-center bg-white p-4">
+        <div className="card w-full max-w-md p-8 text-center">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-red-50">
+            <AlertCircle className="h-8 w-8 text-red-600" />
+          </div>
+          <h2 className="mb-2 text-2xl font-bold tracking-tight text-ink-1000">Counter Offer Not Found</h2>
+          <p className="mb-6 text-ink-600">{error}</p>
+          <button onClick={() => navigate('/')} className="btn-dark w-full">
+            Go to Home
           </button>
         </div>
       </div>
@@ -167,45 +173,186 @@ const CounterOffer: React.FC = () => {
   const isExpired = counterOffer.status === 'expired' || (new Date(counterOffer.expiresAt) < new Date() && counterOffer.status === 'pending');
   const isAlreadyActioned = counterOffer.status === 'accepted' || counterOffer.status === 'declined';
   const canTakeAction = counterOffer.status === 'pending' && !isExpired;
-  const formatDate = (date: string) =>
-    new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const isAccepted = counterOffer.status === 'accepted';
 
   return (
-    <div className="min-h-screen bg-night-950">
-      <main className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 sm:py-20">
-        <p className="text-night-400">
-          Order {counterOffer.orderNumber}
-          {counterOffer.orderId?.deviceName && ` · ${counterOffer.orderId.deviceName}`}
-        </p>
-        <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          You have a new offer
-        </h1>
+    <div className="min-h-screen bg-white">
+      <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+        {/* Header */}
+        <header className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-ink-600">
+              Order <span className="select-all font-mono font-semibold text-ink-1000">#{counterOffer.orderNumber}</span>
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl">Counter Offer Received</h1>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {counterOffer.status === 'accepted' && (
+              <span className="inline-flex items-center gap-2 rounded-full bg-success-200 px-4 py-2 text-sm font-semibold text-success-700">
+                <Check className="h-4 w-4" />
+                Accepted
+              </span>
+            )}
+            {counterOffer.status === 'declined' && (
+              <span className="inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-700">
+                <X className="h-4 w-4" />
+                Declined
+              </span>
+            )}
+            {isExpired && (
+              <span className="inline-flex items-center gap-2 rounded-full bg-ink-100 px-4 py-2 text-sm font-semibold text-ink-700">
+                <AlertCircle className="h-4 w-4" />
+                Expired
+              </span>
+            )}
+          </div>
+        </header>
 
-        <div className="mt-8 flex items-baseline gap-5">
-          <span className="font-display text-6xl font-bold tracking-tight text-brand sm:text-7xl">
-            £{counterOffer.amendedPrice.toFixed(2)}
-          </span>
-          <span className="text-2xl text-night-400 line-through">
-            <span className="sr-only">Original offer </span>£{counterOffer.originalPrice.toFixed(2)}
-          </span>
+        {/* Alert Messages */}
+        {error && (
+          <div className="mb-6 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4">
+            <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-600" />
+            <p className="text-sm text-red-700">{error}</p>
+          </div>
+        )}
+
+        {isAlreadyActioned && (
+          <div
+            className={`mb-6 rounded-2xl border p-5 sm:p-6 ${
+              isAccepted ? 'border-success-200 bg-success-100' : 'border-red-200 bg-red-50'
+            }`}
+          >
+            <div className="flex items-start gap-4">
+              <div
+                className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${
+                  isAccepted ? 'bg-success-200 text-success-700' : 'bg-red-100 text-red-700'
+                }`}
+              >
+                {isAccepted ? <Check className="h-5 w-5" strokeWidth={3} /> : <X className="h-5 w-5" strokeWidth={3} />}
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className={`text-lg font-bold ${isAccepted ? 'text-ink-1000' : 'text-red-800'}`}>
+                  {isAccepted ? 'Counter Offer Accepted' : 'Counter Offer Declined'}
+                </h3>
+                <p className={`mt-1 ${isAccepted ? 'text-ink-700' : 'text-red-700'}`}>
+                  You {counterOffer.status} this counter offer on {new Date(counterOffer.respondedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.
+                </p>
+                {counterOffer.customerNotes && (
+                  <div className={`mt-4 border-t pt-4 ${isAccepted ? 'border-success-200' : 'border-red-200'}`}>
+                    <p className="mb-1 text-sm font-semibold text-ink-800">Your feedback:</p>
+                    <p className="text-sm italic text-ink-600 [overflow-wrap:anywhere]">"{counterOffer.customerNotes}"</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {isExpired && !isAlreadyActioned && (
+          <div className="card-muted mb-6 p-5 sm:p-6">
+            <h3 className="mb-2 text-lg font-bold text-ink-1000">Counter Offer Expired</h3>
+            <p className="text-ink-700">This counter offer expired on {new Date(counterOffer.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+            <p className="mt-2 text-ink-600">Please contact us if you'd like to discuss this order further.</p>
+          </div>
+        )}
+
+        {/* Main Content */}
+        <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-5">
+          <div className="space-y-6 lg:col-span-3">
+            {/* Price Comparison */}
+            <section className="card-muted p-5 sm:p-8">
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-600">Price Adjustment</h2>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
+                <div>
+                  <p className="text-sm text-ink-600">Original Offer</p>
+                  <p className="mt-1 text-xl font-semibold text-ink-500 line-through decoration-2 sm:text-2xl">
+                    £{counterOffer.originalPrice.toFixed(2)}
+                  </p>
+                </div>
+                <ArrowRight className="h-5 w-5 flex-shrink-0 rotate-90 text-ink-400 sm:h-6 sm:w-6 sm:rotate-0" />
+                <div className="min-w-0">
+                  <p className="text-sm text-ink-600">Revised Offer</p>
+                  <p className="mt-1 text-4xl font-bold tracking-tight text-ink-1000 sm:text-5xl">
+                    £{counterOffer.amendedPrice.toFixed(2)}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Reason */}
+            <section className="card p-5 sm:p-6">
+              <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-ink-1000">
+                <FileText className="h-5 w-5" />
+                Reason for Adjustment
+              </h2>
+              <p className="leading-relaxed text-ink-600 [overflow-wrap:anywhere]">{counterOffer.reason}</p>
+            </section>
+          </div>
+
+          {/* Order Details */}
+          <section className="card h-fit p-5 sm:p-6 lg:col-span-2">
+            <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-ink-1000">
+              <Package className="h-5 w-5" />
+              Order Details
+            </h2>
+            <dl className="divide-y divide-ink-200">
+              <div className="pb-3">
+                <dt className="text-sm text-ink-500">Customer</dt>
+                <dd className="mt-0.5 font-semibold text-ink-1000 [overflow-wrap:anywhere]">{counterOffer.customerName}</dd>
+              </div>
+              <div className="py-3">
+                <dt className="text-sm text-ink-500">Email</dt>
+                <dd className="mt-0.5 font-semibold text-ink-1000 [overflow-wrap:anywhere]">{counterOffer.customerEmail}</dd>
+              </div>
+              {counterOffer.orderId?.deviceName && (
+                <div className="py-3">
+                  <dt className="text-sm text-ink-500">Device</dt>
+                  <dd className="mt-0.5 font-semibold text-ink-1000">{counterOffer.orderId.deviceName}</dd>
+                  {counterOffer.orderId.deviceCondition && (
+                    <dd className="text-sm text-ink-600">Condition: {counterOffer.orderId.deviceCondition}</dd>
+                  )}
+                </div>
+              )}
+              <div className="pt-3">
+                <dt className="text-sm text-ink-500">Created By</dt>
+                <dd className="mt-0.5 font-semibold text-ink-1000">{counterOffer.createdByName || 'Recycler'}</dd>
+              </div>
+            </dl>
+          </section>
         </div>
 
-        <p className="mt-6 text-lg leading-relaxed text-night-200 [overflow-wrap:anywhere]">{counterOffer.reason}</p>
-
+        {/* Images */}
         {counterOffer.images && counterOffer.images.length > 0 && (
-          <div className="mt-8 grid grid-cols-3 gap-3">
-            {counterOffer.images.map((image: any, index: number) => (
-              <button
-                type="button"
-                key={index}
-                onClick={() => openImageModal(index)}
-                aria-label={`View photo ${index + 1}`}
-                className="aspect-square overflow-hidden rounded-2xl border border-white/10 transition-colors hover:border-brand/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/30"
-              >
-                <img src={image.url} alt="" className="h-full w-full object-cover" />
-              </button>
-            ))}
-          </div>
+          <section className="card mb-6 p-5 sm:p-6">
+            <h2 className="flex items-center gap-2 text-lg font-bold text-ink-1000">
+              <Package className="h-5 w-5" />
+              Device Images ({counterOffer.images.length})
+            </h2>
+            <p className="mb-4 mt-1 text-sm text-ink-600">Click on any image to view in full size</p>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+              {counterOffer.images.map((image: any, index: number) => (
+                <button
+                  type="button"
+                  key={index}
+                  onClick={() => openImageModal(index)}
+                  aria-label={`View device image ${index + 1}`}
+                  className="group relative block overflow-hidden rounded-xl border border-ink-200 transition-colors hover:border-ink-1000 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink-300"
+                >
+                  <img
+                    src={image.url}
+                    alt={`Device image ${index + 1}`}
+                    className="h-36 w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-48"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/40">
+                    <ZoomIn className="h-8 w-8 text-white opacity-0 transition-opacity group-hover:opacity-100" />
+                  </div>
+                  <div className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white">
+                    {index + 1}/{counterOffer.images.length}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
         )}
 
         {/* Image Lightbox Modal */}
@@ -229,7 +376,7 @@ const CounterOffer: React.FC = () => {
               <button
                 onClick={(e) => { e.stopPropagation(); zoomOut(); }}
                 aria-label="Zoom out"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/30 transition-colors hover:bg-night-900/50 disabled:opacity-40"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/30 transition-colors hover:bg-white/50 disabled:opacity-40"
                 disabled={zoomLevel <= 0.5}
               >
                 <ZoomOut className="h-5 w-5 text-white" />
@@ -238,7 +385,7 @@ const CounterOffer: React.FC = () => {
               <button
                 onClick={(e) => { e.stopPropagation(); zoomIn(); }}
                 aria-label="Zoom in"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/30 transition-colors hover:bg-night-900/50 disabled:opacity-40"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/30 transition-colors hover:bg-white/50 disabled:opacity-40"
                 disabled={zoomLevel >= 3}
               >
                 <ZoomIn className="h-5 w-5 text-white" />
@@ -277,67 +424,123 @@ const CounterOffer: React.FC = () => {
           </div>
         )}
 
-        {error && (
-          <p role="alert" className="mt-8 rounded-2xl border border-red-500/25 bg-red-500/10 p-4 text-red-300">
-            {error}
-          </p>
+        {/* Expiry Date */}
+        {canTakeAction && (
+          <div className="mb-6 flex items-start gap-3 rounded-2xl border border-accent-500 bg-accent-200 p-4">
+            <Calendar className="mt-0.5 h-5 w-5 flex-shrink-0 text-ink-1000" />
+            <p className="font-semibold text-ink-1000">
+              This offer expires on {new Date(counterOffer.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+            </p>
+          </div>
         )}
 
-        <div className="mt-10 border-t border-white/[0.08] pt-8">
-          {isAlreadyActioned && (
-            <p className="text-lg text-white">
-              You {counterOffer.status} this offer on {formatDate(counterOffer.respondedAt)}.
+        {/* Notes Input (shown when user clicks decline) */}
+        {showNotesInput && actionType === 'decline' && (
+          <section className="card mb-6 p-5 sm:p-6">
+            <h3 className="mb-2 text-lg font-bold text-ink-1000">
+              Declining Counter Offer
+            </h3>
+            <label htmlFor="decline-notes" className="mb-4 block text-sm text-ink-600">
+              Please let us know why you are declining this offer (optional).
+            </label>
+            <textarea
+              id="decline-notes"
+              value={customerNotes}
+              onChange={(e) => setCustomerNotes(e.target.value)}
+              rows={3}
+              className="field mb-4 resize-none"
+              placeholder="Your feedback (optional)..."
+            />
+            <div className="flex flex-col-reverse gap-3 sm:flex-row">
+              <button
+                onClick={cancelAction}
+                disabled={isProcessing}
+                className="btn-outline flex-1"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmAction}
+                disabled={isProcessing}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-red-200 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isProcessing ? (
+                  <>
+                    <Loader className="h-4 w-4 animate-spin" />
+                    Processing...
+                  </>
+                ) : (
+                  <>
+                    <X className="h-4 w-4" />
+                    Confirm Decline
+                  </>
+                )}
+              </button>
+            </div>
+          </section>
+        )}
+
+        {/* Accept Confirmation (shown when user clicks accept) */}
+        {showNotesInput && actionType === 'accept' && (
+          <section className="card mb-6 p-5 sm:p-6">
+            <h3 className="mb-2 text-lg font-bold text-ink-1000">
+              Accepting Counter Offer
+            </h3>
+            <p className="mb-4 text-sm text-ink-600">
+              Are you sure you want to accept this counter offer? This action cannot be undone.
             </p>
-          )}
+            <div className="flex flex-col-reverse gap-3 sm:flex-row">
+              <button
+                onClick={cancelAction}
+                disabled={isProcessing}
+                className="btn-outline flex-1"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmAcceptAction}
+                disabled={isProcessing}
+                className="btn-dark flex-1"
+              >
+                {isProcessing ? (
+                  <>
+                    <Loader className="h-4 w-4 animate-spin" />
+                    Processing...
+                  </>
+                ) : (
+                  <>
+                    <Check className="h-4 w-4" />
+                    Confirm Accept
+                  </>
+                )}
+              </button>
+            </div>
+          </section>
+        )}
 
-          {isExpired && !isAlreadyActioned && (
-            <p className="text-lg text-white">
-              This offer expired on {formatDate(counterOffer.expiresAt)}. Please contact us if you still want to sell.
-            </p>
-          )}
-
-          {canTakeAction && showNotesInput && (
-            <>
-              <label htmlFor="decline-notes" className="field-label">
-                Why are you declining? (optional)
-              </label>
-              <textarea
-                id="decline-notes"
-                value={customerNotes}
-                onChange={(e) => setCustomerNotes(e.target.value)}
-                rows={3}
-                className="field mb-4 resize-none"
-              />
-              <div className="flex flex-col-reverse gap-3 sm:flex-row">
-                <button type="button" onClick={cancelAction} disabled={isProcessing} className="btn-outline h-12 flex-1">
-                  Go back
-                </button>
-                <button
-                  type="button"
-                  onClick={confirmAction}
-                  disabled={isProcessing}
-                  className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-red-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-red-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-red-500/40 disabled:opacity-60"
-                >
-                  {isProcessing ? 'Declining...' : 'Decline offer'}
-                </button>
-              </div>
-            </>
-          )}
-
-          {canTakeAction && !showNotesInput && (
-            <>
-              <div className="flex flex-col-reverse gap-3 sm:flex-row">
-                <button type="button" onClick={handleDecline} disabled={isProcessing} className="btn-outline h-12 flex-1">
-                  Decline
-                </button>
-                <button type="button" onClick={handleAccept} disabled={isProcessing} className="btn-accent h-12 flex-1">
-                  {isProcessing ? 'Accepting...' : 'Accept offer'}
-                </button>
-              </div>
-              <p className="mt-4 text-center text-sm text-night-400">Expires {formatDate(counterOffer.expiresAt)}</p>
-            </>
-          )}
-        </div>
+        {/* Action Buttons */}
+        {canTakeAction && !showNotesInput && (
+          <section className="card p-5 sm:p-8">
+            <h2 className="text-center text-xl font-bold tracking-tight text-ink-1000 sm:text-2xl">Your Decision</h2>
+            <p className="mb-6 mt-2 text-center text-ink-600">Please review the counter offer and make your decision</p>
+            <div className="flex flex-col-reverse gap-3 sm:flex-row">
+              <button
+                onClick={handleDecline}
+                className="btn-outline flex-1 py-3.5"
+              >
+                <X className="h-4 w-4" />
+                Decline Offer
+              </button>
+              <button
+                onClick={handleAccept}
+                className="btn-dark flex-1 py-3.5"
+              >
+                <Check className="h-4 w-4" />
+                Accept Offer
+              </button>
+            </div>
+          </section>
+        )}
       </main>
     </div>
   );

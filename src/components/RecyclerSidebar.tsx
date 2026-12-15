@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useRecycler } from '../contexts/RecyclerContext';
 import { 
   LayoutDashboard,
   ShoppingBag,
@@ -17,37 +18,38 @@ interface MenuItem {
 
 const RecyclerSidebar: React.FC = () => {
   const location = useLocation();
+  const { partnerId, isLoading } = useRecycler();
 
   const menuItems: MenuItem[] = [
     {
       name: 'Dashboard',
       path: '/recycler/dashboard',
-      icon: <LayoutDashboard className="w-[18px] h-[18px]" />
+      icon: <LayoutDashboard className="w-5 h-5" />
     },
     {
       name: 'Devices We Accept',
       path: '/recycler/devices-accepted',
-      icon: <Package className="w-[18px] h-[18px]" />
+      icon: <Package className="w-5 h-5" />
     },
     {
       name: 'Orders',
       path: '/recycler/orders',
-      icon: <ShoppingBag className="w-[18px] h-[18px]" />
+      icon: <ShoppingBag className="w-5 h-5" />
     },
     {
       name: 'Reviews',
       path: '/recycler/reviews',
-      icon: <Star className="w-[18px] h-[18px]" />
+      icon: <Star className="w-5 h-5" />
     },
     {
       name: 'Profile',
       path: '/recycler/profile',
-      icon: <User className="w-[18px] h-[18px]" />
+      icon: <User className="w-5 h-5" />
     },
     {
       name: 'Help & Support',
       path: '/recycler/support',
-      icon: <HelpCircle className="w-[18px] h-[18px]" />
+      icon: <HelpCircle className="w-5 h-5" />
     }
   ];
 
@@ -56,38 +58,56 @@ const RecyclerSidebar: React.FC = () => {
   };
 
   return (
-    <aside className="sticky top-0 flex h-screen w-14 flex-shrink-0 flex-col self-start border-r border-white/[0.06] md:w-64">
-      <div className="hidden px-5 pb-6 pt-6 md:block">
-        <Link to="/recycler/dashboard" aria-label="Recycler dashboard">
-          <img
-            src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png"
-            alt="Recycle My Device"
+    <aside className="w-64 bg-white border-r border-gray-200 h-screen flex flex-col sticky top-0">
+      {/* Logo Section */}
+      <div className="p-6 border-b border-gray-200 flex-shrink-0">
+        <div className="flex items-center gap-3">
+          <img 
+            src="https://res.cloudinary.com/dn2sab6qc/image/upload/v1770564631/recycle_my_device_transparent_z6ra8s.png" 
+            alt="Recycle My Device" 
             className="h-10 w-auto"
           />
-        </Link>
+          <div>
+            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Recycler</p>
+            <p className="text-xs text-gray-400">Portal</p>
+          </div>
+        </div>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-1.5 py-4 md:px-3 md:pt-0">
-        <ul className="space-y-0.5">
+      {/* Navigation Menu */}
+      <nav className="flex-1 p-4 overflow-y-auto">
+        <ul className="space-y-1">
           {menuItems.map((item) => (
             <li key={item.path}>
               <Link
                 to={item.path}
-                className={`flex items-center justify-center gap-3 rounded-xl px-3 md:justify-start py-2.5 text-sm transition-all duration-200 ${
+                className={`flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
                   isActive(item.path)
-                    ? 'bg-white/[0.06] font-semibold text-white'
-                    : 'font-medium text-night-300 hover:bg-white/[0.05] hover:text-white'
+                    ? 'bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white shadow-md'
+                    : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
-                <span className={isActive(item.path) ? 'text-brand' : 'text-night-500'}>
-                  {item.icon}
-                </span>
-                <span className="sr-only md:not-sr-only">{item.name}</span>
+                {item.icon}
+                <span className="font-medium text-sm">{item.name}</span>
               </Link>
             </li>
           ))}
         </ul>
       </nav>
+
+      {/* Footer Section - Always at bottom */}
+      <div className="p-4 border-t border-gray-200 flex-shrink-0 mt-auto">
+        <div className="bg-gradient-to-br from-[#1b981b]/10 to-[#157a15]/5 rounded-xl p-4 border border-[#1b981b]/20">
+          <p className="text-xs font-semibold text-gray-700 mb-1">Partner ID</p>
+          <p className="text-sm font-mono font-bold text-[#1b981b]">
+            {isLoading ? (
+              <span className="animate-pulse">Loading...</span>
+            ) : (
+              partnerId
+            )}
+          </p>
+        </div>
+      </div>
     </aside>
   );
 };

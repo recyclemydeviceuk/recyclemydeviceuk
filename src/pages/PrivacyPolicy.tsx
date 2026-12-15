@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
+import { ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import PageIntro from '../components/PageIntro';
 
-const listClass = 'list-disc space-y-2 pl-5 marker:text-night-500';
+const listClass = 'list-disc space-y-2 pl-5 marker:text-ink-400';
 
 interface PolicySection {
   id: string;
@@ -222,22 +223,72 @@ const sections: PolicySection[] = [
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-night-950">
+    <div className="min-h-screen bg-white">
       <Header />
 
       <main>
-        <PageIntro title="Privacy policy" text="Last updated: February 2026" />
+        {/* Intro banner */}
+        <section className="site-container pt-6">
+          <div className="rounded-4xl bg-accent-300 px-6 py-12 sm:px-12 sm:py-16">
+            <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
+              <ol className="-my-2 flex flex-wrap items-center gap-1">
+                <li>
+                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-ink-1000">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true">
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </li>
+                <li aria-current="page" className="font-medium text-ink-1000">
+                  Privacy Policy
+                </li>
+              </ol>
+            </nav>
 
-        <article className="site-container py-12 sm:py-16">
-          <div className="prose-site max-w-3xl space-y-12 [&_strong]:font-semibold [&_strong]:text-white">
-            {sections.map((section) => (
-              <section key={section.id} id={section.id} className="scroll-mt-28">
-                <h2 className="!mt-0">{section.title}</h2>
-                <div className="space-y-4">{section.content}</div>
-              </section>
-            ))}
+            <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
+              Privacy <span className="text-ink-800">policy</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
+              How we collect, use, and safeguard your personal information when you use our website and services.
+            </p>
+            <p className="mt-6 inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-1000">
+              Last updated: February 2026
+            </p>
           </div>
-        </article>
+        </section>
+
+        {/* Policy content */}
+        <section className="site-container py-12 sm:py-16">
+          <div className="lg:grid lg:grid-cols-12 lg:gap-12">
+            <aside className="hidden lg:col-span-3 lg:block">
+              <nav aria-label="On this page" className="sticky top-28">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-500">On this page</p>
+                <ul className="border-l border-ink-200">
+                  {sections.map((section) => (
+                    <li key={section.id}>
+                      <a
+                        href={`#${section.id}`}
+                        className="-ml-px block border-l border-transparent py-2.5 pl-4 text-sm text-ink-600 transition-colors hover:border-ink-1000 hover:text-ink-1000"
+                      >
+                        {section.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
+
+            <article className="prose-site max-w-3xl divide-y divide-ink-200 lg:col-span-9 [&_strong]:font-semibold [&_strong]:text-ink-1000">
+              {sections.map((section) => (
+                <section key={section.id} id={section.id} className="scroll-mt-28 py-8 first:pt-0 last:pb-0">
+                  <h2 className="!mt-0">{section.title}</h2>
+                  <div className="space-y-4">{section.content}</div>
+                </section>
+              ))}
+            </article>
+          </div>
+        </section>
       </main>
 
       <Footer />

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { LogOut, Smartphone, ShoppingBag, Users, Recycle, FileText, MessageSquare, TrendingUp, Loader2 } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
-import PanelStats from '../components/PanelStats';
-import PanelHeader from '../components/PanelHeader';
 import { adminAPI } from '../services/api';
 
 interface DashboardStats {
@@ -29,6 +28,7 @@ const AdminPanel: React.FC = () => {
     pendingRecyclers: 0,
   });
   const [contactStats, setContactStats] = useState({ unreadContacts: 0 });
+  const adminEmail = sessionStorage.getItem('adminEmail') || 'admin@example.com';
 
   // Fetch dashboard stats
   useEffect(() => {
@@ -102,49 +102,236 @@ const AdminPanel: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-night-950 flex">
+    <div className="min-h-screen bg-gray-50 flex">
       {/* Sidebar */}
       <AdminSidebar />
 
       {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <PanelHeader title="Dashboard" onLogout={handleLogout} isLoggingOut={isLoggingOut} />
+      <div className="flex-1 flex flex-col">
+        {/* Header */}
+        <header className="bg-white border-b-2 border-gray-200 shadow-sm">
+          <div className="px-8 py-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-2xl font-bold text-gray-800">Dashboard</h1>
+                <p className="text-sm text-gray-600 mt-1">Welcome back, {adminEmail}</p>
+              </div>
+              <button
+                onClick={handleLogout}
+                disabled={isLoggingOut}
+                className="flex items-center space-x-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isLoggingOut ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <span className="font-medium">Logging out...</span>
+                  </>
+                ) : (
+                  <>
+                    <LogOut className="w-4 h-4" />
+                    <span className="font-medium">Logout</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </header>
 
         {/* Main Content Area */}
-        <main className="flex-1 px-4 py-6 md:p-8">
-          <div className="max-w-5xl">
+        <main className="flex-1 overflow-y-auto p-8">
+          <div className="max-w-7xl mx-auto">
             {/* Loading State */}
             {loading ? (
-              <p className="py-16 text-center text-night-400">Loading…</p>
+              <div className="flex justify-center items-center py-20">
+                <Loader2 className="w-12 h-12 text-[#1b981b] animate-spin" />
+              </div>
             ) : (
               <>
-                <PanelStats
-                  items={[
-                    { label: 'Orders', value: stats.totalOrders, onClick: () => navigate('/panel/orders') },
-                    { label: 'Customers', value: stats.totalUsers, onClick: () => navigate('/panel/customers') },
-                    { label: 'Devices', value: stats.totalDevices, onClick: () => navigate('/panel/devices') },
-                    { label: 'Revenue', value: `£${stats.totalRevenue.toLocaleString()}` },
-                  ]}
-                />
+                {/* Quick Stats */}
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                  <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-200 cursor-pointer" onClick={() => navigate('/panel/devices')}>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                        <Smartphone className="w-6 h-6 text-white" />
+                      </div>
+                      <span className="text-3xl font-bold text-white">{stats.totalDevices}</span>
+                    </div>
+                    <h3 className="text-lg font-semibold text-white mb-1">Total Devices</h3>
+                    <p className="text-sm text-blue-100">Listed devices</p>
+                  </div>
 
-                <h2 className="mt-12 font-display text-lg font-bold text-white">To do</h2>
-                <ul className="mt-2 max-w-xl divide-y divide-white/[0.06]">
-                  {[
-                    { label: 'Recycler applications to review', count: stats.pendingRecyclers, path: '/panel/recyclers' },
-                    { label: 'Unread contact messages', count: contactStats.unreadContacts, path: '/panel/contact-submissions' },
-                  ].map(({ label, count, path }) => (
-                    <li key={path}>
-                      <button
-                        type="button"
-                        onClick={() => navigate(path)}
-                        className="flex w-full items-center justify-between py-4 text-left text-night-200 transition-colors hover:text-white"
-                      >
-                        {label}
-                        <span className={`font-display text-lg font-bold ${count > 0 ? 'text-brand' : 'text-night-500'}`}>{count}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                  <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-200 cursor-pointer" onClick={() => navigate('/panel/orders')}>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                        <ShoppingBag className="w-6 h-6 text-white" />
+                      </div>
+                      <span className="text-3xl font-bold text-white">{stats.totalOrders}</span>
+                    </div>
+                    <h3 className="text-lg font-semibold text-white mb-1">Total Orders</h3>
+                    <p className="text-sm text-green-100">All orders</p>
+                  </div>
+
+                  <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-200 cursor-pointer" onClick={() => navigate('/panel/customers')}>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                        <Users className="w-6 h-6 text-white" />
+                      </div>
+                      <span className="text-3xl font-bold text-white">{stats.totalUsers}</span>
+                    </div>
+                    <h3 className="text-lg font-semibold text-white mb-1">Customers</h3>
+                    <p className="text-sm text-purple-100">Total users</p>
+                  </div>
+
+                  <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-6 shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-200 cursor-pointer" onClick={() => navigate('/panel/recyclers')}>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                        <Recycle className="w-6 h-6 text-white" />
+                      </div>
+                      <span className="text-3xl font-bold text-white">{stats.totalRecyclers}</span>
+                    </div>
+                    <h3 className="text-lg font-semibold text-white mb-1">Recyclers</h3>
+                    <p className="text-sm text-orange-100">Active partners</p>
+                  </div>
+                </div>
+
+                {/* Secondary Stats - Only Important Metrics */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                  <div className="bg-white rounded-xl p-6 border-2 border-gray-200 shadow-md hover:shadow-lg hover:border-[#1b981b] transition-all duration-200">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-gray-600 mb-1">Total Revenue</p>
+                        <p className="text-2xl font-bold text-gray-800">£{stats.totalRevenue.toLocaleString()}</p>
+                      </div>
+                      <div className="w-10 h-10 bg-[#1b981b]/10 rounded-lg flex items-center justify-center">
+                        <TrendingUp className="w-5 h-5 text-[#1b981b]" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-xl p-6 border-2 border-gray-200 shadow-md hover:shadow-lg hover:border-blue-500 transition-all duration-200 cursor-pointer" onClick={() => navigate('/panel/contact-submissions')}>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-gray-600 mb-1">Unread Contacts</p>
+                        <p className="text-2xl font-bold text-gray-800">{contactStats.unreadContacts}</p>
+                      </div>
+                      <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <MessageSquare className="w-5 h-5 text-blue-600" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-xl p-6 border-2 border-gray-200 shadow-md hover:shadow-lg hover:border-yellow-500 transition-all duration-200 cursor-pointer" onClick={() => navigate('/panel/recyclers')}>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-gray-600 mb-1">Pending Recyclers</p>
+                        <p className="text-2xl font-bold text-gray-800">{stats.pendingRecyclers}</p>
+                      </div>
+                      <div className="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                        <Recycle className="w-5 h-5 text-yellow-600" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick Actions */}
+                <h2 className="text-2xl font-bold text-gray-800 mb-6">Quick Actions</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="bg-white rounded-2xl p-6 border-2 border-gray-200 shadow-md hover:shadow-xl hover:border-[#1b981b] transition-all duration-200">
+                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                  <Smartphone className="w-6 h-6 text-blue-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Device Management</h3>
+                <p className="text-gray-600 text-sm mb-4">
+                  Add, edit, and manage device listings and pricing
+                </p>
+                <button 
+                  onClick={() => navigate('/panel/devices')}
+                  className="px-5 py-2.5 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-lg font-semibold text-sm transform hover:scale-105 transition-all duration-200 w-full"
+                >
+                  Manage Devices
+                </button>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border-2 border-gray-200 shadow-md hover:shadow-xl hover:border-[#1b981b] transition-all duration-200">
+                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4">
+                  <ShoppingBag className="w-6 h-6 text-green-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Order Management</h3>
+                <p className="text-gray-600 text-sm mb-4">
+                  Track orders, payments, and customer transactions
+                </p>
+                <button 
+                  onClick={() => navigate('/panel/orders')}
+                  className="px-5 py-2.5 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-lg font-semibold text-sm transform hover:scale-105 transition-all duration-200 w-full"
+                >
+                  View Orders
+                </button>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border-2 border-gray-200 shadow-md hover:shadow-xl hover:border-[#1b981b] transition-all duration-200">
+                <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-4">
+                  <Recycle className="w-6 h-6 text-orange-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Recycler Applications</h3>
+                <p className="text-gray-600 text-sm mb-4">
+                  Review and approve new recycler partnerships
+                </p>
+                <button 
+                  onClick={() => navigate('/panel/recyclers')}
+                  className="px-5 py-2.5 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-lg font-semibold text-sm transform hover:scale-105 transition-all duration-200 w-full"
+                >
+                  Review Applications
+                </button>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border-2 border-gray-200 shadow-md hover:shadow-xl hover:border-[#1b981b] transition-all duration-200">
+                <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
+                  <Users className="w-6 h-6 text-purple-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Customer Management</h3>
+                <p className="text-gray-600 text-sm mb-4">
+                  View customer profiles and order history
+                </p>
+                <button 
+                  onClick={() => navigate('/panel/customers')}
+                  className="px-5 py-2.5 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-lg font-semibold text-sm transform hover:scale-105 transition-all duration-200 w-full"
+                >
+                  View Customers
+                </button>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border-2 border-gray-200 shadow-md hover:shadow-xl hover:border-[#1b981b] transition-all duration-200">
+                <div className="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mb-4">
+                  <FileText className="w-6 h-6 text-pink-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Content Management</h3>
+                <p className="text-gray-600 text-sm mb-4">
+                  Manage blog posts, FAQs, and website content
+                </p>
+                <button 
+                  onClick={() => navigate('/panel/content')}
+                  className="px-5 py-2.5 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-lg font-semibold text-sm transform hover:scale-105 transition-all duration-200 w-full"
+                >
+                  Manage Content
+                </button>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border-2 border-gray-200 shadow-md hover:shadow-xl hover:border-[#1b981b] transition-all duration-200">
+                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                  <MessageSquare className="w-6 h-6 text-blue-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Contact Forms</h3>
+                <p className="text-gray-600 text-sm mb-4">
+                  View and respond to customer inquiries
+                </p>
+                <button 
+                  onClick={() => navigate('/panel/contact-submissions')}
+                  className="px-5 py-2.5 bg-[#1b981b] hover:bg-[#157a15] text-white rounded-lg font-semibold text-sm transform hover:scale-105 transition-all duration-200 w-full"
+                >
+                  View Submissions
+                </button>
+                  </div>
+                </div>
               </>
             )}
           </div>

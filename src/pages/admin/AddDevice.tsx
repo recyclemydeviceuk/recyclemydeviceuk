@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ArrowLeft, Smartphone, Info, Image as ImageIcon, Upload, X, Loader2 } from 'lucide-react';
 import AdminSidebar from '../../components/AdminSidebar';
-import PanelHeader from '../../components/PanelHeader';
+import SelectDropdown from '../../components/SelectDropdown';
 import MultiSelectDropdown from '../../components/MultiSelectDropdown';
 import { adminAPI } from '../../services/api';
 
@@ -41,12 +42,14 @@ const AddDevice: React.FC = () => {
   const [storageOptions, setStorageOptions] = useState<Array<{value: string; label: string}>>([]);
   const [conditions, setConditions] = useState<Array<{value: string; label: string}>>([]);
   const [networkOptionsList, setNetworkOptionsList] = useState<Array<{value: string; label: string}>>([]);
+  const [loadingUtilities, setLoadingUtilities] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
   // Fetch brands, categories, storage options, and conditions from backend
   useEffect(() => {
     const fetchUtilities = async () => {
       try {
+        setLoadingUtilities(true);
         
         // Fetch all utilities in parallel
         const [brandsRes, categoriesRes, storageRes, conditionsRes, networkRes]: any[] = await Promise.all([
@@ -118,6 +121,8 @@ const AddDevice: React.FC = () => {
           { value: 'Locked', label: 'Locked' },
           { value: 'Any Network', label: 'Any Network' },
         ]);
+      } finally {
+        setLoadingUtilities(false);
       }
     };
     fetchUtilities();
@@ -229,117 +234,311 @@ const AddDevice: React.FC = () => {
     }
   };
 
-  const previewUrl = formData.image ? URL.createObjectURL(formData.image) : null;
-
   return (
-    <div className="min-h-screen bg-night-950 flex">
+    <div className="min-h-screen bg-gray-50 flex">
       <AdminSidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <PanelHeader title="Add device" backTo="/panel/devices" />
+      <div className="flex-1 flex flex-col">
+        {/* Header */}
+        <header className="bg-white border-b-2 border-gray-200 shadow-sm">
+          <div className="px-8 py-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-4">
+                <button
+                  onClick={() => navigate('/panel/devices')}
+                  className="p-2 hover:bg-gray-100 rounded-xl transition-all duration-200"
+                >
+                  <ArrowLeft className="w-5 h-5 text-gray-600" />
+                </button>
+                <div>
+                  <h1 className="text-2xl font-bold text-gray-800">Add New Device</h1>
+                  <p className="text-sm text-gray-600 mt-1">Create a new device listing</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
 
         {/* Main Content */}
-        <main className="flex-1 px-4 py-6 md:p-8">
-          <div className="max-w-2xl">
-            <form onSubmit={handleSubmit} className="space-y-7">
-              <div>
-                <label htmlFor="device-name" className="field-label">Name</label>
-                <input
-                  id="device-name"
-                  type="text"
-                  value={formData.name}
-                  onChange={(e) => handleInputChange('name', e.target.value)}
-                  className="field"
-                />
-                {errors.name && <p className="mt-1.5 text-sm text-red-400">{errors.name}</p>}
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="brand" className="field-label">Brand</label>
-                  <select id="brand" value={formData.brand} onChange={(e) => handleInputChange('brand', e.target.value)} className="field">
-                    <option value="">Choose a brand</option>
-                    {brands.map((b) => (
-                      <option key={b._id} value={b._id}>{b.name}</option>
-                    ))}
-                  </select>
-                  {errors.brand && <p className="mt-1.5 text-sm text-red-400">{errors.brand}</p>}
+        <main className="flex-1 overflow-y-auto p-8">
+          <div className="max-w-4xl mx-auto">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Basic Information Card */}
+              <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
+                <div className="bg-gradient-to-r from-[#1b981b] to-[#157a15] px-6 py-4">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                      <Smartphone className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-lg font-bold text-white">Basic Information</h2>
+                      <p className="text-sm text-white/80">Enter device details</p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <label htmlFor="category" className="field-label">Category</label>
-                  <select id="category" value={formData.category} onChange={(e) => handleInputChange('category', e.target.value)} className="field">
-                    <option value="">Choose a category</option>
-                    {categories.map((c) => (
-                      <option key={c.value} value={c.value}>{c.label}</option>
-                    ))}
-                  </select>
-                  {errors.category && <p className="mt-1.5 text-sm text-red-400">{errors.category}</p>}
+
+                <div className="p-6 space-y-6">
+                  {/* Device Name */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Device Name *
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.name}
+                      onChange={(e) => handleInputChange('name', e.target.value)}
+                      placeholder="e.g., iPhone 16 Pro Max"
+                      className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] transition-all ${
+                        errors.name ? 'border-red-300 bg-red-50' : 'border-gray-200'
+                      }`}
+                    />
+                    {errors.name && (
+                      <p className="text-sm text-red-600 mt-1 flex items-center">
+                        <Info className="w-4 h-4 mr-1" />
+                        {errors.name}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Brand and Category Row */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Brand Selection */}
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Brand *
+                      </label>
+                      <SelectDropdown
+                        options={brands.map(b => ({
+                          value: b._id,
+                          label: b.name,
+                          logo: b.logo
+                        }))}
+                        value={formData.brand}
+                        onChange={(value) => handleInputChange('brand', value)}
+                        placeholder={loadingUtilities ? 'Loading brands...' : 'Select a brand'}
+                        error={!!errors.brand}
+                        disabled={loadingUtilities}
+                        showLogos={true}
+                      />
+                      {errors.brand && (
+                        <p className="text-sm text-red-600 mt-1 flex items-center">
+                          <Info className="w-4 h-4 mr-1" />
+                          {errors.brand}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Category Selection */}
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Category *
+                      </label>
+                      <SelectDropdown
+                        options={categories}
+                        value={formData.category}
+                        onChange={(value) => handleInputChange('category', value)}
+                        placeholder="Select a category"
+                        error={!!errors.category}
+                        disabled={loadingUtilities}
+                      />
+                      {errors.category && (
+                        <p className="text-sm text-red-600 mt-1 flex items-center">
+                          <Info className="w-4 h-4 mr-1" />
+                          {errors.category}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Storage Options */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Storage Options * <span className="text-xs text-gray-500">(Recyclers will set prices per storage)</span>
+                    </label>
+                    <MultiSelectDropdown
+                      options={storageOptions}
+                      value={formData.storageOptions}
+                      onChange={(values) => handleInputChange('storageOptions', values)}
+                      placeholder="Select storage options"
+                      error={!!errors.storageOptions}
+                      disabled={loadingUtilities}
+                    />
+                    {errors.storageOptions && (
+                      <p className="text-sm text-red-600 mt-1 flex items-center">
+                        <Info className="w-4 h-4 mr-1" />
+                        {errors.storageOptions}
+                      </p>
+                    )}
+                    <p className="text-xs text-gray-500 mt-1">Select all storage options this device supports</p>
+                  </div>
+
+                  {/* Condition Options */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Condition Options * <span className="text-xs text-gray-500">(Recyclers will set prices per condition)</span>
+                    </label>
+                    <MultiSelectDropdown
+                      options={conditions}
+                      value={formData.conditionOptions}
+                      onChange={(values) => handleInputChange('conditionOptions', values)}
+                      placeholder="Select condition options"
+                      error={!!errors.conditionOptions}
+                      disabled={loadingUtilities}
+                    />
+                    {errors.conditionOptions && (
+                      <p className="text-sm text-red-600 mt-1 flex items-center">
+                        <Info className="w-4 h-4 mr-1" />
+                        {errors.conditionOptions}
+                      </p>
+                    )}
+                    <p className="text-xs text-gray-500 mt-1">Select all condition grades for device pricing</p>
+                  </div>
+
+                  {/* Network Options */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Network Options <span className="text-xs text-gray-500">(Recyclers can set prices per network)</span>
+                    </label>
+                    <MultiSelectDropdown
+                      options={networkOptionsList}
+                      value={formData.networkOptions}
+                      onChange={(values) => handleInputChange('networkOptions', values)}
+                      placeholder="Select network options"
+                      disabled={loadingUtilities}
+                    />
+                    <p className="text-xs text-gray-500 mt-1">Select all network types this device supports (e.g., Unlocked, EE, Vodafone)</p>
+                  </div>
+
+                  {/* Description */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Description
+                    </label>
+                    <textarea
+                      value={formData.description}
+                      onChange={(e) => handleInputChange('description', e.target.value)}
+                      placeholder="Enter device description, specifications, and features..."
+                      rows={4}
+                      className={`w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1b981b] transition-all resize-none ${
+                        errors.description ? 'border-red-300 bg-red-50' : 'border-gray-200'
+                      }`}
+                    />
+                    {errors.description && (
+                      <p className="text-sm text-red-600 mt-1 flex items-center">
+                        <Info className="w-4 h-4 mr-1" />
+                        {errors.description}
+                      </p>
+                    )}
+                    <p className="text-xs text-gray-500 mt-1">Admins manage device info. Recyclers set prices per storage/condition.</p>
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <p className="field-label">Storage</p>
-                <MultiSelectDropdown
-                  options={storageOptions}
-                  value={formData.storageOptions}
-                  onChange={(values) => handleInputChange('storageOptions', values)}
-                />
-                {errors.storageOptions && <p className="mt-1.5 text-sm text-red-400">{errors.storageOptions}</p>}
-              </div>
-              <div>
-                <p className="field-label">Conditions</p>
-                <MultiSelectDropdown
-                  options={conditions}
-                  value={formData.conditionOptions}
-                  onChange={(values) => handleInputChange('conditionOptions', values)}
-                />
-                {errors.conditionOptions && <p className="mt-1.5 text-sm text-red-400">{errors.conditionOptions}</p>}
-              </div>
-              <div>
-                <p className="field-label">Networks</p>
-                <MultiSelectDropdown
-                  options={networkOptionsList}
-                  value={formData.networkOptions}
-                  onChange={(values) => handleInputChange('networkOptions', values)}
-                />
-              </div>
+              {/* Image Upload Card */}
+              <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
+                <div className="bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-4">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                      <ImageIcon className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-lg font-bold text-white">Device Image</h2>
+                      <p className="text-sm text-white/80">Upload device image (drag & drop supported)</p>
+                    </div>
+                  </div>
+                </div>
 
-              <div>
-                <label htmlFor="description" className="field-label">Description</label>
-                <textarea
-                  id="description"
-                  value={formData.description}
-                  onChange={(e) => handleInputChange('description', e.target.value)}
-                  rows={3}
-                  className="field resize-none"
-                />
-                {errors.description && <p className="mt-1.5 text-sm text-red-400">{errors.description}</p>}
-              </div>
-
-              <div onDrop={handleDrop} onDragOver={handleDragOver}>
-                <p className="field-label">Image</p>
-                <div className="flex items-center gap-5">
-                  {previewUrl && <img src={previewUrl} alt="Device preview" className="h-24 w-24 object-contain" />}
-                  <label className="cursor-pointer text-sm text-brand hover:text-brand-200">
-                    {previewUrl ? 'Change' : 'Upload image'}
+                <div className="p-6">
+                  {/* Upload Area */}
+                  <div
+                    onDrop={handleDrop}
+                    onDragOver={handleDragOver}
+                    className="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-[#1b981b] hover:bg-gray-50 transition-all duration-200"
+                  >
                     <input
                       type="file"
+                      id="image-upload"
                       accept="image/*"
                       onChange={(e) => handleImageUpload(e.target.files)}
-                      className="sr-only"
+                      className="hidden"
                     />
-                  </label>
-                  {previewUrl && (
-                    <button type="button" onClick={removeImage} className="text-sm text-night-400 hover:text-red-300">
-                      Remove
-                    </button>
+                    <label htmlFor="image-upload" className="cursor-pointer">
+                      <div className="flex flex-col items-center">
+                        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                          <Upload className="w-8 h-8 text-gray-400" />
+                        </div>
+                        <p className="text-base font-semibold text-gray-700 mb-1">
+                          Click to upload or drag and drop
+                        </p>
+                        <p className="text-sm text-gray-500">
+                          PNG, JPG, JPEG or WEBP
+                        </p>
+                      </div>
+                    </label>
+                  </div>
+
+                  {/* Image Preview */}
+                  {formData.image && (
+                    <div className="mt-6">
+                      <p className="text-sm font-semibold text-gray-700 mb-3">
+                        Uploaded Image
+                      </p>
+                      <div className="relative group rounded-xl overflow-hidden border-2 border-gray-200 hover:border-[#1b981b] transition-all duration-200 max-w-md">
+                        <img
+                          src={URL.createObjectURL(formData.image)}
+                          alt="Device preview"
+                          className="w-full h-64 object-cover"
+                        />
+                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                          <button
+                            type="button"
+                            onClick={removeImage}
+                            className="w-10 h-10 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center transition-all duration-200 transform hover:scale-110"
+                          >
+                            <X className="w-6 h-6 text-white" />
+                          </button>
+                        </div>
+                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
+                          <p className="text-sm text-white font-medium truncate">
+                            {formData.image.name}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {errors.image && (
+                    <p className="text-sm text-red-600 mt-3 flex items-center">
+                      <Info className="w-4 h-4 mr-1" />
+                      {errors.image}
+                    </p>
                   )}
                 </div>
-                {errors.image && <p className="mt-1.5 text-sm text-red-400">{errors.image}</p>}
               </div>
 
-              <button type="submit" disabled={submitting} className="btn-accent">
-                {submitting ? 'Adding…' : 'Add device'}
-              </button>
+              {/* Action Buttons */}
+              <div className="flex items-center justify-end space-x-4 pt-4">
+                <button
+                  type="button"
+                  onClick={() => navigate('/panel/devices')}
+                  className="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-all duration-200"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="px-8 py-3 bg-gradient-to-r from-[#1b981b] to-[#157a15] text-white rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center space-x-2"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <span>Creating Device...</span>
+                    </>
+                  ) : (
+                    <span>Add Device</span>
+                  )}
+                </button>
+              </div>
             </form>
           </div>
         </main>

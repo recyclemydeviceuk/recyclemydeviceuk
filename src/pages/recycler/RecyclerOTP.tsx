@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import AuthShell from '../../components/AuthShell';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { ArrowLeft, RefreshCw, Recycle } from 'lucide-react';
 import { recyclerAuthService } from '../../services/recyclerAuth';
 import { API_BASE_URL } from '../../services/config';
 
@@ -14,6 +14,8 @@ const RecyclerOTP: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const email = location.state?.email || '';
+  const recyclerName = location.state?.recyclerName || '';
+  const companyName = location.state?.companyName || '';
 
   useEffect(() => {
     if (!email) {
@@ -157,43 +159,92 @@ const RecyclerOTP: React.FC = () => {
   };
 
   return (
-    <AuthShell title="Enter your code" text={<>Sent to <span className="text-night-50">{email}</span></>}>
-      <div className="grid grid-cols-6 gap-2" onPaste={handlePaste}>
-        {otp.map((digit, index) => (
-          <input
-            key={index}
-            ref={(el) => (inputRefs.current[index] = el)}
-            type="text"
-            inputMode="numeric"
-            autoComplete={index === 0 ? 'one-time-code' : 'off'}
-            aria-label={`Digit ${index + 1}`}
-            maxLength={1}
-            value={digit}
-            onChange={(e) => handleChange(index, e.target.value)}
-            onKeyDown={(e) => handleKeyDown(index, e)}
-            disabled={isLoading}
-            className="h-14 w-full min-w-0 rounded-xl border border-white/15 bg-night-900 text-center text-xl font-bold text-night-50 transition-colors focus:border-brand/70 focus:outline-none focus:ring-4 focus:ring-brand/10 disabled:opacity-50"
-          />
-        ))}
-      </div>
-      <p role="status" className={`mt-3 min-h-5 text-sm ${error ? 'text-red-400' : 'text-night-400'}`}>
-        {error || (isLoading ? 'Checking…' : '')}
-      </p>
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <div className="bg-white rounded-3xl shadow-xl border border-gray-200 p-8">
+          {/* Back button */}
+          <button
+            onClick={handleBack}
+            className="mb-6 flex items-center space-x-2 text-gray-600 hover:text-[#1b981b] transition-colors duration-200"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            <span className="text-sm font-medium">Back</span>
+          </button>
 
-      <div className="mt-5 flex items-center justify-between text-sm">
-        <button type="button" onClick={handleBack} className="text-night-300 hover:text-white">
-          Back
-        </button>
-        <button
-          type="button"
-          onClick={handleResend}
-          disabled={!canResend}
-          className="text-brand hover:text-brand-200 disabled:text-night-500"
-        >
-          {canResend ? 'Resend code' : `Resend in ${resendTimer}s`}
-        </button>
+          {/* Header */}
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#1b981b] to-[#157a15] rounded-2xl shadow-lg mb-4">
+              <Recycle className="w-8 h-8 text-white" />
+            </div>
+            <h1 className="text-3xl font-bold text-gray-800 mb-2">Verify OTP</h1>
+            <p className="text-gray-600">
+              Enter the code sent to
+              <br />
+              <span className="font-semibold text-gray-800">{email}</span>
+            </p>
+            {(recyclerName || companyName) && (
+              <p className="text-sm text-gray-500 mt-2">
+                Welcome back, <span className="font-semibold">{recyclerName || companyName}</span>
+              </p>
+            )}
+          </div>
+
+          {/* OTP Input */}
+          <div className="mb-6">
+            <div className="flex justify-center space-x-3 mb-4" onPaste={handlePaste}>
+              {otp.map((digit, index) => (
+                <input
+                  key={index}
+                  ref={(el) => (inputRefs.current[index] = el)}
+                  type="text"
+                  maxLength={1}
+                  value={digit}
+                  onChange={(e) => handleChange(index, e.target.value)}
+                  onKeyDown={(e) => handleKeyDown(index, e)}
+                  disabled={isLoading}
+                  className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1b981b] focus:border-[#1b981b] transition-all duration-200 disabled:opacity-50"
+                />
+              ))}
+            </div>
+            {error && (
+              <p className="text-sm text-red-500 text-center">{error}</p>
+            )}
+          </div>
+
+          {/* Loading state */}
+          {isLoading && (
+            <div className="flex items-center justify-center space-x-2 mb-6">
+              <div className="w-5 h-5 border-2 border-[#1b981b] border-t-transparent rounded-full animate-spin"></div>
+              <span className="text-gray-600">Verifying...</span>
+            </div>
+          )}
+
+          {/* Resend OTP */}
+          <div className="text-center">
+            {canResend ? (
+              <button
+                onClick={handleResend}
+                className="inline-flex items-center space-x-2 text-[#1b981b] hover:text-[#157a15] transition-colors duration-200 font-medium"
+              >
+                <RefreshCw className="w-4 h-4" />
+                <span>Resend OTP</span>
+              </button>
+            ) : (
+              <p className="text-sm text-gray-600">
+                Resend OTP in <span className="font-semibold text-gray-800">{resendTimer}s</span>
+              </p>
+            )}
+          </div>
+
+          {/* Info */}
+          <div className="mt-8 text-center">
+            <p className="text-xs text-gray-500">
+              Didn't receive the code? Check your spam folder
+            </p>
+          </div>
+        </div>
       </div>
-    </AuthShell>
+    </div>
   );
 };
 

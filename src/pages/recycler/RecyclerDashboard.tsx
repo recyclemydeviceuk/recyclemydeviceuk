@@ -29,6 +29,7 @@ const RecyclerDashboard: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const userData = recyclerAuthService.getUserData();
+  const recyclerEmail = userData.email;
 
   useEffect(() => {
     fetchDashboardData();
@@ -129,7 +130,7 @@ const RecyclerDashboard: React.FC = () => {
                   <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
                   <p className="text-sm text-gray-600 mt-1.5 flex items-center gap-2">
                     <span className="w-2 h-2 bg-brand rounded-full animate-pulse"></span>
-                    Welcome back, <span className="font-semibold text-gray-800">{userData.company || 'Partner'}</span>
+                    Welcome back, <span className="font-semibold text-gray-800">{recyclerEmail?.split('@')[0] || 'Partner'}</span>
                   </p>
                 </div>
               </div>

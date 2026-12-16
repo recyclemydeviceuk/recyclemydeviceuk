@@ -1,11 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, ChevronRight, RefreshCw, Store } from 'lucide-react';
+import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { recyclerAuthService } from '../../services/recyclerAuth';
 import { API_BASE_URL } from '../../services/config';
 import Logo from '../../components/Logo';
-
-type Account = { id: string; companyName: string; logo?: string };
 
 const RecyclerOTP: React.FC = () => {
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
@@ -13,8 +11,6 @@ const RecyclerOTP: React.FC = () => {
   const [error, setError] = useState('');
   const [resendTimer, setResendTimer] = useState(30);
   const [canResend, setCanResend] = useState(false);
-  // Filled when the email owns more than one account
-  const [accounts, setAccounts] = useState<Account[]>([]);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const navigate = useNavigate();
   const location = useLocation();
@@ -89,7 +85,7 @@ const RecyclerOTP: React.FC = () => {
     }
   };
 
-  const handleVerify = async (otpCode: string, recyclerId?: string) => {
+  const handleVerify = async (otpCode: string) => {
     setIsLoading(true);
     setError('');
 
@@ -101,8 +97,7 @@ const RecyclerOTP: React.FC = () => {
         },
         body: JSON.stringify({ 
           email: email.trim(), 
-          otp: otpCode,
-          recyclerId,
+          otp: otpCode 
         }),
       });
 
@@ -110,12 +105,6 @@ const RecyclerOTP: React.FC = () => {
 
       if (!response.ok) {
         throw new Error(data.message || 'Invalid OTP');
-      }
-
-      // Code is right, but this email owns several accounts
-      if (data.data.chooseAccount) {
-        setAccounts(data.data.accounts);
-        return;
       }
 
       // Success - store auth data using service
@@ -128,7 +117,6 @@ const RecyclerOTP: React.FC = () => {
       navigate('/recycler/dashboard');
     } catch (err: any) {
       setError(err.message || 'Invalid OTP. Please try again.');
-      setAccounts([]);
       setOtp(['', '', '', '', '', '']);
       inputRefs.current[0]?.focus();
     } finally {
@@ -187,11 +175,9 @@ const RecyclerOTP: React.FC = () => {
           {/* Header */}
           <div className="text-center mb-8">
             <Logo className="h-20 w-auto mx-auto mb-5" />
-            <h1 className="text-3xl font-bold text-gray-800 mb-2">
-              {accounts.length > 0 ? 'Choose an account' : 'Verify OTP'}
-            </h1>
+            <h1 className="text-3xl font-bold text-gray-800 mb-2">Verify OTP</h1>
             <p className="text-gray-600">
-              {accounts.length > 0 ? 'These accounts use' : 'Enter the code sent to'}
+              Enter the code sent to
               <br />
               <span className="font-semibold text-gray-800">{email}</span>
             </p>
@@ -202,85 +188,59 @@ const RecyclerOTP: React.FC = () => {
             )}
           </div>
 
-          {accounts.length > 0 ? (
-            <ul className="space-y-3">
-              {accounts.map((account) => (
-                <li key={account.id}>
-                  <button
-                    onClick={() => handleVerify(otp.join(''), account.id)}
-                    disabled={isLoading}
-                    className="flex w-full items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 text-left transition-colors hover:border-brand hover:bg-brand-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50"
-                  >
-                    <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white">
-                      {account.logo ? (
-                        <img src={account.logo} alt="" className="h-9 w-9 object-contain" />
-                      ) : (
-                        <Store className="h-5 w-5 text-gray-400" />
-                      )}
-                    </span>
-                    <span className="flex-1 font-semibold text-gray-800">{account.companyName}</span>
-                    <ChevronRight className="h-5 w-5 text-gray-400" />
-                  </button>
-                </li>
+          {/* OTP Input */}
+          <div className="mb-6">
+            <div className="flex justify-center space-x-3 mb-4" onPaste={handlePaste}>
+              {otp.map((digit, index) => (
+                <input
+                  key={index}
+                  ref={(el) => (inputRefs.current[index] = el)}
+                  type="text"
+                  maxLength={1}
+                  value={digit}
+                  onChange={(e) => handleChange(index, e.target.value)}
+                  onKeyDown={(e) => handleKeyDown(index, e)}
+                  disabled={isLoading}
+                  className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all duration-200 disabled:opacity-50"
+                />
               ))}
-            </ul>
-          ) : (
-            <>
-            {/* OTP Input */}
-            <div className="mb-6">
-              <div className="flex justify-center space-x-3 mb-4" onPaste={handlePaste}>
-                {otp.map((digit, index) => (
-                  <input
-                    key={index}
-                    ref={(el) => (inputRefs.current[index] = el)}
-                    type="text"
-                    maxLength={1}
-                    value={digit}
-                    onChange={(e) => handleChange(index, e.target.value)}
-                    onKeyDown={(e) => handleKeyDown(index, e)}
-                    disabled={isLoading}
-                    className="w-12 h-14 md:w-14 md:h-16 text-center text-2xl font-bold bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all duration-200 disabled:opacity-50"
-                  />
-                ))}
-              </div>
-              {error && (
-                <p className="text-sm text-red-500 text-center">{error}</p>
-              )}
             </div>
-
-            {/* Loading state */}
-            {isLoading && (
-              <div className="flex items-center justify-center space-x-2 mb-6">
-                <div className="w-5 h-5 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
-                <span className="text-gray-600">Verifying...</span>
-              </div>
+            {error && (
+              <p className="text-sm text-red-500 text-center">{error}</p>
             )}
+          </div>
 
-            {/* Resend OTP */}
-            <div className="text-center">
-              {canResend ? (
-                <button
-                  onClick={handleResend}
-                  className="inline-flex items-center space-x-2 text-brand-700 hover:text-brand-800 transition-colors duration-200 font-medium"
-                >
-                  <RefreshCw className="w-4 h-4" />
-                  <span>Resend OTP</span>
-                </button>
-              ) : (
-                <p className="text-sm text-gray-600">
-                  Resend OTP in <span className="font-semibold text-gray-800">{resendTimer}s</span>
-                </p>
-              )}
+          {/* Loading state */}
+          {isLoading && (
+            <div className="flex items-center justify-center space-x-2 mb-6">
+              <div className="w-5 h-5 border-2 border-brand border-t-transparent rounded-full animate-spin"></div>
+              <span className="text-gray-600">Verifying...</span>
             </div>
-
-            {/* Info */}
-            <div className="mt-8 text-center">
-              <p className="text-xs text-gray-500">
-                Didn't receive the code? Check your spam folder
-              </p>
-            </div>
-            </>
           )}
+
+          {/* Resend OTP */}
+          <div className="text-center">
+            {canResend ? (
+              <button
+                onClick={handleResend}
+                className="inline-flex items-center space-x-2 text-brand-700 hover:text-brand-800 transition-colors duration-200 font-medium"
+              >
+                <RefreshCw className="w-4 h-4" />
+                <span>Resend OTP</span>
+              </button>
+            ) : (
+              <p className="text-sm text-gray-600">
+                Resend OTP in <span className="font-semibold text-gray-800">{resendTimer}s</span>
+              </p>
+            )}
+          </div>
+
+          {/* Info */}
+          <div className="mt-8 text-center">
+            <p className="text-xs text-gray-500">
+              Didn't receive the code? Check your spam folder
+            </p>
+          </div>
         </div>
       </div>
     </div>

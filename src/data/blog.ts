@@ -3,7 +3,8 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   category: string;
-  image: string;
+  image?: string;
+  imageAlt?: string;
   publishedAt: string;
   readTime: number;
   slug: string;
@@ -14,7 +15,8 @@ export interface BlogPost {
 export interface BlogArticle extends BlogPost {
   content: string;
   tags?: string[];
-  views?: number;
+  metaTitle?: string;
+  metaDescription?: string;
   updatedAt?: string;
 }
 

@@ -90,6 +90,31 @@ body {
     @apply font-semibold text-ink-1000 underline decoration-1 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-2;
   }
 
+  /* Both portals: smaller controls than the public pages */
+  .panel-btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .panel-btn-primary {
+    @apply bg-brand text-white hover:bg-brand-600;
+  }
+
+  .panel-btn-outline {
+    @apply border border-ink-200 bg-white text-ink-1000 hover:border-brand hover:text-brand-700;
+  }
+
+  .panel-btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .panel-input {
+    @apply min-h-10 rounded-xl border border-ink-200 bg-white px-3 py-2 text-sm text-ink-1000 placeholder:text-ink-400 transition-colors focus:border-brand focus:outline-none disabled:bg-ink-100 disabled:text-ink-500;
+  }
+
+  .panel-link {
+    @apply font-semibold text-brand-700 underline-offset-4 hover:underline;
+  }
+
   .prose-site h2 {
     @apply mb-3 mt-8 text-xl font-bold text-ink-1000 sm:text-2xl;
   }

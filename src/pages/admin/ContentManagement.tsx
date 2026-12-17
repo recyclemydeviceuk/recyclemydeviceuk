@@ -1,668 +1,379 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { LogOut, Plus, Edit2, Trash2, X, Save, FileText, Calendar, Tag, Eye, Loader2, AlertCircle } from 'lucide-react';
-import AdminSidebar from '../../components/AdminSidebar';
+import { ChevronDown, ChevronUp, Loader2, Plus } from 'lucide-react';
+import { FormEvent, useState } from 'react';
+import { Link } from 'react-router-dom';
+import Badge, { Tone } from '../../components/panel/Badge';
+import DataTable, { Column } from '../../components/panel/DataTable';
+import Field from '../../components/panel/Field';
+import Loading from '../../components/panel/Loading';
+import Modal, { ConfirmModal } from '../../components/panel/Modal';
+import { useNotice } from '../../components/panel/Notice';
+import PanelPage from '../../components/panel/PanelPage';
+import SearchBox from '../../components/panel/SearchBox';
+import StatCard from '../../components/panel/StatCard';
+import Tabs from '../../components/panel/Tabs';
 import Pagination from '../../components/Pagination';
+import { useLoad } from '../../hooks/useLoad';
+import { usePagedList } from '../../hooks/usePagedList';
 import { adminAPI } from '../../services/api';
+import { errorText, shortDate } from '../../utils/format';
 
-type TabType = 'blogs' | 'faqs';
+export type ArticleStatus = 'draft' | 'published' | 'archived';
 
-interface BlogPost {
+/** `saved` is the message after an article is saved with this status. */
+export const ARTICLE_STATUSES: Record<ArticleStatus, { label: string; tone: Tone; saved: string }> = {
+  draft: { label: 'Draft', tone: 'outline', saved: 'Draft saved. It isn’t on the website.' },
+  published: { label: 'On the website', tone: 'green', saved: 'Published' },
+  archived: { label: 'Archived', tone: 'grey', saved: 'Archived' },
+};
+
+interface ArticleRow {
   _id: string;
   title: string;
   slug: string;
-  excerpt: string;
-  content: string;
   category: string;
-  author: string;
+  status: ArticleStatus;
+  views: number;
   publishedAt?: string;
-  status: 'draft' | 'published';
-  image?: string;
   createdAt: string;
 }
 
-interface FAQ {
+interface Category {
+  _id: string;
+  name: string;
+}
+
+function Articles() {
+  const notify = useNotice();
+  const [status, setStatus] = useState('all');
+  const [category, setCategory] = useState('all');
+  const list = usePagedList<ArticleRow>({ load: adminAPI.blogs.getAll, filters: { status, category } });
+  const { data: categories } = useLoad<Category[]>(() => adminAPI.utilities.list('blog-categories'));
+  const [deleting, setDeleting] = useState<ArticleRow | null>(null);
+  const [busy, setBusy] = useState(false);
+  const stats = (list.body as { stats?: { total: number; published: number; draft: number } } | null)?.stats;
+
+  const run = async (work: () => Promise<unknown>, done: string) => {
+    setBusy(true);
+    try {
+      await work();
+      notify(done);
+      setDeleting(null);
+      await list.reload();
+    } catch (error) {
+      notify(errorText(error), 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const columns: Column<ArticleRow>[] = [
+    {
+      heading: 'Article',
+      render: (row) => (
+        <>
+          <Link to={`/panel/blog/edit/${row._id}`} className="panel-link">
+            {row.title}
+          </Link>
+          <span className="block break-all text-xs text-ink-500">/blog/{row.slug}</span>
+        </>
+      ),
+    },
+    { heading: 'Category', render: (row) => row.category },
+    { heading: 'Status', render: (row) => <Badge tone={ARTICLE_STATUSES[row.status]?.tone}>{ARTICLE_STATUSES[row.status]?.label}</Badge> },
+    { heading: 'Published', render: (row) => shortDate(row.publishedAt) || 'Not yet', className: 'whitespace-nowrap' },
+    { heading: 'Views', render: (row) => row.views, right: true },
+    {
+      heading: 'Actions',
+      render: (row) => (
+        <span className="flex gap-3 whitespace-nowrap">
+          <Link to={`/panel/blog/edit/${row._id}`} className="panel-link">
+            Edit
+          </Link>
+          {row.status === 'published' && (
+            <a href={`/blog/${row.slug}`} target="_blank" rel="noopener" className="font-semibold text-ink-600 hover:text-ink-1000">
+              View
+            </a>
+          )}
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() =>
+              row.status === 'published'
+                ? run(() => adminAPI.blogs.update(row._id, { status: 'draft' }), 'It’s off the website and saved as a draft')
+                : run(() => adminAPI.blogs.update(row._id, { status: 'published' }), 'Published. It’s on the website now.')
+            }
+            className="font-semibold text-ink-600 hover:text-ink-1000"
+          >
+            {row.status === 'published' ? 'Unpublish' : 'Publish'}
+          </button>
+          <button type="button" onClick={() => setDeleting(row)} className="font-semibold text-ink-600 hover:text-red-600">
+            Delete
+          </button>
+        </span>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StatCard label="Articles" value={stats?.total ?? '…'} />
+        <StatCard label="On the website" value={stats?.published ?? '…'} />
+        <StatCard label="Drafts" value={stats?.draft ?? '…'} />
+      </div>
+      <div className="flex flex-wrap gap-3">
+        <SearchBox value={list.search} onChange={list.setSearch} placeholder="Search articles" />
+        <select aria-label="Status" value={status} onChange={(event) => setStatus(event.target.value)} className="panel-input pr-8">
+          <option value="all">Every status</option>
+          {Object.entries(ARTICLE_STATUSES).map(([name, { label }]) => (
+            <option key={name} value={name}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <select aria-label="Category" value={category} onChange={(event) => setCategory(event.target.value)} className="panel-input pr-8">
+          <option value="all">Every category</option>
+          {categories?.map(({ _id, name }) => (
+            <option key={_id} value={name}>
+              {name}
+            </option>
+          ))}
+        </select>
+        <Link to="/panel/blog/add" className="panel-btn panel-btn-primary">
+          <Plus aria-hidden="true" className="h-4 w-4" /> Write an article
+        </Link>
+      </div>
+      <DataTable
+        columns={columns}
+        rows={list.items}
+        rowKey={(row) => row._id}
+        loading={list.loading}
+        error={list.error}
+        onRetry={list.reload}
+        empty={list.search || status !== 'all' || category !== 'all' ? 'No articles match.' : 'No articles yet. Press “Write an article” to start.'}
+      />
+      <Pagination currentPage={list.page} totalPages={list.pages} totalItems={list.total} itemsPerPage={list.pageSize} onPageChange={list.setPage} />
+
+      {deleting && (
+        <ConfirmModal
+          title="Delete this article?"
+          confirmLabel="Delete article"
+          danger
+          busy={busy}
+          onClose={() => setDeleting(null)}
+          onConfirm={() => run(() => adminAPI.blogs.delete(deleting._id), 'Article deleted')}
+        >
+          “{deleting.title}” is removed for good, and links to it stop working. Unpublish it instead to keep it as a draft.
+        </ConfirmModal>
+      )}
+    </>
+  );
+}
+
+interface FaqRow {
   _id: string;
   question: string;
   answer: string;
   category: string;
-  order: number;
   status: 'active' | 'inactive';
 }
 
-const ContentManagement: React.FC = () => {
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<TabType>('blogs');
-  const [showModal, setShowModal] = useState(false);
-  const [editingItem, setEditingItem] = useState<any>(null);
-  const [modalType, setModalType] = useState<'add' | 'edit'>('add');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [pagination, setPagination] = useState({
-    page: 1,
-    limit: 10,
-    total: 0,
-    pages: 0,
-  });
+function FaqForm({ faq, categories, onClose, onSaved }: { faq?: FaqRow; categories: Category[]; onClose: () => void; onSaved: () => void }) {
+  const notify = useNotice();
+  const [question, setQuestion] = useState(faq?.question || '');
+  const [answer, setAnswer] = useState(faq?.answer || '');
+  const [category, setCategory] = useState(faq?.category || categories[0]?.name || '');
+  const [shown, setShown] = useState(faq?.status !== 'inactive');
+  const [saving, setSaving] = useState(false);
 
-  const handleLogout = () => {
-    sessionStorage.removeItem('adminAuth');
-    sessionStorage.removeItem('adminEmail');
-    sessionStorage.removeItem('adminToken');
-    navigate('/panel/login');
-  };
-
-  // State for blogs and FAQs
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
-
-  const [faqs, setFaqs] = useState<FAQ[]>([]);
-
-  // Fetch blogs from backend
-  const fetchBlogs = async () => {
+  const save = async (event: FormEvent) => {
+    event.preventDefault();
+    setSaving(true);
+    const details = { question: question.trim(), answer: answer.trim(), category, status: shown ? 'active' : 'inactive' };
     try {
-      setLoading(true);
-      setError(null);
-      const params = {
-        page: pagination.page,
-        limit: pagination.limit,
-      };
-      const response: any = await adminAPI.blogs.getAll(params);
-      if (response.success) {
-        setBlogPosts(response.data || []);
-        if (response.pagination) {
-          setPagination(prev => ({
-            ...prev,
-            total: response.pagination.total,
-            pages: response.pagination.pages,
-          }));
-        }
-      }
-    } catch (err: any) {
-      console.error('Error fetching blogs:', err);
-      setError(err.message || 'Failed to fetch blogs');
-    } finally {
-      setLoading(false);
+      await (faq ? adminAPI.faqs.update(faq._id, details) : adminAPI.faqs.create(details));
+      notify('Question saved');
+      onSaved();
+    } catch (error) {
+      notify(errorText(error), 'error');
+      setSaving(false);
     }
-  };
-
-  // Fetch FAQs from backend
-  const fetchFAQs = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const params = {
-        page: pagination.page,
-        limit: pagination.limit,
-      };
-      const response: any = await adminAPI.faqs.getAll(params);
-      if (response.success) {
-        setFaqs(response.data || []);
-        if (response.pagination) {
-          setPagination(prev => ({
-            ...prev,
-            total: response.pagination.total,
-            pages: response.pagination.pages,
-          }));
-        }
-      }
-    } catch (err: any) {
-      console.error('Error fetching FAQs:', err);
-      setError(err.message || 'Failed to fetch FAQs');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Fetch data on component mount and tab change
-  useEffect(() => {
-    // Reset to page 1 when switching tabs
-    setPagination(prev => ({ ...prev, page: 1 }));
-  }, [activeTab]);
-
-  useEffect(() => {
-    if (activeTab === 'blogs') {
-      fetchBlogs();
-    } else {
-      fetchFAQs();
-    }
-  }, [activeTab, pagination.page]);
-
-  const [formData, setFormData] = useState<any>({});
-
-  const openAddModal = () => {
-    setModalType('add');
-    setEditingItem(null);
-    setFormData(activeTab === 'blogs' ? { status: 'draft' } : { order: faqs.length + 1 });
-    setShowModal(true);
-  };
-
-  const openEditModal = (item: any) => {
-    setModalType('edit');
-    setEditingItem(item);
-    setFormData(item);
-    setShowModal(true);
-  };
-
-  const closeModal = () => {
-    setShowModal(false);
-    setEditingItem(null);
-    setFormData({});
-  };
-
-  const handleSave = async () => {
-    try {
-      if (modalType === 'add') {
-        if (activeTab === 'blogs') {
-          const response: any = await adminAPI.blogs.create(formData);
-          if (response.success) {
-            await fetchBlogs();
-            alert('Blog created successfully!');
-          }
-        } else {
-          const response: any = await adminAPI.faqs.create(formData);
-          if (response.success) {
-            await fetchFAQs();
-            alert('FAQ created successfully!');
-          }
-        }
-      } else {
-        if (activeTab === 'blogs') {
-          const response: any = await adminAPI.blogs.update(editingItem._id, formData);
-          if (response.success) {
-            await fetchBlogs();
-            alert('Blog updated successfully!');
-          }
-        } else {
-          const response: any = await adminAPI.faqs.update(editingItem._id, formData);
-          if (response.success) {
-            await fetchFAQs();
-            alert('FAQ updated successfully!');
-          }
-        }
-      }
-      closeModal();
-    } catch (err: any) {
-      console.error('Error saving:', err);
-      alert(err.message || 'Failed to save');
-    }
-  };
-
-  const handleDelete = async (id: string) => {
-    if (!window.confirm('Are you sure you want to delete this item?')) return;
-    
-    try {
-      if (activeTab === 'blogs') {
-        await adminAPI.blogs.delete(id);
-        await fetchBlogs();
-        alert('Blog deleted successfully!');
-      } else {
-        await adminAPI.faqs.delete(id);
-        await fetchFAQs();
-        alert('FAQ deleted successfully!');
-      }
-    } catch (err: any) {
-      console.error('Error deleting:', err);
-      alert(err.message || 'Failed to delete');
-    }
-  };
-
-
-  const getTabTitle = () => {
-    return activeTab === 'blogs' ? 'Blog Posts' : 'FAQs';
-  };
-
-  const publishedBlogs = blogPosts.filter(b => b.status === 'published').length;
-  const draftBlogs = blogPosts.filter(b => b.status === 'draft').length;
-  const faqCategories = [...new Set(faqs.map(f => f.category))].length;
-
-  const getStatusColor = (status: string) => {
-    return status === 'published' 
-      ? 'bg-brand-200 text-brand-800 border-brand-300' 
-      : 'bg-gray-100 text-gray-700 border-gray-300';
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      <AdminSidebar />
-      <div className="flex-1 flex flex-col">
-        {/* Header */}
-        <header className="bg-white border-b-2 border-gray-200 shadow-sm">
-          <div className="px-8 py-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-2xl font-bold text-gray-800">Content Management</h1>
-                <p className="text-sm text-gray-600 mt-1">Create and manage blog posts, FAQs, pages, and all website content</p>
-              </div>
-              <button
-                onClick={handleLogout}
-                className="flex items-center space-x-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-all duration-200"
-              >
-                <LogOut className="w-4 h-4" />
-                <span className="font-medium">Logout</span>
-              </button>
-            </div>
-          </div>
-        </header>
+    <Modal
+      title={faq ? 'Edit question' : 'Add a question'}
+      wide
+      onClose={onClose}
+      footer={
+        <button type="submit" form="faq" disabled={saving} className="panel-btn panel-btn-primary">
+          {saving && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
+          Save question
+        </button>
+      }
+    >
+      <form id="faq" onSubmit={save} className="space-y-4">
+        <Field label="Question">
+          <input data-first value={question} onChange={(event) => setQuestion(event.target.value)} required maxLength={200} className="panel-input w-full" />
+        </Field>
+        <Field label="Answer">
+          <textarea value={answer} onChange={(event) => setAnswer(event.target.value)} required rows={6} maxLength={3000} className="panel-input w-full" />
+        </Field>
+        <Field label="Category">
+          <select value={category} onChange={(event) => setCategory(event.target.value)} required className="panel-input w-full">
+            {category && !categories.some(({ name }) => name === category) && <option value={category}>{category}</option>}
+            {categories.map(({ _id, name }) => (
+              <option key={_id} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <label className="flex cursor-pointer items-center gap-3 text-sm text-ink-800">
+          <input type="checkbox" checked={shown} onChange={(event) => setShown(event.target.checked)} className="h-4 w-4 accent-brand" />
+          Show it on the FAQs page
+        </label>
+      </form>
+    </Modal>
+  );
+}
 
-        {/* Main Content */}
-        <main className="flex-1 overflow-y-auto p-8">
-          <div className="max-w-7xl mx-auto">
-            {/* Stats Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Total Blogs</p>
-                    <p className="text-3xl font-bold text-gray-800">{blogPosts.length}</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
-                    <FileText className="w-6 h-6 text-white" />
-                  </div>
+function Faqs() {
+  const notify = useNotice();
+  const { data: faqs, setData: setFaqs, error, reload } = useLoad<FaqRow[]>(() => adminAPI.faqs.getAll());
+  const { data: categories } = useLoad<Category[]>(() => adminAPI.utilities.list('faq-categories'));
+  const [search, setSearch] = useState('');
+  const [editing, setEditing] = useState<FaqRow | 'new' | null>(null);
+  const [deleting, setDeleting] = useState<FaqRow | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  if (!faqs) return <Loading error={error} onRetry={reload} />;
+
+  const words = search.trim().toLowerCase();
+  const matches = faqs.filter(({ question, answer }) => `${question} ${answer}`.toLowerCase().includes(words));
+  const groups = [...new Set(matches.map(({ category }) => category))].map((category) => ({
+    category,
+    rows: matches.filter((faq) => faq.category === category),
+  }));
+
+  /** Swaps a question with the one before or after it in its category. */
+  const move = async (faq: FaqRow, other: FaqRow) => {
+    const next = faqs.map((row) => (row === faq ? other : row === other ? faq : row));
+    setFaqs(next);
+    try {
+      await adminAPI.faqs.reorder(next.map(({ _id }) => _id));
+    } catch (failure) {
+      notify(errorText(failure), 'error');
+      reload();
+    }
+  };
+
+  const remove = async () => {
+    if (!deleting) return;
+    setBusy(true);
+    try {
+      await adminAPI.faqs.delete(deleting._id);
+      notify('Question deleted');
+      setDeleting(null);
+      await reload();
+    } catch (failure) {
+      notify(errorText(failure), 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <div className="flex flex-wrap gap-3">
+        <SearchBox value={search} onChange={setSearch} placeholder="Search questions" />
+        <button type="button" onClick={() => setEditing('new')} className="panel-btn panel-btn-primary">
+          <Plus aria-hidden="true" className="h-4 w-4" /> Add a question
+        </button>
+      </div>
+      {groups.length === 0 && <p className="card px-6 py-14 text-center text-ink-600">{search ? 'No questions match.' : 'No questions yet.'}</p>}
+      {groups.map(({ category, rows }) => (
+        <section key={category}>
+          <h2 className="mb-3 text-lg font-bold text-ink-1000">{category}</h2>
+          <ul className="card divide-y divide-ink-200">
+            {rows.map((faq, index) => (
+              <li key={faq._id} className="flex gap-3 p-4 sm:px-5">
+                {!words && (
+                  <span className="flex flex-col">
+                    <button
+                      type="button"
+                      disabled={index === 0}
+                      onClick={() => move(faq, rows[index - 1])}
+                      aria-label={`Move “${faq.question}” up`}
+                      className="rounded p-0.5 text-ink-600 hover:bg-ink-100 disabled:opacity-30"
+                    >
+                      <ChevronUp className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={index === rows.length - 1}
+                      onClick={() => move(faq, rows[index + 1])}
+                      aria-label={`Move “${faq.question}” down`}
+                      className="rounded p-0.5 text-ink-600 hover:bg-ink-100 disabled:opacity-30"
+                    >
+                      <ChevronDown className="h-4 w-4" />
+                    </button>
+                  </span>
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-ink-1000">
+                    {faq.question} {faq.status === 'inactive' && <Badge>Hidden</Badge>}
+                  </p>
+                  <p className="mt-1 line-clamp-2 text-sm text-ink-600">{faq.answer}</p>
                 </div>
-              </div>
-
-              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Published</p>
-                    <p className="text-3xl font-bold text-gray-800">{publishedBlogs}</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
-                    <Eye className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Drafts</p>
-                    <p className="text-3xl font-bold text-gray-800">{draftBlogs}</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
-                    <Edit2 className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Total FAQs</p>
-                    <p className="text-3xl font-bold text-gray-800">{faqs.length}</p>
-                    <p className="text-xs text-brand-700 mt-1 font-semibold">{faqCategories} categories</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
-                    <FileText className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Tabs */}
-            <div className="bg-white rounded-xl border-2 border-gray-200 shadow-lg overflow-hidden">
-              <div className="flex border-b-2 border-gray-200">
-                <button
-                  onClick={() => setActiveTab('blogs')}
-                  className={`flex-1 px-6 py-4 font-semibold transition-all duration-200 ${
-                    activeTab === 'blogs'
-                      ? 'bg-brand-50 text-brand-700 border-b-4 border-brand'
-                      : 'text-gray-600 hover:bg-gray-50'
-                  }`}
-                >
-                  Blog Posts
-                </button>
-                <button
-                  onClick={() => setActiveTab('faqs')}
-                  className={`flex-1 px-6 py-4 font-semibold transition-all duration-200 ${
-                    activeTab === 'faqs'
-                      ? 'bg-brand-50 text-brand-700 border-b-4 border-brand'
-                      : 'text-gray-600 hover:bg-gray-50'
-                  }`}
-                >
-                  FAQs
-                </button>
-              </div>
-
-              {/* Tab Content */}
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-xl font-bold text-gray-800">{getTabTitle()}</h2>
-                  <button
-                    onClick={() => {
-                      if (activeTab === 'blogs') {
-                        navigate('/panel/blog/add');
-                      } else {
-                        openAddModal();
-                      }
-                    }}
-                    className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold"
-                  >
-                    <Plus className="w-5 h-5" />
-                    <span>Add New</span>
+                <div className="flex flex-shrink-0 flex-col items-end gap-1 text-sm sm:flex-row sm:gap-3">
+                  <button type="button" onClick={() => setEditing(faq)} className="panel-link">
+                    Edit
+                  </button>
+                  <button type="button" onClick={() => setDeleting(faq)} className="font-semibold text-ink-600 hover:text-red-600">
+                    Delete
                   </button>
                 </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
-                {/* Loading State */}
-                {loading && (
-                  <div className="flex justify-center items-center py-12">
-                    <Loader2 className="w-12 h-12 text-brand-700 animate-spin" />
-                  </div>
-                )}
-
-                {/* Error State */}
-                {error && !loading && (
-                  <div className="bg-red-50 border-2 border-red-200 rounded-xl p-6 text-center">
-                    <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-3" />
-                    <p className="text-red-800 font-semibold mb-2">Failed to load {activeTab}</p>
-                    <p className="text-red-600 text-sm">{error}</p>
-                  </div>
-                )}
-
-                {/* Items List */}
-                {!loading && !error && (
-                  <div className="space-y-4">
-                    {activeTab === 'blogs' ? (
-                    // Blog Posts List
-                    blogPosts.map((blog) => (
-                      <div
-                        key={blog._id}
-                        className="flex items-start gap-4 p-4 border-2 border-gray-200 rounded-xl hover:border-brand hover:shadow-md transition-all duration-200"
-                      >
-                        {blog.image && (
-                          <img 
-                            src={blog.image} 
-                            alt={blog.title}
-                            className="w-24 h-24 rounded-lg object-cover flex-shrink-0"
-                          />
-                        )}
-                        <div className="flex-1">
-                          <div className="flex items-start justify-between gap-4">
-                            <div className="flex-1">
-                              <div className="flex items-center gap-3 mb-2">
-                                <h3 className="text-lg font-bold text-gray-900">{blog.title}</h3>
-                                <span className={`px-3 py-1 rounded-full text-xs font-semibold border-2 ${getStatusColor(blog.status)}`}>
-                                  {blog.status.charAt(0).toUpperCase() + blog.status.slice(1)}
-                                </span>
-                              </div>
-                              <p className="text-sm text-gray-600 mb-2">{blog.excerpt}</p>
-                              <div className="flex items-center gap-4 text-xs text-gray-500">
-                                <div className="flex items-center gap-1">
-                                  <Tag className="w-3 h-3" />
-                                  <span>{blog.category}</span>
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <Calendar className="w-3 h-3" />
-                                  <span>{blog.publishedAt ? new Date(blog.publishedAt).toLocaleDateString() : 'Not published'}</span>
-                                </div>
-                                <span>by {blog.author}</span>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <button
-                                onClick={() => navigate(`/panel/blog/edit/${blog._id}`)}
-                                className="p-2 text-brand-700 hover:bg-brand-50 rounded-lg transition-all duration-200"
-                                title="Edit"
-                              >
-                                <Edit2 className="w-5 h-5" />
-                              </button>
-                              <button
-                                className="p-2 text-brand-700 hover:bg-brand-50 rounded-lg transition-all duration-200"
-                                title="Preview"
-                              >
-                                <Eye className="w-5 h-5" />
-                              </button>
-                              <button
-                                onClick={() => handleDelete(blog._id)}
-                                className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-all duration-200"
-                                title="Delete"
-                              >
-                                <Trash2 className="w-5 h-5" />
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ))
-                  ) : (
-                    // FAQs List
-                    faqs.sort((a, b) => {
-                      if (a.category !== b.category) {
-                        return a.category.localeCompare(b.category);
-                      }
-                      return a.order - b.order;
-                    }).map((faq) => (
-                      <div
-                        key={faq._id}
-                        className="p-4 border-2 border-gray-200 rounded-xl hover:border-brand hover:shadow-md transition-all duration-200"
-                      >
-                        <div className="flex items-start justify-between gap-4">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-2">
-                              <span className="px-3 py-1 bg-brand-100 text-brand-700 rounded-full text-xs font-semibold">
-                                {faq.category}
-                              </span>
-                              <span className="text-xs text-gray-500">Order: {faq.order}</span>
-                            </div>
-                            <h3 className="text-lg font-bold text-gray-900 mb-2">{faq.question}</h3>
-                            <p className="text-sm text-gray-600 line-clamp-2">{faq.answer}</p>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={() => openEditModal(faq)}
-                              className="p-2 text-brand-700 hover:bg-brand-50 rounded-lg transition-all duration-200"
-                            >
-                              <Edit2 className="w-5 h-5" />
-                            </button>
-                            <button
-                              onClick={() => handleDelete(faq._id)}
-                              className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-all duration-200"
-                            >
-                              <Trash2 className="w-5 h-5" />
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    ))
-                  )}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </main>
-      </div>
-
-      {/* Add/Edit Modal */}
-      {showModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full my-8">
-            <div className="bg-brand px-6 py-4 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-white">
-                {modalType === 'add' ? 'Add New' : 'Edit'} {activeTab === 'blogs' ? 'Blog Post' : 'FAQ'}
-              </h2>
-              <button
-                onClick={closeModal}
-                className="p-1 hover:bg-white/20 rounded-lg transition-all duration-200"
-              >
-                <X className="w-6 h-6 text-white" />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-4 max-h-[calc(100vh-200px)] overflow-y-auto">
-              {activeTab === 'blogs' ? (
-                // Blog Post Form
-                <>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Title *</label>
-                    <input
-                      type="text"
-                      value={formData.title || ''}
-                      onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                      placeholder="Enter blog title"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Slug *</label>
-                    <input
-                      type="text"
-                      value={formData.slug || ''}
-                      onChange={(e) => setFormData({ ...formData, slug: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                      placeholder="blog-post-slug"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Category *</label>
-                    <input
-                      type="text"
-                      value={formData.category || ''}
-                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                      placeholder="Recycling Tips"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Excerpt *</label>
-                    <textarea
-                      value={formData.excerpt || ''}
-                      onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
-                      rows={2}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand resize-none"
-                      placeholder="Short description for preview"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Content *</label>
-                    <textarea
-                      value={formData.content || ''}
-                      onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                      rows={6}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand resize-none"
-                      placeholder="Full blog content"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Author</label>
-                      <input
-                        type="text"
-                        value={formData.author || 'Admin'}
-                        onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-semibold text-gray-700 mb-2">Published Date</label>
-                      <input
-                        type="date"
-                        value={formData.publishedDate || new Date().toISOString().split('T')[0]}
-                        onChange={(e) => setFormData({ ...formData, publishedDate: e.target.value })}
-                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Featured Image URL</label>
-                    <input
-                      type="text"
-                      value={formData.featuredImage || ''}
-                      onChange={(e) => setFormData({ ...formData, featuredImage: e.target.value })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                      placeholder="https://example.com/image.jpg"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Status</label>
-                    <select
-                      value={formData.status || 'draft'}
-                      onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand bg-white"
-                    >
-                      <option value="draft">Draft</option>
-                      <option value="published">Published</option>
-                    </select>
-                  </div>
-                </>
-              ) : (
-                // FAQ Form
-                <>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Category *</label>
-                    <input
-                      type="text"
-                      value={formData.category || ''}
-                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                      placeholder="Getting Started"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Question *</label>
-                    <textarea
-                      value={formData.question || ''}
-                      onChange={(e) => setFormData({ ...formData, question: e.target.value })}
-                      rows={2}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand resize-none"
-                      placeholder="Enter the question"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Answer *</label>
-                    <textarea
-                      value={formData.answer || ''}
-                      onChange={(e) => setFormData({ ...formData, answer: e.target.value })}
-                      rows={6}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand resize-none"
-                      placeholder="Enter the answer"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Display Order</label>
-                    <input
-                      type="number"
-                      value={formData.order || 1}
-                      onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                      min="1"
-                    />
-                  </div>
-                </>
-              )}
-
-              {/* Action Buttons */}
-              <div className="flex gap-3 pt-4">
-                <button
-                  onClick={closeModal}
-                  className="flex-1 px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-all duration-200"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleSave}
-                  className="flex-1 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl font-semibold transition-all duration-200 flex items-center justify-center gap-2"
-                >
-                  <Save className="w-5 h-5" />
-                  <span>{modalType === 'add' ? 'Add' : 'Save'}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+      {editing && (
+        <FaqForm
+          faq={editing === 'new' ? undefined : editing}
+          categories={categories || []}
+          onClose={() => setEditing(null)}
+          onSaved={() => {
+            setEditing(null);
+            reload();
+          }}
+        />
       )}
-    </div>
+      {deleting && (
+        <ConfirmModal title="Delete this question?" confirmLabel="Delete question" danger busy={busy} onClose={() => setDeleting(null)} onConfirm={remove}>
+          “{deleting.question}” is removed for good. Edit it and untick “Show it on the FAQs page” to hide it instead.
+        </ConfirmModal>
+      )}
+    </>
   );
-};
+}
 
-export default ContentManagement;
+export default function ContentManagement() {
+  const [tab, setTab] = useState<'articles' | 'faqs'>('articles');
+  return (
+    <PanelPage title="Content" subtitle="Blog articles and the questions on the FAQs page">
+      <Tabs
+        label="Content"
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: 'articles', label: 'Blog articles' },
+          { id: 'faqs', label: 'FAQs' },
+        ]}
+      />
+      {tab === 'articles' ? <Articles /> : <Faqs />}
+    </PanelPage>
+  );
+}

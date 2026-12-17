@@ -6,7 +6,7 @@ import BrandShowcase from '../components/BrandShowcase';
 import PopularDevices from '../components/PopularDevices';
 import WhySellWithUs from '../components/WhySellWithUs';
 import WhatSetsUsApart from '../components/WhatSetsUsApart';
-import PriceByCondition from '../components/PriceByCondition';
+import ReviewsWidget from '../components/ReviewsWidget';
 import PhoneRanges from '../components/PhoneRanges';
 import FreePostage from '../components/FreePostage';
 import PreparePhone from '../components/PreparePhone';
@@ -49,12 +49,14 @@ export default function Home() {
       <HowItWorks />
       <BrandShowcase brands={brands} devices={phones} />
       <PopularDevices brands={brands} devices={phones} />
-      <PriceByCondition devices={phones} prices={prices} />
       <WhySellWithUs devices={devices} prices={prices} />
       <PhoneRanges devices={phones} prices={prices} />
       <FreePostage />
       <PreparePhone />
       <WhatSetsUsApart />
+      <section className="site-container py-14 sm:py-20">
+        <ReviewsWidget built={built?.reviews} />
+      </section>
       <SecondLife />
       <LatestArticles />
 

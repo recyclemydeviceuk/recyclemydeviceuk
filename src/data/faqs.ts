@@ -8,6 +8,19 @@ export interface FAQCategory {
   faqs: FAQ[];
 }
 
+export interface ApiFaq extends FAQ {
+  category: string;
+}
+
+/** The admin panel keeps one list; the page shows it by category, in the order the categories first appear. */
+export function groupFaqs(list: ApiFaq[]): FAQCategory[] {
+  const grouped = new Map<string, FAQ[]>();
+  list.forEach(({ category, question, answer }) => {
+    grouped.set(category, [...(grouped.get(category) || []), { question, answer }]);
+  });
+  return [...grouped].map(([title, faqs]) => ({ title, faqs }));
+}
+
 /** Shown on the FAQ page unless the admin panel has its own list. */
 export const STANDARD_FAQS: FAQCategory[] = [
   {
@@ -36,11 +49,11 @@ export const STANDARD_FAQS: FAQCategory[] = [
     faqs: [
       {
         question: "How do I determine my device's condition?",
-        answer: "We have 4 condition grades: Excellent (perfect, no signs of use), Good (minor scratches, fully working), Fair (visible wear but functional) and Poor (heavy wear or minor damage). Be honest - if your device doesn't match the condition you selected, the buyer may revise the price or return it.",
+        answer: "We have 4 condition grades: New (like new, no signs of use), Good (minor scratches, fully working), Poor (visible wear, still fully working) and Broken (cracked or damaged, but still turns on). Be honest - if your device doesn't match the condition you selected, the buyer may revise the price or return it.",
       },
       {
         question: 'What if my phone has a cracked screen?',
-        answer: "Choose Poor as the condition. You can still sell a phone with a cracked screen, but the price will be lower.",
+        answer: "Choose Broken as the condition. You can still sell a phone with a cracked screen, but the price will be lower.",
       },
       {
         question: 'Does my phone need to be working to sell it?',
@@ -66,6 +79,10 @@ export const STANDARD_FAQS: FAQCategory[] = [
       {
         question: 'Is postage really free?',
         answer: "Yes! All orders include a free prepaid Royal Mail shipping label. You don't pay anything to send your device. Just print the label and drop it off.",
+      },
+      {
+        question: 'How do I track my order?',
+        answer: "Go to the Track Order page and enter your order number. It has 6 letters and numbers, and it's in your order email. You'll see which stage your phone is at, and you can tell the recycler when you've sent it.",
       },
       {
         question: 'Can I sell multiple phones at once?',
@@ -111,7 +128,7 @@ export const STANDARD_FAQS: FAQCategory[] = [
       },
       {
         question: 'Are the buyers trustworthy?',
-        answer: 'Every recycler is a UK company that our team has checked and approved before their prices appear. Customers can leave a review after their order, and those ratings are shown next to each offer.',
+        answer: "Every recycler is a UK company that our team has checked and approved before their prices appear. Only customers who have sold a phone here can leave a review, and our team checks each one before it's published. Those reviews make up the Recycle Score next to each offer.",
       },
       {
         question: 'Is my bank information secure?',

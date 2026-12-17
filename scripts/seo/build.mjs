@@ -43,19 +43,20 @@ async function get(path) {
 
 const pick = (item, keys) => Object.fromEntries(keys.filter((key) => item[key] !== undefined).map((key) => [key, item[key]]));
 
-const ARTICLE_KEYS = ['_id', 'title', 'slug', 'excerpt', 'content', 'category', 'image', 'publishedAt', 'updatedAt', 'readTime', 'author', 'tags', 'featured'];
+const POST_KEYS = ['_id', 'title', 'slug', 'excerpt', 'category', 'image', 'imageAlt', 'publishedAt', 'readTime', 'author', 'featured'];
 
 async function refreshCatalogue() {
   const saved = readJson(CATALOGUE);
   try {
-    const [devices, pricing, posts] = await Promise.all([
+    const [devices, pricing, posts, faqs, reviews] = await Promise.all([
       get('/customer/devices?limit=1000'),
       get('/customer/pricing'),
-      get('/customer/blogs?limit=1000'),
+      get('/customer/blogs?limit=500'),
+      get('/customer/faqs'),
+      get('/customer/reviews?limit=12'),
     ]);
     if (devices.length === 0 || pricing.length === 0) throw new Error('no phones or prices came back');
 
-    const articles = await Promise.all(posts.map((post) => get(`/customer/blogs/${post.slug || post._id}`)));
     const fresh = {
       devices: devices
         .filter((device) => device.brand?.name && device.name)
@@ -67,15 +68,19 @@ async function refreshCatalogue() {
       pricing: pricing.map(({ deviceId, pricing: list }) => ({
         deviceId,
         pricing: list.map(({ recycler, storagePricing }) => ({
-          recycler: pick(recycler, ['id', 'name', 'city', 'logo', 'usps']),
+          recycler: pick(recycler, ['id', 'name', 'city', 'logo', 'usps', 'score']),
           storagePricing,
         })),
       })),
-      articles: articles.map((article) => pick(article, ARTICLE_KEYS)),
+      posts: posts.map((post) => pick(post, POST_KEYS)),
+      faqs: faqs.map((faq) => pick(faq, ['category', 'question', 'answer'])),
+      reviews,
     };
     const { updated, ...before } = saved;
-    const changed = JSON.stringify(before) !== JSON.stringify(fresh);
-    const next = { updated: changed ? today : updated, ...fresh };
+    const differs = (...keys) => keys.some((key) => JSON.stringify(before[key]) !== JSON.stringify(fresh[key]));
+    const changed = differs(...Object.keys(fresh));
+    // The phone pages give this date to Google, so only a change on those pages moves it
+    const next = { updated: differs('devices', 'pricing') ? today : updated, ...fresh };
     if (changed) writeFileSync(CATALOGUE, `${JSON.stringify(next, null, 1)}\n`);
     console.log(`Phones and prices: ${fresh.devices.length} phones from the live API${changed ? '' : ' (no changes)'}`);
     return next;
@@ -208,21 +213,18 @@ const { absoluteUrl, SITE_URL } = server;
 const prices = Object.fromEntries(catalogue.pricing.map(({ deviceId, pricing }) => [deviceId, server.toPriceList(pricing)]));
 const recyclers = [...new Map(Object.values(prices).flat().map((recycler) => [recycler.id, recycler])).values()];
 const places = readJson(join(ROOT, 'seo-data/places.json'));
-const posts = catalogue.articles.map(({ content, tags, ...post }) => post);
-const simplePages = ['/how-it-works', '/faqs', '/contact', '/become-a-seller', '/privacy-policy', '/terms-and-conditions'];
+const { posts, reviews } = catalogue;
+const simplePages = ['/how-it-works', '/track-order', '/contact', '/become-a-seller', '/privacy-policy', '/terms-and-conditions'];
 
 /** group: which sitemap the page is listed in. */
 const pages = [
-  { path: '/', group: 'pages', data: { devices } },
+  { path: '/', group: 'pages', data: { devices, reviews: { ...reviews, reviews: reviews.reviews.slice(0, 3) } } },
   { path: '/sell-your-phone', group: 'pages', data: { devices } },
   ...simplePages.map((path) => ({ path, group: 'pages' })),
+  { path: '/faqs', group: 'pages', data: catalogue.faqs.length > 0 ? { faqs: server.groupFaqs(catalogue.faqs) } : undefined },
+  { path: '/reviews', group: 'pages', data: { reviews } },
+  // The articles themselves come from api/article.js, so a new one is live as soon as it is published
   { path: '/blog', group: 'pages', data: { posts } },
-  ...catalogue.articles.map((article) => ({
-    path: server.blogPath(article),
-    group: 'pages',
-    lastmod: (article.updatedAt || article.publishedAt)?.slice(0, 10),
-    data: { article },
-  })),
   { path: '/guides', group: 'pages', lastmod: server.GUIDES_UPDATED },
   ...server.GUIDES.map((guide) => ({ path: server.guidePath(guide.slug), group: 'pages', lastmod: server.GUIDES_UPDATED })),
   ...server.phoneGroups(devices).map((group) => ({
@@ -296,7 +298,9 @@ for (const page of pages) {
   }
 }
 
-for (const [href, from] of links) if (!seen.path.has(href)) problems.push(`${from} links to ${href}, which does not exist`);
+// Articles come from api/article.js, and the review form is a page only the browser draws
+const servedLive = (href) => href === '/review' || posts.some((post) => server.blogPath(post) === href);
+for (const [href, from] of links) if (!seen.path.has(href) && !servedLive(href)) problems.push(`${from} links to ${href}, which does not exist`);
 for (const [name, slug] of [...server.FOOTER_REGIONS, ...server.FOOTER_CITIES]) {
   if (!seen.path.has(server.placePath(slug))) throw new Error(`The footer links to ${name}, but that page does not exist`);
 }
@@ -306,12 +310,20 @@ const missing = server.render('/404', null);
 write('404.html', fill(missing.head, `<div id="root">${missing.html}</div>`));
 write('app.html', fill('<title>Recycle My Device</title>', '<div id="root"></div>'));
 
+// The header and footer that api/article.js puts around each article
+const sample = { _id: 'sample', slug: 'sample', title: 'Sample', excerpt: 'Sample', content: '', category: '', publishedAt: '2026-01-01', readTime: 1 };
+const articlePage = server.render('/blog/sample', { path: '/blog/sample', article: sample });
+write(
+  'article.html',
+  fill('<!--article-head-->', `<div id="root">${articlePage.html.replace(/<main>[\s\S]*<\/main>/, '<!--article-main-->')}</div>\n    <!--article-data-->`),
+);
+
 for (const [name, entries] of Object.entries(maps)) write(`sitemap-${name}.xml`, sitemap(entries));
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.keys(maps)
+${[...Object.keys(maps), 'articles']
   .map((name) => `  <sitemap><loc>${SITE_URL}/sitemap-${name}.xml</loc></sitemap>`)
   .join('\n')}
 </sitemapindex>

@@ -5,6 +5,8 @@ import SellYourPhone from './pages/SellYourPhone';
 import HowItWorks from './pages/HowItWorks';
 import ContactUs from './pages/ContactUs';
 import FAQs from './pages/FAQs';
+import Reviews from './pages/Reviews';
+import TrackOrder from './pages/TrackOrder';
 import BecomeASeller from './pages/BecomeASeller';
 import SellPage, { OldPhoneAddress } from './pages/SellPage';
 import PlacePage from './pages/PlacePage';
@@ -14,21 +16,20 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
 import Blog from './pages/Blog';
 import BlogDetail from './pages/BlogDetail';
-import ProtectedRoute from './components/ProtectedRoute';
-import ProtectedRecyclerRoute from './components/ProtectedRecyclerRoute';
 import ScrollToTop from './components/ScrollToTop';
-import { RecyclerProvider } from './contexts/RecyclerContext';
 
 // Not needed by shoppers reading the public pages, so these load when opened
 const Checkout = lazy(() => import('./pages/Checkout'));
 const OrderConfirmation = lazy(() => import('./pages/OrderConfirmation'));
 const ReviewRecycler = lazy(() => import('./pages/ReviewRecycler'));
+const AdminArea = lazy(() => import('./components/panel/AdminArea'));
+const RecyclerArea = lazy(() => import('./components/panel/RecyclerArea'));
 const AdminPanel = lazy(() => import('./pages/AdminPanel'));
 const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 const AdminOTP = lazy(() => import('./pages/AdminOTP'));
 const Devices = lazy(() => import('./pages/admin/Devices'));
-const AddDevice = lazy(() => import('./pages/admin/AddDevice'));
-const EditDevice = lazy(() => import('./pages/admin/EditDevice'));
+const DeviceEditor = lazy(() => import('./pages/admin/DeviceEditor'));
+const AdminAccounts = lazy(() => import('./pages/admin/AdminAccounts'));
 const Orders = lazy(() => import('./pages/admin/Orders'));
 const OrderDetails = lazy(() => import('./pages/admin/OrderDetails'));
 const UtilitiesManagement = lazy(() => import('./pages/admin/UtilitiesManagement'));
@@ -45,13 +46,13 @@ const RecyclerOTP = lazy(() => import('./pages/recycler/RecyclerOTP'));
 const RecyclerVerifyEmail = lazy(() => import('./pages/recycler/RecyclerVerifyEmail'));
 const RecyclerDashboard = lazy(() => import('./pages/recycler/RecyclerDashboard'));
 const RecyclerOrders = lazy(() => import('./pages/recycler/RecyclerOrders'));
+const RecyclerAccounts = lazy(() => import('./pages/recycler/RecyclerAccounts'));
 const RecyclerProfile = lazy(() => import('./pages/recycler/RecyclerProfile'));
 const RecyclerSupport = lazy(() => import('./pages/recycler/RecyclerSupport'));
 const RecyclerDevicesAccepted = lazy(() => import('./pages/recycler/RecyclerDevicesAccepted'));
 const RecyclerReviews = lazy(() => import('./pages/recycler/RecyclerReviews'));
 const AdminReviews = lazy(() => import('./pages/admin/AdminReviews'));
-const AddBlogPost = lazy(() => import('./pages/admin/AddBlogPost'));
-const EditBlogPost = lazy(() => import('./pages/admin/EditBlogPost'));
+const BlogEditor = lazy(() => import('./pages/admin/BlogEditor'));
 const CounterOffer = lazy(() => import('./pages/CounterOffer'));
 
 function App() {
@@ -75,6 +76,8 @@ function App() {
         <Route path="/how-it-works" element={<HowItWorks />} />
         <Route path="/contact" element={<ContactUs />} />
         <Route path="/faqs" element={<FAQs />} />
+        <Route path="/reviews" element={<Reviews />} />
+        <Route path="/track-order" element={<TrackOrder />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogDetail />} />
         <Route path="/become-a-seller" element={<BecomeASeller />} />
@@ -86,214 +89,41 @@ function App() {
         <Route path="/recycler/login" element={<RecyclerLogin />} />
         <Route path="/recycler/verify-otp" element={<RecyclerOTP />} />
         <Route path="/recycler/verify-email" element={<RecyclerVerifyEmail />} />
-        <Route 
-          path="/recycler/dashboard" 
-          element={
-            <ProtectedRecyclerRoute>
-              <RecyclerProvider>
-                <RecyclerDashboard />
-              </RecyclerProvider>
-            </ProtectedRecyclerRoute>
-          } 
-        />
-        <Route 
-          path="/recycler/devices-accepted" 
-          element={
-            <ProtectedRecyclerRoute>
-              <RecyclerProvider>
-                <RecyclerDevicesAccepted />
-              </RecyclerProvider>
-            </ProtectedRecyclerRoute>
-          } 
-        />
-        <Route 
-          path="/recycler/orders" 
-          element={
-            <ProtectedRecyclerRoute>
-              <RecyclerProvider>
-                <RecyclerOrders />
-              </RecyclerProvider>
-            </ProtectedRecyclerRoute>
-          } 
-        />
-        <Route 
-          path="/recycler/profile" 
-          element={
-            <ProtectedRecyclerRoute>
-              <RecyclerProvider>
-                <RecyclerProfile />
-              </RecyclerProvider>
-            </ProtectedRecyclerRoute>
-          } 
-        />
-        <Route 
-          path="/recycler/support" 
-          element={
-            <ProtectedRecyclerRoute>
-              <RecyclerProvider>
-                <RecyclerSupport />
-              </RecyclerProvider>
-            </ProtectedRecyclerRoute>
-          } 
-        />
-        <Route 
-          path="/recycler/reviews" 
-          element={
-            <ProtectedRecyclerRoute>
-              <RecyclerProvider>
-                <RecyclerReviews />
-              </RecyclerProvider>
-            </ProtectedRecyclerRoute>
-          } 
-        />
-        
+        <Route element={<RecyclerArea />}>
+          <Route path="/recycler/dashboard" element={<RecyclerDashboard />} />
+          <Route path="/recycler/orders" element={<RecyclerOrders />} />
+          <Route path="/recycler/accounts" element={<RecyclerAccounts />} />
+          <Route path="/recycler/devices-accepted" element={<RecyclerDevicesAccepted />} />
+          <Route path="/recycler/reviews" element={<RecyclerReviews />} />
+          <Route path="/recycler/profile" element={<RecyclerProfile />} />
+          <Route path="/recycler/support" element={<RecyclerSupport />} />
+        </Route>
+
         {/* Admin Routes */}
         <Route path="/panel/login" element={<AdminLogin />} />
         <Route path="/panel/verify-otp" element={<AdminOTP />} />
-        <Route 
-          path="/panel" 
-          element={
-            <ProtectedRoute>
-              <AdminPanel />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/devices" 
-          element={
-            <ProtectedRoute>
-              <Devices />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/devices/add" 
-          element={
-            <ProtectedRoute>
-              <AddDevice />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/devices/edit/:id" 
-          element={
-            <ProtectedRoute>
-              <EditDevice />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/orders" 
-          element={
-            <ProtectedRoute>
-              <Orders />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/orders/:id" 
-          element={
-            <ProtectedRoute>
-              <OrderDetails />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/utilities" 
-          element={
-            <ProtectedRoute>
-              <UtilitiesManagement />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/recyclers" 
-          element={
-            <ProtectedRoute>
-              <RecyclerManagement />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/recyclers/:id" 
-          element={
-            <ProtectedRoute>
-              <RecyclerDetails />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/recycler-metrics" 
-          element={
-            <ProtectedRoute>
-              <RecyclerMetrics />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/customers" 
-          element={
-            <ProtectedRoute>
-              <CustomerManagement />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/customers/:id" 
-          element={
-            <ProtectedRoute>
-              <CustomerDetails />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/content" 
-          element={
-            <ProtectedRoute>
-              <ContentManagement />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/contact-submissions" 
-          element={
-            <ProtectedRoute>
-              <ContactSubmissions />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/newsletter-subscriptions" 
-          element={
-            <ProtectedRoute>
-              <NewsletterSubscriptions />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/reviews" 
-          element={
-            <ProtectedRoute>
-              <AdminReviews />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/blog/add" 
-          element={
-            <ProtectedRoute>
-              <AddBlogPost />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/panel/blog/edit/:id" 
-          element={
-            <ProtectedRoute>
-              <EditBlogPost />
-            </ProtectedRoute>
-          } 
-        />
+        <Route element={<AdminArea />}>
+          <Route path="/panel" element={<AdminPanel />} />
+          <Route path="/panel/orders" element={<Orders />} />
+          <Route path="/panel/orders/:id" element={<OrderDetails />} />
+          <Route path="/panel/accounts" element={<AdminAccounts />} />
+          <Route path="/panel/devices" element={<Devices />} />
+          <Route path="/panel/devices/add" element={<DeviceEditor />} />
+          <Route path="/panel/devices/edit/:id" element={<DeviceEditor />} />
+          <Route path="/panel/recyclers" element={<RecyclerManagement />} />
+          <Route path="/panel/recyclers/:id" element={<RecyclerDetails />} />
+          <Route path="/panel/recycler-metrics" element={<RecyclerMetrics />} />
+          <Route path="/panel/customers" element={<CustomerManagement />} />
+          <Route path="/panel/customers/:id" element={<CustomerDetails />} />
+          <Route path="/panel/reviews" element={<AdminReviews />} />
+          <Route path="/panel/content" element={<ContentManagement />} />
+          <Route path="/panel/blog/add" element={<BlogEditor />} />
+          <Route path="/panel/blog/edit/:id" element={<BlogEditor />} />
+          <Route path="/panel/contact-submissions" element={<ContactSubmissions />} />
+          <Route path="/panel/newsletter-subscriptions" element={<NewsletterSubscriptions />} />
+          <Route path="/panel/utilities" element={<UtilitiesManagement />} />
+        </Route>
+
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>

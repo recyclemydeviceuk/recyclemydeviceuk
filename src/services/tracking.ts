@@ -1,0 +1,33 @@
+import { customerAPI } from './api';
+import { ApiResult } from './apiTypes';
+
+export interface TrackedOrder {
+  orderNumber: string;
+  device: { name: string; image: string };
+  storage: string;
+  network: string;
+  condition: string;
+  amount: number;
+  postageOption: string;
+  recycler: { name: string; logo: string };
+  status: { name: string; label: string; description: string; nextSteps: string };
+  /** What the customer told us about posting their phone. */
+  sent: { answer: 'yes' | 'no'; at: string } | null;
+  trackingNumber: string;
+  canAnswer: boolean;
+  placedAt: string;
+  receivedAt: string | null;
+  completedAt: string | null;
+}
+
+const unwrap = (response: unknown) => {
+  const { data } = response as ApiResult<TrackedOrder>;
+  if (!data) throw new Error('No order came back');
+  return data;
+};
+
+export const getTrackedOrder = async (orderNumber: string) =>
+  unwrap(await customerAPI.orders.trackOrder(orderNumber));
+
+export const tellRecyclerSent = async (orderNumber: string, answer: 'yes' | 'no', trackingNumber?: string) =>
+  unwrap(await customerAPI.orders.answerSent(orderNumber, answer, trackingNumber));

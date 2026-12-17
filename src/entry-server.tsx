@@ -9,6 +9,7 @@ import { PageData, PageDataProvider } from './seo/pageData';
 // Used by scripts/seo/build.mjs, which turns every public page into an HTML file
 export { blogPath } from './data/blog';
 export { deviceImage } from './data/deviceImages';
+export { groupFaqs } from './data/faqs';
 export { FOOTER_CITIES, FOOTER_REGIONS } from './data/footerPlaces';
 export { guidePath, GUIDES, GUIDES_UPDATED } from './seo/guides';
 export { phoneGroups, phonePath } from './seo/phones';

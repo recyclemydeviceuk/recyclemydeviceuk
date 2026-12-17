@@ -4,64 +4,56 @@ import { API_BASE_URL } from './config';
 // Create axios instance
 const api: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: 60000, // the server sleeps when it's quiet and can take most of a minute to wake up
   headers: {
     'Content-Type': 'application/json',
   },
   withCredentials: true,
 });
 
-// Request interceptor
-api.interceptors.request.use(
-  (config) => {
-    // Check for admin token first (in sessionStorage)
-    const adminToken = sessionStorage.getItem('adminToken');
-    
-    // Check for recycler token (in localStorage)
-    const recyclerToken = localStorage.getItem('recyclerToken');
-    
-    // Prioritize admin token over recycler token
-    // Admin token takes precedence when both exist
-    if (adminToken) {
-      config.headers.Authorization = `Bearer ${adminToken}`;
-    } else if (recyclerToken) {
-      config.headers.Authorization = `Bearer ${recyclerToken}`;
-    }
-    
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
+const ADMIN_KEYS = ['adminToken', 'adminEmail', 'adminAuth', 'sessionToken'];
+const RECYCLER_KEYS = [
+  'recyclerToken',
+  'recyclerSessionToken',
+  'recyclerEmail',
+  'recyclerId',
+  'recyclerName',
+  'recyclerCompany',
+  'recyclerStatus',
+  'recyclerAuth',
+];
 
-// Response interceptor
+const isRecyclerPage = () => window.location.pathname.startsWith('/recycler');
+
+// Someone can be signed in as an admin and as a recycler in one browser, so the page decides which sign-in is sent
+api.interceptors.request.use((config) => {
+  const adminToken = sessionStorage.getItem('adminToken');
+  const recyclerToken = localStorage.getItem('recyclerToken');
+  const token = isRecyclerPage() ? recyclerToken : adminToken || recyclerToken;
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
 api.interceptors.response.use(
   (response) => response.data,
   (error: AxiosError<any>) => {
-    const errorMessage = error.response?.data?.message || error.message || 'An error occurred';
-    console.error('API Error:', errorMessage);
-    
-    // Handle specific error codes
+    const message =
+      error.response?.data?.message ||
+      (error.code === 'ECONNABORTED' || !error.response ? 'We couldn’t reach the server. Please try again in a moment.' : error.message);
+
     if (error.response?.status === 401) {
-      // Unauthorized - clear tokens and redirect to login
-      sessionStorage.removeItem('adminToken');
-      sessionStorage.removeItem('adminEmail');
-      sessionStorage.removeItem('adminAuth');
-      sessionStorage.removeItem('sessionToken');
-      
-      // Redirect to admin login if on admin panel
-      if (window.location.pathname.startsWith('/panel')) {
-        window.location.href = '/panel/login';
+      const path = window.location.pathname;
+      if (isRecyclerPage()) {
+        RECYCLER_KEYS.forEach((key) => localStorage.removeItem(key));
+        if (!/^\/recycler\/(login|verify)/.test(path)) window.location.href = '/recycler/login';
+      } else {
+        ADMIN_KEYS.forEach((key) => sessionStorage.removeItem(key));
+        if (path.startsWith('/panel') && !/^\/panel\/(login|verify)/.test(path)) window.location.href = '/panel/login';
       }
     }
-    
-    return Promise.reject({
-      message: errorMessage,
-      status: error.response?.status,
-      data: error.response?.data,
-    });
-  }
+
+    return Promise.reject({ message, status: error.response?.status, data: error.response?.data });
+  },
 );
 
 // ============================================
@@ -102,7 +94,10 @@ export const customerAPI = {
       api.post('/customer/orders/verify', { orderNumber, email }),
     
     trackOrder: (orderNumber: string) =>
-      api.get(`/customer/orders/track/${orderNumber}`),
+      api.get(`/customer/orders/track/${encodeURIComponent(orderNumber)}`),
+
+    answerSent: (orderNumber: string, answer: 'yes' | 'no', trackingNumber?: string) =>
+      api.post(`/customer/orders/track/${encodeURIComponent(orderNumber)}/sent`, { answer, trackingNumber }),
   },
 
   // Contact
@@ -126,26 +121,19 @@ export const customerAPI = {
 
   // Reviews
   reviews: {
-    getAll: (params?: { recyclerId?: string; limit?: number }) => 
+    getAll: (params?: { recyclerId?: string; rating?: number; page?: number; limit?: number }) => 
       api.get('/customer/reviews', { params }),
-    
-    getByRecycler: (recyclerId: string) => 
-      api.get(`/customer/reviews/recycler/${recyclerId}`),
     
     submit: (reviewData: {
       orderNumber: string;
       email: string;
       rating: number;
       comment?: string;
-      customerName?: string;
     }) => 
       api.post('/customer/reviews', reviewData),
     
     checkEligibility: (orderNumber: string, email: string) =>
       api.post('/customer/reviews/check-eligibility', { orderNumber, email }),
-    
-    create: (reviewData: any) => 
-      api.post('/customer/reviews', reviewData),
   },
 
   // Blog
@@ -222,6 +210,9 @@ export const adminAPI = {
     getById: (id: string) => 
       api.get(`/admin/orders/${id}`),
     
+    update: (id: string, changes: Record<string, unknown>) =>
+      api.put(`/admin/orders/${id}`, changes),
+    
     updateStatus: (id: string, status: string, notes?: string) => 
       api.put(`/admin/orders/${id}/status`, { status, notes }),
     
@@ -233,9 +224,6 @@ export const adminAPI = {
     
     bulkUpdate: (orderIds: string[], status: string) => 
       api.post('/admin/orders/bulk-update', { orderIds, status }),
-    
-    exportOrders: (params?: { startDate?: string; endDate?: string; status?: string }) => 
-      api.get('/admin/orders/export', { params }),
   },
 
   // Recyclers
@@ -308,42 +296,6 @@ export const adminAPI = {
     
     getStats: () => 
       api.get('/admin/customers/stats'),
-  },
-
-  // Content Management
-  content: {
-    // Blog
-    blogs: {
-      getAll: (params?: any) => 
-        api.get('/admin/content/blogs', { params }),
-      
-      getById: (id: string) => 
-        api.get(`/admin/content/blogs/${id}`),
-      
-      create: (blogData: any) => 
-        api.post('/admin/content/blogs', blogData),
-      
-      update: (id: string, blogData: any) => 
-        api.put(`/admin/content/blogs/${id}`, blogData),
-      
-      delete: (id: string) => 
-        api.delete(`/admin/content/blogs/${id}`),
-    },
-    
-    // FAQ
-    faqs: {
-      getAll: (params?: any) => 
-        api.get('/admin/content/faqs', { params }),
-      
-      create: (faqData: any) => 
-        api.post('/admin/content/faqs', faqData),
-      
-      update: (id: string, faqData: any) => 
-        api.put(`/admin/content/faqs/${id}`, faqData),
-      
-      delete: (id: string) => 
-        api.delete(`/admin/content/faqs/${id}`),
-    },
   },
 
   // Contact Submissions
@@ -429,8 +381,9 @@ export const adminAPI = {
     delete: (id: string) => 
       api.delete(`/admin/content/faqs/${id}`),
     
-    reorder: (faqs: any[]) => 
-      api.put('/admin/content/faqs/reorder', { faqs }),
+    /** Every question's id, in the order they should appear. */
+    reorder: (ids: string[]) => 
+      api.put('/admin/content/faqs/reorder', { ids }),
   },
 
   // Dashboard Stats
@@ -487,110 +440,68 @@ export const adminAPI = {
       api.get('/admin/metrics/orders', { params }),
   },
 
-  // Utilities
+  // Monthly accounts
+  accounts: {
+    getMonths: () =>
+      api.get('/admin/accounts'),
+
+    getMonth: (month: string, recyclerId?: string) =>
+      api.get(`/admin/accounts/${month}`, { params: { recyclerId } }),
+
+    saveFees: (fees: { order: number; received: number; showToRecyclers: boolean }) =>
+      api.put('/admin/accounts/fees', fees),
+  },
+
+  // The lists on the Utilities page. Each has its own address, for example "storage-options".
   utilities: {
-    // Constants
-    getOrderStatuses: () => 
-      api.get('/admin/utilities/constants/order-statuses'),
-    
-    getPaymentStatuses: () => 
-      api.get('/admin/utilities/constants/payment-statuses'),
-    
-    getDeviceConditions: () => 
-      api.get('/admin/utilities/constants/device-conditions'),
-    
-    getDeviceCategories: () => 
-      api.get('/admin/utilities/constants/device-categories'),
-    
-    exportData: (type: string, params?: any) => 
-      api.get(`/admin/utilities/export/${type}`, { params, responseType: 'blob' }),
-    
-    uploadImage: (file: File) => {
+    list: (name: UtilityList) =>
+      api.get(`/admin/utilities/${name}`),
+
+    create: (name: UtilityList, data: Record<string, unknown>) =>
+      api.post(`/admin/utilities/${name}`, data),
+
+    update: (name: UtilityList, id: string, data: Record<string, unknown>) =>
+      api.put(`/admin/utilities/${name}/${id}`, data),
+
+    remove: (name: UtilityList, id: string) =>
+      api.delete(`/admin/utilities/${name}/${id}`),
+
+    /** A brand can come with a logo file, so it is sent as a form. */
+    saveBrand: (brand: FormData, id?: string) =>
+      api.request({
+        url: `/admin/utilities/brands${id ? `/${id}` : ''}`,
+        method: id ? 'put' : 'post',
+        data: brand,
+        headers: { 'Content-Type': 'multipart/form-data' },
+      }),
+
+    uploadImage: (file: File, folder: 'devices' | 'blog' = 'devices') => {
       const formData = new FormData();
+      formData.append('folder', folder);
       formData.append('image', file);
       return api.post('/admin/utilities/upload-image', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
     },
-    
-    // Brands
-    getBrands: () => api.get('/admin/utilities/brands'),
-    createBrand: (data: any) => {
-      const isFormData = data instanceof FormData;
-      return api.post('/admin/utilities/brands', data, {
-        headers: isFormData ? { 'Content-Type': 'multipart/form-data' } : undefined,
-      });
-    },
-    updateBrand: (id: string, data: any) => {
-      const isFormData = data instanceof FormData;
-      return api.put(`/admin/utilities/brands/${id}`, data, {
-        headers: isFormData ? { 'Content-Type': 'multipart/form-data' } : undefined,
-      });
-    },
-    deleteBrand: (id: string) => api.delete(`/admin/utilities/brands/${id}`),
-    
-    // Storage Options
-    getStorageOptions: () => api.get('/admin/utilities/storage-options'),
-    createStorageOption: (data: any) => api.post('/admin/utilities/storage-options', data),
-    updateStorageOption: (id: string, data: any) => api.put(`/admin/utilities/storage-options/${id}`, data),
-    deleteStorageOption: (id: string) => api.delete(`/admin/utilities/storage-options/${id}`),
-    
-    // Network Options
-    getNetworkOptions: () => api.get('/admin/utilities/network-options'),
-    createNetworkOption: (data: any) => api.post('/admin/utilities/network-options', data),
-    updateNetworkOption: (id: string, data: any) => api.put(`/admin/utilities/network-options/${id}`, data),
-    deleteNetworkOption: (id: string) => api.delete(`/admin/utilities/network-options/${id}`),
-    
-    // Device Categories
-    getCategories: () => api.get('/admin/utilities/device-categories'),
-    createCategory: (data: any) => api.post('/admin/utilities/device-categories', data),
-    updateCategory: (id: string, data: any) => api.put(`/admin/utilities/device-categories/${id}`, data),
-    deleteCategory: (id: string) => api.delete(`/admin/utilities/device-categories/${id}`),
-    
-    // Conditions
-    getConditions: () => api.get('/admin/utilities/conditions'),
-    createCondition: (data: any) => api.post('/admin/utilities/conditions', data),
-    updateCondition: (id: string, data: any) => api.put(`/admin/utilities/conditions/${id}`, data),
-    deleteCondition: (id: string) => api.delete(`/admin/utilities/conditions/${id}`),
-    
-    // Blog Categories
-    getBlogCategories: () => api.get('/admin/utilities/blog-categories'),
-    createBlogCategory: (data: any) => api.post('/admin/utilities/blog-categories', data),
-    updateBlogCategory: (id: string, data: any) => api.put(`/admin/utilities/blog-categories/${id}`, data),
-    deleteBlogCategory: (id: string) => api.delete(`/admin/utilities/blog-categories/${id}`),
-    
-    // FAQ Categories
-    getFAQCategories: () => api.get('/admin/utilities/faq-categories'),
-    createFAQCategory: (data: any) => api.post('/admin/utilities/faq-categories', data),
-    updateFAQCategory: (id: string, data: any) => api.put(`/admin/utilities/faq-categories/${id}`, data),
-    deleteFAQCategory: (id: string) => api.delete(`/admin/utilities/faq-categories/${id}`),
-    
-    // Order Status Management
-    createOrderStatus: (data: any) => api.post('/admin/utilities/order-statuses', data),
-    updateOrderStatus: (id: string, data: any) => api.put(`/admin/utilities/order-statuses/${id}`, data),
-    deleteOrderStatus: (id: string) => api.delete(`/admin/utilities/order-statuses/${id}`),
-    
-    // Payment Status Management
-    createPaymentStatus: (data: any) => api.post('/admin/utilities/payment-statuses', data),
-    updatePaymentStatus: (id: string, data: any) => api.put(`/admin/utilities/payment-statuses/${id}`, data),
-    deletePaymentStatus: (id: string) => api.delete(`/admin/utilities/payment-statuses/${id}`),
   },
 };
+
+export type UtilityList =
+  | 'brands'
+  | 'storage-options'
+  | 'network-options'
+  | 'device-categories'
+  | 'conditions'
+  | 'blog-categories'
+  | 'faq-categories'
+  | 'order-statuses'
+  | 'payment-statuses';
 
 // ============================================
 // RECYCLER API ENDPOINTS
 // ============================================
 
 export const recyclerAPI = {
-  // Auth
-  auth: {
-    login: (email: string, password: string) => 
-      api.post('/auth/recycler/login', { email, password }),
-    
-    register: (applicationData: any) => 
-      api.post('/auth/recycler/register', applicationData),
-  },
-
   // Dashboard
   dashboard: {
     getStats: () => 
@@ -614,8 +525,11 @@ export const recyclerAPI = {
     bulkUpdate: (orderIds: string[], status: string) => 
       api.post('/recycler/orders/bulk-update', { orderIds, status }),
     
-    submitInspection: (orderId: string, inspectionData: any) => 
-      api.post(`/recycler/orders/${orderId}/inspection`, inspectionData),
+    getStats: () => 
+      api.get('/recycler/orders/stats'),
+    
+    addNote: (id: string, note: string) => 
+      api.post(`/recycler/orders/${id}/notes`, { note }),
     
     getOrderStatuses: () => 
       api.get('/recycler/orders/utilities/statuses'),
@@ -631,15 +545,28 @@ export const recyclerAPI = {
     
     update: (profileData: any) => 
       api.put('/recycler/profile', profileData),
-    
-    changePassword: (currentPassword: string, newPassword: string) => 
-      api.patch('/recycler/profile/password', { currentPassword, newPassword }),
   },
 
   // Devices
   devices: {
     getAll: (params?: any) => 
       api.get('/recycler/devices', { params }),
+
+    /** What the recycler buys and its prices. */
+    getConfig: () =>
+      api.get('/recycler/device-config'),
+
+    saveConfig: (config: Record<string, unknown>) =>
+      api.post('/recycler/device-config/batch-save', config),
+  },
+
+  // Monthly accounts
+  accounts: {
+    getMonths: () =>
+      api.get('/recycler/accounts'),
+
+    getMonth: (month: string) =>
+      api.get(`/recycler/accounts/${month}`),
   },
 
   // Reviews
@@ -662,18 +589,6 @@ export const recyclerAPI = {
 // ============================================
 // HELPER FUNCTIONS
 // ============================================
-
-export const setAuthToken = (token: string) => {
-  localStorage.setItem('authToken', token);
-};
-
-export const removeAuthToken = () => {
-  localStorage.removeItem('authToken');
-};
-
-export const getAuthToken = () => {
-  return localStorage.getItem('authToken');
-};
 
 // Export the base axios instance for custom requests
 export const faqAPI = {

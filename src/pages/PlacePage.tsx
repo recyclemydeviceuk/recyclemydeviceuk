@@ -78,7 +78,7 @@ function Phones({ devices, prices, title }: { devices: CatalogueDevice[]; prices
             {title}
           </h2>
           <p className="mt-3 text-ink-600 sm:text-lg">
-            Today’s best offers for the top storage size in excellent condition. They’re the same wherever you live in the UK.
+            Today’s best offers for the top storage size in like-new condition. They’re the same wherever you live in the UK.
           </p>
         </div>
         <Link to="/sell-your-phone" className="link-underline text-sm">

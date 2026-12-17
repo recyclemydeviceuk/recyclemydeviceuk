@@ -1,12 +1,17 @@
-export const CONDITIONS = ['Excellent', 'Good', 'Fair', 'Poor'] as const;
+export const CONDITIONS = ['New', 'Good', 'Poor', 'Broken'] as const;
 export type Condition = (typeof CONDITIONS)[number];
 
 export const CONDITION_MEANING: Record<Condition, string> = {
-  Excellent: 'Perfect, no signs of use',
+  New: 'Like new, no signs of use',
   Good: 'Minor scratches, fully working',
-  Fair: 'Visible wear but functional',
-  Poor: 'Heavy wear or minor damage',
+  Poor: 'Visible wear, still fully working',
+  Broken: 'Cracked or damaged, but still turns on',
 };
+
+export interface RecycleScore {
+  average: number;
+  count: number;
+}
 
 /** What one recycler pays for one phone. */
 export interface RecyclerPrices {
@@ -16,6 +21,8 @@ export interface RecyclerPrices {
   logo: string;
   /** Selling points the recycler wrote, such as "Same day payment" */
   usps: string[];
+  /** Recycle Score: the average of its approved reviews. Null until it has one. */
+  score: RecycleScore | null;
   /** storage -> condition (lower case) -> price, for unlocked phones */
   storage: Record<string, Record<string, number>>;
 }
@@ -23,7 +30,7 @@ export interface RecyclerPrices {
 export type PriceList = RecyclerPrices[];
 
 export interface ApiPricing {
-  recycler: { id: string; name: string; city?: string; logo?: string; usps?: string[] };
+  recycler: { id: string; name: string; city?: string; logo?: string; usps?: string[]; score?: RecycleScore | null };
   storagePricing: { storage: string; network?: string; conditions: Record<string, number> }[];
 }
 
@@ -36,6 +43,7 @@ export function toPriceList(pricing: ApiPricing[]): PriceList {
       city: recycler.city?.trim() || '',
       logo: recycler.logo || '',
       usps: recycler.usps || [],
+      score: recycler.score || null,
       storage: Object.fromEntries(
         storagePricing
           .filter(({ network }) => !network || network === 'Unlocked')

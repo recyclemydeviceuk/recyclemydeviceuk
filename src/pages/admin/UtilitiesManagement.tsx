@@ -1,950 +1,418 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { LogOut, Plus, Edit2, Trash2, X, Save, Settings, Loader2 } from 'lucide-react';
-import AdminSidebar from '../../components/AdminSidebar';
-import { adminAPI } from '../../services/api';
+import { ChevronDown, ChevronUp, ImagePlus, Loader2, Plus } from 'lucide-react';
+import { FormEvent, useRef, useState } from 'react';
+import Badge from '../../components/panel/Badge';
+import Field from '../../components/panel/Field';
+import { IMAGE_TYPES, imageProblem } from '../../components/panel/ImagePicker';
+import Loading from '../../components/panel/Loading';
+import Modal, { ConfirmModal } from '../../components/panel/Modal';
+import { useNotice } from '../../components/panel/Notice';
+import PanelPage from '../../components/panel/PanelPage';
+import { useLoad } from '../../hooks/useLoad';
+import { adminAPI, UtilityList } from '../../services/api';
+import { errorText } from '../../utils/format';
 
-type TabType = 'orderStatuses' | 'paymentStatuses' | 'brands' | 'conditions' | 'storageOptions' | 'networkOptions' | 'categories' | 'blogCategories' | 'faqCategories';
-
-interface OrderStatus {
-  id: string;
+interface Item {
+  _id: string;
   name: string;
-  color: string;
-  description: string;
-}
-
-interface PaymentStatus {
-  id: string;
-  name: string;
-  color: string;
-  description: string;
-}
-
-interface Brand {
-  id: string;
-  name: string;
+  label?: string;
+  description?: string;
+  category?: string;
+  order?: number;
   logo?: string;
+  isDefault?: boolean;
+  phoneReceived?: boolean;
+  emailMessage?: string;
+  nextSteps?: string;
 }
 
-interface Condition {
-  id: string;
-  name: string;
-  description: string;
-}
-
-interface BlogCategory {
-  id: string;
-  name: string;
-  slug: string;
-  description: string;
-}
-
-interface FAQCategory {
-  id: string;
-  name: string;
-  description: string;
-}
-
-interface StorageOption {
-  id: string;
-  name: string;
-  category: string;
-}
-
-interface NetworkOption {
-  id: string;
-  name: string;
-  category: string;
-}
-
-interface DeviceCategory {
-  id: string;
-  value: string;
+interface ExtraField {
+  key: 'description' | 'nextSteps' | 'emailMessage' | 'phoneReceived';
   label: string;
+  hint?: string;
+  type: 'text' | 'tick';
 }
 
-const UtilitiesManagement: React.FC = () => {
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<TabType>('brands');
-  const [showModal, setShowModal] = useState(false);
-  const [editingItem, setEditingItem] = useState<any>(null);
-  const [modalType, setModalType] = useState<'add' | 'edit'>('add');
-  const [loading, setLoading] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
+interface Section {
+  id: UtilityList;
+  title: string;
+  /** What one of them is called. */
+  one: string;
+  about: string;
+  /** What an item shows as: most have a name, some a separate label. */
+  nameKey: 'name' | 'label';
+  placeholder: string;
+  extra?: ExtraField[];
+  /** Brands are always listed A to Z. */
+  fixedOrder?: boolean;
+}
 
-  const handleLogout = () => {
-    localStorage.removeItem('adminAuth');
-    localStorage.removeItem('adminEmail');
-    navigate('/panel/login');
+const SECTIONS: Section[] = [
+  {
+    id: 'brands',
+    title: 'Brands',
+    one: 'brand',
+    about: 'The makers customers can choose from.',
+    nameKey: 'name',
+    placeholder: 'Google',
+    fixedOrder: true,
+  },
+  {
+    id: 'device-categories',
+    title: 'Device categories',
+    one: 'category',
+    about: 'The kinds of device you list, such as smartphones.',
+    nameKey: 'label',
+    placeholder: 'Tablet',
+  },
+  {
+    id: 'storage-options',
+    title: 'Storage',
+    one: 'size',
+    about: 'The sizes you can give a device.',
+    nameKey: 'name',
+    placeholder: '256GB',
+  },
+  {
+    id: 'network-options',
+    title: 'Networks',
+    one: 'network',
+    about: 'The networks a phone can be locked to.',
+    nameKey: 'name',
+    placeholder: 'Tesco Mobile',
+  },
+  {
+    id: 'conditions',
+    title: 'Conditions',
+    one: 'condition',
+    about: 'What customers choose from when they say how their phone looks. Renaming one updates every phone, price and order.',
+    nameKey: 'name',
+    placeholder: 'New',
+    extra: [{ key: 'description', label: 'What it means', hint: 'Customers see this under the name.', type: 'text' }],
+  },
+  {
+    id: 'order-statuses',
+    title: 'Order statuses',
+    one: 'status',
+    about: 'The steps an order goes through. Customers get an email at each one.',
+    nameKey: 'label',
+    placeholder: 'Phone being checked',
+    extra: [
+      { key: 'nextSteps', label: 'What happens next', hint: 'Shown on the tracking page.', type: 'text' },
+      { key: 'emailMessage', label: 'Message in the email', hint: 'Leave it empty to use the standard message.', type: 'text' },
+      { key: 'phoneReceived', label: 'The recycler has the phone by this step, so it counts as received in Accounts', type: 'tick' },
+    ],
+  },
+  {
+    id: 'payment-statuses',
+    title: 'Payment statuses',
+    one: 'status',
+    about: 'Where the customer’s payment is.',
+    nameKey: 'label',
+    placeholder: 'Refunded',
+  },
+  {
+    id: 'blog-categories',
+    title: 'Blog categories',
+    one: 'category',
+    about: 'Groups for your articles. Renaming one updates its articles.',
+    nameKey: 'name',
+    placeholder: 'Selling Tips',
+  },
+  {
+    id: 'faq-categories',
+    title: 'FAQ categories',
+    one: 'category',
+    about: 'Groups on the FAQs page. Renaming one updates its questions.',
+    nameKey: 'name',
+    placeholder: 'Payment',
+  },
+];
+
+interface EditorProps {
+  section: Section;
+  item?: Item;
+  nextOrder: number;
+  onClose: () => void;
+  onSaved: () => void;
+}
+
+function ItemEditor({ section, item, nextOrder, onClose, onSaved }: EditorProps) {
+  const notify = useNotice();
+  const [name, setName] = useState(item?.[section.nameKey] || '');
+  const [extra, setExtra] = useState<Record<string, string | boolean>>(() =>
+    Object.fromEntries((section.extra || []).map(({ key, type }) => [key, item?.[key] ?? (type === 'tick' ? false : '')])),
+  );
+  const [logo, setLogo] = useState<{ file?: File; url: string }>({ url: item?.logo || '' });
+  const [saving, setSaving] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const isBrand = section.id === 'brands';
+
+  const chooseLogo = (file?: File) => {
+    if (!file) return;
+    const problem = imageProblem(file);
+    if (problem) return notify(problem, 'error');
+    setLogo({ file, url: URL.createObjectURL(file) });
   };
 
-  // Backend data
-  const [orderStatuses, setOrderStatuses] = useState<OrderStatus[]>([]);
-
-  const [paymentStatuses, setPaymentStatuses] = useState<PaymentStatus[]>([]);
-
-  const [brands, setBrands] = useState<Brand[]>([]);
-  const [conditions, setConditions] = useState<Condition[]>([]);
-  const [storageOptions, setStorageOptions] = useState<StorageOption[]>([]);
-  const [networkOptions, setNetworkOptions] = useState<NetworkOption[]>([]);
-  const [categories, setCategories] = useState<DeviceCategory[]>([]);
-
-  const [blogCategories, setBlogCategories] = useState<BlogCategory[]>([
-    { id: '1', name: 'Recycling Tips', slug: 'recycling-tips', description: 'Tips and guides for recycling electronics' },
-    { id: '2', name: 'Device Reviews', slug: 'device-reviews', description: 'Reviews and comparisons of mobile devices' },
-    { id: '3', name: 'Sustainability', slug: 'sustainability', description: 'Environmental impact and sustainability news' },
-    { id: '4', name: 'Tech News', slug: 'tech-news', description: 'Latest technology news and updates' },
-    { id: '5', name: 'How-To Guides', slug: 'how-to-guides', description: 'Step-by-step guides and tutorials' },
-  ]);
-
-  const [faqCategories, setFaqCategories] = useState<FAQCategory[]>([
-    { id: '1', name: 'Getting Started', description: 'Basic information about using our service' },
-    { id: '2', name: 'Device Condition', description: 'Questions about device condition and grading' },
-    { id: '3', name: 'Selling Process', description: 'How to sell and ship your device' },
-    { id: '4', name: 'Payment', description: 'Payment methods and timing' },
-    { id: '5', name: 'Security & Data', description: 'Data privacy and security questions' },
-    { id: '6', name: 'Problems & Returns', description: 'Troubleshooting and returns' },
-  ]);
-
-  const [formData, setFormData] = useState<any>({});
-  const [logoFile, setLogoFile] = useState<File | null>(null);
-  const [logoPreview, setLogoPreview] = useState<string>('');
-  const [shouldDeleteLogo, setShouldDeleteLogo] = useState<boolean>(false);
-
-  // Fetch utilities data from backend
-  useEffect(() => {
-    fetchUtilitiesData();
-  }, []);
-
-  const fetchUtilitiesData = async () => {
+  const save = async (event: FormEvent) => {
+    event.preventDefault();
+    setSaving(true);
     try {
-      setLoading(true);
-      const [brandsRes, orderStatusRes, paymentStatusRes, categoriesRes, storageRes, networkRes, conditionsRes, blogCategoriesRes, faqCategoriesRes]: any[] = await Promise.all([
-        adminAPI.utilities.getBrands(),
-        adminAPI.utilities.getOrderStatuses().catch(() => ({ data: [] })),
-        adminAPI.utilities.getPaymentStatuses().catch(() => ({ data: [] })),
-        adminAPI.utilities.getCategories(),
-        adminAPI.utilities.getStorageOptions(),
-        adminAPI.utilities.getNetworkOptions().catch(() => ({ data: [] })),
-        adminAPI.utilities.getConditions(),
-        adminAPI.utilities.getBlogCategories(),
-        adminAPI.utilities.getFAQCategories(),
-      ]);
-
-      // Set brands
-      setBrands((brandsRes.data || []).map((b: any) => ({ id: b._id, name: b.name, logo: b.logo })));
-
-      // Set order statuses
-      setOrderStatuses((orderStatusRes.data || []).map((s: any) => ({
-        id: s._id || s.id,
-        name: s.name || s.label,
-        color: s.color || '#00bf63',
-        description: s.description || '',
-      })));
-
-      // Set payment statuses
-      setPaymentStatuses((paymentStatusRes.data || []).map((s: any) => ({
-        id: s._id || s.id,
-        name: s.name || s.label,
-        color: s.color || '#00bf63',
-        description: s.description || '',
-      })));
-
-      // Set device categories from database
-      setCategories((categoriesRes.data || []).map((c: any) => ({
-        id: c._id,
-        value: c.value,
-        label: c.label,
-      })));
-
-      // Set storage options from database
-      setStorageOptions((storageRes.data || []).map((s: any) => ({
-        id: s._id,
-        name: s.name,
-        category: s.category,
-        description: s.description,
-      })));
-
-      // Set network options from database
-      setNetworkOptions((networkRes.data || []).map((n: any) => ({
-        id: n._id,
-        name: n.name,
-        category: n.category,
-      })));
-
-      // Set conditions from database
-      setConditions((conditionsRes.data || []).map((c: any) => ({
-        id: c._id,
-        name: c.name,
-        description: c.description,
-      })));
-
-      // Set blog categories from database
-      setBlogCategories((blogCategoriesRes.data || []).map((c: any) => ({
-        id: c._id,
-        name: c.name,
-        slug: c.slug,
-        description: c.description,
-      })));
-
-      // Set FAQ categories from database
-      setFaqCategories((faqCategoriesRes.data || []).map((c: any) => ({
-        id: c._id,
-        name: c.name,
-        description: c.description,
-      })));
-    } catch (err: any) {
-      console.error('Error fetching utilities:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const openAddModal = () => {
-    setModalType('add');
-    setEditingItem(null);
-    setFormData({});
-    setLogoFile(null);
-    setLogoPreview('');
-    setShouldDeleteLogo(false);
-    setShowModal(true);
-  };
-
-  const openEditModal = (item: any) => {
-    setModalType('edit');
-    setEditingItem(item);
-    setFormData(item);
-    setLogoFile(null);
-    setLogoPreview(item.logo || '');
-    setShouldDeleteLogo(false);
-    setShowModal(true);
-  };
-
-  const closeModal = () => {
-    setShowModal(false);
-    setEditingItem(null);
-    setFormData({});
-    setLogoFile(null);
-    setLogoPreview('');
-    setShouldDeleteLogo(false);
-  };
-
-  const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      // Validate file type
-      if (!file.type.startsWith('image/')) {
-        alert('Please select an image file');
-        return;
-      }
-      // Validate file size (5MB)
-      if (file.size > 5 * 1024 * 1024) {
-        alert('File size must be less than 5MB');
-        return;
-      }
-      setLogoFile(file);
-      // Create preview
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setLogoPreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const handleSave = async () => {
-    try {
-      setSubmitting(true);
-      let response: any;
-
-      // Validate required fields
-      if (!formData.name && !formData.label) {
-        alert('Name or Label is required');
-        return;
-      }
-
-      // Call appropriate backend API based on tab and mode
-      if (modalType === 'add') {
-        switch (activeTab) {
-          case 'brands':
-            const brandFormData = new FormData();
-            brandFormData.append('name', formData.name);
-            if (logoFile) {
-              brandFormData.append('logo', logoFile);
-            }
-            response = await adminAPI.utilities.createBrand(brandFormData);
-            setBrands([...brands, { id: response.data._id, name: response.data.name, logo: response.data.logo }]);
-            break;
-          case 'orderStatuses':
-            response = await adminAPI.utilities.createOrderStatus(formData);
-            setOrderStatuses([...orderStatuses, { id: response.data._id, name: response.data.name, color: response.data.color, description: response.data.description }]);
-            break;
-          case 'paymentStatuses':
-            response = await adminAPI.utilities.createPaymentStatus(formData);
-            setPaymentStatuses([...paymentStatuses, { id: response.data._id, name: response.data.name, color: response.data.color, description: response.data.description }]);
-            break;
-          case 'conditions':
-            response = await adminAPI.utilities.createCondition(formData);
-            setConditions([...conditions, { id: response.data._id, name: response.data.name, description: response.data.description }]);
-            break;
-          case 'storageOptions':
-            response = await adminAPI.utilities.createStorageOption(formData);
-            setStorageOptions([...storageOptions, { id: response.data._id, name: response.data.name, category: response.data.category }]);
-            break;
-          case 'networkOptions':
-            response = await adminAPI.utilities.createNetworkOption(formData);
-            setNetworkOptions([...networkOptions, { id: response.data._id, name: response.data.name, category: response.data.category }]);
-            break;
-          case 'categories':
-            response = await adminAPI.utilities.createCategory(formData);
-            setCategories([...categories, { id: response.data._id, value: response.data.value, label: response.data.label }]);
-            break;
-          case 'blogCategories':
-            response = await adminAPI.utilities.createBlogCategory(formData);
-            setBlogCategories([...blogCategories, { id: response.data._id, name: response.data.name, slug: response.data.slug, description: response.data.description }]);
-            break;
-          case 'faqCategories':
-            response = await adminAPI.utilities.createFAQCategory(formData);
-            setFaqCategories([...faqCategories, { id: response.data._id, name: response.data.name, description: response.data.description }]);
-            break;
-        }
+      if (isBrand) {
+        const form = new FormData();
+        form.append('name', name.trim());
+        if (logo.file) form.append('logo', logo.file);
+        else if (item?.logo && !logo.url) form.append('deleteLogo', 'true');
+        await adminAPI.utilities.saveBrand(form, item?._id);
       } else {
-        // Update existing item
-        const id = editingItem.id;
-        switch (activeTab) {
-          case 'brands':
-            if (!formData.name || formData.name.trim() === '') {
-              alert('Brand name is required');
-              return;
-            }
-            const brandUpdateFormData = new FormData();
-            brandUpdateFormData.append('name', formData.name.trim());
-            if (logoFile) {
-              brandUpdateFormData.append('logo', logoFile);
-            }
-            if (shouldDeleteLogo) {
-              brandUpdateFormData.append('deleteLogo', 'true');
-            }
-            console.log('Updating brand with name:', formData.name, 'Delete logo:', shouldDeleteLogo);
-            response = await adminAPI.utilities.updateBrand(id, brandUpdateFormData);
-            setBrands(brands.map(item => item.id === id ? { id, name: response.data.name, logo: response.data.logo } : item));
-            break;
-          case 'orderStatuses':
-            response = await adminAPI.utilities.updateOrderStatus(id, formData);
-            setOrderStatuses(orderStatuses.map(item => item.id === id ? { id, name: response.data.name, color: response.data.color, description: response.data.description } : item));
-            break;
-          case 'paymentStatuses':
-            response = await adminAPI.utilities.updatePaymentStatus(id, formData);
-            setPaymentStatuses(paymentStatuses.map(item => item.id === id ? { id, name: response.data.name, color: response.data.color, description: response.data.description } : item));
-            break;
-          case 'conditions':
-            response = await adminAPI.utilities.updateCondition(id, formData);
-            setConditions(conditions.map(item => item.id === id ? { id, name: response.data.name, description: response.data.description } : item));
-            break;
-          case 'storageOptions':
-            response = await adminAPI.utilities.updateStorageOption(id, formData);
-            setStorageOptions(storageOptions.map(item => item.id === id ? { id, name: response.data.name, category: response.data.category } : item));
-            break;
-          case 'networkOptions':
-            response = await adminAPI.utilities.updateNetworkOption(id, formData);
-            setNetworkOptions(networkOptions.map(item => item.id === id ? { id, name: response.data.name, category: response.data.category } : item));
-            break;
-          case 'categories':
-            response = await adminAPI.utilities.updateCategory(id, formData);
-            setCategories(categories.map(item => item.id === id ? { id, value: response.data.value, label: response.data.label } : item));
-            break;
-          case 'blogCategories':
-            response = await adminAPI.utilities.updateBlogCategory(id, formData);
-            setBlogCategories(blogCategories.map(item => item.id === id ? { id, name: response.data.name, slug: response.data.slug, description: response.data.description } : item));
-            break;
-          case 'faqCategories':
-            response = await adminAPI.utilities.updateFAQCategory(id, formData);
-            setFaqCategories(faqCategories.map(item => item.id === id ? { id, name: response.data.name, description: response.data.description } : item));
-            break;
-        }
+        const details = { [section.nameKey]: name.trim(), ...extra };
+        if (item) await adminAPI.utilities.update(section.id, item._id, details);
+        else await adminAPI.utilities.create(section.id, { ...details, order: nextOrder, ...(section.id === 'storage-options' && { category: 'smartphone' }) });
       }
-      
-      // Show success message
-      alert(`${modalType === 'add' ? 'Created' : 'Updated'} successfully!`);
-      closeModal();
-    } catch (err: any) {
-      console.error('Error saving:', err);
-      const errorMsg = err.response?.data?.message || err.message || 'Failed to save. Please try again.';
-      alert(errorMsg);
-    } finally {
-      setSubmitting(false);
+      notify(item ? 'Saved' : `${name.trim()} added`);
+      onSaved();
+    } catch (error) {
+      notify(errorText(error), 'error');
+      setSaving(false);
     }
   };
-
-  const handleDelete = async (id: string) => {
-    if (!window.confirm('Are you sure you want to delete this item?')) return;
-    
-    try {
-      // Call backend API to delete
-      switch (activeTab) {
-        case 'brands':
-          await adminAPI.utilities.deleteBrand(id);
-          setBrands(brands.filter(item => item.id !== id));
-          break;
-        case 'orderStatuses':
-          await adminAPI.utilities.deleteOrderStatus(id);
-          setOrderStatuses(orderStatuses.filter(item => item.id !== id));
-          break;
-        case 'paymentStatuses':
-          await adminAPI.utilities.deletePaymentStatus(id);
-          setPaymentStatuses(paymentStatuses.filter(item => item.id !== id));
-          break;
-        case 'conditions':
-          await adminAPI.utilities.deleteCondition(id);
-          setConditions(conditions.filter(item => item.id !== id));
-          break;
-        case 'storageOptions':
-          await adminAPI.utilities.deleteStorageOption(id);
-          setStorageOptions(storageOptions.filter(item => item.id !== id));
-          break;
-        case 'networkOptions':
-          await adminAPI.utilities.deleteNetworkOption(id);
-          setNetworkOptions(networkOptions.filter(item => item.id !== id));
-          break;
-        case 'categories':
-          await adminAPI.utilities.deleteCategory(id);
-          setCategories(categories.filter(item => item.id !== id));
-          break;
-        case 'blogCategories':
-          await adminAPI.utilities.deleteBlogCategory(id);
-          setBlogCategories(blogCategories.filter(item => item.id !== id));
-          break;
-        case 'faqCategories':
-          await adminAPI.utilities.deleteFAQCategory(id);
-          setFaqCategories(faqCategories.filter(item => item.id !== id));
-          break;
-      }
-    } catch (err: any) {
-      console.error('Error deleting:', err);
-      alert(err.response?.data?.message || 'Failed to delete');
-    }
-  };
-
-  const getCurrentData = () => {
-    switch (activeTab) {
-      case 'orderStatuses': return orderStatuses;
-      case 'paymentStatuses': return paymentStatuses;
-      case 'brands': return brands;
-      case 'conditions': return conditions;
-      case 'storageOptions': return storageOptions;
-      case 'networkOptions': return networkOptions;
-      case 'categories': return categories;
-      case 'blogCategories': return blogCategories;
-      case 'faqCategories': return faqCategories;
-    }
-  };
-
-  const getTabTitle = () => {
-    switch (activeTab) {
-      case 'orderStatuses': return 'Order Statuses';
-      case 'paymentStatuses': return 'Payment Statuses';
-      case 'brands': return 'Brands';
-      case 'conditions': return 'Device Conditions';
-      case 'storageOptions': return 'Storage Options';
-      case 'networkOptions': return 'Network Options';
-      case 'categories': return 'Device Categories';
-      case 'blogCategories': return 'Blog Categories';
-      case 'faqCategories': return 'FAQ Categories';
-    }
-  };
-
-  const tabs = [
-    { id: 'orderStatuses' as TabType, label: 'Order Statuses' },
-    { id: 'paymentStatuses' as TabType, label: 'Payment Statuses' },
-    { id: 'brands' as TabType, label: 'Brands' },
-    { id: 'conditions' as TabType, label: 'Device Conditions' },
-    { id: 'storageOptions' as TabType, label: 'Storage Options' },
-    { id: 'networkOptions' as TabType, label: 'Network Options' },
-    { id: 'categories' as TabType, label: 'Device Categories' },
-    { id: 'blogCategories' as TabType, label: 'Blog Categories' },
-    { id: 'faqCategories' as TabType, label: 'FAQ Categories' },
-  ];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      <AdminSidebar />
-      <div className="flex-1 flex flex-col">
-        {/* Header */}
-        <header className="bg-white border-b-2 border-gray-200 shadow-sm">
-          <div className="px-8 py-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-2xl font-bold text-gray-800">Utilities Management</h1>
-                <p className="text-sm text-gray-600 mt-1">Manage system settings and configurations</p>
-              </div>
-              <button
-                onClick={handleLogout}
-                className="flex items-center space-x-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-all duration-200"
-              >
-                <LogOut className="w-4 h-4" />
-                <span className="font-medium">Logout</span>
-              </button>
+    <Modal
+      title={item ? `Edit ${item[section.nameKey]}` : `Add a ${section.one}`}
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" onClick={onClose} className="panel-btn panel-btn-outline">
+            Cancel
+          </button>
+          <button type="submit" form="utility" disabled={saving} className="panel-btn panel-btn-primary">
+            {saving && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
+            Save
+          </button>
+        </>
+      }
+    >
+      <form id="utility" onSubmit={save} className="space-y-5">
+        <Field label="Name">
+          <input data-first value={name} onChange={(event) => setName(event.target.value)} required maxLength={60} placeholder={section.placeholder} className="panel-input w-full" />
+        </Field>
+        {isBrand && (
+          <div>
+            <p className="mb-1.5 text-sm font-medium text-ink-800">
+              Logo <span className="font-normal text-ink-500">(optional)</span>
+            </p>
+            <div className="flex items-center gap-4">
+              <span className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-ink-200">
+                {logo.url ? <img src={logo.url} alt="" className="h-full w-full object-contain p-1" /> : <ImagePlus aria-hidden="true" className="h-6 w-6 text-ink-400" />}
+              </span>
+              <span className="flex gap-4 text-sm">
+                <button type="button" onClick={() => picker.current?.click()} className="panel-link">
+                  {logo.url ? 'Change' : 'Choose a logo'}
+                </button>
+                {logo.url && (
+                  <button type="button" onClick={() => setLogo({ url: '' })} className="font-semibold text-ink-600 hover:text-red-600">
+                    Remove
+                  </button>
+                )}
+              </span>
+              <input ref={picker} type="file" accept={IMAGE_TYPES} aria-label="Logo" className="hidden" onChange={(event) => chooseLogo(event.target.files?.[0])} />
             </div>
           </div>
-        </header>
-
-        {/* Main Content */}
-        <main className="flex-1 overflow-y-auto p-8">
-          {loading ? (
-            <div className="flex items-center justify-center h-96">
-              <div className="text-center">
-                <Loader2 className="w-12 h-12 text-brand-700 animate-spin mx-auto mb-4" />
-                <p className="text-gray-600 font-medium">Loading utilities...</p>
-              </div>
-            </div>
+        )}
+        {section.extra?.map(({ key, label, hint, type }) =>
+          type === 'tick' ? (
+            <label key={key} className="flex cursor-pointer items-start gap-3 text-sm text-ink-800">
+              <input
+                type="checkbox"
+                checked={Boolean(extra[key])}
+                onChange={(event) => setExtra({ ...extra, [key]: event.target.checked })}
+                className="mt-0.5 h-4 w-4 flex-shrink-0 accent-brand"
+              />
+              {label}
+            </label>
           ) : (
-          <div className="max-w-7xl mx-auto">
-            {/* Stats Cards - Row 1 */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
-              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Order Statuses</p>
-                    <p className="text-3xl font-extrabold text-gray-900">{orderStatuses.length}</p>
-                  </div>
-                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
-                    <Settings className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-              </div>
+            <Field key={key} label={label} hint={hint} optional>
+              <textarea
+                value={String(extra[key])}
+                onChange={(event) => setExtra({ ...extra, [key]: event.target.value })}
+                rows={3}
+                maxLength={600}
+                className="panel-input w-full"
+              />
+            </Field>
+          ),
+        )}
+      </form>
+    </Modal>
+  );
+}
 
-              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Payment Statuses</p>
-                    <p className="text-3xl font-extrabold text-gray-900">{paymentStatuses.length}</p>
-                  </div>
-                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
-                    <Settings className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-              </div>
+function ListSection({ section }: { section: Section }) {
+  const notify = useNotice();
+  const { data: items, setData: setItems, error, reload } = useLoad<Item[]>(() => adminAPI.utilities.list(section.id), section.id);
+  const [editing, setEditing] = useState<Item | 'new' | null>(null);
+  const [deleting, setDeleting] = useState<Item | null>(null);
+  const [busy, setBusy] = useState(false);
 
-              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Brands</p>
-                    <p className="text-3xl font-extrabold text-gray-900">{brands.length}</p>
-                  </div>
-                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
-                    <Settings className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-              </div>
+  const nameOf = (item: Item) => item[section.nameKey] || item.name;
 
-              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Conditions</p>
-                    <p className="text-3xl font-extrabold text-gray-900">{conditions.length}</p>
-                  </div>
-                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
-                    <Settings className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-              </div>
-            </div>
+  const remove = async () => {
+    if (!deleting) return;
+    setBusy(true);
+    try {
+      await adminAPI.utilities.remove(section.id, deleting._id);
+      notify(`${nameOf(deleting)} deleted`);
+      await reload();
+    } catch (failure) {
+      notify(errorText(failure), 'error');
+    } finally {
+      setBusy(false);
+      setDeleting(null);
+    }
+  };
 
-            {/* Stats Cards - Row 2 */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-8">
-              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Storage Options</p>
-                    <p className="text-3xl font-extrabold text-gray-900">{storageOptions.length}</p>
-                  </div>
-                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
-                    <Settings className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-              </div>
+  /** Moves an item one place and saves the numbers that changed. */
+  const move = async (index: number, by: 1 | -1) => {
+    if (!items) return;
+    const next = [...items];
+    [next[index], next[index + by]] = [next[index + by], next[index]];
+    const numbered = next.map((item, position) => ({ ...item, order: position + 1 }));
+    const changed = numbered.filter((item, position) => next[position].order !== item.order);
+    setItems(numbered);
+    setBusy(true);
+    try {
+      await Promise.all(changed.map(({ _id, order }) => adminAPI.utilities.update(section.id, _id, { order })));
+    } catch (failure) {
+      notify(errorText(failure), 'error');
+      await reload();
+    } finally {
+      setBusy(false);
+    }
+  };
 
-              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200 cursor-pointer" onClick={() => setActiveTab('networkOptions')}>
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Network Options</p>
-                    <p className="text-3xl font-extrabold text-gray-900">{networkOptions.length}</p>
-                  </div>
-                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
-                    <Settings className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Device Categories</p>
-                    <p className="text-3xl font-extrabold text-gray-900">{categories.length}</p>
-                  </div>
-                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
-                    <Settings className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Blog Categories</p>
-                    <p className="text-3xl font-extrabold text-gray-900">{blogCategories.length}</p>
-                  </div>
-                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
-                    <Settings className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-2xl border-2 border-brand p-5 shadow-lg hover:shadow-xl transition-shadow duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">FAQ Categories</p>
-                    <p className="text-3xl font-extrabold text-gray-900">{faqCategories.length}</p>
-                  </div>
-                  <div className="w-14 h-14 bg-brand rounded-2xl flex items-center justify-center shadow-md">
-                    <Settings className="w-7 h-7 text-white" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Vertical Menu + Content Layout */}
-            <div className="flex gap-6">
-              {/* Vertical Menu Sidebar */}
-              <div className="w-72 flex-shrink-0">
-                <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg p-4 sticky top-4">
-                  <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4 px-3">Categories</h3>
-                  <nav className="space-y-2">
-                    {tabs.map((tab) => (
-                      <button
-                        key={tab.id}
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl font-semibold transition-all duration-200 text-left ${
-                          activeTab === tab.id
-                            ? 'bg-brand text-white shadow-lg scale-105'
-                            : 'text-gray-700 hover:bg-gray-100 hover:scale-102'
-                        }`}
-                      >
-                        <Settings className="w-5 h-5 flex-shrink-0" />
-                        <span className="text-sm">{tab.label}</span>
-                      </button>
-                    ))}
-                  </nav>
-                </div>
-              </div>
-
-              {/* Content Area */}
-              <div className="flex-1">
-                <div className="bg-white rounded-2xl border-2 border-gray-200 shadow-lg overflow-hidden">
-                  <div className="p-6 border-b-2 border-gray-200 bg-gradient-to-r from-gray-50 to-white">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h2 className="text-2xl font-extrabold text-gray-900">{getTabTitle()}</h2>
-                        <p className="text-sm text-gray-500 mt-1">Manage and configure {getTabTitle().toLowerCase()}</p>
-                      </div>
-                      <button
-                        onClick={openAddModal}
-                        className="flex items-center gap-2 px-5 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold shadow-lg hover:shadow-xl transform hover:scale-105"
-                      >
-                        <Plus className="w-5 h-5" />
-                        <span>Add New</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Items List */}
-                  <div className="p-6">
-                    <div className="space-y-3">
-                  {getCurrentData().map((item: any) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between p-4 border-2 border-gray-200 rounded-xl hover:border-brand hover:shadow-md transition-all duration-200"
-                    >
-                      <div className="flex items-center gap-4 flex-1">
-                        {/* Brand Logo */}
-                        {activeTab === 'brands' && item.logo && (
-                          <div className="w-12 h-12 rounded-lg border-2 border-gray-200 overflow-hidden flex-shrink-0 bg-white">
-                            <img 
-                              src={item.logo} 
-                              alt={item.name}
-                              className="w-full h-full object-contain p-1"
-                            />
-                          </div>
-                        )}
-                        
-                        <div className="flex-1">
-                          <div className="flex items-center gap-3">
-                            <h3 className="text-lg font-bold text-gray-900">
-                              {item.name || item.label || item.value}
-                            </h3>
-                            {item.color && (
-                              <div
-                                className="w-6 h-6 rounded-full border-2 border-gray-300"
-                                style={{ backgroundColor: item.color }}
-                              />
-                            )}
-                            {item.category && (
-                              <span className="px-2 py-1 bg-gray-100 text-gray-700 rounded-lg text-xs font-medium">
-                                {item.category}
-                              </span>
-                            )}
-                          </div>
-                          {item.description && (
-                            <p className="text-sm text-gray-600 mt-1">{item.description}</p>
-                          )}
-                          {activeTab === 'categories' && item.value && (
-                            <p className="text-sm text-gray-500 mt-1">Value: {item.value}</p>
-                          )}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => openEditModal(item)}
-                          className="p-2 text-brand-700 hover:bg-brand-50 rounded-lg transition-all duration-200"
-                        >
-                          <Edit2 className="w-5 h-5" />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(item.id)}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-all duration-200"
-                        >
-                          <Trash2 className="w-5 h-5" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          )}
-        </main>
+  return (
+    <section className="min-w-0 space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0 max-w-xl">
+          <h2 className="text-lg font-bold text-ink-1000">{section.title}</h2>
+          <p className="mt-0.5 text-sm text-ink-600">{section.about}</p>
+        </div>
+        <button type="button" onClick={() => setEditing('new')} className="panel-btn panel-btn-primary">
+          <Plus aria-hidden="true" className="h-4 w-4" /> Add a {section.one}
+        </button>
       </div>
 
-      {/* Add/Edit Modal */}
-      {showModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
-            <div className="bg-brand px-6 py-4 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-white">
-                {modalType === 'add' ? 'Add New' : 'Edit'} {getTabTitle().slice(0, -1)}
-              </h2>
-              <button
-                onClick={closeModal}
-                className="p-1 hover:bg-white/20 rounded-lg transition-all duration-200"
-              >
-                <X className="w-6 h-6 text-white" />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-4">
-              {/* Name Field */}
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Name *
-                </label>
-                <input
-                  type="text"
-                  value={formData.name || ''}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                  placeholder="Enter name"
-                />
-              </div>
-
-              {/* Color Field (for statuses) */}
-              {(activeTab === 'orderStatuses' || activeTab === 'paymentStatuses') && (
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Color *
-                  </label>
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="color"
-                      value={formData.color || '#00bf63'}
-                      onChange={(e) => setFormData({ ...formData, color: e.target.value })}
-                      className="w-16 h-12 rounded-lg cursor-pointer border-2 border-gray-200"
-                    />
-                    <input
-                      type="text"
-                      value={formData.color || ''}
-                      onChange={(e) => setFormData({ ...formData, color: e.target.value })}
-                      className="flex-1 px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                      placeholder="#00bf63"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Category Field (for storage options only) */}
-              {activeTab === 'storageOptions' && (
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Category *
-                  </label>
-                  <select
-                    value={formData.category || ''}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
+      {!items ? (
+        <Loading error={error} onRetry={reload} />
+      ) : items.length === 0 ? (
+        <p className="card px-6 py-14 text-center text-ink-600">Nothing here yet.</p>
+      ) : (
+        <ul className="card divide-y divide-ink-200">
+          {items.map((item, index) => (
+            <li key={item._id} className="flex items-center gap-3 px-4 py-3 sm:px-5">
+              {!section.fixedOrder && (
+                <span className="flex flex-col">
+                  <button
+                    type="button"
+                    disabled={busy || index === 0}
+                    onClick={() => move(index, -1)}
+                    aria-label={`Move ${nameOf(item)} up`}
+                    className="rounded p-0.5 text-ink-600 hover:bg-ink-100 disabled:opacity-30"
                   >
-                    <option value="">Select category</option>
-                    <option value="smartphone">Smartphone</option>
-                    <option value="tablet">Tablet</option>
-                    <option value="laptop">Laptop</option>
-                    <option value="smartwatch">Smartwatch</option>
-                    <option value="console">Console</option>
-                    <option value="other">Other</option>
-                    <option value="default">Default</option>
-                  </select>
-                </div>
+                    <ChevronUp className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy || index === items.length - 1}
+                    onClick={() => move(index, 1)}
+                    aria-label={`Move ${nameOf(item)} down`}
+                    className="rounded p-0.5 text-ink-600 hover:bg-ink-100 disabled:opacity-30"
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                  </button>
+                </span>
               )}
-
-              {/* Value and Label Fields (for device categories) */}
-              {activeTab === 'categories' && (
-                <>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Label *
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.label || ''}
-                      onChange={(e) => setFormData({ ...formData, label: e.target.value, value: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                      placeholder="e.g., Smartphone"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Value (auto-generated)
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.value || ''}
-                      onChange={(e) => setFormData({ ...formData, value: e.target.value })}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand bg-gray-50"
-                      placeholder="smartphone"
-                    />
-                    <p className="text-xs text-gray-500 mt-1">Lowercase, hyphens only</p>
-                  </div>
-                </>
+              {section.id === 'brands' && (
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border border-ink-200 text-sm font-bold text-ink-500">
+                  {item.logo ? <img src={item.logo} alt="" className="h-full w-full object-contain p-0.5" /> : item.name.slice(0, 1)}
+                </span>
               )}
-
-              {/* Logo Upload Field (for brands) */}
-              {activeTab === 'brands' && (
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Brand Logo {modalType === 'add' ? '' : '(Upload new to replace)'}
-                  </label>
-                  <div className="space-y-3">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleLogoChange}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-brand file:text-white hover:file:bg-brand-600 file:cursor-pointer"
-                    />
-                    <p className="text-xs text-gray-500">Accepted formats: JPG, PNG, WebP (Max 5MB)</p>
-                    {logoPreview && (
-                      <div className="mt-4 p-4 border-2 border-gray-200 rounded-xl bg-gray-50">
-                        <div className="flex items-center justify-between mb-2">
-                          <p className="text-sm font-semibold text-gray-700">Logo Preview</p>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setLogoFile(null);
-                              setLogoPreview('');
-                              setShouldDeleteLogo(true);
-                            }}
-                            className="text-xs text-red-600 hover:text-red-700 font-medium"
-                          >
-                            Remove
-                          </button>
-                        </div>
-                        <div className="w-24 h-24 rounded-lg border-2 border-gray-300 overflow-hidden bg-white mx-auto">
-                          <img 
-                            src={logoPreview} 
-                            alt="Logo preview"
-                            className="w-full h-full object-contain p-2"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* Slug Field (for blog categories) */}
-              {activeTab === 'blogCategories' && (
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Slug *
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.slug || ''}
-                    onChange={(e) => setFormData({ ...formData, slug: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
-                    placeholder="blog-category-slug"
-                  />
-                  <p className="text-xs text-gray-500 mt-1">URL-friendly version (lowercase, hyphens only)</p>
-                </div>
-              )}
-
-              {/* Description Field */}
-              {(activeTab === 'orderStatuses' || activeTab === 'paymentStatuses' || activeTab === 'conditions' || activeTab === 'storageOptions' || activeTab === 'blogCategories' || activeTab === 'faqCategories') && (
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Description
-                  </label>
-                  <textarea
-                    value={formData.description || ''}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    rows={3}
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand resize-none"
-                    placeholder="Enter description"
-                  />
-                </div>
-              )}
-
-              {/* Action Buttons */}
-              <div className="flex gap-3 pt-4">
-                <button
-                  onClick={closeModal}
-                  className="flex-1 px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-all duration-200"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleSave}
-                  disabled={submitting}
-                  className="flex-1 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl font-semibold transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                      <span>Saving...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Save className="w-5 h-5" />
-                      <span>{modalType === 'add' ? 'Add' : 'Save'}</span>
-                    </>
-                  )}
-                </button>
+              <div className="min-w-0 flex-1">
+                <p className="flex flex-wrap items-center gap-2 font-semibold text-ink-1000">
+                  {nameOf(item)}
+                  {item.phoneReceived && <Badge tone="green">Phone received</Badge>}
+                </p>
+                {(item.nextSteps || item.description) && <p className="mt-0.5 line-clamp-2 text-sm text-ink-600">{item.nextSteps || item.description}</p>}
               </div>
-            </div>
-          </div>
-        </div>
+              <span className="flex flex-shrink-0 gap-3 text-sm">
+                <button type="button" onClick={() => setEditing(item)} className="panel-link">
+                  Edit
+                </button>
+                {!item.isDefault && (
+                  <button type="button" onClick={() => setDeleting(item)} className="font-semibold text-ink-600 hover:text-red-600">
+                    Delete
+                  </button>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
       )}
-    </div>
-  );
-};
 
-export default UtilitiesManagement;
+      {editing && (
+        <ItemEditor
+          section={section}
+          item={editing === 'new' ? undefined : editing}
+          nextOrder={Math.max(0, ...(items || []).map(({ order }) => order || 0)) + 1}
+          onClose={() => setEditing(null)}
+          onSaved={() => {
+            setEditing(null);
+            reload();
+          }}
+        />
+      )}
+      {deleting && (
+        <ConfirmModal title={`Delete ${nameOf(deleting)}?`} confirmLabel="Delete" danger busy={busy} onClose={() => setDeleting(null)} onConfirm={remove}>
+          This can’t be undone. Anything still being used can’t be deleted.
+        </ConfirmModal>
+      )}
+    </section>
+  );
+}
+
+export default function UtilitiesManagement() {
+  const [chosen, setChosen] = useState<UtilityList>('brands');
+  const section = SECTIONS.find(({ id }) => id === chosen) as Section;
+
+  return (
+    <PanelPage title="Utilities" subtitle="The lists the website and both portals choose from">
+      <div className="grid gap-6 lg:grid-cols-[220px,1fr] lg:items-start">
+        <select aria-label="List" value={chosen} onChange={(event) => setChosen(event.target.value as UtilityList)} className="panel-input w-full lg:hidden">
+          {SECTIONS.map(({ id, title }) => (
+            <option key={id} value={id}>
+              {title}
+            </option>
+          ))}
+        </select>
+        <ul className="card hidden p-2 lg:block">
+          {SECTIONS.map(({ id, title }) => (
+            <li key={id}>
+              <button
+                type="button"
+                aria-pressed={id === chosen}
+                onClick={() => setChosen(id)}
+                className={`w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-colors ${
+                  id === chosen ? 'bg-brand-100 text-brand-700' : 'text-ink-700 hover:bg-ink-100'
+                }`}
+              >
+                {title}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <ListSection key={chosen} section={section} />
+      </div>
+    </PanelPage>
+  );
+}

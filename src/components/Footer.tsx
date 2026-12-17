@@ -10,6 +10,8 @@ const QUICK_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/sell-your-phone', label: 'Sell Your Phone' },
   { to: '/how-it-works', label: 'How It Works' },
+  { to: '/track-order', label: 'Track Your Order' },
+  { to: '/reviews', label: 'Reviews' },
   { to: '/guides', label: 'Guides' },
   { to: '/blog', label: 'Blog' },
   { to: '/faqs', label: 'FAQs' },

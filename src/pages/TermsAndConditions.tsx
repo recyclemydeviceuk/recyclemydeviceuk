@@ -68,11 +68,10 @@ const sections: TermsSection[] = [
       <>
         <p>When selling your device, you must accurately describe its condition:</p>
         <ul className={listClass}>
-          <li><strong>Like New:</strong> Device in perfect condition with no visible wear</li>
-          <li><strong>Good:</strong> Minor signs of use, fully functional with light scratches</li>
-          <li><strong>Fair:</strong> Noticeable wear but fully functional</li>
-          <li><strong>Poor:</strong> Heavy wear, scratches, or minor damage but still working</li>
-          <li><strong>Faulty:</strong> Device has functional issues or significant damage</li>
+          <li><strong>New:</strong> Like new, with no signs of use</li>
+          <li><strong>Good:</strong> Minor scratches, fully working</li>
+          <li><strong>Poor:</strong> Visible wear, still fully working</li>
+          <li><strong>Broken:</strong> Cracked or damaged, but still turns on</li>
         </ul>
         <p>
           If your device condition differs from your description, the Buyer may revise the offer or return the device at your expense.

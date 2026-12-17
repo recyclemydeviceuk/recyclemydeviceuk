@@ -1,6 +1,8 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { BlogArticle, BlogPost } from '../data/blog';
+import { FAQCategory } from '../data/faqs';
 import { CatalogueDevice } from '../services/catalogue';
+import { ReviewsData } from '../services/reviews';
 import { PriceList } from './prices';
 import { PlacePage } from './places';
 
@@ -11,6 +13,8 @@ export interface PageData {
   /** Price lists by phone id. */
   prices?: Record<string, PriceList>;
   place?: PlacePage;
+  reviews?: ReviewsData;
+  faqs?: FAQCategory[];
   posts?: BlogPost[];
   article?: BlogArticle;
   /** When the local details were last checked, for example "16 December 2026" */

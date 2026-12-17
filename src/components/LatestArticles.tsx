@@ -3,15 +3,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { blogAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
-
-interface BlogPost {
-  _id: string;
-  title: string;
-  excerpt?: string;
-  category?: string;
-  image?: string;
-  slug?: string;
-}
+import { BlogPost, blogPath } from '../data/blog';
+import ArticleImage from './ArticleImage';
 
 /** "Resources and insights": latest three blog posts. Hidden when there are none. */
 export default function LatestArticles() {
@@ -48,16 +41,9 @@ export default function LatestArticles() {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
-          <Link key={post._id} to={`/blog/${post.slug || post._id}`} className="group block">
+          <Link key={post._id} to={blogPath(post)} className="group block">
             <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100">
-              {post.image && (
-                <img
-                  src={post.image}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-              )}
+              <ArticleImage post={post} lazy className="transition-transform duration-300 group-hover:scale-[1.03]" />
             </div>
             {post.category && <span className="tag mt-4">{post.category}</span>}
             <h3 className="mt-3 flex items-start justify-between gap-3 text-lg font-bold leading-snug text-ink-1000">

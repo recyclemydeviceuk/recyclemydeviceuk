@@ -7,9 +7,17 @@ import Logo from './Logo';
 const NAV_LINKS = [
   { to: '/sell-your-phone', label: 'Sell Your Phone' },
   { to: '/how-it-works', label: 'How It Works' },
+  { to: '/track-order', label: 'Track Order' },
+  { to: '/reviews', label: 'Reviews' },
   { to: '/blog', label: 'Blog' },
   { to: '/faqs', label: 'FAQs' },
+];
+
+// The phone menu has room for everything
+const MOBILE_LINKS = [
+  ...NAV_LINKS,
   { to: '/contact', label: 'Contact' },
+  { to: '/become-a-seller', label: 'Become a Seller' },
 ];
 
 interface HeaderProps {
@@ -161,7 +169,7 @@ export default function Header({ variant = 'default' }: HeaderProps) {
               >
                 Home
               </NavLink>
-              {NAV_LINKS.map((link) => (
+              {MOBILE_LINKS.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
@@ -172,14 +180,6 @@ export default function Header({ variant = 'default' }: HeaderProps) {
                   {link.label}
                 </NavLink>
               ))}
-              <NavLink
-                to="/become-a-seller"
-                className={({ isActive }) =>
-                  `rounded-2xl px-4 py-3 text-base font-medium ${isActive ? 'bg-brand-50 text-brand-700' : 'text-ink-1000 hover:bg-ink-100'}`
-                }
-              >
-                Become a Seller
-              </NavLink>
             </nav>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <a href="tel:08001234567" className="btn-outline h-12">

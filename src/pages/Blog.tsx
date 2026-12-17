@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Calendar, Clock, ArrowUpRight, ChevronRight, Loader } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
+import ArticleImage from '../components/ArticleImage';
 import Footer from '../components/Footer';
 import { BlogPost, blogPath } from '../data/blog';
 import Seo from '../seo/Seo';
@@ -23,12 +24,12 @@ export default function Blog() {
       setError(null);
 
       try {
-        const params = selectedCategory !== 'All' ? { category: selectedCategory } : {};
+        const params = { limit: 100, ...(selectedCategory !== 'All' && { category: selectedCategory }) };
         const response: any = await blogAPI.getAll(params);
         setBlogPosts(response.data || []);
       } catch (err: any) {
-        setError(err?.message || 'Failed to load blog posts');
-        console.error('Error fetching blogs:', err);
+        // The articles that came with the page stay
+        if (selectedCategory !== 'All' || !builtPosts) setError(err?.message || 'Please try again in a moment.');
       } finally {
         setIsLoading(false);
       }
@@ -53,11 +54,12 @@ export default function Blog() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
   };
 
+  // The newest featured article leads the page; the rest stay in the list
   const featuredPost = blogPosts.find(post => post.featured);
-  const latestPosts = blogPosts.filter(post => !post.featured);
+  const latestPosts = blogPosts.filter(post => post !== featuredPost);
 
   const [email, setEmail] = useState('');
   const [isSubscribing, setIsSubscribing] = useState(false);
@@ -179,11 +181,7 @@ export default function Blog() {
                 className="card group mb-12 grid gap-6 p-4 transition-colors hover:border-ink-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 sm:mb-16 sm:p-5 md:grid-cols-2 md:gap-10"
               >
                 <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 md:aspect-auto md:min-h-[360px]">
-                  <img
-                    src={featuredPost.image}
-                    alt={featuredPost.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+                  <ArticleImage post={featuredPost} className="transition-transform duration-500 group-hover:scale-[1.03]" />
                 </div>
 
                 <div className="flex flex-col justify-center px-1 pb-2 sm:px-2 md:py-6 md:pr-6">
@@ -230,19 +228,14 @@ export default function Blog() {
                   </div>
                 ) : (
                   <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-                    {(selectedCategory === 'All' ? latestPosts : blogPosts).map((post: BlogPost) => (
+                    {(selectedCategory === 'All' ? latestPosts : blogPosts).map((post) => (
                       <Link
                         key={post._id}
                         to={blogPath(post)}
                         className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 focus-visible:ring-offset-4"
                       >
                         <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-soft">
-                          <img
-                            src={post.image}
-                            alt={post.title}
-                            className="h-full w-full object-cover"
-                            loading="lazy"
-                          />
+                          <ArticleImage post={post} lazy />
                         </div>
 
                         <div className="mt-4 flex flex-1 flex-col">

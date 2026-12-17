@@ -11,14 +11,14 @@ export function phoneValueText(device: CatalogueDevice, list: PriceList): string
   const [smallest] = storages;
   const largest = storages[storages.length - 1];
   const good = bestPrice(list, smallest, 'Good');
-  const poor = bestPrice(list, smallest, 'Poor');
-  const excellent = bestPrice(list, smallest, 'Excellent');
+  const broken = bestPrice(list, smallest, 'Broken');
+  const asNew = bestPrice(list, smallest, 'New');
   const text: string[] = [];
 
-  if (good && poor && excellent) {
-    const kept = Math.round((poor.price / excellent.price) * 100);
+  if (good && broken && asNew) {
+    const kept = Math.round((broken.price / asNew.price) * 100);
     text.push(
-      `The best offer today for a ${smallest} ${name} in good condition is ${pounds(good.price)}. In excellent condition it rises to ${pounds(excellent.price)}, and a tired one in poor condition still fetches ${pounds(poor.price)}, which is ${kept}% of the top price.`,
+      `The best offer today for a ${smallest} ${name} in good condition is ${pounds(good.price)}. Like new, it rises to ${pounds(asNew.price)}, and a broken one that still turns on fetches ${pounds(broken.price)}, which is ${kept}% of the top price.`,
     );
   }
 
@@ -53,12 +53,12 @@ export function phoneFaqs(device: CatalogueDevice, list: PriceList): Faq[] {
   const name = shortName(device.name);
   const apple = device.brand?.name === 'Apple';
   const [smallest] = device.storageOptions || [];
-  const poor = bestPrice(list, smallest, 'Poor');
+  const broken = bestPrice(list, smallest, 'Broken');
 
   return [
     {
       question: `Can I sell ${withArticle(name)} with a cracked screen?`,
-      answer: `Yes. Choose Poor as the condition${poor ? `, which pays up to ${pounds(poor.price)} for the ${smallest} model today` : ''}. The recycler checks the phone when it arrives. If the damage is worse than you described they may offer a lower price, and you can say no and ask for it back.`,
+      answer: `Yes. Choose Broken as the condition${broken ? `, which pays up to ${pounds(broken.price)} for the ${smallest} model today` : ''}. The recycler checks the phone when it arrives. If the damage is worse than you described they may offer a lower price, and you can say no and ask for it back.`,
     },
     {
       question: `How do I check how much storage my ${name} has?`,

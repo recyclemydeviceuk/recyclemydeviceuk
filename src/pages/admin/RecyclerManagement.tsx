@@ -1,385 +1,323 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Building2, Search, Filter, Eye, LogOut, Download, Mail, Phone, Globe, Clock, CheckCircle, XCircle } from 'lucide-react';
-import AdminSidebar from '../../components/AdminSidebar';
+import { Loader2 } from 'lucide-react';
+import { FormEvent, useState } from 'react';
+import { Link } from 'react-router-dom';
+import Badge, { Tone } from '../../components/panel/Badge';
+import CsvButton from '../../components/panel/CsvButton';
+import DataTable, { Column } from '../../components/panel/DataTable';
+import Facts from '../../components/panel/Facts';
+import Field from '../../components/panel/Field';
+import Modal from '../../components/panel/Modal';
+import { useNotice } from '../../components/panel/Notice';
+import PanelPage from '../../components/panel/PanelPage';
+import SearchBox from '../../components/panel/SearchBox';
+import Tabs from '../../components/panel/Tabs';
 import Pagination from '../../components/Pagination';
+import { useLoad } from '../../hooks/useLoad';
+import { usePagedList } from '../../hooks/usePagedList';
 import { adminAPI } from '../../services/api';
+import { CsvColumn } from '../../utils/csv';
+import { errorText, shortDate, titleCase } from '../../utils/format';
 
-interface RecyclerApplication {
+interface Partner {
   _id: string;
   companyName: string;
   name: string;
   email: string;
   phone: string;
-  website: string;
-  businessDescription: string;
-  status: 'pending' | 'approved' | 'rejected';
+  website?: string;
+  logo?: string;
+  usps?: string[];
+  isActive: boolean;
+  businessDescription?: string;
+  address?: string;
+  city?: string;
+  postcode?: string;
+  status: string;
+  lastLogin?: string;
+  createdAt: string;
+}
+
+export interface RecyclerApplication {
+  _id: string;
+  companyName: string;
+  name: string;
+  email: string;
+  phone: string;
+  website?: string;
+  businessDescription?: string;
+  status: string;
   emailVerified?: boolean;
   createdAt: string;
   processedAt?: string;
-  processedBy?: { email: string };
+  processedBy?: { email?: string } | null;
+  rejectionReason?: string;
 }
 
-const RecyclerManagement: React.FC = () => {
-  const navigate = useNavigate();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [applications, setApplications] = useState<RecyclerApplication[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [stats, setStats] = useState({ total: 0, pending: 0, approved: 0, rejected: 0 });
-  const [pagination, setPagination] = useState({
-    page: 1,
-    limit: 10,
-    total: 0,
-    pages: 0,
-  });
+export const recyclerTone = (status: string): Tone =>
+  ({ approved: 'green', pending: 'outline', rejected: 'red', suspended: 'red' } as Record<string, Tone>)[status] || 'grey';
 
-  useEffect(() => {
-    loadApplications();
-    loadStats();
-  }, [statusFilter, searchQuery, pagination.page]);
+/** Recyclers type their address with or without the https:// part. */
+export const webAddress = (website: string) => (/^https?:\/\//i.test(website) ? website : `https://${website}`);
 
-  const loadApplications = async () => {
+const address = (partner: Partner) => [partner.address, partner.city, partner.postcode].filter(Boolean).join(', ');
+
+const PARTNER_CSV: CsvColumn<Partner>[] = [
+  ['Company', (row) => row.companyName],
+  ['Contact', (row) => row.name],
+  ['Email', (row) => row.email],
+  ['Phone number', (row) => row.phone],
+  ['Website', (row) => row.website],
+  ['Address', address],
+  ['Status', (row) => row.status],
+  ['Joined', (row) => shortDate(row.createdAt)],
+  ['Last signed in', (row) => shortDate(row.lastLogin)],
+];
+
+const APPLICATION_CSV: CsvColumn<RecyclerApplication>[] = [
+  ['Company', (row) => row.companyName],
+  ['Contact', (row) => row.name],
+  ['Email', (row) => row.email],
+  ['Email checked', (row) => (row.emailVerified ? 'yes' : 'no')],
+  ['Phone number', (row) => row.phone],
+  ['Website', (row) => row.website],
+  ['About', (row) => row.businessDescription],
+  ['Status', (row) => row.status],
+  ['Applied', (row) => shortDate(row.createdAt)],
+  ['Answered', (row) => shortDate(row.processedAt)],
+];
+
+function Partners() {
+  const notify = useNotice();
+  const [status, setStatus] = useState('all');
+  const list = usePagedList<Partner>({ load: adminAPI.recyclers.getAll, filters: { status } });
+  const [open, setOpen] = useState<Partner | null>(null);
+  const [changing, setChanging] = useState<Partner | null>(null);
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
+  const suspended = changing?.status === 'suspended';
+
+  const change = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!changing) return;
+    setBusy(true);
     try {
-      setLoading(true);
-      const params: any = {
-        page: pagination.page,
-        limit: pagination.limit,
-      };
-      if (statusFilter !== 'all') params.status = statusFilter;
-      if (searchQuery) params.search = searchQuery;
-      
-      const response: any = await adminAPI.recyclerApplications.getAll(params);
-      setApplications(response.data);
-      
-      if (response.pagination) {
-        setPagination(prev => ({
-          ...prev,
-          total: response.pagination.total,
-          pages: response.pagination.pages,
-        }));
-      }
+      await (suspended ? adminAPI.recyclers.activate(changing._id, reason.trim()) : adminAPI.recyclers.suspend(changing._id, reason.trim()));
+      notify(suspended ? `${changing.companyName} can buy again` : `${changing.companyName} is suspended`);
+      setChanging(null);
+      setReason('');
+      await list.reload();
     } catch (error) {
-      console.error('Error loading applications:', error);
+      notify(errorText(error), 'error');
     } finally {
-      setLoading(false);
+      setBusy(false);
     }
   };
 
-  const loadStats = async () => {
-    try {
-      const response: any = await adminAPI.recyclerApplications.getStats();
-      setStats(response.data);
-    } catch (error) {
-      console.error('Error loading stats:', error);
-    }
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem('adminAuth');
-    localStorage.removeItem('adminEmail');
-    sessionStorage.removeItem('adminToken');
-    sessionStorage.removeItem('sessionToken');
-    navigate('/panel/login');
-  };
-
-  const filteredApplications = applications;
-
-  const totalApplications = stats.total;
-  const pendingApplications = stats.pending;
-  const approvedRecyclers = stats.approved;
-  const rejectedApplications = stats.rejected;
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'pending':
-        return 'bg-gray-100 text-gray-700 border-gray-300';
-      case 'approved':
-        return 'bg-brand-200 text-brand-800 border-brand-300';
-      case 'rejected':
-        return 'bg-red-100 text-red-700 border-red-300';
-      default:
-        return 'bg-gray-100 text-gray-700 border-gray-300';
-    }
-  };
-
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'pending':
-        return <Clock className="w-4 h-4" />;
-      case 'approved':
-        return <CheckCircle className="w-4 h-4" />;
-      case 'rejected':
-        return <XCircle className="w-4 h-4" />;
-      default:
-        return null;
-    }
-  };
+  const columns: Column<Partner>[] = [
+    {
+      heading: 'Company',
+      render: (row) => (
+        <span className="flex items-center gap-3">
+          {row.logo && <img src={row.logo} alt="" className="h-10 w-10 flex-shrink-0 rounded-lg border border-ink-200 object-contain" />}
+          <button type="button" onClick={() => setOpen(row)} className="panel-link text-left">
+            {row.companyName}
+          </button>
+        </span>
+      ),
+    },
+    {
+      heading: 'Contact',
+      render: (row) => (
+        <>
+          <span className="font-medium text-ink-1000">{row.name}</span>
+          <span className="block text-xs text-ink-500">{row.email}</span>
+        </>
+      ),
+    },
+    { heading: 'Phone number', render: (row) => row.phone, className: 'whitespace-nowrap' },
+    { heading: 'Joined', render: (row) => shortDate(row.createdAt), className: 'whitespace-nowrap' },
+    { heading: 'Last signed in', render: (row) => shortDate(row.lastLogin) || 'Never', className: 'whitespace-nowrap' },
+    { heading: 'Status', render: (row) => <Badge tone={recyclerTone(row.status)}>{titleCase(row.status)}</Badge> },
+    {
+      heading: 'Actions',
+      render: (row) =>
+        ['approved', 'suspended'].includes(row.status) && (
+          <button type="button" onClick={() => setChanging(row)} className="panel-link">
+            {row.status === 'suspended' ? 'Reactivate' : 'Suspend'}
+          </button>
+        ),
+    },
+  ];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      <AdminSidebar />
-      <div className="flex-1 flex flex-col">
-        {/* Header */}
-        <header className="bg-white border-b-2 border-gray-200 shadow-sm">
-          <div className="px-8 py-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-2xl font-bold text-gray-800">Recycler Management</h1>
-                <p className="text-sm text-gray-600 mt-1">Review and manage recycler partnership applications</p>
-              </div>
-              <button
-                onClick={handleLogout}
-                className="flex items-center space-x-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl transition-all duration-200"
-              >
-                <LogOut className="w-4 h-4" />
-                <span className="font-medium">Logout</span>
-              </button>
-            </div>
-          </div>
-        </header>
-
-        {/* Main Content */}
-        <main className="flex-1 overflow-y-auto p-8">
-          <div className="max-w-7xl mx-auto">
-            {/* Stats Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Total Applications</p>
-                    <p className="text-3xl font-bold text-gray-800">{totalApplications}</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
-                    <Building2 className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Pending Review</p>
-                    <p className="text-3xl font-bold text-gray-800">{pendingApplications}</p>
-                    <p className="text-xs text-brand-700 mt-1 font-semibold">Needs Attention</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
-                    <Clock className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl border-2 border-brand p-6 shadow-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Approved Partners</p>
-                    <p className="text-3xl font-bold text-gray-800">{approvedRecyclers}</p>
-                    <p className="text-xs text-brand-700 mt-1 font-semibold">Active</p>
-                  </div>
-                  <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center">
-                    <CheckCircle className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-xl border-2 border-red-500 p-6 shadow-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Rejected</p>
-                    <p className="text-3xl font-bold text-gray-800">{rejectedApplications}</p>
-                  </div>
-                  <div className="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center">
-                    <XCircle className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Search and Filters */}
-            <div className="bg-white rounded-xl border-2 border-gray-200 shadow-sm p-6 mb-6">
-              <div className="flex flex-col lg:flex-row gap-4">
-                {/* Search Bar */}
-                <div className="flex-1 relative">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                  <input
-                    type="text"
-                    placeholder="Search by company name, contact, email, or phone..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all"
-                  />
-                </div>
-
-                {/* Status Filter */}
-                <div className="flex items-center gap-2">
-                  <Filter className="w-5 h-5 text-gray-500" />
-                  <select
-                    value={statusFilter}
-                    onChange={(e) => setStatusFilter(e.target.value)}
-                    className="px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand transition-all bg-white cursor-pointer"
-                  >
-                    <option value="all">All Status</option>
-                    <option value="pending">Pending</option>
-                    <option value="approved">Approved</option>
-                    <option value="rejected">Rejected</option>
-                  </select>
-                </div>
-
-                {/* Export Button */}
-                <button className="flex items-center space-x-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap">
-                  <Download className="w-5 h-5" />
-                  <span>Export</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Results Count */}
-            <div className="mb-4">
-              <p className="text-sm text-gray-600">
-                Showing <span className="font-semibold text-gray-900">{filteredApplications.length}</span> of <span className="font-semibold text-gray-900">{totalApplications}</span> applications
-              </p>
-            </div>
-
-            {/* Loading State */}
-            {loading && (
-              <div className="flex justify-center items-center py-12">
-                <div className="w-12 h-12 border-4 border-brand border-t-transparent rounded-full animate-spin"></div>
-              </div>
-            )}
-
-            {/* Applications List */}
-            {!loading && (
-            <div className="space-y-4">
-              {filteredApplications.map((application) => (
-                <div
-                  key={application._id}
-                  className="bg-white rounded-xl border-2 border-gray-200 hover:border-brand hover:shadow-lg transition-all duration-200 p-6"
-                >
-                  <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-                    {/* Application Info */}
-                    <div className="flex-1 space-y-3">
-                      {/* Company Name and Status */}
-                      <div className="flex items-center gap-3 flex-wrap">
-                        <div className="flex items-center gap-2">
-                          <Building2 className="w-5 h-5 text-brand-700" />
-                          <h3 className="text-xl font-bold text-gray-900">{application.companyName}</h3>
-                        </div>
-                        <span className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border-2 ${getStatusColor(application.status)}`}>
-                          {getStatusIcon(application.status)}
-                          {application.status.charAt(0).toUpperCase() + application.status.slice(1)}
-                        </span>
-                      </div>
-
-                      {/* Contact Details */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">
-                            <Mail className="w-4 h-4 text-gray-600" />
-                          </div>
-                          <div>
-                            <p className="text-xs text-gray-500">Contact Person</p>
-                            <p className="font-semibold text-gray-900">{application.name}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">
-                            <Mail className="w-4 h-4 text-gray-600" />
-                          </div>
-                          <div>
-                            <p className="text-xs text-gray-500">Email</p>
-                            <p className="font-medium text-gray-900 flex flex-wrap items-center gap-2">
-                              {application.email}
-                              {application.emailVerified ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-brand-200 text-brand-800"><CheckCircle className="w-3 h-3" />Verified</span>
-                            ) : (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700"><XCircle className="w-3 h-3" />Not verified</span>
-                            )}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">
-                            <Phone className="w-4 h-4 text-gray-600" />
-                          </div>
-                          <div>
-                            <p className="text-xs text-gray-500">Phone</p>
-                            <p className="font-medium text-gray-900">{application.phone}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">
-                            <Globe className="w-4 h-4 text-gray-600" />
-                          </div>
-                          <div>
-                            <p className="text-xs text-gray-500">Website</p>
-                            <p className="font-medium text-brand-700">{application.website}</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Business Description Preview */}
-                      <div className="bg-gray-50 rounded-lg p-3">
-                        <p className="text-xs text-gray-500 mb-1 font-semibold">Business Description:</p>
-                        <p className="text-sm text-gray-700 line-clamp-2">{application.businessDescription}</p>
-                      </div>
-
-                      {/* Dates */}
-                      <div className="flex items-center gap-6 text-xs text-gray-500">
-                        <div>
-                          <span className="font-semibold">Submitted: </span>
-                          <span>{new Date(application.createdAt).toLocaleDateString()}</span>
-                        </div>
-                        {application.processedAt && (
-                          <div>
-                            <span className="font-semibold">Reviewed: </span>
-                            <span>{new Date(application.processedAt).toLocaleDateString()}</span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* View Button */}
-                    <div className="flex items-center gap-2 lg:border-l-2 lg:pl-6 border-gray-200">
-                      <button
-                        onClick={() => navigate(`/panel/recyclers/${application._id}`)}
-                        className="flex items-center gap-2 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl transition-all duration-200 font-semibold whitespace-nowrap"
-                      >
-                        <Eye className="w-5 h-5" />
-                        <span>Review</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            )}
-
-            {/* Empty State */}
-            {filteredApplications.length === 0 && (
-              <div className="bg-white rounded-xl border-2 border-gray-200 p-12 text-center">
-                <Building2 className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <h3 className="text-lg font-bold text-gray-900 mb-2">No applications found</h3>
-                <p className="text-gray-600">Try adjusting your search or filter criteria</p>
-              </div>
-            )}
-
-            {/* Pagination */}
-            {!loading && filteredApplications.length > 0 && pagination.pages > 1 && (
-              <div className="mt-6">
-                <Pagination
-                  currentPage={pagination.page}
-                  totalPages={pagination.pages}
-                  totalItems={pagination.total}
-                  itemsPerPage={pagination.limit}
-                  onPageChange={(page) => setPagination(prev => ({ ...prev, page }))}
-                />
-              </div>
-            )}
-          </div>
-        </main>
+    <>
+      <div className="flex flex-wrap gap-3">
+        <SearchBox value={list.search} onChange={list.setSearch} placeholder="Search company, contact or email" />
+        <select aria-label="Status" value={status} onChange={(event) => setStatus(event.target.value)} className="panel-input pr-8">
+          <option value="all">Every status</option>
+          <option value="approved">Approved</option>
+          <option value="suspended">Suspended</option>
+        </select>
+        <CsvButton name="recyclers" columns={PARTNER_CSV} load={list.loadAll} />
       </div>
-    </div>
-  );
-};
+      <DataTable
+        columns={columns}
+        rows={list.items}
+        rowKey={(row) => row._id}
+        loading={list.loading}
+        error={list.error}
+        onRetry={list.reload}
+        empty={list.search || status !== 'all' ? 'No recyclers match.' : 'No recyclers yet. Approve an application to add one.'}
+      />
+      <Pagination currentPage={list.page} totalPages={list.pages} totalItems={list.total} itemsPerPage={list.pageSize} onPageChange={list.setPage} />
 
-export default RecyclerManagement;
+      {open && (
+        <Modal title={open.companyName} onClose={() => setOpen(null)} wide>
+          <div className="space-y-6">
+            {open.logo && <img src={open.logo} alt={`${open.companyName} logo`} className="h-20 max-w-[220px] object-contain" />}
+            <Facts
+              items={[
+                ['Contact', open.name],
+                ['Email', <a href={`mailto:${open.email}`} className="panel-link">{open.email}</a>],
+                ['Phone number', <a href={`tel:${open.phone}`} className="panel-link">{open.phone}</a>],
+                [
+                  'Website',
+                  open.website && (
+                    <a href={webAddress(open.website)} target="_blank" rel="noopener noreferrer" className="panel-link">
+                      {open.website}
+                    </a>
+                  ),
+                ],
+                ['Address', address(open)],
+                ['Joined', shortDate(open.createdAt)],
+              ]}
+            />
+            {open.businessDescription && <p className="whitespace-pre-line text-sm leading-relaxed text-ink-700">{open.businessDescription}</p>}
+            {open.usps && open.usps.length > 0 && (
+              <ul className="flex flex-wrap gap-2">
+                {open.usps.map((point) => (
+                  <li key={point}>
+                    <Badge tone="green">{point}</Badge>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </Modal>
+      )}
+
+      {changing && (
+        <Modal
+          title={`${suspended ? 'Reactivate' : 'Suspend'} ${changing.companyName}?`}
+          onClose={() => setChanging(null)}
+          footer={
+            <>
+              <button type="button" onClick={() => setChanging(null)} className="panel-btn panel-btn-outline">
+                Cancel
+              </button>
+              <button type="submit" form="change-recycler" disabled={busy} className={`panel-btn ${suspended ? 'panel-btn-primary' : 'panel-btn-danger'}`}>
+                {busy && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
+                {suspended ? 'Reactivate' : 'Suspend'}
+              </button>
+            </>
+          }
+        >
+          <form id="change-recycler" onSubmit={change} className="space-y-4">
+            <p className="text-sm text-ink-700">
+              {suspended
+                ? 'Its prices show on the website again and it can sign in.'
+                : 'Its prices come off the website and it can’t sign in until you reactivate it.'}{' '}
+              We email the reason to {changing.email}.
+            </p>
+            <Field label="Reason">
+              <textarea value={reason} onChange={(event) => setReason(event.target.value)} required rows={3} maxLength={500} className="panel-input w-full" />
+            </Field>
+          </form>
+        </Modal>
+      )}
+    </>
+  );
+}
+
+function Applications() {
+  const [status, setStatus] = useState('all');
+  const list = usePagedList<RecyclerApplication>({ load: adminAPI.recyclerApplications.getAll, filters: { status } });
+
+  const columns: Column<RecyclerApplication>[] = [
+    {
+      heading: 'Company',
+      render: (row) => (
+        <Link to={`/panel/recyclers/${row._id}`} className="panel-link">
+          {row.companyName}
+        </Link>
+      ),
+    },
+    {
+      heading: 'Contact',
+      render: (row) => (
+        <>
+          <span className="font-medium text-ink-1000">{row.name}</span>
+          <span className="block text-xs text-ink-500">{row.email}</span>
+        </>
+      ),
+    },
+    { heading: 'Email checked', render: (row) => (row.emailVerified ? <Badge tone="green">Yes</Badge> : <Badge>No</Badge>) },
+    { heading: 'Phone number', render: (row) => row.phone, className: 'whitespace-nowrap' },
+    { heading: 'Applied', render: (row) => shortDate(row.createdAt), className: 'whitespace-nowrap' },
+    { heading: 'Status', render: (row) => <Badge tone={recyclerTone(row.status)}>{titleCase(row.status)}</Badge> },
+    {
+      heading: 'Actions',
+      render: (row) => (
+        <Link to={`/panel/recyclers/${row._id}`} className="panel-link">
+          {row.status === 'pending' ? 'Review' : 'View'}
+        </Link>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      <div className="flex flex-wrap gap-3">
+        <SearchBox value={list.search} onChange={list.setSearch} placeholder="Search company, contact, email or phone" />
+        <select aria-label="Status" value={status} onChange={(event) => setStatus(event.target.value)} className="panel-input pr-8">
+          <option value="all">Every status</option>
+          <option value="pending">Waiting for you</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <CsvButton name="recycler-applications" columns={APPLICATION_CSV} load={list.loadAll} />
+      </div>
+      <DataTable
+        columns={columns}
+        rows={list.items}
+        rowKey={(row) => row._id}
+        loading={list.loading}
+        error={list.error}
+        onRetry={list.reload}
+        empty={list.search || status !== 'all' ? 'No applications match.' : 'No applications yet. They come from the Become a Seller page.'}
+      />
+      <Pagination currentPage={list.page} totalPages={list.pages} totalItems={list.total} itemsPerPage={list.pageSize} onPageChange={list.setPage} />
+    </>
+  );
+}
+
+export default function RecyclerManagement() {
+  const { data: stats } = useLoad<{ pending: number }>(adminAPI.recyclerApplications.getStats);
+  const [tab, setTab] = useState<'partners' | 'applications' | null>(null);
+  const shown = tab || (stats?.pending ? 'applications' : 'partners');
+
+  return (
+    <PanelPage title="Recyclers" subtitle="The companies that buy phones on the website">
+      <Tabs
+        label="Recyclers"
+        value={shown}
+        onChange={setTab}
+        tabs={[
+          { id: 'partners', label: 'Recyclers' },
+          { id: 'applications', label: 'Applications', count: stats?.pending },
+        ]}
+      />
+      {shown === 'partners' ? <Partners /> : <Applications />}
+    </PanelPage>
+  );
+}

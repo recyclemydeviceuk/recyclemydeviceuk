@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Check, Landmark, Loader2, ShieldCheck, Star, Trophy, Truck } from 'lucide-react';
+import { Check, Landmark, Loader2, ShieldCheck, Trophy, Truck } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import FaqList from '../components/FaqList';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 import PhoneTile from '../components/PhoneTile';
 import PhoneValue, { phoneFaqs } from '../components/PhoneValue';
+import ReviewsWidget from '../components/ReviewsWidget';
+import Stars from '../components/Stars';
 import { useCart } from '../contexts/CartContext';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import Seo, { Crumb } from '../seo/Seo';
 import { brandPath, PhoneGroup, phonePath, shortName } from '../seo/phones';
-import { CONDITION_MEANING, Condition, Offer, offersFor, topPrice } from '../seo/prices';
-import { customerAPI } from '../services/api';
-import { ApiResult } from '../services/apiTypes';
+import { CONDITION_MEANING, Condition, CONDITIONS, Offer, offersFor, topPrice } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices, getLivePrices } from '../services/livePrices';
+import { countLabel } from '../services/reviews';
 
 interface PhoneDetailProps {
   device: CatalogueDevice;
@@ -25,13 +26,6 @@ interface PhoneDetailProps {
   brand: PhoneGroup | null;
 }
 
-interface Rating {
-  rating: number;
-  count: number;
-}
-
-const DEFAULT_CONDITIONS = ['Excellent', 'Good', 'Fair', 'Poor'];
-
 const initials = (name: string) =>
   name
     .split(' ')
@@ -40,59 +34,12 @@ const initials = (name: string) =>
     .substring(0, 2)
     .toUpperCase();
 
-function Stars({ rating }: { rating: number }) {
-  return (
-    <span className="flex items-center gap-0.5" role="img" aria-label={`${rating} out of 5`}>
-      {[1, 2, 3, 4, 5].map((star) => (
-        <Star
-          key={star}
-          className={`h-3.5 w-3.5 ${star <= Math.round(rating) ? 'fill-brand text-brand' : 'fill-ink-200 text-ink-200'}`}
-        />
-      ))}
-    </span>
-  );
-}
-
-/** Approved review scores, one request per recycler. */
-function useRatings(recyclerIds: string[]) {
-  const [ratings, setRatings] = useState<Record<string, Rating>>({});
-  const key = recyclerIds.join(',');
-
-  useEffect(() => {
-    let cancelled = false;
-    key
-      .split(',')
-      .filter(Boolean)
-      .forEach(async (id) => {
-        try {
-          const response = (await customerAPI.reviews.getByRecycler(id)) as unknown as ApiResult<{
-            reviews?: { rating: number; status: string }[];
-          }>;
-          const approved = (response.data?.reviews || []).filter((review) => review.status === 'approved');
-          if (cancelled || approved.length === 0) return;
-          const average = approved.reduce((sum, review) => sum + review.rating, 0) / approved.length;
-          setRatings((current) => ({
-            ...current,
-            [id]: { rating: Math.round(average * 10) / 10, count: approved.length },
-          }));
-        } catch {
-          // No rating shown if the reviews cannot be loaded
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [key]);
-
-  return ratings;
-}
-
 export default function PhoneDetail({ device, prices, related, series, brand }: PhoneDetailProps) {
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const list = prices[device._id] || [];
   const storageOptions = device.storageOptions || [];
-  const conditionOptions = device.conditionOptions?.length ? device.conditionOptions : DEFAULT_CONDITIONS;
+  const conditionOptions = device.conditionOptions?.length ? device.conditionOptions : [...CONDITIONS];
 
   const [storage, setStorage] = useState(storageOptions[0] || '');
   const [condition, setCondition] = useState('Good');
@@ -107,7 +54,6 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
     };
   }, []);
 
-  const ratings = useRatings(list.map((recycler) => recycler.id));
   const offers = offersFor(list, storage, condition);
   const bestOffer = offers[0];
   const name = shortName(device.name);
@@ -181,12 +127,12 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
   );
 
   const renderRating = (offer: Offer) => {
-    const score = ratings[offer.recycler.id];
+    const { score } = offer.recycler;
     return score ? (
       <span className="flex items-center gap-1.5 text-xs text-ink-600">
-        <Stars rating={score.rating} />
-        <span className="font-semibold text-ink-1000">{score.rating}</span>
-        <span>({score.count})</span>
+        <Stars rating={score.average} size="h-3.5 w-3.5" />
+        <span className="font-semibold text-ink-1000">{score.average.toFixed(1)}</span>
+        <span>({countLabel(score.count)})</span>
       </span>
     ) : (
       <span className="text-xs text-ink-500">Verified recycler</span>
@@ -437,6 +383,8 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
         </section>
 
         <PhoneValue device={device} list={list} />
+
+        <ReviewsWidget hideWhenEmpty className="mt-16 sm:mt-24" />
 
         {related.length > 0 && (
           <section className="mt-16 sm:mt-24" aria-labelledby="related-phones">

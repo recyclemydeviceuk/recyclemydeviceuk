@@ -49,5 +49,8 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // "festive:block" only applies while the Christmas look is on, see index.html
+    ({ addVariant }) => addVariant('festive', '.festive &'),
+  ],
 };

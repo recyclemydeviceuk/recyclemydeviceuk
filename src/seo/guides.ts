@@ -20,7 +20,7 @@ export interface Guide {
   links: { to: string; label: string }[];
 }
 
-export const GUIDES_UPDATED = '2026-12-16';
+export const GUIDES_UPDATED = '2026-12-17';
 
 export const guidePath = (slug: string) => `/guides/${slug}`;
 
@@ -125,9 +125,9 @@ export const GUIDES: Guide[] = [
   {
     slug: 'check-phone-condition',
     title: 'What condition is your phone in?',
-    seoTitle: 'Phone Condition Guide: Excellent, Good, Fair or Poor?',
+    seoTitle: 'Phone Condition Guide: New, Good, Poor or Broken?',
     description:
-      'What recyclers mean by Excellent, Good, Fair and Poor, plus a five-minute check to pick the right one and avoid a lower offer later.',
+      'What recyclers mean by New, Good, Poor and Broken, plus a five-minute check to pick the right one and avoid a lower offer later.',
     intro:
       'Getting this right is the best way to be paid the price you were quoted. Clean the phone, take the case and screen protector off, and look at it under a bright light.',
     image: '/images/home/postage-label.webp',
@@ -136,10 +136,10 @@ export const GUIDES: Guide[] = [
       {
         heading: 'The four conditions',
         points: [
-          'Excellent: perfect, no signs of use. If you can find a mark, it isn’t this one.',
+          'New: like new, with no signs of use. If you can find a mark, it isn’t this one.',
           'Good: minor scratches and fully working. Most phones that have lived in a case are Good.',
-          'Fair: visible wear but functional. Think scuffed corners and scratches you can feel.',
-          'Poor: heavy wear or minor damage, such as a cracked screen or back.',
+          'Poor: visible wear, but everything still works. Think scuffed corners and scratches you can feel.',
+          'Broken: cracked or damaged, such as a smashed screen or back, but it still turns on.',
         ],
       },
       {
@@ -247,7 +247,7 @@ export const GUIDES: Guide[] = [
     description:
       'Most phones from the last few years are worth selling, even with a cracked screen. How to check, and where to recycle one that has no value left.',
     intro:
-      'If it turns on, get a price before you do anything else. Even phones in poor condition sell, because the parts inside are worth reusing.',
+      'If it turns on, get a price before you do anything else. Even broken phones sell, because the parts inside are worth reusing.',
     image: '/images/home/forest.webp',
     imageAlt: 'Path winding through a green woodland',
     sections: [
@@ -256,7 +256,7 @@ export const GUIDES: Guide[] = [
         points: [
           'You can find the model in our list. That means at least one recycler may make an offer.',
           'It works but looks tired. Wear lowers the price, it doesn’t remove it.',
-          'The screen is cracked but the phone still turns on. Choose Poor as the condition.',
+          'The screen is cracked but the phone still turns on. Choose Broken as the condition.',
         ],
       },
       {

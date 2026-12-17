@@ -117,7 +117,8 @@ export default function OrderConfirmation() {
         : 'Check your inbox for order details and your free shipping label.',
     },
     {
-      title: 'Drop off at any Royal Mail or collect point',
+      title: 'Post it, then tell us you’ve sent it',
+      detail: 'Open Track Order and press “Yes, I’ve sent my device” so the recycler knows to look out for it.',
     },
     {
       title: (
@@ -228,7 +229,7 @@ export default function OrderConfirmation() {
 
             <dl className="mt-6 divide-y divide-ink-200 border-y border-ink-200 text-sm">
               <DetailRow label="Storage" value={orderData.storage} />
-              <DetailRow label="Condition" value={orderData.deviceCondition} />
+              <DetailRow label="Condition" value={<span className="capitalize">{orderData.deviceCondition}</span>} />
               <DetailRow label="Network" value={orderData.network || 'Unlocked'} />
               <DetailRow label="Selling to" value={recycler?.companyName || recycler?.name} />
             </dl>
@@ -244,12 +245,12 @@ export default function OrderConfirmation() {
 
         {/* Actions */}
         <div className="mx-auto mt-12 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center lg:mt-16">
-          <Link to="/sell-your-phone" className="btn-accent px-8">
-            Explore More
+          <Link to={`/track-order?order=${orderData.orderNumber}`} className="btn-accent px-8">
+            Track your order
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link to="/faqs" className="btn-outline px-8">
-            FAQs
+          <Link to="/sell-your-phone" className="btn-outline px-8">
+            Sell another phone
           </Link>
         </div>
       </main>

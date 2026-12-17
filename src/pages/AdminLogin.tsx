@@ -28,9 +28,7 @@ const AdminLogin: React.FC = () => {
 
     try {
       // Call backend API to send OTP using adminAPI service
-      console.log('Sending OTP to:', email.trim());
       const response: any = await adminAPI.auth.login(email.trim());
-      console.log('Send OTP response:', response);
 
       // Handle different response structures
       const success = response.success || response.data?.success !== false; // Assume success if no explicit failure

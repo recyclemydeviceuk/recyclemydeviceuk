@@ -1,73 +1,46 @@
-import React, { useEffect, useState } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
+import { ReactNode, useCallback, useEffect, useState } from 'react';
+import { Navigate } from 'react-router-dom';
 import { adminAPI } from '../services/api';
+import { errorText } from '../utils/format';
 
-interface ProtectedRouteProps {
-  children: React.ReactNode;
-}
+/** Shows its pages once the server confirms the admin sign-in. Without one, it goes to the login page. */
+export default function ProtectedRoute({ children }: { children: ReactNode }) {
+  const signedIn = Boolean(sessionStorage.getItem('adminToken'));
+  const [state, setState] = useState<'checking' | 'ok' | 'out'>(signedIn ? 'checking' : 'out');
+  const [error, setError] = useState('');
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const location = useLocation();
-
-  useEffect(() => {
-    checkAuthentication();
+  const check = useCallback(async () => {
+    setError('');
+    try {
+      await adminAPI.auth.getProfile();
+      setState('ok');
+    } catch (failure) {
+      // Only a refused sign-in ends it. When the server can't be reached the admin can simply try again.
+      if ([401, 403].includes((failure as { status?: number }).status || 0)) setState('out');
+      else setError(errorText(failure));
+    }
   }, []);
 
-  const checkAuthentication = async () => {
-    try {
-      // Check if session tokens exist in sessionStorage
-      const adminToken = sessionStorage.getItem('adminToken');
-      const sessionToken = sessionStorage.getItem('sessionToken');
-      const adminAuth = sessionStorage.getItem('adminAuth');
+  useEffect(() => {
+    if (signedIn) check();
+  }, [signedIn, check]);
 
-      if (!adminToken || !sessionToken || adminAuth !== 'true') {
-        setIsAuthenticated(false);
-        setIsLoading(false);
-        return;
-      }
+  if (state === 'out') return <Navigate to="/panel/login" replace />;
+  if (state === 'ok') return <>{children}</>;
 
-      // Validate session with backend
-      try {
-        console.log('Validating admin session with backend...');
-        const profileResponse = await adminAPI.auth.getProfile();
-        console.log('Profile validation response:', profileResponse);
-        setIsAuthenticated(true);
-      } catch (error: any) {
-        console.error('Session validation failed:', error);
-        // Session invalid or expired - clear sessionStorage
-        sessionStorage.removeItem('adminToken');
-        sessionStorage.removeItem('sessionToken');
-        sessionStorage.removeItem('adminEmail');
-        sessionStorage.removeItem('adminAuth');
-        
-        setIsAuthenticated(false);
-      }
-    } catch (error) {
-      console.error('Auth check error:', error);
-      setIsAuthenticated(false);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 border-4 border-brand border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">Verifying session...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (isAuthenticated === false) {
-    return <Navigate to="/panel/login" state={{ from: location }} replace />;
-  }
-
-  return <>{children}</>;
-};
-
-export default ProtectedRoute;
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-ink-50 px-6 text-center">
+      {error ? (
+        <>
+          <p className="font-semibold text-ink-1000">{error}</p>
+          <button type="button" onClick={check} className="panel-btn panel-btn-primary">
+            Try again
+          </button>
+        </>
+      ) : (
+        <Loader2 aria-label="Checking your sign-in" className="h-9 w-9 animate-spin text-brand" />
+      )}
+    </div>
+  );
+}

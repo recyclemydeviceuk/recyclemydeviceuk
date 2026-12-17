@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Calendar, Clock, ArrowLeft, ArrowUpRight, ChevronRight, Share2, Loader, User } from 'lucide-react';
 import Header from '../components/Header';
+import ArticleImage from '../components/ArticleImage';
+import { ARTICLE_STYLE } from '../components/articleStyle';
 import Footer from '../components/Footer';
 import { BlogArticle, BlogPost, blogPath } from '../data/blog';
 import Seo from '../seo/Seo';
@@ -33,14 +35,14 @@ export default function BlogDetail() {
         if (response.data?.category) {
           const relatedResponse: any = await blogAPI.getAll({ 
             category: response.data.category,
-            limit: 3 
+            limit: 4 
           });
           const filtered = (relatedResponse.data || []).filter((b: BlogPost) => b._id !== response.data._id);
           setRelatedBlogs(filtered.slice(0, 3));
         }
       } catch (err: any) {
-        setError(err?.message || 'Failed to load blog post');
-        console.error('Error fetching blog:', err);
+        // An article that came with the page stays, unless it has been taken down since
+        if (!built || err?.status === 404) setError(err?.message || 'Please try again in a moment.');
       } finally {
         setIsLoading(false);
       }
@@ -52,7 +54,7 @@ export default function BlogDetail() {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
   };
 
   const handleShare = async () => {
@@ -63,8 +65,8 @@ export default function BlogDetail() {
           text: blog.excerpt,
           url: window.location.href,
         });
-      } catch (err) {
-        console.log('Error sharing:', err);
+      } catch {
+        // They closed the share menu
       }
     } else {
       // Fallback: copy to clipboard
@@ -91,9 +93,9 @@ export default function BlogDetail() {
         <Header />
         <div className="site-container py-12 sm:py-16">
           <div className="mx-auto max-w-2xl rounded-4xl border border-red-200 bg-red-50 px-6 py-12 text-center sm:px-12">
-            <h2 className="text-2xl font-bold tracking-tight text-red-900 sm:text-3xl">Blog Post Not Found</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-red-900 sm:text-3xl">We couldn’t open this article</h2>
             <p className="mt-3 text-sm text-red-700 sm:text-base">
-              {error || 'The blog post you are looking for does not exist.'}
+              {error || 'It may have been moved or taken down.'}
             </p>
             <Link to="/blog" className="btn-accent mt-6">
               <ArrowLeft className="h-4 w-4" />
@@ -112,8 +114,8 @@ export default function BlogDetail() {
   return (
     <div className="min-h-screen bg-white">
       <Seo
-        title={blog.title}
-        description={blog.excerpt}
+        title={blog.metaTitle || blog.title}
+        description={blog.metaDescription || blog.excerpt}
         path={path}
         type="article"
         crumbs={[
@@ -126,7 +128,7 @@ export default function BlogDetail() {
             '@type': 'BlogPosting',
             headline: blog.title,
             description: blog.excerpt,
-            image: blog.image,
+            ...(blog.image && { image: blog.image }),
             datePublished: blog.publishedAt,
             dateModified: blog.updatedAt || blog.publishedAt,
             author: blog.author ? { '@type': 'Person', name: blog.author } : { '@id': `${SITE_URL}/#organization` },
@@ -187,7 +189,6 @@ export default function BlogDetail() {
                   <Clock className="h-4 w-4" />
                   {blog.readTime} min read
                 </span>
-                {blog.views !== undefined && <span>{blog.views.toLocaleString()} views</span>}
 
                 <button type="button" onClick={handleShare} className="btn-outline min-h-10 px-4 py-2 sm:ml-auto">
                   <Share2 className="h-4 w-4" />
@@ -199,33 +200,24 @@ export default function BlogDetail() {
         </section>
 
         {/* Featured Image */}
-        <div className="site-container pt-6">
-          <div className="overflow-hidden rounded-4xl bg-ink-100">
-            <img
-              src={blog.image}
-              alt={blog.title}
-              className="h-56 w-full object-cover sm:h-80 md:h-96 lg:h-[28rem]"
-            />
+        {blog.image && (
+          <div className="site-container pt-6">
+            <div className="overflow-hidden rounded-4xl bg-ink-100">
+              <img
+                src={blog.image}
+                alt={blog.imageAlt || blog.title}
+                fetchPriority="high"
+                className="h-56 w-full object-cover sm:h-80 md:h-96 lg:h-[28rem]"
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Content */}
         <section className="site-container py-12 sm:py-16">
           <article className="mx-auto max-w-3xl">
             <div
-              className="prose-site break-words text-[15px] sm:text-base
-                [&>*:first-child]:mt-0
-                [&_p]:mb-5
-                [&_h4]:mb-2 [&_h4]:mt-6 [&_h4]:font-bold [&_h4]:text-ink-1000
-                [&_a]:font-semibold [&_a]:text-ink-1000 [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a:hover]:decoration-2
-                [&_strong]:font-semibold [&_strong]:text-ink-1000
-                [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6
-                [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-6
-                [&_li]:marker:text-ink-400
-                [&_blockquote]:my-6 [&_blockquote]:rounded-r-2xl [&_blockquote]:border-l-4 [&_blockquote]:border-brand [&_blockquote]:bg-brand-50 [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:text-ink-800
-                [&_code]:rounded-md [&_code]:bg-ink-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-sm [&_code]:text-ink-1000
-                [&_img]:my-8 [&_img]:rounded-2xl
-                [&_table]:my-6 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto"
+              className={ARTICLE_STYLE}
               dangerouslySetInnerHTML={{ __html: blog.content }}
             />
 
@@ -277,7 +269,7 @@ export default function BlogDetail() {
                   className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 focus-visible:ring-offset-4"
                 >
                   <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-soft">
-                    <img src={post.image} alt={post.title} className="h-full w-full object-cover" loading="lazy" />
+                    <ArticleImage post={post} lazy />
                   </div>
 
                   <div className="mt-4 flex flex-1 flex-col">

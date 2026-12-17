@@ -3,15 +3,16 @@ import { Plus, MessageCircle, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { FAQ, FAQCategory, STANDARD_FAQS } from '../data/faqs';
+import { ApiFaq, FAQCategory, groupFaqs, STANDARD_FAQS } from '../data/faqs';
 import Seo from '../seo/Seo';
+import { useBuiltPageData } from '../seo/pageData';
 import { faqAPI } from '../services/api';
 
 // The API client's response interceptor unwraps `response.data`, so the
 // resolved value is the backend payload rather than an AxiosResponse.
 interface FAQResponse {
   success?: boolean;
-  data?: Array<{ category: string; question: string; answer: string }>;
+  data?: ApiFaq[];
 }
 
 function FAQIntro() {
@@ -47,7 +48,7 @@ function FAQIntro() {
 
 export default function FAQs() {
   const [openIndex, setOpenIndex] = useState<string | null>(null);
-  const [categories, setCategories] = useState<FAQCategory[]>(STANDARD_FAQS);
+  const [categories, setCategories] = useState<FAQCategory[]>(useBuiltPageData('/faqs')?.faqs || STANDARD_FAQS);
 
   const toggleFAQ = (index: string) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -58,12 +59,7 @@ export default function FAQs() {
       try {
         const response = (await faqAPI.getAll()) as unknown as FAQResponse;
         if (!response.success || !response.data?.length) return;
-
-        const grouped = new Map<string, FAQ[]>();
-        response.data.forEach(({ category, question, answer }) => {
-          grouped.set(category, [...(grouped.get(category) || []), { question, answer }]);
-        });
-        setCategories([...grouped].map(([title, faqs]) => ({ title, faqs })));
+        setCategories(groupFaqs(response.data));
       } catch (error) {
         console.error('Error fetching FAQs:', error); // the standard answers stay on screen
       }
@@ -174,7 +170,7 @@ export default function FAQs() {
                             hidden={!isOpen}
                             className="px-5 pb-5 sm:px-6 sm:pb-6"
                           >
-                            <p className="text-sm leading-relaxed text-ink-600 sm:text-base">{faq.answer}</p>
+                            <p className="whitespace-pre-line text-sm leading-relaxed text-ink-600 sm:text-base">{faq.answer}</p>
                           </div>
                         </div>
                       );

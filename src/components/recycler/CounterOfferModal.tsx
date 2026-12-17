@@ -1,296 +1,164 @@
-import React, { useState } from 'react';
-import { X, Trash2, AlertCircle, Camera } from 'lucide-react';
+import { ImagePlus, Loader2, X } from 'lucide-react';
+import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
 import { counterOfferAPI } from '../../services/api';
+import { ApiResult } from '../../services/apiTypes';
+import { errorText, money } from '../../utils/format';
+import { IMAGE_TYPES, shrinkImage } from '../../utils/image';
+import Field from '../panel/Field';
+import Modal from '../panel/Modal';
+import { phoneDetails, phoneName, RecyclerOrder } from './orders';
+
+/** The server takes five at most */
+const MAX_PICTURES = 5;
 
 interface CounterOfferModalProps {
-  isOpen: boolean;
+  order: RecyclerOrder;
   onClose: () => void;
-  order: {
-    id: string;
-    orderNumber: string;
-    customerName: string;
-    deviceName?: string;
-    amount: number;
-  };
-  onSuccess: () => void;
+  onSent: () => void;
 }
 
-const CounterOfferModal: React.FC<CounterOfferModalProps> = ({
-  isOpen,
-  onClose,
-  order,
-  onSuccess,
-}) => {
-  const [amendedPrice, setAmendedPrice] = useState(order.amount.toString());
+/** Asks the customer to accept a different price after the phone has been checked. */
+export default function CounterOfferModal({ order, onClose, onSent }: CounterOfferModalProps) {
+  const [price, setPrice] = useState('');
   const [reason, setReason] = useState('');
-  const [images, setImages] = useState<Array<{ url: string; file?: File }>>([]);
-  const [isUploading, setIsUploading] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [pictures, setPictures] = useState<{ file: File; url: string }[]>([]);
+  const [adding, setAdding] = useState(false);
+  const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+  const links = useRef<string[]>([]);
 
-  if (!isOpen) return null;
+  useEffect(() => () => links.current.forEach((url) => URL.revokeObjectURL(url)), []);
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-
-    setIsUploading(true);
-    setError('');
-
+  const addPictures = async (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files || []);
+    event.target.value = '';
+    const room = MAX_PICTURES - pictures.length;
+    setError(files.length > room ? `You can add up to ${MAX_PICTURES} pictures` : '');
+    setAdding(true);
     try {
-      const newImages: Array<{ url: string; file: File }> = [];
-
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        
-        // Validate file type
-        if (!file.type.startsWith('image/')) {
-          setError('Only image files are allowed');
-          continue;
-        }
-
-        // Validate file size (max 5MB)
-        if (file.size > 5 * 1024 * 1024) {
-          setError('Image size should not exceed 5MB');
-          continue;
-        }
-
-        // Create preview URL
-        const url = URL.createObjectURL(file);
-        newImages.push({ url, file });
-      }
-
-      setImages([...images, ...newImages]);
-    } catch (err: any) {
-      setError(err.message || 'Failed to upload images');
+      const added = await Promise.all(files.slice(0, room).map((file) => shrinkImage(file, 1600, 'image/jpeg')));
+      setPictures((current) => [
+        ...current,
+        ...added.map((file) => {
+          const url = URL.createObjectURL(file);
+          links.current.push(url);
+          return { file, url };
+        }),
+      ]);
+    } catch (failure) {
+      setError(errorText(failure));
     } finally {
-      setIsUploading(false);
+      setAdding(false);
     }
   };
 
-  const removeImage = (index: number) => {
-    const newImages = [...images];
-    // Revoke object URL to free memory
-    URL.revokeObjectURL(newImages[index].url);
-    newImages.splice(index, 1);
-    setImages(newImages);
-  };
+  const amount = Number(price);
+  const change = amount - order.amount;
 
-  const uploadToS3 = async (files: File[]): Promise<Array<{ url: string; publicId: string }>> => {
-    const response = await counterOfferAPI.uploadImages(files);
-    console.log('S3 Upload response:', response);
-    return response.data; // Fixed: response.data not response.data.data
-  };
+  const send = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!(amount > 0)) return setError('Please enter the new price');
+    if (change === 0) return setError('The new price is the same as the current one');
+    if (!reason.trim()) return setError('Please tell the customer why the price has changed');
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
     setError('');
-
-    // Validation
-    if (!amendedPrice || parseFloat(amendedPrice) <= 0) {
-      setError('Please enter a valid amended price');
-      return;
-    }
-
-    if (!reason.trim()) {
-      setError('Please provide a reason for the counter offer');
-      return;
-    }
-
-    if (parseFloat(amendedPrice) === order.amount) {
-      setError('Amended price must be different from the original price');
-      return;
-    }
-
-    setIsSubmitting(true);
-
+    setSending(true);
     try {
-      // Upload images to S3 if any
-      let uploadedImages: Array<{ url: string; publicId?: string }> = [];
-      
-      if (images.length > 0) {
-        const filesToUpload = images.filter(img => img.file).map(img => img.file!);
-        if (filesToUpload.length > 0) {
-          uploadedImages = await uploadToS3(filesToUpload);
-          console.log('Images uploaded to S3:', uploadedImages);
-        }
+      let images: { url: string }[] = [];
+      if (pictures.length > 0) {
+        const uploaded = (await counterOfferAPI.uploadImages(pictures.map(({ file }) => file))) as ApiResult<{ url: string }[]>;
+        images = uploaded.data || [];
       }
-
-      // Create counter offer
-      await counterOfferAPI.create({
-        orderId: order.id,
-        amendedPrice: parseFloat(amendedPrice),
-        reason: reason.trim(),
-        images: uploadedImages,
-      });
-
-      // Clean up object URLs
-      images.forEach(img => URL.revokeObjectURL(img.url));
-
-      onSuccess();
-      onClose();
-    } catch (err: any) {
-      console.error('Counter offer creation error:', err);
-      setError(err.response?.data?.message || err.message || 'Failed to create counter offer');
-    } finally {
-      setIsSubmitting(false);
+      await counterOfferAPI.create({ orderId: order._id, amendedPrice: amount, reason: reason.trim(), images });
+      onSent();
+    } catch (failure) {
+      setError(errorText(failure, 'We couldn’t send this offer. Please try again.'));
+      setSending(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-        {/* Header */}
-        <div className="sticky top-0 bg-brand px-8 py-6 rounded-t-3xl">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-bold text-white">Create Counter Offer</h2>
-              <p className="text-white text-sm mt-1">Order #{order.orderNumber}</p>
-            </div>
-            <button
-              onClick={onClose}
-              className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition-colors"
-            >
-              <X className="w-5 h-5 text-white" />
-            </button>
+    <Modal
+      title={`Change the price of ${order.orderNumber}`}
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" onClick={onClose} className="panel-btn panel-btn-outline">
+            Cancel
+          </button>
+          <button type="submit" form="counter-offer" disabled={sending || adding} className="panel-btn panel-btn-primary">
+            {sending && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
+            Send to customer
+          </button>
+        </>
+      }
+    >
+      <form id="counter-offer" onSubmit={send} className="space-y-5">
+        <div className="card-muted p-4 text-sm text-ink-700">
+          <p className="font-semibold text-ink-1000">{phoneName(order)}</p>
+          <p>{phoneDetails(order)}</p>
+          <p className="mt-2">
+            Current price <span className="font-semibold text-ink-1000">{money(order.amount)}</span>
+          </p>
+        </div>
+
+        <Field
+          label="New price (£)"
+          hint={amount > 0 && change !== 0 ? `${money(Math.abs(change))} ${change > 0 ? 'more' : 'less'} than the current price` : undefined}
+        >
+          <input
+            type="text"
+            inputMode="decimal"
+            value={price}
+            onChange={(event) => /^\d*\.?\d{0,2}$/.test(event.target.value) && setPrice(event.target.value)}
+            className="panel-input w-full"
+          />
+        </Field>
+
+        <Field label="Reason" hint="The customer sees this in the email, with buttons to accept or decline.">
+          <textarea
+            value={reason}
+            onChange={(event) => setReason(event.target.value)}
+            rows={4}
+            placeholder="For example: the screen is cracked"
+            className="panel-input w-full"
+          />
+        </Field>
+
+        <div>
+          <p className="mb-1.5 text-sm font-medium text-ink-800">
+            Pictures <span className="font-normal text-ink-500">(optional, up to {MAX_PICTURES})</span>
+          </p>
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+            {pictures.map(({ url }, index) => (
+              <div key={url} className="relative aspect-square">
+                <img src={url} alt={`Picture ${index + 1}`} className="h-full w-full rounded-xl border border-ink-200 object-cover" />
+                <button
+                  type="button"
+                  onClick={() => setPictures(pictures.filter((picture) => picture.url !== url))}
+                  aria-label={`Remove picture ${index + 1}`}
+                  className="absolute -right-2 -top-2 rounded-full border border-ink-200 bg-white p-1 text-ink-700 hover:text-red-600"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            ))}
+            {pictures.length < MAX_PICTURES && (
+              <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-ink-300 text-xs font-medium text-ink-600 focus-within:border-brand hover:border-brand hover:text-brand-700">
+                {adding ? <Loader2 aria-label="Adding" className="h-6 w-6 animate-spin" /> : <ImagePlus aria-hidden="true" className="h-6 w-6" />}
+                Add
+                <input type="file" multiple accept={IMAGE_TYPES} onChange={addPictures} disabled={adding} className="sr-only" />
+              </label>
+            )}
           </div>
         </div>
 
-        {/* Body */}
-        <form onSubmit={handleSubmit} className="p-8">
-          {error && (
-            <div className="mb-6 bg-red-50 border-2 border-red-200 rounded-xl p-4 flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
-              <p className="text-red-700 text-sm">{error}</p>
-            </div>
-          )}
-
-          {/* Order Details */}
-          <div className="mb-6 bg-brand-50 border-2 border-brand-200 rounded-xl p-6">
-            <h3 className="font-bold text-gray-800 mb-3">Order Details</h3>
-            <div className="space-y-2 text-sm">
-              <p><span className="text-gray-600">Customer:</span> <span className="font-semibold text-gray-900">{order.customerName}</span></p>
-              <p><span className="text-gray-600">Device:</span> <span className="font-semibold text-gray-900">{order.deviceName || 'N/A'}</span></p>
-              <p><span className="text-gray-600">Original Offer:</span> <span className="font-bold text-xl text-gray-900">£{order.amount.toFixed(2)}</span></p>
-            </div>
-          </div>
-
-          {/* Amended Price */}
-          <div className="mb-6">
-            <label className="block text-sm font-bold text-gray-700 mb-2">
-              Amended Price <span className="text-red-500">*</span>
-            </label>
-            <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">£</span>
-              <input
-                type="number"
-                step="0.01"
-                min="0"
-                value={amendedPrice}
-                onChange={(e) => setAmendedPrice(e.target.value)}
-                className="w-full pl-8 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent"
-                placeholder="0.00"
-                required
-              />
-            </div>
-            {amendedPrice && parseFloat(amendedPrice) !== order.amount && (
-              <p className="mt-2 text-sm">
-                {parseFloat(amendedPrice) > order.amount ? (
-                  <span className="text-brand-700">↑ Increase of £{(parseFloat(amendedPrice) - order.amount).toFixed(2)}</span>
-                ) : (
-                  <span className="text-red-600">↓ Decrease of £{(order.amount - parseFloat(amendedPrice)).toFixed(2)}</span>
-                )}
-              </p>
-            )}
-          </div>
-
-          {/* Reason */}
-          <div className="mb-6">
-            <label className="block text-sm font-bold text-gray-700 mb-2">
-              Reason for Counter Offer <span className="text-red-500">*</span>
-            </label>
-            <textarea
-              value={reason}
-              onChange={(e) => setReason(e.target.value)}
-              rows={4}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent resize-none"
-              placeholder="Explain why the price has been adjusted after device collection/inspection (e.g., device condition, missing accessories, damage found, etc.)"
-              required
-            />
-            <p className="mt-2 text-xs text-gray-500">{reason.length} characters</p>
-          </div>
-
-          {/* Image Upload */}
-          <div className="mb-8">
-            <label className="block text-sm font-bold text-gray-700 mb-3">
-              Device Images (Optional)
-            </label>
-            <p className="text-xs text-gray-500 mb-3">Upload images showing the device condition</p>
-
-            {/* Upload Button */}
-            <label className="cursor-pointer">
-              <div className="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-brand hover:bg-brand-50 transition-colors">
-                <Camera className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <p className="text-sm font-semibold text-gray-700">
-                  {isUploading ? 'Processing...' : 'Click to upload images'}
-                </p>
-                <p className="text-xs text-gray-500 mt-1">PNG, JPG up to 5MB each</p>
-              </div>
-              <input
-                type="file"
-                multiple
-                accept="image/*"
-                onChange={handleImageUpload}
-                className="hidden"
-                disabled={isUploading}
-              />
-            </label>
-
-            {/* Image Previews */}
-            {images.length > 0 && (
-              <div className="mt-4 grid grid-cols-3 gap-3">
-                {images.map((image, index) => (
-                  <div key={index} className="relative group">
-                    <img
-                      src={image.url}
-                      alt={`Preview ${index + 1}`}
-                      className="w-full h-32 object-cover rounded-xl border-2 border-gray-200"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => removeImage(index)}
-                      className="absolute top-2 right-2 w-8 h-8 bg-red-500 hover:bg-red-600 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                    >
-                      <Trash2 className="w-4 h-4 text-white" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Actions */}
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold transition-colors"
-              disabled={isSubmitting}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={isSubmitting || isUploading}
-              className="flex-1 px-6 py-3 bg-brand hover:bg-brand-600 text-white rounded-xl font-bold transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? 'Sending...' : 'Send Counter Offer'}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+        {error && (
+          <p role="alert" className="text-sm font-medium text-red-600">
+            {error}
+          </p>
+        )}
+      </form>
+    </Modal>
   );
-};
-
-export default CounterOfferModal;
+}

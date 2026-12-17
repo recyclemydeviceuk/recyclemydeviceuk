@@ -41,7 +41,11 @@
     },
     {
       "source": "/blog/:slug",
-      "destination": "/app"
+      "destination": "/api/article?slug=:slug"
+    },
+    {
+      "source": "/sitemap-articles.xml",
+      "destination": "/api/sitemap-articles"
     },
     {
       "source": "/phone/:id",
@@ -50,7 +54,7 @@
   ],
   "headers": [
     {
-      "source": "/(checkout|order-confirmation|review|review-recycler|app)",
+      "source": "/(checkout|order-confirmation|review|review-recycler|app|article)",
       "headers": [
         {
           "key": "X-Robots-Tag",

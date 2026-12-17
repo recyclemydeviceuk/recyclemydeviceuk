@@ -113,7 +113,6 @@ const RecyclerOTP: React.FC = () => {
       // Add small delay to ensure localStorage is fully updated
       await new Promise(resolve => setTimeout(resolve, 100));
       
-      console.log('Auth stored successfully, navigating to dashboard');
       navigate('/recycler/dashboard');
     } catch (err: any) {
       setError(err.message || 'Invalid OTP. Please try again.');

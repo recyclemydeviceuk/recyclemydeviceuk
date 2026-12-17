@@ -88,9 +88,7 @@ const AdminOTP: React.FC = () => {
 
     try {
       // Call backend API to verify OTP using adminAPI service
-      console.log('Verifying OTP for email:', email);
       const response: any = await adminAPI.auth.verifyOTP(email.trim(), otpCode);
-      console.log('OTP verification response:', response);
 
       // Handle different response structures
       const responseData = response.data || response;
@@ -104,12 +102,6 @@ const AdminOTP: React.FC = () => {
       const sessionToken = responseData.sessionToken || response.sessionToken;
       const adminData = responseData.admin || response.admin;
 
-      console.log('Extracted token data:', { 
-        hasToken: !!token, 
-        hasSessionToken: !!sessionToken, 
-        hasAdmin: !!adminData 
-      });
-
       if (!token || !sessionToken) {
         throw new Error('Invalid response from server - missing tokens');
       }
@@ -119,8 +111,6 @@ const AdminOTP: React.FC = () => {
       sessionStorage.setItem('sessionToken', sessionToken);
       sessionStorage.setItem('adminEmail', adminData?.email || email);
       sessionStorage.setItem('adminAuth', 'true');
-      
-      console.log('Session data stored successfully');
       
       navigate('/panel');
     } catch (err: any) {
@@ -143,9 +133,7 @@ const AdminOTP: React.FC = () => {
     
     try {
       // Call backend API to resend OTP using adminAPI service
-      console.log('Resending OTP for email:', email);
       const response: any = await adminAPI.auth.resendOTP(email.trim());
-      console.log('Resend OTP response:', response);
 
       // Handle different response structures
       const success = response.success || response.data?.success;

@@ -142,14 +142,6 @@ export const recyclerAuthService = {
       status: string;
     };
   }) => {
-    console.log('Storing auth data:', {
-      hasToken: !!data.token,
-      hasSessionToken: !!data.sessionToken,
-      recyclerId: data.recycler?.id,
-      recyclerEmail: data.recycler?.email,
-      tokenPreview: data.token?.substring(0, 20) + '...'
-    });
-    
     localStorage.setItem('recyclerToken', data.token);
     localStorage.setItem('recyclerSessionToken', data.sessionToken);
     localStorage.setItem('recyclerEmail', data.recycler.email);
@@ -158,8 +150,6 @@ export const recyclerAuthService = {
     localStorage.setItem('recyclerCompany', data.recycler.companyName);
     localStorage.setItem('recyclerStatus', data.recycler.status);
     localStorage.setItem('recyclerAuth', 'true');
-    
-    console.log('Auth data stored successfully in localStorage');
   },
 
   // Get all devices

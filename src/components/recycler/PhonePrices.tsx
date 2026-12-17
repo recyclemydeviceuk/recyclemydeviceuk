@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
+import { UNLOCKED } from '../../seo/prices';
 import Badge from '../panel/Badge';
 import { Phone, priceKey } from './phones';
 import Switch from './Switch';
@@ -22,6 +23,8 @@ interface PhonePricesProps {
 export default function PhonePrices({ phone, accepted, onAccept, open, onOpen, sizes, conditions, networks, priceOf, onPrice }: PhonePricesProps) {
   const [chosen, setChosen] = useState(networks[0]);
   const network = networks.includes(chosen) ? chosen : networks[0];
+  // A locked phone gets the unlocked price until it has one of its own
+  const usesUnlocked = network !== UNLOCKED && networks.includes(UNLOCKED);
   const priced = networks.some((name) => sizes.some((size) => conditions.some((condition) => Number(priceOf(priceKey(size, name, condition))) > 0)));
 
   return (
@@ -73,8 +76,9 @@ export default function PhonePrices({ phone, accepted, onAccept, open, onOpen, s
                             <input
                               type="text"
                               inputMode="decimal"
-                              aria-label={`${phone.name}, ${size}, ${condition}, price in pounds`}
+                              aria-label={`${phone.name}, ${network}, ${size}, ${condition}, price in pounds`}
                               value={priceOf(key)}
+                              placeholder={usesUnlocked ? priceOf(priceKey(size, UNLOCKED, condition)) : undefined}
                               onChange={(event) => /^\d*\.?\d{0,2}$/.test(event.target.value) && onPrice(key, event.target.value)}
                               className="panel-input w-full pl-7"
                             />
@@ -89,7 +93,11 @@ export default function PhonePrices({ phone, accepted, onAccept, open, onOpen, s
           ) : (
             <p className="text-sm text-ink-600">You’ve switched off every size, condition or network of this phone in the settings above.</p>
           )}
-          <p className="mt-4 text-xs text-ink-500">Leave a price empty if you don’t buy that one. Customers won’t see it.</p>
+          <p className="mt-4 text-xs text-ink-500">
+            {usesUnlocked
+              ? `Leave a price empty to pay your Unlocked price. If you don’t buy ${network} phones, switch ${network} off in the settings above.`
+              : 'Leave a price empty if you don’t buy that one. Customers won’t see it.'}
+          </p>
         </div>
       )}
     </li>

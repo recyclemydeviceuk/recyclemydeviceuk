@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { shortName, withArticle } from '../seo/phones';
-import { bestPrice, CONDITION_MEANING, CONDITIONS, pounds, PriceList } from '../seo/prices';
+import { bestPrice, CONDITIONS, pounds, PriceList } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
 import { Faq } from './FaqList';
 
@@ -89,63 +89,54 @@ export default function PhoneValue({ device, list }: { device: CatalogueDevice; 
       : { to: '/guides/wipe-samsung-galaxy-before-selling', label: 'How to wipe your Galaxy' };
 
   return (
-    <section className="mt-16 sm:mt-24" aria-labelledby="phone-value">
-      <div className="grid gap-8 lg:grid-cols-[1fr,1.25fr] lg:gap-16">
-        <div>
-          <h2 id="phone-value" className="section-title">
-            How much is {withArticle(shortName(device.name))} worth?
-          </h2>
-          <div className="mt-4 space-y-4 leading-relaxed text-ink-600">
-            {phoneValueText(device, list).map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-            <Link to="/guides/check-phone-condition" className="link-underline">
-              Work out the condition
-            </Link>
-            <Link to={guide.to} className="link-underline">
-              {guide.label}
-            </Link>
-          </div>
-        </div>
-
-        <div className="self-start overflow-x-auto rounded-3xl border border-ink-200">
-          <table className="w-full min-w-[460px] text-left">
-            <caption className="sr-only">Best price today for each storage size and condition</caption>
-            <thead>
-              <tr className="border-b border-ink-200 bg-ink-100 text-sm text-ink-1000">
-                <th scope="col" className="px-5 py-4 font-semibold">
-                  Condition
+    <>
+      <div className="overflow-x-auto rounded-2xl bg-white">
+        <table className="w-full min-w-[420px] text-left text-sm">
+          <caption className="sr-only">Best price today for each storage size and condition, unlocked</caption>
+          <thead>
+            <tr className="border-b border-ink-200 text-ink-600">
+              <th scope="col" className="px-4 py-3 font-medium">
+                Condition
+              </th>
+              {storages.map((storage) => (
+                <th key={storage} scope="col" className="px-3 py-3 text-right font-medium last:pr-5">
+                  {storage}
                 </th>
-                {storages.map((storage) => (
-                  <th key={storage} scope="col" className="px-3 py-4 text-right font-semibold last:pr-5">
-                    {storage}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {CONDITIONS.map((condition) => (
-                <tr key={condition} className="border-b border-ink-200 last:border-0">
-                  <th scope="row" className="px-5 py-4 font-normal">
-                    <span className="block font-bold text-ink-1000">{condition}</span>
-                    <span className="block text-xs text-ink-500">{CONDITION_MEANING[condition]}</span>
-                  </th>
-                  {storages.map((storage) => {
-                    const best = bestPrice(list, storage, condition);
-                    return (
-                      <td key={storage} className="px-3 py-4 text-right text-lg font-bold text-ink-1000 last:pr-5">
-                        {best ? pounds(best.price) : '–'}
-                      </td>
-                    );
-                  })}
-                </tr>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </tr>
+          </thead>
+          <tbody>
+            {CONDITIONS.map((condition) => (
+              <tr key={condition} className="border-b border-ink-200 last:border-0">
+                <th scope="row" className="px-4 py-3 font-semibold text-ink-1000">
+                  {condition}
+                </th>
+                {storages.map((storage) => {
+                  const best = bestPrice(list, storage, condition);
+                  return (
+                    <td key={storage} className="px-3 py-3 text-right text-base font-bold tabular-nums text-ink-1000 last:pr-5">
+                      {best ? pounds(best.price) : '–'}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    </section>
+      <div className="mt-5 max-w-3xl space-y-3">
+        {phoneValueText(device, list).map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+      <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        <Link to="/guides/check-phone-condition" className="link-underline">
+          Work out the condition
+        </Link>
+        <Link to={guide.to} className="link-underline">
+          {guide.label}
+        </Link>
+      </p>
+    </>
   );
 }

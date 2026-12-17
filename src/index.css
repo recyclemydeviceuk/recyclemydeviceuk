@@ -129,6 +129,63 @@ body {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Phone page                                                          */
+/* ------------------------------------------------------------------ */
+.rolling-digit {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.rolling-digit > span {
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+.rolling-digit > span::before {
+  content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+  display: block;
+  white-space: pre;
+}
+
+/* Scratches and cracks draw themselves on the phone that was just chosen */
+.wear {
+  stroke-dasharray: 1;
+}
+
+:checked ~ * .wear {
+  animation: draw-wear 0.5s ease-out;
+}
+
+@keyframes draw-wear {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.phone-rise {
+  animation: phone-rise 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes phone-rise {
+  from {
+    transform: translateY(45%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rolling-digit > span {
+    transition: none;
+  }
+
+  .phone-rise,
+  :checked ~ * .wear {
+    animation: none;
+  }
+}
+
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;

@@ -95,10 +95,14 @@ export default function DeviceEditor() {
     });
   }, [device]);
 
-  // A new device starts with every condition, which is what customers are asked about
+  // A new device starts with every condition and network, which is what customers are asked about
   useEffect(() => {
     if (!id && conditions) setForm((current) => (current.conditionOptions.length ? current : { ...current, conditionOptions: conditions.map(({ name }) => name) }));
   }, [id, conditions]);
+
+  useEffect(() => {
+    if (!id && networks) setForm((current) => (current.networkOptions.length ? current : { ...current, networkOptions: networks.map(({ name }) => name) }));
+  }, [id, networks]);
 
   useEffect(() => {
     if (!id && categories?.length === 1) setForm((current) => ({ ...current, category: current.category || categories[0].value }));

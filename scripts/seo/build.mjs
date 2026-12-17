@@ -67,9 +67,10 @@ async function refreshCatalogue() {
       // Only public details are kept: no recycler emails or phone numbers
       pricing: pricing.map(({ deviceId, pricing: list }) => ({
         deviceId,
-        pricing: list.map(({ recycler, storagePricing }) => ({
+        pricing: list.map(({ recycler, storagePricing, networksOff }) => ({
           recycler: pick(recycler, ['id', 'name', 'city', 'logo', 'usps', 'score']),
           storagePricing,
+          ...(networksOff?.length && { networksOff }),
         })),
       })),
       posts: posts.map((post) => pick(post, POST_KEYS)),

@@ -1,4 +1,5 @@
-// /sitemap-articles.xml: every published blog article, always up to date.
+// /sitemap-articles.xml: every published blog article, always up to date. The Blog page is in it too, because Google
+// rejects an empty sitemap.
 import { askApi, escapeHtml, SITE_URL } from './_lib.js';
 
 export default async function handler(request, response) {
@@ -16,6 +17,7 @@ export default async function handler(request, response) {
     response.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
     response.status(200).send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>${SITE_URL}/blog</loc></url>
 ${rows.join('\n')}
 </urlset>
 `);

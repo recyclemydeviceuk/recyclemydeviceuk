@@ -64,6 +64,14 @@ export const paidLabel = (period?: PayPeriod) => {
 
 export const returnLabel = (fee?: number) => (fee === undefined ? '' : fee === 0 ? 'Free' : `£${fee % 1 ? fee.toFixed(2) : fee}`);
 
+/** How the customer can post the phone, both free. */
+export const postageText = (offer?: RecyclerOffer) => {
+  const label = offer?.postageLabel !== false;
+  const pack = offer?.postagePack !== false;
+  if (label && pack) return 'Free label or postage pack';
+  return label ? 'Free label you print' : 'Free postage pack';
+};
+
 /** The promises a recycler has set, as label and value pairs. */
 export const offerFacts = (offer?: RecyclerOffer): [string, string][] =>
   [

@@ -11,7 +11,15 @@ function headTags(article, url) {
   const title = escapeHtml(article.metaTitle || article.title);
   const description = escapeHtml(article.metaDescription || article.excerpt);
   const image = escapeHtml(article.image || `${SITE_URL}/og-image.png`);
-  const organization = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/logo.png` };
+  const organization = {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/logo.png`,
+    email: 'support@recyclemydevice.co.uk',
+    address: { '@type': 'PostalAddress', streetAddress: '90 Watery Lane', addressLocality: 'Preston', addressRegion: 'Lancashire', postalCode: 'PR2 1AU', addressCountry: 'GB' },
+  };
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [

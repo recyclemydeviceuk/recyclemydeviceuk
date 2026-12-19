@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Mail, Clock, HelpCircle, FileText, Package, CheckCircle, AlertCircle, Loader2, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { Mail, MapPin, Clock, HelpCircle, FileText, Package, CheckCircle, AlertCircle, Loader2, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { customerAPI } from '../services/api';
 import Seo from '../seo/Seo';
+import { ADDRESS_LINES } from '../seo/site';
 
 const quickLinkClass =
   'flex min-h-11 items-center gap-3 rounded-full border border-transparent bg-white px-4 text-sm font-medium text-ink-1000 transition-colors hover:border-brand';
@@ -181,6 +182,24 @@ export default function ContactUs() {
                     support@recyclemydevice.co.uk
                   </a>
                   <p className="text-sm text-ink-600">We reply within 24 hours</p>
+                </div>
+              </div>
+
+              {/* Address */}
+              <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
+                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                  <MapPin className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Our Address</h2>
+                  <address className="mt-2 text-sm not-italic leading-relaxed text-ink-600">
+                    {ADDRESS_LINES.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </address>
+                  <p className="mt-2 text-xs text-ink-500">Please don’t post phones here. Each recycler sends you its own free postage.</p>
                 </div>
               </div>
 

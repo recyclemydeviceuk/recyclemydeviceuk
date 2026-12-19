@@ -7,7 +7,6 @@ const NAV_LINKS = [
   { to: '/sell-your-phone', label: 'Sell Your Phone' },
   { to: '/how-it-works', label: 'How It Works' },
   { to: '/track-order', label: 'Track Order' },
-  { to: '/reviews', label: 'Reviews' },
   { to: '/blog', label: 'Blog' },
   { to: '/faqs', label: 'FAQs' },
 ];

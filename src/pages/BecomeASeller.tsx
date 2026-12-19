@@ -396,15 +396,15 @@ export default function BecomeASeller() {
               <div>
                 <h2 className="text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl">Have questions?</h2>
                 <p className="mt-2 max-w-xl text-sm text-ink-600 sm:text-base">
-                  Our partnerships team is here to help. Get in touch to learn more about becoming a partner.
+                  Our team is here to help. Get in touch to learn more about becoming a partner.
                 </p>
               </div>
             </div>
             <a
-              href="mailto:partnerships@recyclemydevice.co.uk"
+              href="mailto:support@recyclemydevice.co.uk"
               className="link-underline inline-flex min-h-10 min-w-0 items-center self-start text-sm sm:text-base md:self-auto"
             >
-              <span className="min-w-0 break-all">partnerships@recyclemydevice.co.uk</span>
+              <span className="min-w-0 break-all">support@recyclemydevice.co.uk</span>
             </a>
           </div>
         </section>

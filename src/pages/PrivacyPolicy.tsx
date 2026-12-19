@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Seo from '../seo/Seo';
+import { ADDRESS_TEXT } from '../seo/site';
 
 const listClass = 'list-disc space-y-2 pl-5 marker:text-ink-400';
 
@@ -163,8 +164,8 @@ const sections: PolicySection[] = [
         </ul>
         <p>
           To exercise any of these rights, please contact us at{' '}
-          <a href="mailto:privacy@recyclemydevice.co.uk" className="link-underline break-words">
-            privacy@recyclemydevice.co.uk
+          <a href="mailto:support@recyclemydevice.co.uk" className="link-underline break-words">
+            support@recyclemydevice.co.uk
           </a>
         </p>
       </>
@@ -206,9 +207,12 @@ const sections: PolicySection[] = [
         <ul className="space-y-2">
           <li>
             <strong>Email:</strong>{' '}
-            <a href="mailto:privacy@recyclemydevice.co.uk" className="link-underline break-words">
-              privacy@recyclemydevice.co.uk
+            <a href="mailto:support@recyclemydevice.co.uk" className="link-underline break-words">
+              support@recyclemydevice.co.uk
             </a>
+          </li>
+          <li>
+            <strong>Post:</strong> Recycle My Device, {ADDRESS_TEXT}
           </li>
         </ul>
       </>

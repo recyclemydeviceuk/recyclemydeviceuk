@@ -167,16 +167,6 @@ body {
   white-space: pre;
 }
 
-.phone-rise {
-  animation: phone-rise 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-
-@keyframes phone-rise {
-  from {
-    transform: translateY(45%);
-  }
-}
-
 /* Snow drifting down behind the hills at the top of the home page */
 .snow-fall {
   animation: snow-fall linear infinite;
@@ -198,10 +188,6 @@ body {
 
   .rolling-digit > span {
     transition: none;
-  }
-
-  .phone-rise {
-    animation: none;
   }
 }
 

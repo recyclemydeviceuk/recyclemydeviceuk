@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CONDITION_KEYS, conditionText, offerFacts, RecyclerOffer, RecyclerTerms } from '../data/offer';
+import { CONDITION_KEYS, conditionText, offerFacts, postageText, RecyclerOffer, RecyclerTerms } from '../data/offer';
 import TermsText from './TermsText';
 
 interface RecyclerTermsViewProps {
@@ -7,13 +7,6 @@ interface RecyclerTermsViewProps {
   offer?: RecyclerOffer;
   terms: RecyclerTerms | null;
 }
-
-const postageText = (offer?: RecyclerOffer) => {
-  const label = offer?.postageLabel !== false;
-  const pack = offer?.postagePack !== false;
-  if (label && pack) return 'Free label or postage pack';
-  return label ? 'Free label you print' : 'Free postage pack';
-};
 
 /** A recycler's promises and terms, as customers read them. */
 export default function RecyclerTermsView({ name, offer, terms }: RecyclerTermsViewProps) {

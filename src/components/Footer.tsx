@@ -5,13 +5,13 @@ import phoneNames from '../data/phoneNames.json';
 import { brandPath, phoneGroups, shortName } from '../seo/phones';
 import { placePath, PLACES_PATH } from '../seo/places';
 import Logo from './Logo';
+import { ADDRESS_TEXT } from '../seo/site';
 
 const QUICK_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/sell-your-phone', label: 'Sell Your Phone' },
   { to: '/how-it-works', label: 'How It Works' },
   { to: '/track-order', label: 'Track Your Order' },
-  { to: '/reviews', label: 'Reviews' },
   { to: '/guides', label: 'Guides' },
   { to: '/blog', label: 'Blog' },
   { to: '/faqs', label: 'FAQs' },
@@ -136,7 +136,7 @@ export default function Footer() {
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-ink-1000" />
-                  <span>123 Green Street, London, EC1A 1BB</span>
+                  <address className="not-italic">{ADDRESS_TEXT}</address>
                 </li>
               </ul>
             </div>

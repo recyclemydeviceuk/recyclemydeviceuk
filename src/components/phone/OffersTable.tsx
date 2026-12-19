@@ -3,13 +3,15 @@ import { PAY_PERIODS, postageText, returnLabel } from '../../data/offer';
 import { Offer, pounds } from '../../seo/prices';
 import { countLabel } from '../../services/reviews';
 import Stars from '../Stars';
+import RowTerms from './RowTerms';
 
 interface OffersTableProps {
   offers: Offer[];
   /** Which recycler's price is being checked before checkout. */
   checking: string | null;
   onSell: (offer: Offer) => void;
-  onReadTerms: (offer: Offer) => void;
+  /** The chosen condition, to show how each recycler grades it. */
+  condition: string;
 }
 
 // The same columns for the headings and every row, on wide screens
@@ -32,7 +34,7 @@ const facts = ({ recycler: { offer } }: Offer): [string, string][] => [
 ];
 
 /** Every offer for the chosen options, highest price first and marked. */
-export default function OffersTable({ offers, checking, onSell, onReadTerms }: OffersTableProps) {
+export default function OffersTable({ offers, checking, onSell, condition }: OffersTableProps) {
   if (!offers.length) {
     return (
       <div className="rounded-3xl bg-ink-100 px-6 py-14 text-center">
@@ -80,7 +82,7 @@ export default function OffersTable({ offers, checking, onSell, onReadTerms }: O
                     </span>
                   )}
                   <p className="truncate font-bold text-ink-1000">{recycler.name}</p>
-                  <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-600">
+                  <p className="text-xs text-ink-600">
                     {recycler.score ? (
                       <span className="inline-flex items-center gap-1.5">
                         <Stars rating={recycler.score.average} size="h-3.5 w-3.5" />
@@ -88,15 +90,8 @@ export default function OffersTable({ offers, checking, onSell, onReadTerms }: O
                         <span>({countLabel(recycler.score.count)})</span>
                       </span>
                     ) : (
-                      <span>Verified recycler</span>
+                      'Verified recycler'
                     )}
-                    <button
-                      type="button"
-                      onClick={() => onReadTerms(offer)}
-                      className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800"
-                    >
-                      Terms
-                    </button>
                   </p>
                   {recycler.usps.length > 0 && (
                     <ul className="mt-1.5 hidden space-y-0.5 sm:block">
@@ -135,6 +130,8 @@ export default function OffersTable({ offers, checking, onSell, onReadTerms }: O
                   Sell now
                 </button>
               </div>
+
+              <RowTerms recycler={recycler} condition={condition} />
             </li>
           );
         })}

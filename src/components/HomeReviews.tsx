@@ -7,7 +7,11 @@ import ReviewCard from './ReviewCard';
 import Stars from './Stars';
 
 // How many of the newest reviews the home page shows. It is the only place reviews are listed.
-const SHOWN = 24;
+const SHOWN = 30;
+// Space between review cards, in pixels (gap-4)
+const GAP = 16;
+// Above this many slides, a counter replaces the dots
+const MAX_DOTS = 12;
 // The row of phone tiles only shows once there are enough to fill it
 const TILES_FROM = 4;
 
@@ -27,7 +31,8 @@ const motion = (): ScrollBehavior => (window.matchMedia('(prefers-reduced-motion
 /** The home page reviews: the score, a row of the phones people sold with their stars, and the newest reviews to scroll through. */
 export default function HomeReviews({ built }: { built?: ReviewsData }) {
   const [data, setData] = useState<ReviewsData | null>(built || null);
-  const [edges, setEdges] = useState({ start: true, end: true });
+  // Which slide is showing, out of how many, and how far one slide scrolls
+  const [pager, setPager] = useState({ page: 0, pages: 1, perSlide: 1, width: 0 });
   const [picked, setPicked] = useState<string | null>(null);
   const track = useRef<HTMLDivElement>(null);
 
@@ -41,11 +46,22 @@ export default function HomeReviews({ built }: { built?: ReviewsData }) {
     };
   }, []);
 
-  // Whether the arrows have anywhere to go
+  // How many cards fit on a slide (3 on wide screens, 2 on tablets, 1 on phones) and which slide is showing
   const measure = useCallback(() => {
     const row = track.current;
-    if (!row) return;
-    setEdges({ start: row.scrollLeft < 8, end: row.scrollLeft + row.clientWidth > row.scrollWidth - 8 });
+    const card = row?.firstElementChild as HTMLElement | null;
+    if (!row || !card) return;
+    const style = getComputedStyle(row);
+    const inner = row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const step = card.offsetWidth + GAP;
+    const perSlide = Math.max(1, Math.round((inner + GAP) / step));
+    const width = step * perSlide;
+    const pages = Math.ceil(row.children.length / perSlide);
+    const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 8;
+    const page = atEnd ? pages - 1 : Math.min(pages - 1, Math.round(row.scrollLeft / width));
+    setPager((last) =>
+      last.page === page && last.pages === pages && last.perSlide === perSlide && last.width === width ? last : { page, pages, perSlide, width },
+    );
   }, []);
 
   useEffect(() => {
@@ -101,17 +117,17 @@ export default function HomeReviews({ built }: { built?: ReviewsData }) {
     );
   }
 
-  const step = (direction: 1 | -1) => {
-    const row = track.current;
-    const card = row?.firstElementChild as HTMLElement | null;
-    if (row && card) row.scrollBy({ left: direction * (card.offsetWidth + 16), behavior: motion() });
-  };
+  const goTo = (page: number) => track.current?.scrollTo({ left: Math.max(0, page) * pager.width, behavior: motion() });
 
+  // A phone tile shows the slide with its review
   const show = (index: number, id: string) => {
-    const card = track.current?.children[index] as HTMLElement | undefined;
-    card?.scrollIntoView({ behavior: motion(), block: 'nearest', inline: 'start' });
+    goTo(Math.floor(index / pager.perSlide));
     setPicked(id);
   };
+
+  const { page, pages, perSlide } = pager;
+  const first = page * perSlide + 1;
+  const last = Math.min(reviews.length, first + perSlide - 1);
 
   const tiles = reviews.filter((review) => review.phoneImage);
   const arrow =
@@ -132,12 +148,12 @@ export default function HomeReviews({ built }: { built?: ReviewsData }) {
             </span>
           </p>
         </div>
-        {!(edges.start && edges.end) && (
+        {pages > 1 && (
           <div className="hidden gap-2 sm:flex">
-            <button type="button" onClick={() => step(-1)} disabled={edges.start} aria-label="Earlier reviews" className={arrow}>
+            <button type="button" onClick={() => goTo(page - 1)} disabled={page === 0} aria-label="Previous reviews" className={arrow}>
               <ArrowLeft aria-hidden="true" className="h-5 w-5" />
             </button>
-            <button type="button" onClick={() => step(1)} disabled={edges.end} aria-label="More reviews" className={arrow}>
+            <button type="button" onClick={() => goTo(page + 1)} disabled={page >= pages - 1} aria-label="Next reviews" className={arrow}>
               <ArrowRight aria-hidden="true" className="h-5 w-5" />
             </button>
           </div>
@@ -178,9 +194,15 @@ export default function HomeReviews({ built }: { built?: ReviewsData }) {
         </ul>
       )}
 
-      <div ref={track} onScroll={measure} className={`relative mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 ${EDGE} ${NO_BAR}`}>
+      <div
+        ref={track}
+        onScroll={measure}
+        aria-roledescription="carousel"
+        aria-label={`Reviews ${first} to ${last} of ${reviews.length}`}
+        className={`relative mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pt-1 ${EDGE} ${NO_BAR}`}
+      >
         {reviews.map((review) => (
-          <div key={review.id} className="w-[85%] flex-none snap-start sm:w-[22rem]">
+          <div key={review.id} className="w-[85%] flex-none snap-start sm:w-[calc((100%_-_1rem)/2)] lg:w-[calc((100%_-_2rem)/3)]">
             <ReviewCard
               review={review}
               className={picked === review.id ? 'border-brand ring-2 ring-brand' : ''}
@@ -189,7 +211,38 @@ export default function HomeReviews({ built }: { built?: ReviewsData }) {
         ))}
       </div>
 
-      <div className="mt-6">
+      {pages > 1 && (
+        <div className="mt-5 flex items-center justify-center gap-4">
+          <button type="button" onClick={() => goTo(page - 1)} disabled={page === 0} aria-label="Previous reviews" className={`${arrow} sm:hidden`}>
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+          </button>
+          {pages <= MAX_DOTS ? (
+            <div className="flex items-center">
+              {Array.from({ length: pages }, (_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => goTo(index)}
+                  aria-label={`Show reviews ${index * perSlide + 1} to ${Math.min(reviews.length, (index + 1) * perSlide)}`}
+                  aria-current={index === page}
+                  className="group flex h-8 min-w-6 items-center justify-center rounded-full px-1 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"
+                >
+                  <span className={`block h-2 rounded-full transition-all duration-300 ${index === page ? 'w-6 bg-brand' : 'w-2 bg-ink-300 group-hover:bg-ink-500'}`} />
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="min-w-16 text-center text-sm font-semibold tabular-nums text-ink-700" aria-live="polite">
+              {page + 1} / {pages}
+            </p>
+          )}
+          <button type="button" onClick={() => goTo(page + 1)} disabled={page >= pages - 1} aria-label="Next reviews" className={`${arrow} sm:hidden`}>
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
+      <div className="mt-6 text-center">
         <Link to="/review" className="btn-outline">
           Sold a phone with us? Leave a review
         </Link>

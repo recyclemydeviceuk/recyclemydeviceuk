@@ -53,7 +53,7 @@ async function refreshCatalogue() {
       get('/customer/pricing'),
       get('/customer/blogs?limit=500'),
       get('/customer/faqs'),
-      get('/customer/reviews?limit=24'),
+      get('/customer/reviews?limit=30'),
     ]);
     if (devices.length === 0 || pricing.length === 0) throw new Error('no phones or prices came back');
 
@@ -219,7 +219,7 @@ const simplePages = ['/how-it-works', '/track-order', '/contact', '/become-a-sel
 
 /** group: which sitemap the page is listed in. */
 const pages = [
-  { path: '/', group: 'pages', data: { devices, reviews: { ...reviews, reviews: reviews.reviews.slice(0, 24) } } },
+  { path: '/', group: 'pages', data: { devices, reviews: { ...reviews, reviews: reviews.reviews.slice(0, 30) } } },
   { path: '/sell-your-phone', group: 'pages', data: { devices } },
   ...simplePages.map((path) => ({ path, group: 'pages' })),
   { path: '/faqs', group: 'pages', data: catalogue.faqs.length > 0 ? { faqs: server.groupFaqs(catalogue.faqs) } : undefined },

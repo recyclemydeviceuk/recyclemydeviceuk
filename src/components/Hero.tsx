@@ -8,7 +8,7 @@ import { phonePath } from '../seo/phones';
 import { offersFor } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices } from '../services/livePrices';
-import { ChristmasBanner, ChristmasTag } from './Christmas';
+import { ChristmasTag, Snowflakes, SnowyHill } from './Christmas';
 
 interface Device {
   _id: string;
@@ -119,6 +119,7 @@ export default function Hero({ devices, prices }: HeroProps) {
 
   return (
     <section className="relative overflow-hidden bg-white">
+      <Snowflakes />
       <div className="site-container relative grid items-center gap-6 pb-12 pt-6 sm:pb-16 lg:grid-cols-[1.05fr,1fr] lg:gap-10 lg:pb-20 lg:pt-10">
         {/* Copy + search */}
         <div className="order-2 lg:order-1">
@@ -279,7 +280,7 @@ export default function Hero({ devices, prices }: HeroProps) {
           </div>
         </div>
       </div>
-      <ChristmasBanner />
+      <SnowyHill />
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import type { Faq } from '../components/FaqList';
+
 /** Plain how-to guides. Each one is linked from the phone and location pages where it helps. */
 
 export interface GuideSection {
@@ -16,15 +18,212 @@ export interface Guide {
   intro: string;
   image: string;
   imageAlt: string;
+  /** A few lines at the top for people who only want the answer */
+  summary?: string[];
   sections: GuideSection[];
+  /** Questions people ask about the topic, shown at the end and marked up for search */
+  faqs?: Faq[];
   links: { to: string; label: string }[];
 }
 
-export const GUIDES_UPDATED = '2026-12-17';
+export const GUIDES_UPDATED = '2026-12-19';
 
 export const guidePath = (slug: string) => `/guides/${slug}`;
 
 export const GUIDES: Guide[] = [
+  {
+    slug: 'icloud-removal-guide',
+    title: 'iCloud removal guide: take your iPhone off your account',
+    seoTitle: 'iCloud Removal Guide: Turn Off Activation Lock Before Selling',
+    description:
+      'Sign out of iCloud, turn off Find My and remove Activation Lock before you sell an iPhone or iPad. On the phone, without the phone, and what to do if you can’t.',
+    intro:
+      'Every iPhone and iPad is linked to the Apple Account it was set up with. Until you take it off, Activation Lock stops anyone else from using it, so a recycler can’t test it or pay you for it. With your password it takes about five minutes.',
+    image: '/images/guides/icloud-removal.webp',
+    imageAlt: 'An iPhone standing upright on a white surface',
+    summary: [
+      'Back up first, so you keep your photos and messages.',
+      'Open Settings, tap your name, then Sign Out. Enter your password and tap Turn Off.',
+      'Erase it in Settings, General, Transfer or Reset iPhone, Erase All Content and Settings.',
+      'Already erased it or posted it? Remove it from your account at icloud.com/find.',
+    ],
+    sections: [
+      {
+        heading: 'Why you need to do it',
+        text: 'Find My links the phone to your account. While it’s on, Activation Lock asks for your Apple Account password every time the phone is reset, so nobody else can set it up as theirs. That’s good if it’s stolen, but it also stops a recycler at the first screen. They can’t test or resell a locked iPhone, so your payment is held up until the lock is removed.',
+      },
+      {
+        heading: 'Back up first',
+        steps: [
+          'Connect to Wi-Fi and plug the phone in to charge.',
+          'Open Settings and tap your name at the top.',
+          'Tap iCloud, then iCloud Backup, then Back Up Now. Wait until it says the backup is complete.',
+        ],
+      },
+      {
+        heading: 'Sign out on the phone',
+        steps: [
+          'Open Settings and tap your name.',
+          'Scroll to the bottom and tap Sign Out.',
+          'Enter your Apple Account password and tap Turn Off. This switches off Find My and Activation Lock.',
+          'You’ll be asked whether to keep a copy of some data on the phone. It doesn’t matter which you pick, because you’re about to erase it.',
+          'Tap Sign Out, then tap Sign Out again to confirm.',
+        ],
+      },
+      {
+        heading: 'Erase the phone',
+        steps: [
+          'Open Settings, then General, then Transfer or Reset iPhone.',
+          'Tap Erase All Content and Settings, then Continue.',
+          'Enter your passcode. If you skipped signing out, it asks for your Apple Account password here as well.',
+          'Wait for the phone to restart. When it shows the Hello screen, it’s ready to sell.',
+        ],
+      },
+      {
+        heading: 'Remove it without the phone',
+        text: 'If the screen is broken, or the phone is already erased or in the post, you can take it off your account from any web browser. You can also do this in the Find My app on another iPhone, iPad or Mac, under Devices.',
+        steps: [
+          'Go to icloud.com/find and sign in with your Apple Account.',
+          'Choose the phone from the All Devices list.',
+          'If it hasn’t been erased yet, choose Erase This Device and follow the steps.',
+          'Choose Remove This Device. The phone is now off your account.',
+        ],
+      },
+      {
+        heading: 'Check it worked',
+        text: 'Switch the phone on. If it shows Hello and lets you choose a language and join Wi-Fi without asking for an Apple Account, it’s clear. If it says iPhone Locked to Owner, Activation Lock is still on and the phone is still on someone’s account.',
+      },
+      {
+        heading: 'If you can’t sign out',
+        points: [
+          'Forgotten your password? Reset it at iforgot.apple.com, or from Settings on another Apple device you’re signed in to.',
+          'Can’t reset it? Apple can remove Activation Lock if you can show the phone is yours. You’ll need the original receipt and the phone’s serial number or IMEI. Start at Apple Support.',
+          'Bought it second-hand and it’s locked to the last owner? Ask them to remove it at icloud.com/find. They can do it from anywhere.',
+          'Ignore anyone who offers to bypass iCloud for a fee. Only the account owner or Apple can remove it.',
+        ],
+      },
+      {
+        heading: 'Selling an Android phone?',
+        text: 'Android phones have the same kind of lock, tied to your Google account and, on a Galaxy, your Samsung account. Remove those accounts before you reset the phone, or it will ask for them again. Our Samsung guide shows the exact steps.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is Activation Lock?',
+        answer:
+          'It’s part of Find My on iPhone, iPad, Mac and Apple Watch. It links the device to your Apple Account, so after a reset only someone with your password can set it up again.',
+      },
+      {
+        question: 'Will signing out of iCloud delete my photos?',
+        answer:
+          'No. Anything saved in iCloud stays in your account and comes back when you sign in on your new phone. Only what’s stored on the phone itself goes when you erase it, which is why you back up first.',
+      },
+      {
+        question: 'Is turning off Find My enough?',
+        answer:
+          'It removes Activation Lock, but your photos, messages and accounts are still on the phone. Sign out and erase it too, so your data stays with you and not with the phone.',
+      },
+      {
+        question: 'I’ve already posted my iPhone without removing iCloud. What now?',
+        answer:
+          'Go to icloud.com/find, choose the phone and select Remove This Device. You don’t need the phone in your hand. If the recycler has already told you it’s locked, let them know you’ve done it.',
+      },
+      {
+        question: 'Does this work for an iPad?',
+        answer: 'Yes. The steps are the same, except the reset menu is called Transfer or Reset iPad.',
+      },
+    ],
+    links: [
+      { to: '/sell/iphone', label: 'See what your iPhone is worth' },
+      { to: '/guides/wipe-samsung-galaxy-before-selling', label: 'Removing accounts from a Samsung' },
+    ],
+  },
+  {
+    slug: 'unlock-your-phone',
+    title: 'How to unlock your phone to any network',
+    seoTitle: 'How to Unlock Your Phone From EE, O2, Vodafone or Three',
+    description:
+      'Check whether your phone is locked to a network, how to ask your network to unlock it, and why an unlocked phone can be worth more when you sell it.',
+    intro:
+      'A locked phone only works with SIM cards from one network. Phones sold in the UK since December 2021 have to be unlocked, so yours may be already. If it isn’t, the network it’s locked to can unlock it, usually for free.',
+    image: '/images/guides/unlock-phone.webp',
+    imageAlt: 'A SIM card, SIM tray and SIM ejector tools laid out next to a phone',
+    summary: [
+      'On an iPhone, check Settings, General, About, Network Provider Lock.',
+      'On any phone, try a SIM from another network. If it works, the phone is unlocked.',
+      'If it’s locked, ask the network it’s locked to. Have your IMEI ready by dialling *#06#.',
+      'Unlocking doesn’t delete anything, and it can mean a better price.',
+    ],
+    sections: [
+      {
+        heading: 'Check if your phone is locked',
+        text: 'Ofcom stopped UK networks selling locked phones in December 2021. If you bought yours after that, it’s almost certainly unlocked. For an older phone, check:',
+        steps: [
+          'On an iPhone, open Settings, then General, then About, and look for Network Provider Lock. “No SIM restrictions” means it’s unlocked.',
+          'On an Android phone the setting is in a different place on every make, so the quickest test is a SIM card from another network.',
+          'Borrow a SIM from someone on a different network. Switch the phone off, put their SIM in and switch it back on.',
+          'If you can make a call or load a web page, it’s unlocked. If it says the SIM isn’t supported, or asks for an unlock code, it’s locked.',
+        ],
+      },
+      {
+        heading: 'How to get it unlocked',
+        steps: [
+          'Find your IMEI number. Dial *#06# and it appears on screen, so write it down.',
+          'Contact the network the phone is locked to through its website, app or customer services, and ask for a network unlock. You can usually ask even if you’ve since left that network.',
+          'Follow what they tell you. An iPhone is normally unlocked remotely, so once they confirm it’s done you just put in a SIM from another network.',
+          'An Android phone may need an unlock code instead. Put in a SIM from another network and type the code when the phone asks for it.',
+          'Check it worked with another network’s SIM, the same way as above.',
+        ],
+      },
+      {
+        heading: 'Does an unlocked phone sell for more?',
+        text: 'It can. A recycler can sell an unlocked phone to anyone, while a locked one has to be unlocked first or sold to someone on the same network. On Recycle My Device each recycler sets its own price for each network. Some pay less for a locked phone and some pay the same, so choose your network on your phone’s page and you’ll see every price for it.',
+      },
+      {
+        heading: 'Locked isn’t the same as blocked',
+        text: 'A locked phone works on one network. A blocked phone has been reported lost or stolen, and its IMEI is on a blocklist that all UK networks share, so it won’t work on any of them. Unlocking doesn’t change that, and recyclers can’t buy a blocked phone. If yours was blocked by mistake, for example after you reported it lost and then found it, ask your network to take it off the list.',
+      },
+      {
+        heading: 'Avoid unlocking scams',
+        points: [
+          'Only ask the network the phone is locked to, or a shop you know and trust.',
+          'Don’t pay anyone who offers to unblock a lost or stolen phone, or to get round an iCloud or Google account lock. Those aren’t network locks.',
+          'Never give your passcode or Apple Account password to a stranger to get a phone unlocked.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is it legal to unlock my phone?',
+        answer:
+          'Yes. Unlocking a phone you own so it works on any network is completely legal in the UK. What’s illegal is changing a phone’s IMEI number, which some people try in order to hide that a phone was stolen.',
+      },
+      {
+        question: 'How much does it cost to unlock a phone?',
+        answer:
+          'Ask the network the phone is locked to first, because it’s usually free. Some high street shops charge to unlock phones, but you rarely need them.',
+      },
+      {
+        question: 'How long does unlocking take?',
+        answer:
+          'It depends on the network and the phone. Some unlocks are done the same day and others take a few working days. The network will tell you when it’s finished.',
+      },
+      {
+        question: 'Can I sell my phone if it’s still locked?',
+        answer:
+          'Yes. Choose the network it’s locked to on your phone’s page and you’ll see what each recycler pays for it. Pick the right one, because the recycler checks the phone when it arrives and may offer a different price if the network doesn’t match.',
+      },
+      {
+        question: 'Will unlocking delete anything on my phone?',
+        answer:
+          'No. Unlocking only removes the network restriction, so your photos, apps and settings stay where they are. You should still back up and wipe the phone before you sell it.',
+      },
+    ],
+    links: [
+      { to: '/sell-your-phone', label: 'See your phone’s price for each network' },
+      { to: '/guides/find-imei-number', label: 'How to find your IMEI' },
+    ],
+  },
   {
     slug: 'wipe-iphone-before-selling',
     title: 'How to wipe your iPhone before you sell it',

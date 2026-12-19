@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs';
+import FaqList from '../components/FaqList';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 import { Guide, guidePath, GUIDES, GUIDES_UPDATED, GuideSection } from '../seo/guides';
@@ -37,7 +38,7 @@ export function GuidesIndex() {
     <div className="min-h-screen bg-white">
       <Seo
         title="Phone Selling Guides | Recycle My Device"
-        description="Short, practical guides to selling an old phone: wiping it, checking its condition, finding the IMEI and posting it safely."
+        description="Short, practical guides to selling an old phone: removing iCloud, unlocking it, wiping it, checking its condition, finding the IMEI and posting it safely."
         path="/guides"
         crumbs={CRUMBS}
       />
@@ -120,6 +121,18 @@ export default function GuidePage() {
             publisher: { '@id': `${SITE_URL}/#organization` },
             mainEntityOfPage: absoluteUrl(path),
           },
+          ...(guide.faqs
+            ? [
+                {
+                  '@type': 'FAQPage',
+                  mainEntity: guide.faqs.map(({ question, answer }) => ({
+                    '@type': 'Question',
+                    name: question,
+                    acceptedAnswer: { '@type': 'Answer', text: answer },
+                  })),
+                },
+              ]
+            : []),
         ]}
       />
       <Header />
@@ -128,6 +141,21 @@ export default function GuidePage() {
         <article className="mx-auto mt-6 max-w-3xl">
           <h1 className="text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">{guide.title}</h1>
           <p className="mt-5 text-lg leading-relaxed text-ink-600 sm:text-xl">{guide.intro}</p>
+          {guide.summary && (
+            <div className="mt-8 rounded-3xl bg-brand-50 p-6 ring-1 ring-inset ring-brand-200 sm:p-8">
+              <h2 className="text-lg font-bold text-ink-1000">The short version</h2>
+              <ul className="mt-4 space-y-3">
+                {guide.summary.map((line) => (
+                  <li key={line} className="flex gap-3 leading-relaxed text-ink-800">
+                    <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                      <Check aria-hidden="true" className="h-3 w-3" strokeWidth={3} />
+                    </span>
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <img
             src={guide.image}
             alt={guide.imageAlt}
@@ -139,6 +167,12 @@ export default function GuidePage() {
           {guide.sections.map((section) => (
             <Section key={section.heading} section={section} />
           ))}
+          {guide.faqs && (
+            <section className="mt-12 sm:mt-16">
+              <h2 className="mb-5 text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl">Questions people ask</h2>
+              <FaqList faqs={guide.faqs} />
+            </section>
+          )}
           <div className="mt-12 flex flex-col gap-3 sm:flex-row">
             {guide.links.map((link, position) => (
               <Link key={link.to} to={link.to} className={position === 0 ? 'btn-accent' : 'btn-outline'}>

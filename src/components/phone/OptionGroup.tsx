@@ -5,7 +5,7 @@ interface OptionGroupProps {
   /** Radio group name, also used as the heading. */
   title: string;
   /** One short line about the chosen option, shown beside the heading. */
-  hint?: string;
+  hint?: ReactNode;
   options: string[];
   value: string;
   onChange: (value: string) => void;

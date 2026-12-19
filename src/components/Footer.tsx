@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { CloudOff, Mail, MapPin, Phone, Unlock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FOOTER_CITIES, FOOTER_REGIONS } from '../data/footerPlaces';
 import phoneNames from '../data/phoneNames.json';
@@ -17,6 +17,18 @@ const QUICK_LINKS = [
   { to: '/faqs', label: 'FAQs' },
   { to: '/contact', label: 'Contact Us' },
   { to: '/become-a-seller', label: 'Become a Seller' },
+];
+
+// The checks that stop an order being held up, first and easy to spot
+const BEFORE_YOU_SELL = [
+  { to: '/guides/icloud-removal-guide', label: 'iCloud Removal Guide', icon: CloudOff },
+  { to: '/guides/unlock-your-phone', label: 'Unlocking Your Phone', icon: Unlock },
+];
+const MORE_GUIDES = [
+  { to: '/guides/wipe-iphone-before-selling', label: 'Wipe an iPhone' },
+  { to: '/guides/wipe-samsung-galaxy-before-selling', label: 'Wipe a Samsung' },
+  { to: '/guides/find-imei-number', label: 'Find your IMEI' },
+  { to: '/guides', label: 'All guides' },
 ];
 
 // One column per maker: the full list first, then each series
@@ -58,7 +70,7 @@ export default function Footer() {
     <footer className="mt-16 px-3 pb-0 sm:mt-24 sm:px-4">
       <div className="mx-auto max-w-site">
         <div className="rounded-4xl border border-ink-200 bg-ink-100 px-6 py-10 sm:rounded-5xl sm:px-10 sm:py-14 lg:px-14">
-          <div className="grid gap-10 lg:grid-cols-[1.5fr,1.3fr,1.2fr]">
+          <div className="grid gap-10 sm:grid-cols-2 xl:grid-cols-[1.15fr,1.2fr,1.15fr,1.3fr] xl:gap-8">
             {/* Brand */}
             <div>
               <Link to="/" aria-label="Recycle My Device home">
@@ -87,6 +99,34 @@ export default function Footer() {
             </div>
 
             <LinkGrid title="Links" links={QUICK_LINKS} className="grid-cols-2" />
+
+            <div>
+              <h2 className="mb-3 text-base font-bold text-ink-1000">Before you sell</h2>
+              <ul className="space-y-2">
+                {BEFORE_YOU_SELL.map(({ to, label, icon: Icon }) => (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      className="group flex items-center gap-3 rounded-2xl border border-ink-200 bg-white px-3 py-2.5 text-sm font-semibold text-ink-1000 transition-colors hover:border-brand"
+                    >
+                      <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand group-hover:text-white">
+                        <Icon aria-hidden="true" className="h-4 w-4" />
+                      </span>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-3">
+                {MORE_GUIDES.map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className={linkClass}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             {/* Contact */}
             <div>

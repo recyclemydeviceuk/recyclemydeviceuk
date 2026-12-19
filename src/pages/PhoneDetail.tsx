@@ -169,7 +169,18 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
             )}
             <OptionGroup
               title="Network"
-              hint={network === UNLOCKED ? 'Works with any SIM' : `Locked to ${network}`}
+              hint={
+                network === UNLOCKED ? (
+                  'Works with any SIM'
+                ) : (
+                  <>
+                    Locked to {network}.{' '}
+                    <Link to="/guides/unlock-your-phone" className="font-semibold text-brand-700 underline underline-offset-2">
+                      How to unlock
+                    </Link>
+                  </>
+                )
+              }
               options={networkOptions}
               value={network}
               onChange={choose(setNetwork)}

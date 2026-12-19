@@ -29,6 +29,38 @@ interface ReviewsWidgetProps {
   className?: string;
 }
 
+/** Before there are any reviews: how they work, and a way to leave one. */
+export function ReviewsInvite() {
+  return (
+    <div className="card grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:gap-12">
+      <div>
+        <h2 id="reviews-heading" className="section-title">
+          Reviews from real sales only
+        </h2>
+        <p className="mt-3 max-w-md text-ink-600">
+          Each recycler’s Recycle Score comes from customers who sold their phone to them through us.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link to="/review" className="btn-accent">
+            Leave a review
+          </Link>
+          <Link to="/reviews" className="btn-outline">
+            How reviews work
+          </Link>
+        </div>
+      </div>
+      <ul className="space-y-3">
+        {PROMISES.map(({ icon: Icon, text }) => (
+          <li key={text} className="flex items-center gap-3 rounded-2xl bg-ink-100 p-4 text-sm font-medium text-ink-1000">
+            <Icon aria-hidden="true" className="h-5 w-5 flex-shrink-0 text-brand-700" />
+            {text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Our own reviews: the overall score and the three newest. */
 export default function ReviewsWidget({ built, hideWhenEmpty, className = '' }: ReviewsWidgetProps) {
   const [data, setData] = useState<ReviewsData | null>(built || null);
@@ -49,32 +81,7 @@ export default function ReviewsWidget({ built, hideWhenEmpty, className = '' }: 
   if (!data || average === null) {
     return (
       <section className={className} aria-labelledby="reviews-heading">
-        <div className="card grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <h2 id="reviews-heading" className="section-title">
-              Reviews from real sales only
-            </h2>
-            <p className="mt-3 max-w-md text-ink-600">
-              Each recycler’s Recycle Score comes from customers who sold their phone to them through us.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/review" className="btn-accent">
-                Leave a review
-              </Link>
-              <Link to="/reviews" className="btn-outline">
-                How reviews work
-              </Link>
-            </div>
-          </div>
-          <ul className="space-y-3">
-            {PROMISES.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-3 rounded-2xl bg-ink-100 p-4 text-sm font-medium text-ink-1000">
-                <Icon aria-hidden="true" className="h-5 w-5 flex-shrink-0 text-brand-700" />
-                {text}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ReviewsInvite />
       </section>
     );
   }

@@ -9,6 +9,8 @@ export interface SiteReview {
   rating: number;
   comment: string;
   date: string;
+  /** The day the order was placed. */
+  soldOn?: string | null;
   phone: string;
   phoneImage: string;
   storage: string;

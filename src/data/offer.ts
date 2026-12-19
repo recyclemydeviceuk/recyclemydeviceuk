@@ -20,6 +20,27 @@ export interface RecyclerOffer {
   returnFee?: number;
   postageLabel?: boolean;
   postagePack?: boolean;
+  /** What each condition means to this recycler, in its own words. Missing ones use CONDITION_DETAIL. */
+  conditions?: Partial<Record<ConditionKey, string>>;
+}
+
+export const CONDITION_KEYS = ['new', 'good', 'poor', 'broken'] as const;
+export type ConditionKey = (typeof CONDITION_KEYS)[number];
+export const MAX_CONDITION_TEXT = 500;
+
+/** Our standard wording for each condition, shown when a recycler has not written its own. */
+export const CONDITION_DETAIL: Record<ConditionKey, string> = {
+  new: 'Looks as if it has just come out of the box, with no scratches, scuffs or marks anywhere. It turns on and everything works, including the screen, cameras, buttons, speakers, charging and Face ID or fingerprint.',
+  good: 'Light scratches or scuffs that you only notice up close are fine. The glass is not cracked, the phone turns on and everything works properly, including the screen, cameras, buttons, speakers and charging.',
+  poor: 'Clear scratches, scuffs or small dents that you can see straight away, but no cracked glass. The phone turns on and everything still works properly.',
+  broken: 'A cracked screen or back, a bent frame, or something that does not work, such as a camera, button, speaker or the charging port. The phone must still turn on.',
+};
+
+/** What a condition means to a recycler: its own words when it wrote some, otherwise ours. */
+export function conditionText(offer: RecyclerOffer | undefined, condition: string) {
+  const key = condition.trim().toLowerCase() as ConditionKey;
+  const own = offer?.conditions?.[key]?.trim() || '';
+  return { own: Boolean(own), text: own || CONDITION_DETAIL[key] || '' };
 }
 
 export interface TermsSection {

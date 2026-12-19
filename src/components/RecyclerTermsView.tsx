@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { offerFacts, RecyclerOffer, RecyclerTerms } from '../data/offer';
+import { CONDITION_KEYS, conditionText, offerFacts, RecyclerOffer, RecyclerTerms } from '../data/offer';
 import TermsText from './TermsText';
 
 interface RecyclerTermsViewProps {
@@ -28,6 +28,20 @@ export default function RecyclerTermsView({ name, offer, terms }: RecyclerTermsV
           </div>
         ))}
       </dl>
+
+      {offer?.conditions && Object.keys(offer.conditions).length > 0 && (
+        <section>
+          <h3 className="font-bold text-ink-1000">How {name} grades phones</h3>
+          <dl className="mt-2 space-y-3 text-sm leading-relaxed">
+            {CONDITION_KEYS.map((key) => (
+              <div key={key}>
+                <dt className="font-semibold capitalize text-ink-1000">{key}</dt>
+                <dd className="whitespace-pre-line text-ink-700">{conditionText(offer, key).text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {terms ? (
         <>

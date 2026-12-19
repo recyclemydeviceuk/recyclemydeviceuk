@@ -347,6 +347,12 @@ export default function TrackOrder() {
                     </div>
                   ))}
                 </dl>
+                {order.condition && order.offerTerms?.conditionMeaning && (
+                  <div className="mt-4 rounded-2xl bg-ink-100 p-4 text-sm">
+                    <p className="font-semibold text-ink-1000">What counts as {order.condition.toLowerCase()} for {order.recycler.name}</p>
+                    <p className="mt-1 whitespace-pre-line leading-relaxed text-ink-700">{order.offerTerms.conditionMeaning}</p>
+                  </div>
+                )}
                 {order.recycler.id && (
                   <button type="button" onClick={() => setReadingTerms(true)} className="mt-3 text-sm font-semibold text-brand-700 underline underline-offset-2">
                     {order.recycler.name}’s terms

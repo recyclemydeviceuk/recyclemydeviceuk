@@ -11,7 +11,7 @@ import { orderAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
 import { ApiFailure, loadVerifiedEmail, saveVerifiedEmail, VerifiedEmail } from '../services/checkoutEmail';
 import Seo from '../seo/Seo';
-import { offerFacts, paidLabel } from '../data/offer';
+import { conditionText, offerFacts, paidLabel } from '../data/offer';
 import { usePublicTerms } from '../hooks/usePublicTerms';
 
 const TermsModal = lazy(() => import('../components/TermsModal'));
@@ -476,6 +476,12 @@ export default function Checkout() {
                     </div>
                   ))}
                 </dl>
+                {recyclerTerms && conditionText(offer, cartItem.condition).text && (
+                  <div className="mt-4 rounded-xl bg-white p-3 text-xs leading-relaxed text-ink-700">
+                    <p className="font-semibold text-ink-1000">What counts as {cartItem.condition.toLowerCase()}?</p>
+                    <p className="mt-1 whitespace-pre-line">{conditionText(offer, cartItem.condition).text}</p>
+                  </div>
+                )}
 
                 <div className="mt-5 flex items-center justify-between gap-3 border-t border-ink-200 pt-5">
                   <span className="text-sm text-ink-500">Selling to</span>

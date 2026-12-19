@@ -45,7 +45,7 @@ interface OrderDetail {
   receivedAt?: string;
   completedAt?: string;
   termsAccepted?: { version: number; at: string };
-  offerTerms?: { payPeriod?: PayPeriod; priceHeldDays?: number; returnFee?: number };
+  offerTerms?: { payPeriod?: PayPeriod; priceHeldDays?: number; returnFee?: number; conditionMeaning?: string };
   counterOffer?: { originalPrice: number; amendedPrice: number; reason?: string; status: string; createdAt: string; respondedAt?: string } | null;
 }
 
@@ -307,6 +307,14 @@ export default function OrderDetails() {
                 </div>
               ))}
             </dl>
+            {order.deviceCondition && (
+              <div className="mt-3 rounded-xl bg-ink-100 p-3 text-sm">
+                <p className="font-semibold text-ink-1000">What counts as {order.deviceCondition.toLowerCase()}</p>
+                <p className="mt-1 whitespace-pre-line leading-relaxed text-ink-700">
+                  {order.offerTerms?.conditionMeaning || 'The recycler used our standard wording.'}
+                </p>
+              </div>
+            )}
           </section>
 
           {offer && (

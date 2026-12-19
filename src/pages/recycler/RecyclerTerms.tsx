@@ -7,7 +7,20 @@ import { useNotice } from '../../components/panel/Notice';
 import PanelPage from '../../components/panel/PanelPage';
 import RecyclerTermsView from '../../components/RecyclerTermsView';
 import { useRecycler } from '../../contexts/RecyclerContext';
-import { PAY_PERIODS, PayPeriod, paidLabel, PRICE_HELD_DAYS, RecyclerOffer, RecyclerTerms, returnLabel, TermsSection } from '../../data/offer';
+import {
+  CONDITION_DETAIL,
+  CONDITION_KEYS,
+  ConditionKey,
+  MAX_CONDITION_TEXT,
+  PAY_PERIODS,
+  PayPeriod,
+  paidLabel,
+  PRICE_HELD_DAYS,
+  RecyclerOffer,
+  RecyclerTerms,
+  returnLabel,
+  TermsSection,
+} from '../../data/offer';
 import { useLoad } from '../../hooks/useLoad';
 import { recyclerAPI } from '../../services/api';
 import { ApiResult } from '../../services/apiTypes';
@@ -41,6 +54,9 @@ function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: 
     postageLabel: saved.postageLabel !== false,
     postagePack: saved.postagePack !== false,
   });
+  const [conditions, setConditions] = useState<Record<ConditionKey, string>>(() =>
+    Object.fromEntries(CONDITION_KEYS.map((key) => [key, saved.conditions?.[key] || ''])) as Record<ConditionKey, string>,
+  );
   const [fee, setFee] = useState(String(saved.returnFee ?? 0));
   const [saving, setSaving] = useState(false);
 
@@ -48,7 +64,7 @@ function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: 
     event.preventDefault();
     setSaving(true);
     try {
-      const response = (await recyclerAPI.terms.saveOffer({ ...offer, returnFee: Number(fee) })) as ApiResult<RecyclerOffer>;
+      const response = (await recyclerAPI.terms.saveOffer({ ...offer, returnFee: Number(fee), conditions })) as ApiResult<RecyclerOffer>;
       notify('Saved. Customers see this next to your prices.');
       if (response.data) onSaved(response.data);
     } catch (failure) {
@@ -122,6 +138,40 @@ function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: 
           ))}
         </fieldset>
       </div>
+
+      <fieldset className="border-t border-ink-200 pt-5">
+        <legend className="sr-only">What each condition means to you</legend>
+        <h3 aria-hidden="true" className="font-bold text-ink-1000">
+          What each condition means to you
+        </h3>
+        <p className="mt-1 text-sm text-ink-600">
+          Customers read this under the condition buttons when your offer is chosen, and it is saved with every order. Leave a box empty to use
+          our standard wording, shown in grey.
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {CONDITION_KEYS.map((key) => {
+            const label = `${key[0].toUpperCase()}${key.slice(1)}`;
+            return (
+              <label key={key} className="block">
+                <span className="mb-1.5 flex items-baseline justify-between gap-3 text-sm font-medium text-ink-800">
+                  {label}
+                  <span className="text-xs font-normal tabular-nums text-ink-500">
+                    {conditions[key].length}/{MAX_CONDITION_TEXT}
+                  </span>
+                </span>
+                <textarea
+                  rows={4}
+                  maxLength={MAX_CONDITION_TEXT}
+                  value={conditions[key]}
+                  placeholder={CONDITION_DETAIL[key]}
+                  onChange={(event) => setConditions({ ...conditions, [key]: event.target.value })}
+                  className="panel-input w-full resize-y leading-relaxed"
+                />
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink-200 pt-5">
         <p className="text-sm text-ink-600">

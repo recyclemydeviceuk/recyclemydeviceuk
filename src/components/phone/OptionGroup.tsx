@@ -13,8 +13,8 @@ interface OptionGroupProps {
   columns: number;
   /** A second line under each option, such as its price. */
   detail?: (option: string) => string;
-  /** A short note under the buttons. */
-  note?: string;
+  /** A short note under the buttons, or a box of its own. */
+  note?: ReactNode;
   /** A small icon above each option's name. */
   icon?: (option: string) => ReactNode;
 }
@@ -62,7 +62,7 @@ export default function OptionGroup({ title, hint, options, value, onChange, col
           </label>
         ))}
       </div>
-      {note && <p className="mt-3 text-xs text-ink-600">{note}</p>}
+      {typeof note === 'string' ? <p className="mt-3 text-xs text-ink-600">{note}</p> : note}
     </fieldset>
   );
 }

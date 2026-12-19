@@ -1,10 +1,11 @@
 import { ChevronLeft, Loader2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs';
 import FaqList, { FaqItem } from '../components/FaqList';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
+import ConditionNote from '../components/phone/ConditionNote';
 import OfferCard from '../components/phone/OfferCard';
 import OptionGroup from '../components/phone/OptionGroup';
 import { conditionIcon, networkIcon, storageIcon } from '../components/phone/OptionIcons';
@@ -16,9 +17,11 @@ import ReviewsWidget from '../components/ReviewsWidget';
 import { useCart } from '../contexts/CartContext';
 import Seo, { Crumb } from '../seo/Seo';
 import { brandPath, PhoneGroup, phonePath, shortName, withArticle } from '../seo/phones';
-import { bestPrice, CONDITION_MEANING, CONDITIONS, Condition, offersFor, pounds, topPrice, UNLOCKED } from '../seo/prices';
+import { bestPrice, CONDITIONS, offersFor, pounds, topPrice, UNLOCKED } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices, getLivePrices } from '../services/livePrices';
+
+const TermsModal = lazy(() => import('../components/TermsModal'));
 
 interface PhoneDetailProps {
   device: CatalogueDevice;
@@ -44,6 +47,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
   const [condition, setCondition] = useState(conditionOptions.includes('Good') ? 'Good' : conditionOptions[0]);
   const [recyclerId, setRecyclerId] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
+  const [readingTerms, setReadingTerms] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [sellInView, setSellInView] = useState(true);
   const card = useRef<HTMLDivElement>(null);
@@ -189,7 +193,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
             />
             <OptionGroup
               title="Condition"
-              note={CONDITION_MEANING[condition as Condition]}
+              note={<ConditionNote condition={condition} recycler={chosen?.recycler} onReadTerms={() => setReadingTerms(true)} />}
               options={conditionOptions}
               value={condition}
               onChange={choose(setCondition)}
@@ -208,6 +212,11 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
           >
             <OfferCard offers={offers} chosen={chosen} onChoose={choose(setRecyclerId)} onSell={sell} checking={checking} notice={notice} />
           </div>
+          {readingTerms && chosen && (
+            <Suspense fallback={null}>
+              <TermsModal recyclerId={chosen.recycler.id} name={chosen.recycler.name} onClose={() => setReadingTerms(false)} />
+            </Suspense>
+          )}
         </div>
 
         <ReviewsWidget hideWhenEmpty className="mt-16 sm:mt-24" />

@@ -12,7 +12,7 @@ export interface TrackedOrder {
   postageOption: string;
   recycler: { id?: string; name: string; logo: string };
   /** What the recycler promised on the day of the order. */
-  offerTerms?: { payPeriod?: PayPeriod; priceHeldDays?: number; returnFee?: number } | null;
+  offerTerms?: { payPeriod?: PayPeriod; priceHeldDays?: number; returnFee?: number; conditionMeaning?: string } | null;
   /** The version of the recycler's terms the customer agreed to. 0 when it had none of its own. */
   termsVersion?: number | null;
   status: { name: string; label: string; description: string; nextSteps: string };

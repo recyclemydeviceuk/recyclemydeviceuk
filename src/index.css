@@ -127,6 +127,23 @@ body {
   .prose-site li {
     @apply leading-relaxed text-ink-600;
   }
+
+  /* Tables in articles: a green header row and a line under each row */
+  .prose-site table {
+    @apply my-6 border-collapse text-left text-sm;
+  }
+
+  .prose-site th {
+    @apply border-b-2 border-brand bg-brand-50 px-3 py-2.5 align-bottom font-semibold text-ink-1000 sm:px-4;
+  }
+
+  .prose-site td {
+    @apply border-b border-ink-200 px-3 py-3 align-top leading-relaxed text-ink-600 sm:px-4;
+  }
+
+  .prose-site td:first-child {
+    @apply font-medium text-ink-1000;
+  }
 }
 
 /* ------------------------------------------------------------------ */

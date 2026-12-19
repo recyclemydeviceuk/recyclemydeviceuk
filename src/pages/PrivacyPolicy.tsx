@@ -210,12 +210,6 @@ const sections: PolicySection[] = [
               privacy@recyclemydevice.co.uk
             </a>
           </li>
-          <li>
-            <strong>Phone:</strong>{' '}
-            <a href="tel:03301234567" className="link-underline">
-              0330 123 4567
-            </a>
-          </li>
         </ul>
       </>
     ),

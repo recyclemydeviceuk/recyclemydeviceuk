@@ -1,3 +1,4 @@
+import type { PayPeriod } from '../data/offer';
 import { customerAPI } from './api';
 import { ApiResult } from './apiTypes';
 
@@ -9,7 +10,11 @@ export interface TrackedOrder {
   condition: string;
   amount: number;
   postageOption: string;
-  recycler: { name: string; logo: string };
+  recycler: { id?: string; name: string; logo: string };
+  /** What the recycler promised on the day of the order. */
+  offerTerms?: { payPeriod?: PayPeriod; priceHeldDays?: number; returnFee?: number } | null;
+  /** The version of the recycler's terms the customer agreed to. 0 when it had none of its own. */
+  termsVersion?: number | null;
   status: { name: string; label: string; description: string; nextSteps: string };
   /** What the customer told us about posting their phone. */
   sent: { answer: 'yes' | 'no'; at: string } | null;

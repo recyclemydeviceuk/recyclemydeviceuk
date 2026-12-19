@@ -1,4 +1,4 @@
-import { Lock, Menu, Phone, Search, X } from 'lucide-react';
+import { Lock, Menu, Search, X } from 'lucide-react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Logo from './Logo';
@@ -101,14 +101,6 @@ export default function Header({ variant = 'default' }: HeaderProps) {
               </form>
             )}
 
-            <a
-              href="tel:08001234567"
-              className="hidden h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-ink-1000 transition-colors hover:text-brand-700 md:flex"
-            >
-              <Phone className="h-4 w-4" />
-              <span className="hidden 2xl:inline">0800 123 4567</span>
-            </a>
-
             <Link to="/sell-your-phone" className="btn-accent hidden h-11 px-5 sm:inline-flex">
               Get a quote
             </Link>
@@ -163,15 +155,9 @@ export default function Header({ variant = 'default' }: HeaderProps) {
                 </NavLink>
               ))}
             </nav>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <a href="tel:08001234567" className="btn-outline h-12">
-                <Phone className="h-4 w-4" />
-                Call us
-              </a>
-              <Link to="/sell-your-phone" className="btn-accent h-12">
-                Get a quote
-              </Link>
-            </div>
+            <Link to="/sell-your-phone" className="btn-accent mt-2 h-12 w-full">
+              Get a quote
+            </Link>
           </div>
         )}
       </div>

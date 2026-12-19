@@ -1,4 +1,4 @@
-import { CloudOff, Mail, MapPin, Phone, Unlock } from 'lucide-react';
+import { CloudOff, Mail, MapPin, Unlock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FOOTER_CITIES, FOOTER_REGIONS } from '../data/footerPlaces';
 import phoneNames from '../data/phoneNames.json';
@@ -82,13 +82,6 @@ export default function Footer() {
               </p>
               <div className="mt-6 flex items-center gap-3">
                 <a
-                  href="tel:03301234567"
-                  aria-label="Call us"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-1000 transition-colors hover:border-brand"
-                >
-                  <Phone className="h-4 w-4" />
-                </a>
-                <a
                   href="mailto:support@recyclemydevice.co.uk"
                   aria-label="Email us"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-1000 transition-colors hover:border-brand"
@@ -132,12 +125,6 @@ export default function Footer() {
             <div>
               <h2 className="mb-4 text-base font-bold text-ink-1000">Contact</h2>
               <ul className="space-y-3 text-sm text-ink-600">
-                <li className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 flex-shrink-0 text-ink-1000" />
-                  <a href="tel:03301234567" className="transition-colors hover:text-brand-700">
-                    0330 123 4567
-                  </a>
-                </li>
                 <li className="flex items-center gap-3">
                   <Mail className="h-4 w-4 flex-shrink-0 text-ink-1000" />
                   <a

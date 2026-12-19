@@ -8,6 +8,7 @@ import { useNotice } from '../../components/panel/Notice';
 import PanelPage from '../../components/panel/PanelPage';
 import { useLoad } from '../../hooks/useLoad';
 import { adminAPI } from '../../services/api';
+import { offerFacts, PayPeriod } from '../../data/offer';
 import { dateTime, errorText, money, titleCase } from '../../utils/format';
 import { StatusOption } from './Orders';
 
@@ -43,6 +44,8 @@ interface OrderDetail {
   createdAt: string;
   receivedAt?: string;
   completedAt?: string;
+  termsAccepted?: { version: number; at: string };
+  offerTerms?: { payPeriod?: PayPeriod; priceHeldDays?: number; returnFee?: number };
   counterOffer?: { originalPrice: number; amendedPrice: number; reason?: string; status: string; createdAt: string; respondedAt?: string } | null;
 }
 
@@ -282,6 +285,28 @@ export default function OrderDetails() {
                 ))}
               </ol>
             )}
+          </section>
+
+          <section className="card p-5 sm:p-6">
+            <h2 className="text-lg font-bold text-ink-1000">What the customer agreed to</h2>
+            <dl className="mt-3 divide-y divide-ink-100 text-sm">
+              {[
+                [
+                  'Terms',
+                  order.termsAccepted
+                    ? order.termsAccepted.version
+                      ? `${order.recyclerId?.companyName || order.recyclerName}’s terms, version ${order.termsAccepted.version}`
+                      : 'Our terms only (the recycler had none yet)'
+                    : 'Placed before customers were asked',
+                ],
+                ...offerFacts(order.offerTerms),
+              ].map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-4 py-2">
+                  <dt className="text-ink-600">{label}</dt>
+                  <dd className="text-right font-medium text-ink-1000">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
 
           {offer && (

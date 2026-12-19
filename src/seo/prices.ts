@@ -1,3 +1,5 @@
+import type { RecyclerOffer } from '../data/offer';
+
 export const CONDITIONS = ['New', 'Good', 'Poor', 'Broken'] as const;
 export type Condition = (typeof CONDITIONS)[number];
 
@@ -23,6 +25,10 @@ export interface RecyclerPrices {
   usps: string[];
   /** Recycle Score: the average of its approved reviews. Null until it has one. */
   score: RecycleScore | null;
+  /** How fast it pays, how long it holds a price, its return fee and postage. Empty until the recycler sets them. */
+  offer?: RecyclerOffer;
+  /** Whether it has published its own terms. */
+  hasTerms?: boolean;
   /** storage -> condition (lower case) -> price, for unlocked phones */
   storage: StoragePrices;
   /** The same for other networks, only where the recycler set a price of its own. */
@@ -38,7 +44,7 @@ export const UNLOCKED = 'Unlocked';
 export type PriceList = RecyclerPrices[];
 
 export interface ApiPricing {
-  recycler: { id: string; name: string; city?: string; logo?: string; usps?: string[]; score?: RecycleScore | null };
+  recycler: { id: string; name: string; city?: string; logo?: string; usps?: string[]; score?: RecycleScore | null; offer?: RecyclerOffer; hasTerms?: boolean };
   storagePricing: { storage: string; network?: string; conditions: Record<string, number> }[];
   networksOff?: string[];
 }
@@ -67,6 +73,8 @@ export function toPriceList(pricing: ApiPricing[]): PriceList {
         logo: recycler.logo || '',
         usps: recycler.usps || [],
         score: recycler.score || null,
+        ...(recycler.offer && Object.keys(recycler.offer).length > 0 && { offer: recycler.offer }),
+        ...(recycler.hasTerms && { hasTerms: true }),
         storage: byStorage(storagePricing.filter(({ network }) => !network || network === UNLOCKED)),
         ...(locked.length > 0 && {
           networks: Object.fromEntries(

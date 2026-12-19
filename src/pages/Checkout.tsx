@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Banknote, Check, Landmark, Loader2, Package, Printer, ShieldCheck, Trash2, Truck } from 'lucide-react';
 import Header from '../components/Header';
@@ -11,6 +11,10 @@ import { orderAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
 import { ApiFailure, loadVerifiedEmail, saveVerifiedEmail, VerifiedEmail } from '../services/checkoutEmail';
 import Seo from '../seo/Seo';
+import { offerFacts, paidLabel } from '../data/offer';
+import { usePublicTerms } from '../hooks/usePublicTerms';
+
+const TermsModal = lazy(() => import('../components/TermsModal'));
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -38,6 +42,18 @@ export default function Checkout() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [orderCompleted, setOrderCompleted] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const [readingTerms, setReadingTerms] = useState(false);
+  const { data: recyclerTerms } = usePublicTerms(cartItem?.recyclerId);
+  const offer = recyclerTerms?.offer;
+  const labelOk = offer?.postageLabel !== false;
+  const packOk = offer?.postagePack !== false;
+
+  // Only the postage this recycler offers
+  useEffect(() => {
+    if (postageOption === 'print_label' && !labelOk && packOk) setPostageOption('send_pack');
+    if (postageOption === 'send_pack' && !packOk && labelOk) setPostageOption('print_label');
+  }, [labelOk, packOk, postageOption]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -66,6 +82,10 @@ export default function Checkout() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!cartItem || !verifiedEmail) return;
+    if (!agreed) {
+      setError(`Please agree to ${cartItem.recyclerName}’s terms to place your order.`);
+      return;
+    }
 
     setSubmitting(true);
     setError(null);
@@ -88,6 +108,7 @@ export default function Checkout() {
         city: formData.city,
         postcode: formData.postcode,
         deviceNotes: formData.orderNotes,
+        acceptedTerms: agreed,
       };
 
       // Submit order to backend
@@ -210,7 +231,14 @@ export default function Checkout() {
       title: 'Send me a postage pack',
       text: "We'll post you a free prepaid packaging kit",
     },
-  ];
+  ].filter(({ value }) => (value === 'print_label' ? labelOk : packOk));
+  const facts = offerFacts(offer);
+  const paid = paidLabel(offer?.payPeriod);
+  const termsLink = (
+    <button type="button" onClick={() => setReadingTerms(true)} className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
+      {cartItem.recyclerName}’s terms
+    </button>
+  );
 
   return (
     <div className="min-h-screen bg-white">
@@ -338,7 +366,7 @@ export default function Checkout() {
 
                 <section className="border-t border-ink-200 pt-10">
                   {sectionHeading(5, 'Postage', 'How would you like to send your device?')}
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className={`grid gap-3 ${postageChoices.length > 1 ? 'sm:grid-cols-2' : ''}`}>
                     {postageChoices.map(({ value, icon: Icon, title, text }) => {
                       const selected = postageOption === value;
                       return (
@@ -376,6 +404,22 @@ export default function Checkout() {
                 </section>
 
                 <div className="border-t border-ink-200 pt-8">
+                  <label className="mb-5 flex cursor-pointer items-start gap-3 rounded-2xl bg-ink-100 p-4 text-sm leading-relaxed text-ink-800">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={agreed}
+                      onChange={(event) => setAgreed(event.target.checked)}
+                      className="mt-0.5 h-5 w-5 flex-shrink-0 accent-brand"
+                    />
+                    <span>
+                      I agree to {termsLink} and the Recycle My Device{' '}
+                      <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline underline-offset-2">
+                        terms of use
+                      </a>
+                      . {cartItem.recyclerName} buys my phone and pays me.
+                    </span>
+                  </label>
                   <button type="submit" disabled={submitting} className="btn-accent h-14 w-full text-base">
                     {submitting ? (
                       <>
@@ -445,6 +489,18 @@ export default function Checkout() {
                   </span>
                 </div>
 
+                {facts.length > 0 && (
+                  <dl className="mt-4 grid grid-cols-3 gap-2">
+                    {facts.map(([label, value]) => (
+                      <div key={label} className="min-w-0 rounded-xl bg-white px-3 py-2">
+                        <dt className="truncate text-[11px] font-medium text-ink-500">{label === 'Return if re-valued' ? 'Returns' : label}</dt>
+                        <dd className="text-sm font-semibold text-ink-1000">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                <p className="mt-3 text-sm">{termsLink}</p>
+
                 <div className="mt-5 flex items-end justify-between rounded-2xl bg-white p-4">
                   <span className="text-sm font-medium text-ink-600">Offered price</span>
                   <span className="text-3xl font-bold tracking-tight text-ink-1000">
@@ -456,7 +512,7 @@ export default function Checkout() {
               <ul className="hidden space-y-3 rounded-3xl border border-ink-200 p-5 sm:block sm:p-6">
                 {[
                   { icon: Truck, title: 'Free postage included', text: 'Tracked and prepaid' },
-                  { icon: Banknote, title: 'Payment within 24 hours', text: 'Once your device is checked' },
+                  { icon: Banknote, title: paid || 'Paid by bank transfer', text: 'Once your device is checked' },
                   { icon: ShieldCheck, title: 'Data securely wiped', text: 'To industry standards' },
                 ].map(({ icon: Icon, title, text }) => (
                   <li key={title} className="flex items-center gap-3">
@@ -475,6 +531,11 @@ export default function Checkout() {
         </div>
       </div>
 
+      {readingTerms && (
+        <Suspense fallback={null}>
+          <TermsModal recyclerId={cartItem.recyclerId} name={cartItem.recyclerName} onClose={() => setReadingTerms(false)} />
+        </Suspense>
+      )}
       <Footer />
     </div>
   );

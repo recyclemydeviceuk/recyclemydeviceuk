@@ -20,7 +20,7 @@ const POINTS = [
   {
     icon: Banknote,
     title: 'Fast payment',
-    description: 'Get paid within 24 hours of your phone being received and checked.',
+    description: 'Each recycler shows how fast it pays, from the same day your phone is checked.',
   },
   {
     icon: ShieldCheck,

@@ -7,6 +7,7 @@ import DataTable, { Column } from '../../components/panel/DataTable';
 import Facts from '../../components/panel/Facts';
 import Field from '../../components/panel/Field';
 import Modal from '../../components/panel/Modal';
+import PartnerTerms from '../../components/panel/PartnerTerms';
 import { useNotice } from '../../components/panel/Notice';
 import PanelPage from '../../components/panel/PanelPage';
 import SearchBox from '../../components/panel/SearchBox';
@@ -202,6 +203,7 @@ function Partners() {
                 ))}
               </ul>
             )}
+            <PartnerTerms id={open._id} name={open.companyName} />
           </div>
         </Modal>
       )}

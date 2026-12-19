@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone, Mail, Clock, HelpCircle, FileText, Package, CheckCircle, AlertCircle, Loader2, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { Mail, Clock, HelpCircle, FileText, Package, CheckCircle, AlertCircle, Loader2, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -167,23 +167,6 @@ export default function ContactUs() {
           <div className="grid gap-6 lg:grid-cols-5 lg:gap-8">
             {/* Contact info */}
             <div className="grid content-start gap-4 md:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
-              {/* Phone Support */}
-              <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
-                <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
-                  <Phone className="h-5 w-5" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Phone Support</h2>
-                  <a
-                    href="tel:03301234567"
-                    className="inline-block py-2.5 text-base font-semibold text-ink-1000 underline-offset-4 hover:underline"
-                  >
-                    0330 123 4567
-                  </a>
-                  <p className="text-sm text-ink-600">Mon-Fri: 9am - 6pm</p>
-                </div>
-              </div>
-
               {/* Email Us */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
                 <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">

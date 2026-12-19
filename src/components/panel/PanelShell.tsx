@@ -36,8 +36,8 @@ export default function PanelShell({ brand, compactBrand, links, footer, onLogou
   };
 
   return (
-    <div className="min-h-screen bg-ink-50 lg:flex">
-      <div className="sticky top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-ink-200 bg-white px-4 lg:hidden">
+    <div className="min-h-screen bg-ink-50 lg:flex print:bg-white">
+      <div className="sticky top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-ink-200 bg-white px-4 lg:hidden print:hidden">
         {compactBrand}
         <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="rounded-xl p-2 text-ink-1000 hover:bg-ink-100">
           <Menu className="h-6 w-6" />
@@ -47,7 +47,7 @@ export default function PanelShell({ brand, compactBrand, links, footer, onLogou
       {open && <div className="fixed inset-0 z-40 bg-ink-1000/50 lg:hidden" onClick={() => setOpen(false)} />}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-ink-200 bg-white transition-transform lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-64 lg:flex-shrink-0 lg:translate-x-0 lg:transition-none ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col print:hidden border-r border-ink-200 bg-white transition-transform lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-64 lg:flex-shrink-0 lg:translate-x-0 lg:transition-none ${
           open ? 'translate-x-0' : 'invisible -translate-x-full lg:visible'
         }`}
       >

@@ -1,8 +1,11 @@
 import { Loader2 } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { offerFacts, paidLabel } from '../../data/offer';
 import { Offer, pounds } from '../../seo/prices';
 import Stars from '../Stars';
 import RollingPrice from './RollingPrice';
+
+const TermsModal = lazy(() => import('../TermsModal'));
 
 const SHOWN = 3;
 
@@ -73,6 +76,7 @@ interface OfferCardProps {
 /** The price, and every recycler's offer, best first. */
 export default function OfferCard({ offers, chosen, onChoose, onSell, checking, notice }: OfferCardProps) {
   const [all, setAll] = useState(false);
+  const [reading, setReading] = useState(false);
   const shown = all ? offers : offers.slice(0, SHOWN);
   const list = useGlide(shown.map(({ recycler }) => recycler.id).join());
   const best = offers[0];
@@ -87,6 +91,7 @@ export default function OfferCard({ offers, chosen, onChoose, onSell, checking, 
   }
 
   const behind = Math.round(best.price) - Math.round(chosen.price);
+  const facts = offerFacts(chosen.recycler.offer).map(([label, value]): [string, string] => [label === 'Return if re-valued' ? 'Returns' : label, value]);
 
   return (
     <>
@@ -115,10 +120,16 @@ export default function OfferCard({ offers, chosen, onChoose, onSell, checking, 
             <Logo name={recycler.name} src={recycler.logo} />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold text-ink-1000">{recycler.name}</span>
-              {recycler.score && (
-                <span className="flex items-center gap-1 text-xs text-ink-600">
-                  <Stars rating={recycler.score.average} size="h-3 w-3" />
-                  {recycler.score.average.toFixed(1)}
+              {(recycler.score || recycler.offer?.payPeriod) && (
+                <span className="flex items-center gap-1 truncate text-xs text-ink-600">
+                  {recycler.score && (
+                    <>
+                      <Stars rating={recycler.score.average} size="h-3 w-3" />
+                      {recycler.score.average.toFixed(1)}
+                    </>
+                  )}
+                  {recycler.score && recycler.offer?.payPeriod && <span aria-hidden="true">·</span>}
+                  {paidLabel(recycler.offer?.payPeriod)}
                 </span>
               )}
             </span>
@@ -130,6 +141,27 @@ export default function OfferCard({ offers, chosen, onChoose, onSell, checking, 
         <button type="button" onClick={() => setAll(true)} className="link-underline mt-3 text-sm">
           See all {offers.length} offers
         </button>
+      )}
+
+      <div className="mt-4 rounded-2xl bg-ink-100 px-4 py-3">
+        {facts.length > 0 && (
+          <dl className="grid grid-cols-3 gap-2">
+            {facts.map(([label, value]) => (
+              <div key={label} className="min-w-0">
+                <dt className="truncate text-[11px] font-medium text-ink-500">{label}</dt>
+                <dd className="text-sm font-semibold text-ink-1000">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <button type="button" onClick={() => setReading(true)} className={`text-sm font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800 ${facts.length ? 'mt-2' : ''}`}>
+          {chosen.recycler.name}’s terms
+        </button>
+      </div>
+      {reading && (
+        <Suspense fallback={null}>
+          <TermsModal recyclerId={chosen.recycler.id} name={chosen.recycler.name} onClose={() => setReading(false)} />
+        </Suspense>
       )}
 
       <button type="button" data-sell onClick={onSell} disabled={checking} className="btn-accent mt-5 w-full py-4 text-base">

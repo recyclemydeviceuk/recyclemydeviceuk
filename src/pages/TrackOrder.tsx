@@ -1,12 +1,15 @@
 import { Check, Loader2, Mail, Package, X } from 'lucide-react';
-import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { FormEvent, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { offerFacts } from '../data/offer';
 import Seo, { Crumb } from '../seo/Seo';
 import { getTrackedOrder, tellRecyclerSent, TrackedOrder } from '../services/tracking';
+
+const TermsModal = lazy(() => import('../components/TermsModal'));
 
 const CRUMBS: Crumb[] = [
   { name: 'Home', path: '/' },
@@ -187,6 +190,7 @@ export default function TrackOrder() {
   const [input, setInput] = useState(asked);
   const [order, setOrder] = useState<TrackedOrder | null>(null);
   const [loading, setLoading] = useState(false);
+  const [readingTerms, setReadingTerms] = useState(false);
   const [error, setError] = useState('');
   const result = useRef<HTMLDivElement>(null);
 
@@ -332,6 +336,7 @@ export default function TrackOrder() {
                 <dl className="mt-6 divide-y divide-ink-200 border-y border-ink-200 text-sm">
                   {[
                     ['Selling to', order.recycler.name],
+                    ...offerFacts(order.offerTerms || undefined),
                     ['Postage', order.postageOption === 'send_pack' ? 'Pack sent to you' : 'Label to print'],
                     ['Order placed', day(order.placedAt)],
                     ...(order.trackingNumber ? [['Tracking number', order.trackingNumber]] : []),
@@ -342,6 +347,22 @@ export default function TrackOrder() {
                     </div>
                   ))}
                 </dl>
+                {order.recycler.id && (
+                  <button type="button" onClick={() => setReadingTerms(true)} className="mt-3 text-sm font-semibold text-brand-700 underline underline-offset-2">
+                    {order.recycler.name}’s terms
+                  </button>
+                )}
+                {readingTerms && order.recycler.id && (
+                  <Suspense fallback={null}>
+                    <TermsModal
+                      recyclerId={order.recycler.id}
+                      name={order.recycler.name}
+                      version={order.termsVersion || undefined}
+                      offer={order.offerTerms || undefined}
+                      onClose={() => setReadingTerms(false)}
+                    />
+                  </Suspense>
+                )}
                 <div className="mt-5 flex items-end justify-between gap-3">
                   <span className="text-sm font-medium text-ink-600">Price</span>
                   <span className="text-3xl font-bold tracking-tight text-ink-1000">£{order.amount.toFixed(2)}</span>

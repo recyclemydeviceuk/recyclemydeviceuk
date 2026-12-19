@@ -452,6 +452,26 @@ export const adminAPI = {
       api.put('/admin/accounts/fees', fees),
   },
 
+  // What recyclers owe: charges, invoices and payments
+  billing: {
+    get: () => api.get('/admin/billing'),
+    saveSettings: (settings: unknown) => api.put('/admin/billing/settings', settings),
+    charges: (params: { month?: string; recyclerId?: string; queries?: 1 }) => api.get('/admin/billing/charges', { params }),
+    waive: (id: string, reason: string) => api.post(`/admin/billing/charges/${id}/waive`, { reason }),
+    restore: (id: string) => api.post(`/admin/billing/charges/${id}/restore`),
+    decline: (id: string, answer: string) => api.post(`/admin/billing/charges/${id}/decline`, { answer }),
+    issue: (month: string) => api.post('/admin/billing/invoices/issue', { month }),
+    invoice: (id: string) => api.get(`/admin/billing/invoices/${id}`),
+    recordPayment: (id: string, payment: { amount: number; paidAt: string; method: string; reference: string }) =>
+      api.post(`/admin/billing/invoices/${id}/payments`, payment),
+    removePayment: (id: string, paymentId: string) => api.delete(`/admin/billing/invoices/${id}/payments/${paymentId}`),
+    void: (id: string, reason: string) => api.post(`/admin/billing/invoices/${id}/void`, { reason }),
+    remind: (id: string) => api.post(`/admin/billing/invoices/${id}/remind`),
+  },
+
+  /** A recycler's promises to customers and its own terms */
+  recyclerTerms: (id: string) => api.get(`/admin/recyclers/${id}/terms`),
+
   // The lists on the Utilities page. Each has its own address, for example "storage-options".
   utilities: {
     list: (name: UtilityList) =>
@@ -569,6 +589,22 @@ export const recyclerAPI = {
       api.get(`/recycler/accounts/${month}`),
   },
 
+  // What the recycler owes us
+  billing: {
+    get: () => api.get('/recycler/billing'),
+    charges: (month: string) => api.get('/recycler/billing/charges', { params: { month } }),
+    query: (id: string, reason: string) => api.post(`/recycler/billing/charges/${id}/query`, { reason }),
+    invoice: (id: string) => api.get(`/recycler/billing/invoices/${id}`),
+    saidPaid: (id: string, reference: string) => api.post(`/recycler/billing/invoices/${id}/paid`, { reference }),
+  },
+
+  // Promises to customers and the recycler's own terms
+  terms: {
+    get: () => api.get('/recycler/terms'),
+    saveOffer: (offer: unknown) => api.put('/recycler/terms/offer', offer),
+    publish: (sections: { heading: string; body: string }[]) => api.put('/recycler/terms', { sections }),
+  },
+
   // Reviews
   reviews: {
     getAll: (params?: any) => 
@@ -654,6 +690,10 @@ export const pricingAPI = {
 
   /** Every phone's prices in one go */
   getAllPrices: () => api.get('/customer/pricing'),
+
+  /** A recycler's promises and its own terms */
+  getRecyclerTerms: (recyclerId: string, version?: number) =>
+    api.get(`/customer/recyclers/${recyclerId}/terms`, { params: version ? { version } : undefined }),
 };
 
 export const orderAPI = {

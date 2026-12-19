@@ -1,4 +1,4 @@
-import { HelpCircle, LayoutDashboard, Package, PoundSterling, ShoppingBag, Star, User } from 'lucide-react';
+import { FileText, HelpCircle, LayoutDashboard, Package, PoundSterling, ShoppingBag, Star, User } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { RecyclerProvider, useRecycler } from '../../contexts/RecyclerContext';
@@ -12,6 +12,7 @@ const LINKS: PanelLink[] = [
   { to: '/recycler/orders', label: 'Orders', icon: ShoppingBag },
   { to: '/recycler/accounts', label: 'Accounts', icon: PoundSterling },
   { to: '/recycler/devices-accepted', label: 'Devices We Accept', icon: Package },
+  { to: '/recycler/terms', label: 'Terms & Payment', icon: FileText },
   { to: '/recycler/reviews', label: 'Reviews', icon: Star },
   { to: '/recycler/profile', label: 'Profile', icon: User },
   { to: '/recycler/support', label: 'Help & Support', icon: HelpCircle },

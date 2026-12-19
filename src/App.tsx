@@ -30,6 +30,7 @@ const AdminOTP = lazy(() => import('./pages/AdminOTP'));
 const Devices = lazy(() => import('./pages/admin/Devices'));
 const DeviceEditor = lazy(() => import('./pages/admin/DeviceEditor'));
 const AdminAccounts = lazy(() => import('./pages/admin/AdminAccounts'));
+const AdminInvoice = lazy(() => import('./pages/admin/AdminInvoice'));
 const Orders = lazy(() => import('./pages/admin/Orders'));
 const OrderDetails = lazy(() => import('./pages/admin/OrderDetails'));
 const UtilitiesManagement = lazy(() => import('./pages/admin/UtilitiesManagement'));
@@ -47,6 +48,8 @@ const RecyclerVerifyEmail = lazy(() => import('./pages/recycler/RecyclerVerifyEm
 const RecyclerDashboard = lazy(() => import('./pages/recycler/RecyclerDashboard'));
 const RecyclerOrders = lazy(() => import('./pages/recycler/RecyclerOrders'));
 const RecyclerAccounts = lazy(() => import('./pages/recycler/RecyclerAccounts'));
+const RecyclerInvoice = lazy(() => import('./pages/recycler/RecyclerInvoice'));
+const RecyclerTermsPage = lazy(() => import('./pages/recycler/RecyclerTerms'));
 const RecyclerProfile = lazy(() => import('./pages/recycler/RecyclerProfile'));
 const RecyclerSupport = lazy(() => import('./pages/recycler/RecyclerSupport'));
 const RecyclerDevicesAccepted = lazy(() => import('./pages/recycler/RecyclerDevicesAccepted'));
@@ -93,6 +96,8 @@ function App() {
           <Route path="/recycler/dashboard" element={<RecyclerDashboard />} />
           <Route path="/recycler/orders" element={<RecyclerOrders />} />
           <Route path="/recycler/accounts" element={<RecyclerAccounts />} />
+          <Route path="/recycler/accounts/invoices/:id" element={<RecyclerInvoice />} />
+          <Route path="/recycler/terms" element={<RecyclerTermsPage />} />
           <Route path="/recycler/devices-accepted" element={<RecyclerDevicesAccepted />} />
           <Route path="/recycler/reviews" element={<RecyclerReviews />} />
           <Route path="/recycler/profile" element={<RecyclerProfile />} />
@@ -107,6 +112,7 @@ function App() {
           <Route path="/panel/orders" element={<Orders />} />
           <Route path="/panel/orders/:id" element={<OrderDetails />} />
           <Route path="/panel/accounts" element={<AdminAccounts />} />
+          <Route path="/panel/accounts/invoices/:id" element={<AdminInvoice />} />
           <Route path="/panel/devices" element={<Devices />} />
           <Route path="/panel/devices/add" element={<DeviceEditor />} />
           <Route path="/panel/devices/edit/:id" element={<DeviceEditor />} />

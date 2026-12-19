@@ -1,4 +1,4 @@
-import { Clock, LucideIcon, Mail, Phone } from 'lucide-react';
+import { Clock, LucideIcon, Mail } from 'lucide-react';
 import { ReactNode } from 'react';
 import PanelPage from '../../components/panel/PanelPage';
 
@@ -17,18 +17,12 @@ function Card({ icon: Icon, title, children }: { icon: LucideIcon; title: string
 export default function RecyclerSupport() {
   return (
     <PanelPage title="Help & Support" subtitle="Questions about an order, your prices or your account? Get in touch.">
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         <Card icon={Mail} title="Email us">
           <a href="mailto:support@recyclemydevice.co.uk" className="panel-link break-words text-base">
             support@recyclemydevice.co.uk
           </a>
           <p className="mt-1">We reply within 24 hours. Please include the order number if it’s about an order.</p>
-        </Card>
-        <Card icon={Phone} title="Call us">
-          <a href="tel:03301234567" className="panel-link text-base">
-            0330 123 4567
-          </a>
-          <p className="mt-1">Monday to Friday, 9am to 6pm</p>
         </Card>
         <Card icon={Clock} title="Opening hours">
           <dl className="space-y-1">

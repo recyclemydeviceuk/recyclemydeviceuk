@@ -5,7 +5,6 @@ import SellYourPhone from './pages/SellYourPhone';
 import HowItWorks from './pages/HowItWorks';
 import ContactUs from './pages/ContactUs';
 import FAQs from './pages/FAQs';
-import Reviews from './pages/Reviews';
 import TrackOrder from './pages/TrackOrder';
 import BecomeASeller from './pages/BecomeASeller';
 import SellPage, { OldPhoneAddress } from './pages/SellPage';
@@ -79,7 +78,6 @@ function App() {
         <Route path="/how-it-works" element={<HowItWorks />} />
         <Route path="/contact" element={<ContactUs />} />
         <Route path="/faqs" element={<FAQs />} />
-        <Route path="/reviews" element={<Reviews />} />
         <Route path="/track-order" element={<TrackOrder />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogDetail />} />

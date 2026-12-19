@@ -2,6 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/reviews",
+      "destination": "/#reviews",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/checkout",

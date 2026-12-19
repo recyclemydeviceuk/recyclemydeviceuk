@@ -1,20 +1,26 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MailCheck, PackageCheck, ShieldCheck } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import { countLabel, getReviews, ReviewsData, scoreWord } from '../services/reviews';
 import ReviewCard from './ReviewCard';
-import { ReviewsInvite } from './ReviewsWidget';
 import Stars from './Stars';
 
-// How many of the newest reviews the home page shows
-const SHOWN = 12;
+// How many of the newest reviews the home page shows. It is the only place reviews are listed.
+const SHOWN = 24;
 // The row of phone tiles only shows once there are enough to fill it
 const TILES_FROM = 4;
 
 // Runs to the screen edge on phones, and keeps the cards lined up with the page when scrolled
 const EDGE = '-mx-4 px-4 scroll-px-4 sm:-mx-6 sm:px-6 sm:scroll-px-6 lg:-mx-8 lg:px-8 lg:scroll-px-8';
 const NO_BAR = '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+
+// How a review gets here, shown until the first one is approved
+const HOW = [
+  { icon: PackageCheck, title: 'Sell your phone', text: 'Choose a recycler, post your phone for free and get paid.' },
+  { icon: MailCheck, title: 'Rate your recycler', text: 'Once your order is complete, we email you a link to give it 1 to 5 stars.' },
+  { icon: ShieldCheck, title: 'We check it, then it shows here', text: 'Our team reads every review. Good and bad ones both count.' },
+];
 
 const motion = (): ScrollBehavior => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
@@ -59,8 +65,38 @@ export default function HomeReviews({ built }: { built?: ReviewsData }) {
 
   if (!data || average === null || !reviews.length) {
     return (
-      <section className="site-container py-14 sm:py-20" aria-labelledby="reviews-heading">
-        <ReviewsInvite />
+      <section id="reviews" className="site-container scroll-mt-24 py-14 sm:py-20" aria-labelledby="reviews-heading">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 id="reviews-heading" className="section-title">
+              What sellers say
+            </h2>
+            <p className="mt-3 max-w-xl text-ink-600">
+              Reviews come only from people who sold a phone here, matched to their order. We’re new, so the first ones will appear here
+              soon.
+            </p>
+          </div>
+          <Link to="/review" className="btn-accent self-start sm:self-auto">
+            Leave a review
+          </Link>
+        </div>
+
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          {HOW.map(({ icon: Icon, title, text }, index) => (
+            <li key={title} className="flex flex-col rounded-3xl border border-ink-200 bg-white p-5 sm:p-6">
+              <span className="flex items-center justify-between">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+                  <Icon aria-hidden="true" className="h-6 w-6" />
+                </span>
+                <span aria-hidden="true" className="text-sm font-bold text-ink-400">
+                  {index + 1}/3
+                </span>
+              </span>
+              <h3 className="mt-5 text-lg font-bold text-ink-1000">{title}</h3>
+              <p className="mt-1.5 leading-relaxed text-ink-600">{text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
     );
   }
@@ -82,7 +118,7 @@ export default function HomeReviews({ built }: { built?: ReviewsData }) {
     'flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-1000 transition-colors hover:border-brand hover:text-brand-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 disabled:pointer-events-none disabled:opacity-35';
 
   return (
-    <section className="site-container py-14 sm:py-20" aria-labelledby="reviews-heading">
+    <section id="reviews" className="site-container scroll-mt-24 py-14 sm:py-20" aria-labelledby="reviews-heading">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 id="reviews-heading" className="section-title">
@@ -153,11 +189,8 @@ export default function HomeReviews({ built }: { built?: ReviewsData }) {
         ))}
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Link to="/reviews" className="btn-outline">
-          See all {countLabel(data.score.count)}
-        </Link>
-        <Link to="/review" className="link-underline text-sm">
+      <div className="mt-6">
+        <Link to="/review" className="btn-outline">
           Sold a phone with us? Leave a review
         </Link>
       </div>

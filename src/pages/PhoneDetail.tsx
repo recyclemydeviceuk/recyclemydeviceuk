@@ -230,7 +230,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
           <OffersTable offers={offers} checking={checking} onSell={sell} condition={condition} />
         </section>
 
-        <ReviewsWidget hideWhenEmpty className="mt-16 sm:mt-24" />
+        <ReviewsWidget className="mt-16 sm:mt-24" />
 
         {related.length > 0 && (
           <section className="mt-16 sm:mt-24" aria-labelledby="related-phones">

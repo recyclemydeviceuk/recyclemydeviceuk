@@ -47,6 +47,7 @@ export default function Home() {
       <Header />
       <Hero devices={devices} prices={prices} />
       <HowItWorks />
+      <HomeReviews built={built?.reviews} />
       <BrandShowcase brands={brands} devices={phones} />
       <PopularDevices brands={brands} devices={phones} />
       <WhySellWithUs devices={devices} prices={prices} />
@@ -54,7 +55,6 @@ export default function Home() {
       <FreePostage />
       <PreparePhone />
       <WhatSetsUsApart />
-      <HomeReviews built={built?.reviews} />
       <SecondLife />
       <LatestArticles />
 

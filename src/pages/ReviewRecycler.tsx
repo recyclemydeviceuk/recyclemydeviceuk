@@ -96,11 +96,11 @@ export default function ReviewRecycler() {
             <h1 className="mt-5 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl">Thank you</h1>
             <Stars rating={rating} size="h-7 w-7" className="mt-4" />
             <p className="mx-auto mt-4 max-w-md text-ink-600">
-              We’ve got your review of {order?.recycler}. Our team will check it, then it’ll appear on our reviews page.
+              We’ve got your review of {order?.recycler}. Our team will check it, then it’ll appear on our home page.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link to="/reviews" className="btn-accent">
-                Read reviews
+              <Link to="/#reviews" className="btn-accent">
+                See reviews
               </Link>
               <Link to="/sell-your-phone" className="btn-outline">
                 Sell another phone

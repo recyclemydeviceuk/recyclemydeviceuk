@@ -148,7 +148,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
           {parent.name}
         </Link>
 
-        <div className="mt-3 grid gap-6 sm:mt-5 lg:grid-cols-[minmax(0,0.85fr),minmax(0,1.15fr)] lg:gap-10">
+        <div className="mt-3 grid grid-cols-1 gap-6 sm:mt-5 lg:grid-cols-[minmax(0,0.85fr),minmax(0,1.15fr)] lg:gap-10">
           {/* The phone */}
           <div className="flex aspect-[4/3] items-center justify-center rounded-3xl bg-ink-100 p-6 lg:sticky lg:top-28 lg:aspect-square lg:max-h-[30rem] lg:self-start">
             <img

@@ -165,9 +165,9 @@ export default function ContactUs() {
 
         {/* Main Content */}
         <section className="site-container py-12 sm:py-16">
-          <div className="grid gap-6 lg:grid-cols-5 lg:gap-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-8">
             {/* Contact info */}
-            <div className="grid content-start gap-4 md:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
+            <div className="grid min-w-0 grid-cols-1 content-start gap-4 md:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
               {/* Email Us */}
               <div className="card-muted flex items-start gap-4 p-5 sm:p-6">
                 <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
@@ -177,7 +177,7 @@ export default function ContactUs() {
                   <h2 className="text-base font-bold tracking-tight text-ink-1000 sm:text-lg">Email Us</h2>
                   <a
                     href="mailto:support@recyclemydevice.co.uk"
-                    className="inline-block break-words py-2.5 text-sm font-semibold text-ink-1000 underline-offset-4 hover:underline"
+                    className="inline-block py-2.5 text-sm font-semibold [overflow-wrap:anywhere] text-ink-1000 underline-offset-4 hover:underline"
                   >
                     support@recyclemydevice.co.uk
                   </a>

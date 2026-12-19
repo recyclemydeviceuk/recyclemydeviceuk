@@ -1,9 +1,8 @@
 import { Check, Landmark, Loader2, ShieldCheck, Trophy, Truck } from 'lucide-react';
-import { PAY_PERIODS, postageText, returnLabel } from '../../data/offer';
+import { conditionText, PAY_PERIODS, postageText, returnLabel } from '../../data/offer';
 import { Offer, pounds } from '../../seo/prices';
 import { countLabel } from '../../services/reviews';
 import Stars from '../Stars';
-import RowTerms from './RowTerms';
 
 interface OffersTableProps {
   offers: Offer[];
@@ -35,6 +34,8 @@ const facts = ({ recycler: { offer } }: Offer): [string, string][] => [
 
 /** Every offer for the chosen options, highest price first and marked. */
 export default function OffersTable({ offers, checking, onSell, condition }: OffersTableProps) {
+  // A recycler's own wording for the chosen condition; its terms are shown at checkout
+  const grading = (offer: Offer) => conditionText(offer.recycler.offer, condition);
   if (!offers.length) {
     return (
       <div className="rounded-3xl bg-ink-100 px-6 py-14 text-center">
@@ -131,7 +132,14 @@ export default function OffersTable({ offers, checking, onSell, condition }: Off
                 </button>
               </div>
 
-              <RowTerms recycler={recycler} condition={condition} />
+              {grading(offer).own && (
+                <p className="mt-4 border-t border-ink-200 pt-3 text-xs leading-relaxed text-ink-600 lg:col-span-full lg:mt-0">
+                  <span className="font-semibold text-ink-1000">
+                    What {recycler.name} counts as {condition.toLowerCase()}:
+                  </span>{' '}
+                  {grading(offer).text}
+                </p>
+              )}
             </li>
           );
         })}

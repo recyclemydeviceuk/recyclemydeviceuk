@@ -1,6 +1,7 @@
-import { lazy, Suspense, useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Banknote, Check, Landmark, Loader2, Package, Printer, ShieldCheck, Trash2, Truck } from 'lucide-react';
+import AcceptTerms from '../components/AcceptTerms';
 import Header from '../components/Header';
 import { phonePath } from '../seo/phones';
 import Footer from '../components/Footer';
@@ -14,7 +15,6 @@ import Seo from '../seo/Seo';
 import { conditionText, offerFacts, paidLabel } from '../data/offer';
 import { usePublicTerms } from '../hooks/usePublicTerms';
 
-const TermsModal = lazy(() => import('../components/TermsModal'));
 
 export default function Checkout() {
   const navigate = useNavigate();
@@ -43,8 +43,8 @@ export default function Checkout() {
   const [error, setError] = useState<string | null>(null);
   const [orderCompleted, setOrderCompleted] = useState(false);
   const [agreed, setAgreed] = useState(false);
-  const [readingTerms, setReadingTerms] = useState(false);
-  const { data: recyclerTerms } = usePublicTerms(cartItem?.recyclerId);
+  const [termsOpen, setTermsOpen] = useState(false);
+  const { data: recyclerTerms, failed: termsFailed } = usePublicTerms(cartItem?.recyclerId);
   const offer = recyclerTerms?.offer;
   const labelOk = offer?.postageLabel !== false;
   const packOk = offer?.postagePack !== false;
@@ -83,7 +83,7 @@ export default function Checkout() {
     e.preventDefault();
     if (!cartItem || !verifiedEmail) return;
     if (!agreed) {
-      setError(`Please agree to ${cartItem.recyclerName}’s terms to place your order.`);
+      setError(`Please tick to accept ${cartItem.recyclerName}’s terms and conditions.`);
       return;
     }
 
@@ -234,9 +234,17 @@ export default function Checkout() {
   ].filter(({ value }) => (value === 'print_label' ? labelOk : packOk));
   const facts = offerFacts(offer);
   const paid = paidLabel(offer?.payPeriod);
+  // The summary's link opens the terms beside the tick box
   const termsLink = (
-    <button type="button" onClick={() => setReadingTerms(true)} className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
-      {cartItem.recyclerName}’s terms
+    <button
+      type="button"
+      onClick={() => {
+        setTermsOpen(true);
+        document.getElementById('accept-terms')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }}
+      className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800"
+    >
+      Read {cartItem.recyclerName}’s terms
     </button>
   );
 
@@ -404,22 +412,14 @@ export default function Checkout() {
                 </section>
 
                 <div className="border-t border-ink-200 pt-8">
-                  <label className="mb-5 flex cursor-pointer items-start gap-3 rounded-2xl bg-ink-100 p-4 text-sm leading-relaxed text-ink-800">
-                    <input
-                      type="checkbox"
-                      required
-                      checked={agreed}
-                      onChange={(event) => setAgreed(event.target.checked)}
-                      className="mt-0.5 h-5 w-5 flex-shrink-0 accent-brand"
-                    />
-                    <span>
-                      I agree to {termsLink} and the Recycle My Device{' '}
-                      <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline underline-offset-2">
-                        terms of use
-                      </a>
-                      . {cartItem.recyclerName} buys my phone and pays me.
-                    </span>
-                  </label>
+                  <AcceptTerms
+                    name={cartItem.recyclerName}
+                    terms={recyclerTerms ? recyclerTerms.terms : termsFailed ? null : undefined}
+                    agreed={agreed}
+                    onAgree={setAgreed}
+                    open={termsOpen}
+                    onToggle={() => setTermsOpen(!termsOpen)}
+                  />
                   <button type="submit" disabled={submitting} className="btn-accent h-14 w-full text-base">
                     {submitting ? (
                       <>
@@ -537,11 +537,6 @@ export default function Checkout() {
         </div>
       </div>
 
-      {readingTerms && (
-        <Suspense fallback={null}>
-          <TermsModal recyclerId={cartItem.recyclerId} name={cartItem.recyclerName} onClose={() => setReadingTerms(false)} />
-        </Suspense>
-      )}
       <Footer />
     </div>
   );

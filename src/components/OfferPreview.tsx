@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { payText } from '../data/offer';
 import { phonePath } from '../seo/phones';
 import { offersFor } from '../seo/prices';
 import { CatalogueDevice, pickDevices } from '../services/catalogue';
@@ -86,7 +87,10 @@ export default function OfferPreview({ devices, prices }: OfferPreviewProps) {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-ink-1000">{offer.recycler.name}</span>
-                    {isBest && <span className="block text-xs font-semibold text-brand-700">Best price</span>}
+                    <span className="block truncate text-xs text-ink-600">
+                      {isBest && <span className="font-semibold text-brand-700">Best price · </span>}
+                      {payText(offer.recycler.offer)}
+                    </span>
                   </span>
                   <span className="text-xl font-bold tracking-tight text-ink-1000">£{Math.round(offer.price)}</span>
                 </li>

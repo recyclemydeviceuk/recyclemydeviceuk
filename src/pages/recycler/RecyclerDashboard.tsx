@@ -1,4 +1,4 @@
-import { Banknote, Clock, ShoppingBag, Star } from 'lucide-react';
+import { Banknote, CalendarClock, Clock, ShoppingBag, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Badge, { SentBadge, statusTone } from '../../components/panel/Badge';
 import DataTable, { Column } from '../../components/panel/DataTable';
@@ -7,6 +7,7 @@ import PanelPage from '../../components/panel/PanelPage';
 import StatCard from '../../components/panel/StatCard';
 import { phoneDetails, phoneName, RecyclerOrder, statusLabel, StatusOption } from '../../components/recycler/orders';
 import { useRecycler } from '../../contexts/RecyclerContext';
+import { RecyclerOffer } from '../../data/offer';
 import { useLoad } from '../../hooks/useLoad';
 import { recyclerAPI } from '../../services/api';
 import { ApiResult } from '../../services/apiTypes';
@@ -22,15 +23,18 @@ interface Dashboard {
   stats: Stats;
   recent: RecyclerOrder[];
   statuses: StatusOption[];
+  /** Null when the offer couldn't be loaded: no reminder then. */
+  offer: RecyclerOffer | null;
 }
 
 const loadDashboard = async () => {
-  const [stats, recent, statuses] = (await Promise.all([
+  const [stats, recent, statuses, terms] = (await Promise.all([
     recyclerAPI.dashboard.getStats(),
     recyclerAPI.dashboard.getRecentOrders(6),
     recyclerAPI.orders.getOrderStatuses(),
-  ])) as [ApiResult<Stats>, ApiResult<RecyclerOrder[]>, ApiResult<StatusOption[]>];
-  return { data: { stats: stats.data, recent: recent.data || [], statuses: statuses.data || [] } };
+    recyclerAPI.terms.get().catch(() => null),
+  ])) as [ApiResult<Stats>, ApiResult<RecyclerOrder[]>, ApiResult<StatusOption[]>, ApiResult<{ offer: RecyclerOffer }> | null];
+  return { data: { stats: stats.data, recent: recent.data || [], statuses: statuses.data || [], offer: terms?.data?.offer || null } };
 };
 
 export default function RecyclerDashboard() {
@@ -81,6 +85,23 @@ export default function RecyclerDashboard() {
 
   return (
     <PanelPage title="Dashboard" subtitle={subtitle}>
+      {data.offer && (!data.offer.payPeriod || !data.offer.priceHeldDays) && (
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-50 p-4 ring-1 ring-inset ring-brand sm:p-5">
+          <div className="flex min-w-0 flex-1 basis-80 items-start gap-3">
+            <CalendarClock aria-hidden="true" className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-700" />
+            <div>
+              <p className="font-bold text-ink-1000">Choose your pay period</p>
+              <p className="mt-0.5 text-sm text-ink-700">
+                Customers see how soon you pay in your row on every phone page. Until you choose, it says “Bank transfer”.
+              </p>
+            </div>
+          </div>
+          <Link to="/recycler/terms" className="panel-btn panel-btn-primary">
+            Choose pay period
+          </Link>
+        </div>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           icon={ShoppingBag}

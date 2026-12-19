@@ -28,6 +28,15 @@ export const CONDITION_KEYS = ['new', 'good', 'poor', 'broken'] as const;
 export type ConditionKey = (typeof CONDITION_KEYS)[number];
 export const MAX_CONDITION_TEXT = 500;
 
+/** The most words a recycler can write for each condition, and under each heading of its terms. The server checks the same. */
+export const MAX_WORDS = 50;
+/** Words in a piece of text. List markers ("- ") don't count. */
+export const wordCount = (text = '') =>
+  text
+    .replace(/^\s*[-•*]\s+/gm, '')
+    .split(/\s+/)
+    .filter(Boolean).length;
+
 /** Our standard wording for each condition, shown when a recycler has not written its own. */
 export const CONDITION_DETAIL: Record<ConditionKey, string> = {
   new: 'No scratches or marks at all, as if just out of the box. Everything works.',
@@ -61,6 +70,9 @@ export const paidLabel = (period?: PayPeriod) => {
   if (period === 'next_day') return 'Paid next day';
   return `Paid in ${PAY_PERIODS[period]}`;
 };
+
+/** How soon a recycler pays, for short offer cards: "Paid same day", or "Paid by bank transfer" when it hasn't said. */
+export const payText = (offer?: RecyclerOffer) => paidLabel(offer?.payPeriod) || 'Paid by bank transfer';
 
 export const returnLabel = (fee?: number) => (fee === undefined ? '' : fee === 0 ? 'Free' : `£${fee % 1 ? fee.toFixed(2) : fee}`);
 

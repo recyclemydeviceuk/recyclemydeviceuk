@@ -12,6 +12,7 @@ import {
   CONDITION_KEYS,
   ConditionKey,
   MAX_CONDITION_TEXT,
+  MAX_WORDS,
   PAY_PERIODS,
   PayPeriod,
   paidLabel,
@@ -20,6 +21,7 @@ import {
   RecyclerTerms,
   returnLabel,
   TermsSection,
+  wordCount,
 } from '../../data/offer';
 import { useLoad } from '../../hooks/useLoad';
 import { recyclerAPI } from '../../services/api';
@@ -42,6 +44,16 @@ const SUGGESTED: { heading: string; hint: string }[] = [
   { heading: 'Locked, lost or stolen phones', hint: 'What you do with phones that are iCloud or Google locked, blocked or reported lost or stolen.' },
   { heading: 'Your data', hint: 'How you wipe phones and what you do with anything left on them.' },
 ];
+
+/** "12/50 words", red once over the limit. */
+function Words({ text }: { text: string }) {
+  const count = wordCount(text);
+  return (
+    <span className={`text-xs font-normal tabular-nums ${count > MAX_WORDS ? 'font-semibold text-red-600' : 'text-ink-500'}`}>
+      {count}/{MAX_WORDS} words
+    </span>
+  );
+}
 
 const hintFor = (heading: string) => SUGGESTED.find((item) => item.heading === heading)?.hint || 'Write what customers need to know.';
 
@@ -88,6 +100,7 @@ function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: 
     </button>
   );
 
+  const wordy = CONDITION_KEYS.some((key) => wordCount(conditions[key]) > MAX_WORDS);
   const preview = [paidLabel(offer.payPeriod), offer.priceHeldDays && `Price held ${offer.priceHeldDays} days`, `${returnLabel(Number(fee) || 0)} return`].filter(Boolean);
 
   return (
@@ -97,8 +110,15 @@ function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: 
         <p className="mt-1 text-sm text-ink-600">Customers compare these between recyclers, so keep them true. They are saved with every order.</p>
       </div>
 
-      <fieldset>
-        <legend className="mb-2 text-sm font-medium text-ink-800">Pay period: how soon you pay once the phone is checked</legend>
+      <fieldset className={`rounded-2xl p-4 ring-1 ring-inset ${offer.payPeriod ? 'ring-ink-200' : 'bg-brand-50 ring-brand'}`}>
+        <legend className="sr-only">Pay period</legend>
+        <h3 aria-hidden="true" className="font-bold text-ink-1000">
+          Pay period
+        </h3>
+        <p className="mb-3 mt-0.5 text-sm text-ink-600">
+          How soon you pay once the phone is checked. Customers see it in your row on every phone page, at checkout and on their order.
+          {!offer.payPeriod && <span className="font-semibold text-brand-800"> Choose one so customers can compare you.</span>}
+        </p>
         <div className="flex flex-wrap gap-2">
           {(Object.keys(PAY_PERIODS) as PayPeriod[]).map((period) =>
             choice(offer.payPeriod === period, PAY_PERIODS[period], () => setOffer({ ...offer, payPeriod: period })),
@@ -145,8 +165,8 @@ function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: 
           What each condition means to you
         </h3>
         <p className="mt-1 text-sm text-ink-600">
-          Customers read this under the condition buttons when your offer is chosen, and it is saved with every order. Leave a box empty to use
-          our standard wording, shown in grey.
+          Customers read this in your row on every phone page, and it is saved with every order. Up to {MAX_WORDS} words each. Leave a box empty
+          to use our standard wording, shown in grey.
         </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {CONDITION_KEYS.map((key) => {
@@ -155,9 +175,7 @@ function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: 
               <label key={key} className="block">
                 <span className="mb-1.5 flex items-baseline justify-between gap-3 text-sm font-medium text-ink-800">
                   {label}
-                  <span className="text-xs font-normal tabular-nums text-ink-500">
-                    {conditions[key].length}/{MAX_CONDITION_TEXT}
-                  </span>
+                  <Words text={conditions[key]} />
                 </span>
                 <textarea
                   rows={4}
@@ -177,7 +195,8 @@ function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: 
         <p className="text-sm text-ink-600">
           Customers see: <span className="font-semibold text-ink-1000">{preview.join(' · ') || 'Choose the options above'}</span>
         </p>
-        <button type="submit" disabled={saving || !offer.payPeriod || !offer.priceHeldDays} className="panel-btn panel-btn-primary">
+        {wordy && <p className="w-full text-sm font-semibold text-red-600">Keep each condition to {MAX_WORDS} words or fewer.</p>}
+        <button type="submit" disabled={saving || wordy || !offer.payPeriod || !offer.priceHeldDays} className="panel-btn panel-btn-primary">
           {saving && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
           Save
         </button>
@@ -195,7 +214,8 @@ function TermsEditor({ saved, offer, history, onPublished }: { saved: RecyclerTe
   const [busy, setBusy] = useState(false);
   const name = profile?.companyName || 'Your company';
   const changed = JSON.stringify(sections) !== JSON.stringify(saved?.sections || []);
-  const ready = sections.length > 0 && sections.every(({ heading, body }) => heading.trim() && body.trim());
+  const wordy = sections.some(({ body }) => wordCount(body) > MAX_WORDS);
+  const ready = sections.length > 0 && !wordy && sections.every(({ heading, body }) => heading.trim() && body.trim());
 
   const update = (index: number, change: Partial<TermsSection>) => setSections(sections.map((section, at) => (at === index ? { ...section, ...change } : section)));
   const move = (index: number, by: number) => {
@@ -262,9 +282,12 @@ function TermsEditor({ saved, offer, history, onPublished }: { saved: RecyclerTe
                   placeholder="Heading"
                   className="panel-input w-full font-semibold"
                 />
+                <span className="-mb-2 flex justify-end">
+                  <Words text={section.body} />
+                </span>
                 <textarea
                   aria-label={`Text under ${section.heading || `heading ${index + 1}`}`}
-                  rows={5}
+                  rows={4}
                   maxLength={6000}
                   value={section.body}
                   onChange={(event) => update(index, { body: event.target.value })}
@@ -294,7 +317,10 @@ function TermsEditor({ saved, offer, history, onPublished }: { saved: RecyclerTe
             <Plus aria-hidden="true" className="h-4 w-4" />
             Add a section
           </button>
-          <p className="text-xs text-ink-500">A blank line starts a new paragraph. Start a line with “- ” to make a list.</p>
+          <p className="text-xs text-ink-500">
+            Up to {MAX_WORDS} words under each heading, so customers can read them in your row. Start a line with “- ” to make a list.
+          </p>
+          {wordy && <p className="text-sm font-semibold text-red-600">Shorten the sections over {MAX_WORDS} words before you publish.</p>}
         </div>
         <button type="button" onClick={() => setConfirming(true)} disabled={!changed || !ready} className="panel-btn panel-btn-primary">
           Publish

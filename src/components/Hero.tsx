@@ -5,6 +5,7 @@ import { deviceAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
 import { deviceImage, FALLBACK_DEVICE_IMAGE, onDeviceImageError } from '../data/deviceImages';
 import { phonePath } from '../seo/phones';
+import { payText } from '../data/offer';
 import { offersFor } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices } from '../services/livePrices';
@@ -254,7 +255,10 @@ export default function Hero({ devices, prices }: HeroProps) {
                         </span>
                       )}
                     </span>
-                    <span className="truncate text-sm text-ink-700">{bestOffer.recycler.name}</span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm text-ink-700">{bestOffer.recycler.name}</span>
+                      <span className="block truncate text-xs font-semibold text-brand-700">{payText(bestOffer.recycler.offer)}</span>
+                    </span>
                   </div>
                   <span className="text-3xl font-bold tracking-tight text-ink-1000">
                     £{Math.round(bestOffer.price)}

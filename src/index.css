@@ -160,7 +160,25 @@ body {
   }
 }
 
+/* Snow drifting down behind the hills at the top of the home page */
+.snow-fall {
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate(0, -20px);
+  }
+  to {
+    transform: translate(14px, 150px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .snow-fall {
+    animation: none;
+  }
+
   .rolling-digit > span {
     transition: none;
   }

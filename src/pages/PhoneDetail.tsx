@@ -193,7 +193,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
             />
             <OptionGroup
               title="Condition"
-              note={<ConditionNote condition={condition} recycler={chosen?.recycler} onReadTerms={() => setReadingTerms(true)} />}
+              note={<ConditionNote key={`${condition} ${chosen?.recycler.id}`} condition={condition} recycler={chosen?.recycler} onReadTerms={() => setReadingTerms(true)} />}
               options={conditionOptions}
               value={condition}
               onChange={choose(setCondition)}

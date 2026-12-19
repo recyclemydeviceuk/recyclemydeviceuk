@@ -30,10 +30,10 @@ export const MAX_CONDITION_TEXT = 500;
 
 /** Our standard wording for each condition, shown when a recycler has not written its own. */
 export const CONDITION_DETAIL: Record<ConditionKey, string> = {
-  new: 'Looks as if it has just come out of the box, with no scratches, scuffs or marks anywhere. It turns on and everything works, including the screen, cameras, buttons, speakers, charging and Face ID or fingerprint.',
-  good: 'Light scratches or scuffs that you only notice up close are fine. The glass is not cracked, the phone turns on and everything works properly, including the screen, cameras, buttons, speakers and charging.',
-  poor: 'Clear scratches, scuffs or small dents that you can see straight away, but no cracked glass. The phone turns on and everything still works properly.',
-  broken: 'A cracked screen or back, a bent frame, or something that does not work, such as a camera, button, speaker or the charging port. The phone must still turn on.',
+  new: 'No scratches or marks at all, as if just out of the box. Everything works.',
+  good: 'Light scratches only and no cracks. It turns on and everything works.',
+  poor: 'Clear scratches or small dents, but no cracked glass. Everything still works.',
+  broken: 'A cracked screen or back, or something that does not work. It must still turn on.',
 };
 
 /** What a condition means to a recycler: its own words when it wrote some, otherwise ours. */

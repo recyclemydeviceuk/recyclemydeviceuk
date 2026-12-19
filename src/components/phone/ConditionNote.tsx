@@ -1,4 +1,4 @@
-import { Info } from 'lucide-react';
+import { useState } from 'react';
 import { conditionText, RecyclerOffer } from '../../data/offer';
 
 interface ConditionNoteProps {
@@ -8,26 +8,35 @@ interface ConditionNoteProps {
   onReadTerms: () => void;
 }
 
-/** "What counts as Good?" under the condition buttons, in the chosen recycler's words when it wrote its own. */
+// Longer than this and the note is cut to three lines, with a button to show the rest
+const LONG = 150;
+
+/** A small "What counts as good?" note under the condition buttons, in the chosen recycler's words when it wrote its own. */
 export default function ConditionNote({ condition, recycler, onReadTerms }: ConditionNoteProps) {
+  const [open, setOpen] = useState(false);
   const { own, text } = conditionText(recycler?.offer, condition);
   if (!text) return null;
-  const terms = recycler?.hasTerms && (
-    <button type="button" onClick={onReadTerms} className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
-      {recycler.name}’s terms
-    </button>
-  );
+  const long = text.length > LONG;
+  const link = 'font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800';
   return (
-    <div className="mt-4 rounded-2xl bg-ink-100 p-4" aria-live="polite">
-      <p className="flex items-center gap-2 text-sm font-bold text-ink-1000">
-        <Info aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-brand-700" />
-        What counts as {condition.toLowerCase()}?
+    <div className="mt-3 rounded-xl bg-ink-100 px-3.5 py-2.5 text-xs leading-relaxed text-ink-700" aria-live="polite">
+      <p className={`whitespace-pre-line ${long && !open ? 'line-clamp-3' : ''}`}>
+        <span className="font-semibold text-ink-1000">What counts as {condition.toLowerCase()}? </span>
+        {text}
       </p>
-      <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-ink-700">{text}</p>
-      {recycler && (own || terms) && (
-        <p className="mt-2 text-xs leading-relaxed text-ink-600">
-          {own ? `${recycler.name} checks phones against this. ` : ''}
-          {terms ? <>See {terms} for full details.</> : null}
+      {(long || (recycler && (own || recycler.hasTerms))) && (
+        <p className="mt-1 flex flex-wrap gap-x-3 text-ink-500">
+          {long && (
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className={link}>
+              {open ? 'Less' : 'More'}
+            </button>
+          )}
+          {recycler && own && <span>Set by {recycler.name}</span>}
+          {recycler?.hasTerms && (
+            <button type="button" onClick={onReadTerms} className={link}>
+              {recycler.name}’s terms
+            </button>
+          )}
         </p>
       )}
     </div>

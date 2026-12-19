@@ -1,19 +1,17 @@
 import { PointerEvent, useEffect, useRef } from 'react';
 import { deviceImage, onDeviceImageError } from '../../data/deviceImages';
 
-const BOUNCE = [{ transform: 'none' }, { transform: 'translateY(-14px)' }, { transform: 'none' }];
-const SHAKE = [0, -7, 6, -4, 2, 0].map((x) => ({ transform: `translateX(${x}px) rotate(${x / 3}deg)` }));
+const BOUNCE = [{ transform: 'none' }, { transform: 'translateY(-10px)' }, { transform: 'none' }];
 
 interface PhoneStageProps {
   name: string;
   image: string;
   /** Changes whenever an option does, so the phone can react. */
   choice: string;
-  broken: boolean;
 }
 
-/** The phone standing in its slot. It leans towards the mouse and jumps when an option changes. */
-export default function PhoneStage({ name, image, choice, broken }: PhoneStageProps) {
+/** The phone standing in its slot. It leans a little towards the mouse and hops when an option changes. */
+export default function PhoneStage({ name, image, choice }: PhoneStageProps) {
   const phone = useRef<HTMLDivElement>(null);
   const tilt = useRef<HTMLImageElement>(null);
   const last = useRef(choice);
@@ -22,15 +20,15 @@ export default function PhoneStage({ name, image, choice, broken }: PhoneStagePr
     if (last.current === choice) return;
     last.current = choice;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    phone.current?.animate(broken ? SHAKE : BOUNCE, { duration: broken ? 420 : 380, easing: 'ease-out' });
-  }, [choice, broken]);
+    phone.current?.animate(BOUNCE, { duration: 360, easing: 'ease-out' });
+  }, [choice]);
 
   const lean = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse' || !tilt.current) return;
     const box = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width - 0.5;
     const y = (event.clientY - box.top) / box.height - 0.5;
-    tilt.current.style.transform = `perspective(900px) rotateY(${x * 22}deg) rotateX(${y * -12}deg)`;
+    tilt.current.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${y * -8}deg)`;
   };
 
   return (

@@ -5,19 +5,17 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import FaqList, { FaqItem } from '../components/FaqList';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
-import ConditionPicker from '../components/phone/ConditionPicker';
-import NetworkPicker from '../components/phone/NetworkPicker';
 import OfferCard from '../components/phone/OfferCard';
+import OptionGroup from '../components/phone/OptionGroup';
 import PhoneStage from '../components/phone/PhoneStage';
 import RollingPrice from '../components/phone/RollingPrice';
-import StoragePicker from '../components/phone/StoragePicker';
 import PhoneTile from '../components/PhoneTile';
 import PhoneValue, { phoneFaqs } from '../components/PhoneValue';
 import ReviewsWidget from '../components/ReviewsWidget';
 import { useCart } from '../contexts/CartContext';
 import Seo, { Crumb } from '../seo/Seo';
 import { brandPath, PhoneGroup, phonePath, shortName, withArticle } from '../seo/phones';
-import { bestPrice, CONDITIONS, offersFor, topPrice, UNLOCKED } from '../seo/prices';
+import { bestPrice, CONDITION_MEANING, CONDITIONS, Condition, offersFor, pounds, topPrice, UNLOCKED } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices, getLivePrices } from '../services/livePrices';
 
@@ -160,18 +158,33 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
               <span className="block text-white">Sell your</span> {name}
             </h1>
             <div className="absolute inset-x-0 bottom-0 h-[17rem] sm:h-[21rem] lg:left-[15rem] lg:right-[24rem] lg:h-[27rem]">
-              <PhoneStage name={device.name} image={device.image} choice={`${storage} ${network} ${condition}`} broken={condition === 'Broken'} />
+              <PhoneStage name={device.name} image={device.image} choice={`${storage} ${network} ${condition}`} />
             </div>
           </div>
 
           <div className="relative z-10 mx-3 -mt-10 grid divide-y divide-ink-200 rounded-4xl border border-ink-200 bg-white shadow-soft sm:mx-6 lg:col-span-full lg:row-start-2 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-            {storageOptions.length > 0 && <StoragePicker options={storageOptions} value={storage} onChange={choose(setStorage)} />}
-            <NetworkPicker options={networkOptions} value={network} onChange={choose(setNetwork)} />
-            <ConditionPicker
+            {storageOptions.length > 0 && (
+              <OptionGroup title="Storage" options={storageOptions} value={storage} onChange={choose(setStorage)} columns={4} />
+            )}
+            <OptionGroup
+              title="Network"
+              hint={network === UNLOCKED ? 'Works with any SIM' : `Locked to ${network}`}
+              options={networkOptions}
+              value={network}
+              onChange={choose(setNetwork)}
+              columns={3}
+            />
+            <OptionGroup
+              title="Condition"
+              note={CONDITION_MEANING[condition as Condition]}
               options={conditionOptions}
               value={condition}
               onChange={choose(setCondition)}
-              priceOf={(option) => offersFor(list, storage, option, network)[0]?.price || 0}
+              columns={4}
+              detail={(option) => {
+                const price = offersFor(list, storage, option, network)[0]?.price;
+                return price ? pounds(price) : 'No offers';
+              }}
             />
           </div>
 

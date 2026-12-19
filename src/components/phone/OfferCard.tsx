@@ -14,6 +14,26 @@ const initials = (name: string) =>
     .substring(0, 2)
     .toUpperCase();
 
+/** The recycler's logo, or its initials if there's no logo or it won't load. */
+function Logo({ name, src }: { name: string; src: string }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-ink-200">
+      {src && !failed ? (
+        <img
+          src={src}
+          alt=""
+          // A prerendered logo can fail before the page's code starts, so check once it's attached too
+          ref={(img) => img?.complete && img.naturalWidth === 0 && setFailed(true)}
+          onError={() => setFailed(true)}
+          className="h-full w-full object-contain" />
+      ) : (
+        <span className="text-[10px] font-bold text-ink-1000">{initials(name)}</span>
+      )}
+    </span>
+  );
+}
+
 const useLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /** When the order changes, each recycler glides from its old place to its new one. */
@@ -50,7 +70,7 @@ interface OfferCardProps {
   notice: string | null;
 }
 
-/** The price, and the recyclers racing for the phone. The bar behind each one shows how its price compares. */
+/** The price, and every recycler's offer, best first. */
 export default function OfferCard({ offers, chosen, onChoose, onSell, checking, notice }: OfferCardProps) {
   const [all, setAll] = useState(false);
   const shown = all ? offers : offers.slice(0, SHOWN);
@@ -73,7 +93,7 @@ export default function OfferCard({ offers, chosen, onChoose, onSell, checking, 
       <p role="status" className="text-sm font-medium text-ink-600">
         {behind > 0 ? `${pounds(behind)} less than the best offer` : 'Best offer today'}
       </p>
-      <p className="mt-1 text-7xl font-bold tracking-tighter text-ink-1000">
+      <p className="mt-1 text-6xl font-bold tracking-tighter text-ink-1000 sm:text-7xl">
         <RollingPrice value={chosen.price} />
       </p>
 
@@ -82,7 +102,7 @@ export default function OfferCard({ offers, chosen, onChoose, onSell, checking, 
           <label
             key={recycler.id}
             data-lane={recycler.id}
-            className="relative flex h-14 cursor-pointer items-center gap-3 overflow-hidden rounded-2xl bg-ink-100 px-3 ring-2 ring-inset ring-transparent transition-shadow hover:ring-brand-300 has-[:checked]:ring-brand has-[:focus-visible]:outline has-[:focus-visible]:outline-4 has-[:focus-visible]:outline-brand-200"
+            className="relative flex h-14 cursor-pointer items-center gap-3 rounded-2xl bg-white px-3 ring-1 ring-inset ring-ink-200 transition hover:ring-ink-400 has-[:checked]:bg-brand-50 has-[:checked]:ring-2 has-[:checked]:ring-brand has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand"
           >
             <input
               type="radio"
@@ -92,19 +112,8 @@ export default function OfferCard({ offers, chosen, onChoose, onSell, checking, 
               onChange={() => onChoose(recycler.id)}
               className="sr-only"
             />
-            <span
-              aria-hidden="true"
-              style={{ width: `${(price / best.price) * 100}%` }}
-              className="absolute inset-0 -z-0 bg-brand-100 transition-[width] duration-700 ease-spring motion-reduce:transition-none"
-            />
-            <span className="relative flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
-              {recycler.logo ? (
-                <img src={recycler.logo} alt="" className="h-full w-full object-contain" />
-              ) : (
-                <span className="text-[10px] font-bold text-ink-1000">{initials(recycler.name)}</span>
-              )}
-            </span>
-            <span className="relative min-w-0 flex-1">
+            <Logo name={recycler.name} src={recycler.logo} />
+            <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold text-ink-1000">{recycler.name}</span>
               {recycler.score && (
                 <span className="flex items-center gap-1 text-xs text-ink-600">
@@ -113,7 +122,7 @@ export default function OfferCard({ offers, chosen, onChoose, onSell, checking, 
                 </span>
               )}
             </span>
-            <span className="relative font-bold tabular-nums text-ink-1000">{pounds(price)}</span>
+            <span className="font-bold tabular-nums text-ink-1000">{pounds(price)}</span>
           </label>
         ))}
       </div>

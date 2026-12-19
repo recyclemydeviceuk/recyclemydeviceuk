@@ -7,6 +7,7 @@ import Footer from '../components/Footer';
 import Header from '../components/Header';
 import OfferCard from '../components/phone/OfferCard';
 import OptionGroup from '../components/phone/OptionGroup';
+import { conditionIcon, networkIcon, storageIcon } from '../components/phone/OptionIcons';
 import PhoneStage from '../components/phone/PhoneStage';
 import RollingPrice from '../components/phone/RollingPrice';
 import PhoneTile from '../components/PhoneTile';
@@ -164,7 +165,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
 
           <div className="relative z-10 mx-3 -mt-10 grid divide-y divide-ink-200 rounded-4xl border border-ink-200 bg-white shadow-soft sm:mx-6 lg:col-span-full lg:row-start-2 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {storageOptions.length > 0 && (
-              <OptionGroup title="Storage" options={storageOptions} value={storage} onChange={choose(setStorage)} columns={4} />
+              <OptionGroup title="Storage" options={storageOptions} value={storage} onChange={choose(setStorage)} columns={4} icon={storageIcon} />
             )}
             <OptionGroup
               title="Network"
@@ -173,6 +174,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
               value={network}
               onChange={choose(setNetwork)}
               columns={3}
+              icon={networkIcon}
             />
             <OptionGroup
               title="Condition"
@@ -181,6 +183,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
               value={condition}
               onChange={choose(setCondition)}
               columns={4}
+              icon={conditionIcon}
               detail={(option) => {
                 const price = offersFor(list, storage, option, network)[0]?.price;
                 return price ? pounds(price) : 'No offers';

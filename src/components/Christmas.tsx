@@ -49,8 +49,10 @@ export function ChristmasTag() {
 /* The snowy hill                                                      */
 /* ------------------------------------------------------------------ */
 
+/** The main picture is 1440 wide. More hills and trees run 720 past each side, so wide screens never crop the top. */
 const WIDTH = 1440;
 const HEIGHT = 200;
+const SIDE = 720;
 
 /** A rolling hill line: its height at x, made from two gentle waves. */
 type Hill = [base: number, wave1: number, length1: number, shift1: number, wave2: number, length2: number];
@@ -66,8 +68,8 @@ function heightAt([base, wave1, length1, shift1, wave2, length2]: Hill, x: numbe
 
 function hillPath(hill: Hill) {
   const points = [];
-  for (let x = 0; x <= WIDTH; x += 16) points.push(`${x} ${heightAt(hill, x).toFixed(1)}`);
-  return `M${points.join('L')}V${HEIGHT}H0Z`;
+  for (let x = -SIDE - 80; x <= WIDTH + SIDE + 80; x += 16) points.push(`${x} ${heightAt(hill, x).toFixed(1)}`);
+  return `M${points.join('L')}V${HEIGHT}H${-SIDE - 80}Z`;
 }
 
 /** Three tiers, widest first, as [top, bottom, half width]. 100 units tall at scale 1. */
@@ -81,14 +83,15 @@ interface TreeProps {
   x: number;
   hill: Hill;
   size: number;
-  /** Fill classes for the lit and the shaded half, and the trunk. */
+  /** Fill classes for the lit and the shaded half, the trunk and the frosted tip (none on the faint back trees). */
   light: string;
   dark: string;
   trunk: string;
+  tip?: string;
 }
 
 /** A fir tree, lit from the left, with snow on its tip. */
-function Tree({ x, hill, size, light, dark, trunk }: TreeProps) {
+function Tree({ x, hill, size, light, dark, trunk, tip }: TreeProps) {
   return (
     <g transform={`translate(${x} ${(heightAt(hill, x) + 3).toFixed(1)}) scale(${size})`}>
       <rect x={-4} y={-16} width={8} height={16} rx={2} className={trunk} />
@@ -105,9 +108,15 @@ function Tree({ x, hill, size, light, dark, trunk }: TreeProps) {
           )}
         </g>
       ))}
-      <path d="M0-102-8.5-85q2.1 3.2 4.2 1.2 2.1 3.2 4.3.4 2.1 3.2 4.2-.4 2.1 3.2 4.3-1.2Z" fill="#fff" />
+      {tip && <path d="M0-102-8.5-85q2.1 3.2 4.2 1.2 2.1 3.2 4.3.4 2.1 3.2 4.2-.4 2.1 3.2 4.3-1.2Z" className={tip} />}
     </g>
   );
+}
+
+/** Mirrors a list into the strips past each side, so the extra landscape isn't a copy of the middle. */
+function withSides<T extends readonly [number, ...number[]]>(list: readonly T[]) {
+  const mirrored = list.map(([x, ...rest]) => [x < WIDTH / 2 ? -x - 40 : 2 * WIDTH - x + 40, ...rest] as unknown as T);
+  return [...mirrored, ...list];
 }
 
 /** [x, size] for each layer. The middle is kept clear for the house, the snowman and the presents. */
@@ -124,24 +133,24 @@ export function SnowyHill() {
   return (
     <svg
       aria-hidden="true"
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      viewBox={`${-SIDE} 0 ${WIDTH + 2 * SIDE} ${HEIGHT}`}
       preserveAspectRatio="xMidYMax slice"
       className="relative hidden h-32 w-full festive:block sm:h-40 lg:h-48"
     >
       <g className="fill-brand-300">
-        {FALLING.map(([x, y, size, seconds, delay]) => (
+        {withSides(FALLING).map(([x, y, size, seconds, delay]) => (
           <circle key={x} cx={x} cy={y} r={size} className="snow-fall" style={{ animationDuration: `${seconds}s`, animationDelay: `-${delay}s` }} />
         ))}
       </g>
 
       <path d={hillPath(BACK)} className="fill-brand-100" />
-      {FAR_TREES.map(([x, size]) => (
+      {withSides(FAR_TREES).map(([x, size]) => (
         <Tree key={x} x={x} hill={BACK} size={size} light="fill-brand-200" dark="fill-brand-300" trunk="fill-brand-300" />
       ))}
 
       <path d={hillPath(MIDDLE)} className="fill-brand-200" />
-      {NEAR_TREES.map(([x, size]) => (
-        <Tree key={x} x={x} hill={MIDDLE} size={size} light="fill-brand-400" dark="fill-brand-600" trunk="fill-brand-700" />
+      {withSides(NEAR_TREES).map(([x, size]) => (
+        <Tree key={x} x={x} hill={MIDDLE} size={size} light="fill-brand-400" dark="fill-brand-600" trunk="fill-brand-700" tip="fill-brand-200" />
       ))}
 
       <path d={hillPath(FRONT)} className="fill-brand" />
@@ -195,12 +204,12 @@ export function SnowyHill() {
         <path d="M0-51l5 1.5-5 1Z" className="fill-brand-700" />
       </g>
 
-      {FRONT_TREES.map(([x, size]) => (
-        <Tree key={x} x={x} hill={FRONT} size={size} light="fill-brand-600" dark="fill-brand-700" trunk="fill-brand-900" />
+      {withSides(FRONT_TREES).map(([x, size]) => (
+        <Tree key={x} x={x} hill={FRONT} size={size} light="fill-brand-600" dark="fill-brand-700" trunk="fill-brand-900" tip="fill-brand-300" />
       ))}
 
       <g fill="#fff" opacity={0.85}>
-        {[40, 150, 230, 345, 420, 560, 700, 900, 960, 1060, 1110, 1290, 1350].map((x, index) => (
+        {[-680, -560, -420, -300, -170, -60, 40, 150, 230, 345, 420, 560, 700, 900, 960, 1060, 1110, 1290, 1350, 1500, 1620, 1760, 1880, 2010, 2120].map((x, index) => (
           <circle key={x} cx={x} cy={HEIGHT - 22 + (index % 3) * 8} r={index % 2 ? 1.8 : 2.6} />
         ))}
       </g>

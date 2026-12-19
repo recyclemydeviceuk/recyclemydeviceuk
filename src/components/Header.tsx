@@ -1,7 +1,6 @@
-import { Lock, Menu, Phone, Search, ShoppingBag, X } from 'lucide-react';
+import { Lock, Menu, Phone, Search, X } from 'lucide-react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { useCart } from '../contexts/CartContext';
 import Logo from './Logo';
 
 const NAV_LINKS = [
@@ -28,7 +27,6 @@ interface HeaderProps {
 export default function Header({ variant = 'default' }: HeaderProps) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { cartItem } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -110,22 +108,6 @@ export default function Header({ variant = 'default' }: HeaderProps) {
               <Phone className="h-4 w-4" />
               <span className="hidden 2xl:inline">0800 123 4567</span>
             </a>
-
-            <button
-              type="button"
-              onClick={() => cartItem && navigate('/checkout')}
-              className={`relative flex h-11 w-11 items-center justify-center rounded-full bg-ink-100 text-ink-1000 transition-colors ${
-                cartItem ? 'hover:bg-brand-100 hover:text-brand-700' : 'cursor-default'
-              }`}
-              aria-label={cartItem ? 'Go to checkout (1 item)' : 'Basket is empty'}
-            >
-              <ShoppingBag className="h-5 w-5" />
-              {cartItem && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand-700 text-[11px] font-bold text-white">
-                  1
-                </span>
-              )}
-            </button>
 
             <Link to="/sell-your-phone" className="btn-accent hidden h-11 px-5 sm:inline-flex">
               Get a quote

@@ -73,7 +73,7 @@ export default function OffersTable({ offers, bestId, checking, onSell, conditio
           <span className="group relative flex items-center gap-1.5 whitespace-nowrap">
             Amount you’d be paid
             <HelpCircle className="h-4 w-4 flex-shrink-0" />
-            <span className="invisible absolute right-0 top-full z-10 mt-3 w-64 rounded-xl border border-ink-200 bg-white p-3 text-xs font-normal leading-relaxed text-ink-700 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100">
+            <span className="invisible absolute right-0 top-full z-10 mt-3 w-64 whitespace-normal rounded-xl border border-ink-200 bg-white p-3 text-xs font-normal leading-relaxed text-ink-700 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100">
               What the recycler pays if your phone matches the options you picked. Postage is free and nothing is taken off.
             </span>
           </span>

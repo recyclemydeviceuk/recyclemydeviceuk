@@ -1,4 +1,4 @@
-import { ChevronLeft, Loader2 } from 'lucide-react';
+import { ChevronDown, ChevronLeft, Loader2, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -10,6 +10,7 @@ import OffersTable from '../components/phone/OffersTable';
 import OptionGroup from '../components/phone/OptionGroup';
 import { conditionIcon, networkIcon, storageIcon } from '../components/phone/OptionIcons';
 import RollingPrice from '../components/phone/RollingPrice';
+import { OFFER_SORTS, OfferSort, sortOffers } from '../components/phone/sortOffers';
 import PhoneTile from '../components/PhoneTile';
 import PhoneValue, { phoneFaqs } from '../components/PhoneValue';
 import ReviewsWidget from '../components/ReviewsWidget';
@@ -31,6 +32,10 @@ interface PhoneDetailProps {
 
 const orElse = (options: string[] | undefined, fallback: readonly string[]) => (options?.length ? options : [...fallback]);
 
+/** Where to see how much storage a phone has. */
+const storageHelp = (brand = '') =>
+  /apple/i.test(brand) ? 'How to find it: Settings > General > About > Capacity' : 'How to find it: open Settings and search for “Storage”';
+
 /** One phone: describe yours at the top, see what each recycler pays, and sell. */
 export default function PhoneDetail({ device, prices, related, series, brand }: PhoneDetailProps) {
   const navigate = useNavigate();
@@ -46,6 +51,8 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
   const [checking, setChecking] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [sellInView, setSellInView] = useState(true);
+  const [sort, setSort] = useState<OfferSort>('price');
+  const [query, setQuery] = useState('');
   const table = useRef<HTMLElement>(null);
   const mounted = useRef(true);
 
@@ -59,6 +66,13 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
   const offers = offersFor(list, storage, condition, network);
   const best = offers[0];
   const name = shortName(device.name);
+  const shown = sortOffers(offers, sort);
+
+  const search = (event: React.FormEvent) => {
+    event.preventDefault();
+    const term = query.trim();
+    navigate(term ? `/sell-your-phone?search=${encodeURIComponent(term)}` : '/sell-your-phone');
+  };
 
   // On a phone the best price follows along the bottom until its own button is on screen
   useEffect(() => {
@@ -148,9 +162,31 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
           {parent.name}
         </Link>
 
-        <div className="mt-3 grid grid-cols-1 gap-6 sm:mt-5 lg:grid-cols-[minmax(0,0.85fr),minmax(0,1.15fr)] lg:gap-10">
-          {/* The phone */}
-          <div className="flex aspect-[4/3] items-center justify-center rounded-3xl bg-ink-100 p-6 lg:sticky lg:top-28 lg:aspect-square lg:max-h-[30rem] lg:self-start">
+        {/* On phones, a quick way to find another phone */}
+        <form onSubmit={search} role="search" className="mt-2 flex gap-2 lg:hidden">
+          <label className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 focus-within:border-brand">
+            <Search aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-ink-500" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search e.g. iPhone 15"
+              aria-label="Search for another phone"
+              className="w-full min-w-0 bg-transparent text-base text-ink-1000 outline-none placeholder:text-ink-500"
+            />
+          </label>
+          <button type="submit" className="btn-accent h-11 px-5 py-0">
+            Search
+          </button>
+        </form>
+
+        <h1 className="mt-5 text-[1.75rem] font-bold leading-tight tracking-tight text-ink-1000 sm:text-4xl lg:mt-4 lg:text-[2.75rem]">
+          Sell your {name}
+        </h1>
+
+        {/* The phone and its options: one centred card on phones, three columns on wide screens */}
+        <div className="mt-5 rounded-2xl border border-ink-200 bg-ink-50 px-4 py-6 sm:px-6 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,10rem),minmax(0,1fr),minmax(0,1.2fr)] lg:items-start lg:gap-8 lg:p-8 xl:grid-cols-[minmax(0,13rem),minmax(0,1fr),minmax(0,1.2fr)] xl:gap-12">
+          <div className="mx-auto h-40 w-full max-w-[12rem] lg:h-72 lg:max-w-none">
             <img
               src={deviceImage(device.image)}
               alt={device.name}
@@ -162,21 +198,28 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
             />
           </div>
 
-          {/* What it is, and the choices */}
-          <div>
-            {device.brand?.name && <p className="text-sm font-medium text-ink-500">{device.brand.name}</p>}
-            <h1 className="mt-1 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl">Sell your {name}</h1>
-            <p className="mt-2 text-ink-600">Pick your options to see what every recycler will pay today.</p>
-
-            <div className="mt-7 space-y-6">
-              {storageOptions.length > 0 && (
-                <OptionGroup title="Storage" options={storageOptions} value={storage} onChange={choose(setStorage)} icon={storageIcon} />
-              )}
+          <div className="mt-6 space-y-6 lg:mt-0 lg:space-y-8">
+            {storageOptions.length > 0 && (
               <OptionGroup
-                title="Network"
-                hint={
-                  network === UNLOCKED ? (
-                    'Works with any SIM'
+                title="Capacity"
+                help={storageHelp(device.brand?.name)}
+                options={storageOptions}
+                value={storage}
+                onChange={choose(setStorage)}
+                icon={storageIcon}
+              />
+            )}
+            <OptionGroup
+              title="Network"
+              control="select"
+              options={networkOptions}
+              value={network}
+              onChange={choose(setNetwork)}
+              icon={networkIcon}
+              note={
+                <p className="mt-2 text-xs text-ink-600 lg:text-sm">
+                  {network === UNLOCKED ? (
+                    'Unlocked phones work with any SIM.'
                   ) : (
                     <>
                       Locked to {network}.{' '}
@@ -184,41 +227,56 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
                         How to unlock
                       </Link>
                     </>
-                  )
-                }
-                options={networkOptions}
-                value={network}
-                onChange={choose(setNetwork)}
-                icon={networkIcon}
-              />
-              <OptionGroup
-                title="Condition"
-                options={conditionOptions}
-                value={condition}
-                onChange={choose(setCondition)}
-                icon={conditionIcon}
-                note={<ConditionNote condition={condition} />}
-              />
-            </div>
+                  )}
+                </p>
+              }
+            />
+          </div>
+
+          <div className="mt-6 lg:mt-0">
+            <OptionGroup
+              title="Condition"
+              control="select-on-phones"
+              options={conditionOptions}
+              value={condition}
+              onChange={choose(setCondition)}
+              icon={conditionIcon}
+              note={<ConditionNote condition={condition} />}
+            />
           </div>
         </div>
 
         {/* Every offer, highest price first */}
-        <section ref={table} className="mt-12 scroll-mt-28 sm:mt-16" aria-labelledby="offers-heading">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <section ref={table} className="mt-10 scroll-mt-28 lg:mt-14" aria-labelledby="offers-heading">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3 lg:mb-5">
             <div>
-              <h2 id="offers-heading" className="text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl">
-                {name} offers
+              <h2 id="offers-heading" className="text-xl font-bold tracking-tight text-ink-1000 sm:text-2xl">
+                {offers.length > 0 ? `${offers.length} ${offers.length === 1 ? 'offer' : 'offers'} for your ${name}` : `${name} offers`}
               </h2>
-              <p className="mt-1 text-sm text-ink-600">
-                <span className="font-semibold text-ink-1000">{offers.length}</span> {offers.length === 1 ? 'offer' : 'offers'} for{' '}
-                {[storage, network, `${condition.toLowerCase()} condition`].filter(Boolean).join(', ')}
+              <p className="mt-1 flex items-center gap-2 text-sm text-ink-600">
+                <span className="h-2 w-2 flex-shrink-0 rounded-full bg-brand motion-safe:animate-pulse" />
+                Live prices for {[storage, network, `${condition.toLowerCase()} condition`].filter(Boolean).join(', ')}
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-ink-200 px-3 py-1.5 text-xs font-medium text-ink-600">
-              <span className="h-2 w-2 rounded-full bg-brand motion-safe:animate-pulse" />
-              Prices updated live
-            </span>
+            {offers.length > 1 && (
+              <label className="flex items-center gap-2 text-sm font-medium text-ink-600">
+                Sort by
+                <span className="relative">
+                  <select
+                    value={sort}
+                    onChange={(event) => setSort(event.target.value as OfferSort)}
+                    className="h-11 cursor-pointer appearance-none rounded-xl border border-ink-200 bg-white pl-3.5 pr-9 text-base font-semibold text-ink-1000 hover:border-brand focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand-100 lg:h-10 lg:text-sm"
+                  >
+                    {Object.entries(OFFER_SORTS).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-600" />
+                </span>
+              </label>
+            )}
           </div>
 
           {notice && (
@@ -227,7 +285,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
             </p>
           )}
 
-          <OffersTable offers={offers} checking={checking} onSell={sell} condition={condition} />
+          <OffersTable offers={shown} bestId={best?.recycler.id} checking={checking} onSell={sell} condition={condition} />
         </section>
 
         <ReviewsWidget className="mt-16 sm:mt-24" />

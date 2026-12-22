@@ -9,6 +9,7 @@ import CheckoutEmail from '../components/CheckoutEmail';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import { useCart } from '../contexts/CartContext';
 import { orderAPI } from '../services/api';
+import { trackCheckoutStart } from '../services/analytics';
 import { ApiResult } from '../services/apiTypes';
 import { ApiFailure, loadVerifiedEmail, saveVerifiedEmail, VerifiedEmail } from '../services/checkoutEmail';
 import Seo from '../seo/Seo';
@@ -48,6 +49,13 @@ export default function Checkout() {
   const offer = recyclerTerms?.offer;
   const labelOk = offer?.postageLabel !== false;
   const packOk = offer?.postagePack !== false;
+
+  // Count the start of the checkout, once per chosen offer
+  useEffect(() => {
+    if (!cartItem) return;
+    const { deviceName, brand, category, storage, condition, network, recyclerName, price } = cartItem;
+    trackCheckoutStart({ name: deviceName, brand, category, storage, condition, network }, recyclerName, price);
+  }, [cartItem]);
 
   // Only the postage this recycler offers
   useEffect(() => {

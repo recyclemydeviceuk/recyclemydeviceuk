@@ -15,10 +15,12 @@ import PhoneTile from '../components/PhoneTile';
 import PhoneValue, { phoneFaqs } from '../components/PhoneValue';
 import ReviewsWidget from '../components/ReviewsWidget';
 import { useCart } from '../contexts/CartContext';
+import { useOfferTracking } from '../hooks/useOfferTracking';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import Seo, { Crumb } from '../seo/Seo';
 import { brandPath, PhoneGroup, phonePath, shortName, withArticle } from '../seo/phones';
 import { bestPrice, CONDITIONS, Offer, offersFor, topPrice, UNLOCKED } from '../seo/prices';
+import { OfferList } from '../services/analytics';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices, getLivePrices } from '../services/livePrices';
 
@@ -67,6 +69,12 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
   const best = offers[0];
   const name = shortName(device.name);
   const shown = sortOffers(offers, sort);
+  const trackSell = useOfferTracking(
+    { name: device.name, brand: device.brand?.name, category: device.category, storage, condition, network },
+    shown,
+    best?.price,
+    table,
+  );
 
   const search = (event: React.FormEvent) => {
     event.preventDefault();
@@ -89,7 +97,8 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
   };
 
   // The page may open with prices from when it was built, so confirm today's price before checkout.
-  const sell = async (offer: Offer) => {
+  const sell = async (offer: Offer, from: OfferList = 'offers') => {
+    trackSell(offer, from);
     setNotice(null);
     setChecking(offer.recycler.id);
     try {
@@ -108,6 +117,8 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
         deviceId: device._id,
         deviceName: device.name,
         deviceImage: device.image,
+        brand: device.brand?.name,
+        category: device.category,
         recyclerId: current.recycler.id,
         recyclerName: current.recycler.name,
         recyclerLogo: current.recycler.logo,
@@ -285,7 +296,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
             </p>
           )}
 
-          <OffersTable offers={shown} bestId={best?.recycler.id} checking={checking} onSell={sell} condition={condition} />
+          <OffersTable offers={shown} bestId={best?.recycler.id} checking={checking} onSell={(offer) => sell(offer)} condition={condition} />
         </section>
 
         <ReviewsWidget className="mt-16 sm:mt-24" />
@@ -339,7 +350,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
               <RollingPrice value={best.price} />
             </p>
           </div>
-          <button type="button" onClick={() => sell(best)} disabled={checking !== null} className="btn-accent px-7 py-3.5 text-base">
+          <button type="button" onClick={() => sell(best, 'bar')} disabled={checking !== null} className="btn-accent px-7 py-3.5 text-base">
             {checking === best.recycler.id && <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" />}
             Sell now
           </button>

@@ -6,6 +6,9 @@ export interface CartItem {
   deviceId: string;
   deviceName: string;
   deviceImage: string;
+  /** Maker and type, sent with the checkout's GA4 event. Missing from baskets saved before they were added. */
+  brand?: string;
+  category?: string;
   recyclerId: string;
   recyclerName: string;
   recyclerLogo: string;

@@ -230,7 +230,6 @@ export default function OrderConfirmation() {
             <dl className="mt-6 divide-y divide-ink-200 border-y border-ink-200 text-sm">
               <DetailRow label="Storage" value={orderData.storage} />
               <DetailRow label="Condition" value={<span className="capitalize">{orderData.deviceCondition}</span>} />
-              <DetailRow label="Network" value={orderData.network || 'Unlocked'} />
               <DetailRow label="Selling to" value={recycler?.companyName || recycler?.name} />
             </dl>
 

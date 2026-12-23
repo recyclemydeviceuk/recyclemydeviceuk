@@ -9,8 +9,17 @@
     "api/{page,sitemap}.js": {
       "includeFiles": "server-build/**",
       "maxDuration": 30
+    },
+    "api/wake.js": {
+      "maxDuration": 60
     }
   },
+  "crons": [
+    {
+      "path": "/api/wake",
+      "schedule": "15 9 * * *"
+    }
+  ],
   "redirects": [
     {
       "source": "/reviews",

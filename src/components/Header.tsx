@@ -21,9 +21,11 @@ const MOBILE_LINKS = [
 interface HeaderProps {
   /** Checkout uses a stripped-back header with no navigation. */
   variant?: 'default' | 'minimal';
+  /** Stays at the top while the page scrolls. Phone pages turn it off, so nothing covers the offers. */
+  sticky?: boolean;
 }
 
-export default function Header({ variant = 'default' }: HeaderProps) {
+export default function Header({ variant = 'default', sticky = true }: HeaderProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,7 +67,7 @@ export default function Header({ variant = 'default' }: HeaderProps) {
     }`;
 
   return (
-    <header className="pointer-events-none sticky top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+    <header className={`pointer-events-none ${sticky ? 'sticky top-0' : 'relative'} z-50 px-3 pt-3 sm:px-4 sm:pt-4`}>
       <div className="pointer-events-auto mx-auto max-w-site">
         <div className="flex h-16 items-center justify-between gap-3 rounded-full border border-ink-200 bg-white pl-4 pr-2.5 shadow-lift sm:pl-6 sm:pr-3">
           {/* Logo */}

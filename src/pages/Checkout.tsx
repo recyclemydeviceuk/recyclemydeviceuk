@@ -53,8 +53,8 @@ export default function Checkout() {
   // Count the start of the checkout, once per chosen offer
   useEffect(() => {
     if (!cartItem) return;
-    const { deviceName, brand, category, storage, condition, network, recyclerName, price } = cartItem;
-    trackCheckoutStart({ name: deviceName, brand, category, storage, condition, network }, recyclerName, price);
+    const { deviceName, brand, category, storage, condition, recyclerName, price } = cartItem;
+    trackCheckoutStart({ name: deviceName, brand, category, storage, condition }, recyclerName, price);
   }, [cartItem]);
 
   // Only the postage this recycler offers
@@ -105,7 +105,6 @@ export default function Checkout() {
         recyclerId: cartItem.recyclerId,
         deviceCondition: cartItem.condition.toLowerCase(),
         storage: cartItem.storage,
-        network: cartItem.network,
         postageOption,
         amount: cartItem.price,
         customerName: `${formData.firstName} ${formData.lastName}`,
@@ -475,7 +474,6 @@ export default function Checkout() {
                   {[
                     ['Storage', cartItem.storage],
                     ['Condition', cartItem.condition],
-                    ['Network', cartItem.network],
                     ['Postage', 'Free'],
                   ].map(([label, value]) => (
                     <div key={label} className="flex justify-between gap-4">

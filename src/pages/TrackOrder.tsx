@@ -8,6 +8,7 @@ import PageExtras from '../components/page/PageExtras';
 import PageHeading from '../components/page/PageHeading';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import { offerFacts } from '../data/offer';
+import { COMPLETED, REVALUED } from '../data/orderStatuses';
 import Seo, { Crumb } from '../seo/Seo';
 import { getTrackedOrder, tellRecyclerSent, TrackedOrder } from '../services/tracking';
 
@@ -24,17 +25,29 @@ const day = (value: string) =>
 const errorText = (error: unknown) =>
   (error as { message?: string })?.message || 'Something went wrong. Please try again.';
 
-/** The journey every phone makes. Anything else (a new offer, a cancelled order) is explained above it. */
+/** Orders that won't end in a payment. What happens to them is explained at the top instead. */
+const NO_JOURNEY = ['cancelled', 'test', 'return_requested', 'returned', 'revalue_rejected'];
+
+/** The journey every phone makes. Anything else, such as a new offer, is explained above it. */
 function Stages({ order }: { order: TrackedOrder }) {
   const received = Boolean(order.receivedAt);
-  const paid = order.status.name === 'completed';
+  const paid = order.status.name === COMPLETED;
   const sent = order.sent?.answer === 'yes' || received || paid;
   const stages = [
     { title: 'Order placed', done: true, text: day(order.placedAt) },
+    ...(order.postageOption === 'send_pack'
+      ? [
+          {
+            title: 'Postage pack sent to you',
+            done: order.status.name !== 'pending_pack',
+            text: order.packSentAt ? day(order.packSentAt) : order.status.name === 'pending_pack' ? `${order.recycler.name} is getting it ready` : '',
+          },
+        ]
+      : []),
     {
       title: 'Phone sent',
       done: sent,
-      text: order.sent?.answer === 'yes' ? `You told us on ${day(order.sent.at)}` : sent ? '' : 'Waiting for you to post it',
+      text: order.sent?.answer === 'yes' ? `You told us on ${day(order.sent.at)}` : sent ? '' : order.status.name === 'pending_pack' ? 'Post it when your pack arrives' : 'Waiting for you to post it',
     },
     {
       title: `Received by ${order.recycler.name}`,
@@ -228,10 +241,8 @@ export default function TrackOrder() {
     else setParams({ order: orderNumber });
   };
 
-  const cancelled = order?.status.name === 'cancelled';
-  const onItsWay = order?.status.name === 'pending' && order.sent?.answer === 'yes';
-  // "Pending" says little to a customer, so say where the phone is instead
-  const heading = onItsWay ? 'Your phone is on its way' : order?.status.name === 'pending' ? 'Waiting for your phone' : order?.status.label;
+  const onItsWay = order?.canAnswer && order.sent?.answer === 'yes';
+  const heading = onItsWay ? 'Your phone is on its way' : order?.status.title || order?.status.label;
 
   return (
     <div className="min-h-screen bg-white">
@@ -292,13 +303,13 @@ export default function TrackOrder() {
                     Order <span className="font-mono font-semibold text-ink-1000">{order.orderNumber}</span>
                   </p>
                   <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink-1000 sm:text-3xl">{heading}</h2>
-                  {order.status.description && <p className="mt-2 text-ink-600">{order.status.description}</p>}
+                  {order.status.description && !onItsWay && <p className="mt-2 text-ink-600">{order.status.description}</p>}
                   {order.status.nextSteps && !onItsWay && (
                     <p className="mt-4 rounded-2xl bg-white px-4 py-3 text-sm text-ink-700">
                       <span className="font-semibold text-ink-1000">What’s next:</span> {order.status.nextSteps}
                     </p>
                   )}
-                  {order.status.name === 'counter_offer_pending' && (
+                  {order.status.name === REVALUED && (
                     <p className="mt-3 flex items-start gap-2 rounded-2xl bg-white px-4 py-3 text-sm text-ink-700">
                       <Mail aria-hidden="true" className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-700" />
                       We’ve emailed you a link to see the new price. You can accept it or ask for your phone back.
@@ -310,7 +321,7 @@ export default function TrackOrder() {
                   <SentQuestion key={order.orderNumber} order={order} suggested={params.get('sent')} onChange={setOrder} />
                 )}
 
-                {!cancelled && (
+                {!NO_JOURNEY.includes(order.status.name) && (
                   <section className="card rounded-3xl p-5 sm:p-7" aria-labelledby="progress-heading">
                     <h2 id="progress-heading" className="mb-6 text-xl font-bold tracking-tight text-ink-1000">
                       Your phone’s journey
@@ -377,7 +388,7 @@ export default function TrackOrder() {
                   <span className="text-sm font-medium text-ink-600">Price</span>
                   <span className="text-3xl font-bold tracking-tight text-ink-1000">£{order.amount.toFixed(2)}</span>
                 </div>
-                {order.status.name === 'completed' && (
+                {order.status.name === COMPLETED && (
                   <Link to={`/review?order=${order.orderNumber}`} className="btn-accent mt-6 w-full">
                     Leave a review
                   </Link>

@@ -1,5 +1,5 @@
 import type { RecyclerOffer } from '../data/offer';
-import { bestPrice, PriceList, RecycleScore } from './prices';
+import { bestPrice, PriceList, RecycleScore, USUAL_CONDITION } from './prices';
 
 /** One recycler across the whole price list, for comparison pages. */
 export interface RecyclerSummary {
@@ -11,7 +11,7 @@ export interface RecyclerSummary {
   offer?: RecyclerOffer;
   /** How many phones it has a price for. */
   phones: number;
-  /** For how many of them it pays the most, for the smallest size in good condition. */
+  /** For how many of them it pays the most, for the smallest size in working condition. */
   best: number;
 }
 
@@ -30,7 +30,7 @@ export function compareRecyclers(phones: PricedPhone[], prices: Record<string, P
       entry.phones += 1;
       all.set(id, entry);
     });
-    const winner = bestPrice(list, phone.storageOptions?.[0], 'Good');
+    const winner = bestPrice(list, phone.storageOptions?.[0], USUAL_CONDITION);
     const entry = winner && all.get(winner.recycler.id);
     if (entry) entry.best += 1;
   });

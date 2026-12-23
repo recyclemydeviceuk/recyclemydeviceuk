@@ -16,7 +16,6 @@ export interface CatalogueDevice {
   category?: string;
   storageOptions?: string[];
   conditionOptions?: string[];
-  networkOptions?: string[];
 }
 
 let catalogue: Promise<CatalogueDevice[]> | null = null;

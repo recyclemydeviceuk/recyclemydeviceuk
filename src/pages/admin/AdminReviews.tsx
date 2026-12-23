@@ -4,9 +4,11 @@ import { Link } from 'react-router-dom';
 import Badge, { Tone } from '../../components/panel/Badge';
 import CsvButton from '../../components/panel/CsvButton';
 import Loading from '../../components/panel/Loading';
+import DataTable, { Column } from '../../components/panel/DataTable';
 import { ConfirmModal } from '../../components/panel/Modal';
 import { useNotice } from '../../components/panel/Notice';
 import PanelPage from '../../components/panel/PanelPage';
+import { OutsideRatingModal, ScoredRecycler, ScoreText } from '../../components/panel/RecyclerScores';
 import SearchBox from '../../components/panel/SearchBox';
 import StatCard from '../../components/panel/StatCard';
 import Tabs from '../../components/panel/Tabs';
@@ -64,6 +66,50 @@ const CSV: CsvColumn<Review>[] = [
   ['Status', (review) => LABEL[review.status]],
 ];
 
+/** What customers see in the Rating column next to each recycler's prices. */
+function Scores() {
+  const { data, error, reload } = useLoad<ScoredRecycler[]>(() => adminAPI.recyclers.getAll({ status: 'approved', limit: 500 }));
+  const [editing, setEditing] = useState<ScoredRecycler | null>(null);
+
+  const columns: Column<ScoredRecycler>[] = [
+    { heading: 'Recycler', render: (row) => <span className="font-semibold text-ink-1000">{row.companyName}</span> },
+    { heading: 'Recycle Score', render: (row) => <ScoreText score={row.score} none="No reviews yet" /> },
+    {
+      heading: 'Score on a review site',
+      render: (row) => <ScoreText score={row.outsideRating} source={row.outsideRating?.source} url={row.outsideRating?.url} none="Not added" />,
+    },
+    {
+      heading: 'Actions',
+      render: (row) => (
+        <button type="button" onClick={() => setEditing(row)} className="panel-link whitespace-nowrap" aria-label={`${row.outsideRating ? 'Change' : 'Add'} the review site score of ${row.companyName}`}>
+          {row.outsideRating ? 'Change' : 'Add score'}
+        </button>
+      ),
+    },
+  ];
+
+  return (
+    <section>
+      <h2 className="text-lg font-bold text-ink-1000">Each recycler’s score</h2>
+      <p className="mb-3 mt-1 text-sm text-ink-600">
+        Customers see both next to the recycler’s prices. The Recycle Score comes from approved reviews below. You can also add the score
+        the company has on Google or Trustpilot.
+      </p>
+      <DataTable columns={columns} rows={data || []} rowKey={(row) => row._id} loading={!data && !error} error={error} onRetry={reload} empty="No approved recyclers yet." />
+      {editing && (
+        <OutsideRatingModal
+          recycler={editing}
+          onClose={() => setEditing(null)}
+          onSaved={() => {
+            setEditing(null);
+            reload();
+          }}
+        />
+      )}
+    </section>
+  );
+}
+
 export default function AdminReviews() {
   const notify = useNotice();
   const [status, setStatus] = useState<'pending' | 'approved' | 'rejected' | 'all'>('pending');
@@ -100,6 +146,9 @@ export default function AdminReviews() {
         <StatCard label="On the website" value={stats?.approvedReviews ?? '…'} />
         <StatCard label="Waiting for you" value={stats?.pendingReviews ?? '…'} />
       </div>
+
+      {/* Approving or removing a review changes these, so they load again with the counts */}
+      <Scores key={stats && `${stats.approvedReviews} ${stats.averageRating}`} />
 
       <Tabs
         label="Reviews"

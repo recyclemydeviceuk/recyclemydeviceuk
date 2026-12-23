@@ -15,9 +15,23 @@ export default function Badge({ tone = 'grey', children }: { tone?: Tone; childr
   );
 }
 
-/** Colour for an order or payment status. Ones an admin adds later are shown in grey. */
-export const statusTone = (status: string): Tone =>
-  ({ completed: 'green', paid: 'green', processing: 'outline', counter_offer_pending: 'outline', cancelled: 'red', failed: 'red' } as Record<string, Tone>)[status] || 'grey';
+const STATUS_TONES: Record<string, Tone> = {
+  completed: 'green',
+  paid: 'green',
+  processing: 'outline',
+  device_inspected: 'outline',
+  counter_offer_pending: 'outline',
+  payment_pending: 'outline',
+  customer_action_required: 'outline',
+  customer_actioned: 'outline',
+  cancelled: 'red',
+  failed: 'red',
+  payment_failed: 'red',
+  revalue_rejected: 'red',
+};
+
+/** Colour for an order or payment status. Ones that are only waiting, and ones an admin adds later, are grey. */
+export const statusTone = (status: string): Tone => STATUS_TONES[status] || 'grey';
 
 /** Has the customer said they posted the phone? */
 export function SentBadge({ answer }: { answer?: 'yes' | 'no' }) {

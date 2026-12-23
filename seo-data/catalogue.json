@@ -19,16 +19,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:07.270Z",
    "slug": "iphone-duo"
@@ -50,16 +42,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:46.243Z",
    "slug": "samsung-galaxy-s26-fe"
@@ -82,16 +66,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:07.479Z",
    "slug": "iphone-18-pro-max"
@@ -114,16 +90,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:07.638Z",
    "slug": "iphone-18-pro"
@@ -145,16 +113,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:47.925Z",
    "slug": "samsung-galaxy-z-fold-8-ultra"
@@ -176,16 +136,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:47.225Z",
    "slug": "samsung-galaxy-z-fold-8"
@@ -206,16 +158,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:46.926Z",
    "slug": "samsung-galaxy-z-flip-8"
@@ -237,16 +181,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:45.824Z",
    "slug": "samsung-galaxy-s26-ultra"
@@ -267,16 +203,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:45.344Z",
    "slug": "samsung-galaxy-s26-plus"
@@ -298,16 +226,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:44.080Z",
    "slug": "samsung-galaxy-s26"
@@ -328,16 +248,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:07.764Z",
    "slug": "iphone-17e"
@@ -359,16 +271,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:43.679Z",
    "slug": "samsung-galaxy-s25-fe"
@@ -391,16 +295,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:07.884Z",
    "slug": "iphone-17-pro-max"
@@ -422,16 +318,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:07.985Z",
    "slug": "iphone-17-pro"
@@ -453,16 +341,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:08.204Z",
    "slug": "iphone-air"
@@ -483,16 +363,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:08.085Z",
    "slug": "iphone-17"
@@ -514,16 +386,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:43.259Z",
    "slug": "samsung-galaxy-z-fold-7"
@@ -544,16 +408,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:42.341Z",
    "slug": "samsung-galaxy-z-flip-7"
@@ -574,16 +430,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:41.760Z",
    "slug": "samsung-galaxy-z-flip-7-fe"
@@ -604,16 +452,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:41.261Z",
    "slug": "samsung-galaxy-s25-edge"
@@ -635,16 +475,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:40.994Z",
    "slug": "samsung-galaxy-s25-ultra"
@@ -665,16 +497,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:39.892Z",
    "slug": "samsung-galaxy-s25-plus"
@@ -696,16 +520,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:39.646Z",
    "slug": "samsung-galaxy-s25"
@@ -727,16 +543,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:08.337Z",
    "slug": "iphone-16e"
@@ -757,16 +565,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:38.906Z",
    "slug": "samsung-galaxy-s24-fe"
@@ -788,16 +588,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:08.470Z",
    "slug": "iphone-16-pro-max"
@@ -820,16 +612,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:08.602Z",
    "slug": "iphone-16-pro"
@@ -851,16 +635,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:08.735Z",
    "slug": "iphone-16-plus"
@@ -882,16 +658,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:08.891Z",
    "slug": "iphone-16"
@@ -913,16 +681,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:38.293Z",
    "slug": "samsung-galaxy-z-fold-6"
@@ -943,16 +703,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:37.305Z",
    "slug": "samsung-galaxy-z-flip-6"
@@ -974,16 +726,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:36.831Z",
    "slug": "samsung-galaxy-s24-ultra"
@@ -1004,16 +748,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:35.806Z",
    "slug": "samsung-galaxy-s24-plus"
@@ -1034,16 +770,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:35.214Z",
    "slug": "samsung-galaxy-s24"
@@ -1064,16 +792,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:33.782Z",
    "slug": "samsung-galaxy-s23-fe"
@@ -1095,16 +815,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:09.039Z",
    "slug": "iphone-15-pro-max"
@@ -1127,16 +839,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:09.950Z",
    "slug": "iphone-15-pro"
@@ -1158,16 +862,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:10.056Z",
    "slug": "iphone-15-plus"
@@ -1189,16 +885,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:10.162Z",
    "slug": "iphone-15"
@@ -1220,16 +908,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:32.686Z",
    "slug": "samsung-galaxy-z-fold-5"
@@ -1250,16 +930,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:30.987Z",
    "slug": "samsung-galaxy-z-flip-5"
@@ -1281,16 +953,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:30.767Z",
    "slug": "samsung-galaxy-s23-ultra"
@@ -1311,16 +975,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:29.675Z",
    "slug": "samsung-galaxy-s23-plus"
@@ -1341,16 +997,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:28.652Z",
    "slug": "samsung-galaxy-s23"
@@ -1372,16 +1020,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:10.572Z",
    "slug": "iphone-14-plus"
@@ -1404,16 +1044,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:10.329Z",
    "slug": "iphone-14-pro-max"
@@ -1436,16 +1068,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:10.453Z",
    "slug": "iphone-14-pro"
@@ -1467,16 +1091,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:10.704Z",
    "slug": "iphone-14"
@@ -1498,16 +1114,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:27.043Z",
    "slug": "samsung-galaxy-z-fold-4"
@@ -1529,16 +1137,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:25.848Z",
    "slug": "samsung-galaxy-z-flip-4"
@@ -1561,16 +1161,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:24.590Z",
    "slug": "samsung-galaxy-s22-ultra"
@@ -1591,16 +1183,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:24.001Z",
    "slug": "samsung-galaxy-s22-plus"
@@ -1621,16 +1205,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:23.659Z",
    "slug": "samsung-galaxy-s22"
@@ -1651,16 +1227,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:23.233Z",
    "slug": "samsung-galaxy-s21-fe-5g"
@@ -1683,16 +1251,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:11.665Z",
    "slug": "iphone-13-pro-max"
@@ -1715,16 +1275,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:11.806Z",
    "slug": "iphone-13-pro"
@@ -1746,16 +1298,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:12.872Z",
    "slug": "iphone-13-mini"
@@ -1777,16 +1321,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:11.952Z",
    "slug": "iphone-13"
@@ -1808,16 +1344,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:22.479Z",
    "slug": "samsung-galaxy-s21-ultra"
@@ -1838,16 +1366,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:21.509Z",
    "slug": "samsung-galaxy-s21-plus"
@@ -1868,16 +1388,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:19.992Z",
    "slug": "samsung-galaxy-s21-5g"
@@ -1899,16 +1411,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:12.993Z",
    "slug": "iphone-12-pro-max"
@@ -1930,16 +1434,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:13.338Z",
    "slug": "iphone-12-mini"
@@ -1961,16 +1457,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:13.113Z",
    "slug": "iphone-12-pro"
@@ -1992,16 +1480,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:13.240Z",
    "slug": "iphone-12"
@@ -2023,16 +1503,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:18.865Z",
    "slug": "samsung-galaxy-note-20-ultra"
@@ -2053,16 +1525,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:18.321Z",
    "slug": "samsung-galaxy-note-20"
@@ -2084,16 +1548,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:16.746Z",
    "slug": "samsung-galaxy-s20-ultra"
@@ -2113,16 +1569,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:15.114Z",
    "slug": "samsung-galaxy-s20"
@@ -2144,16 +1592,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:13.552Z",
    "slug": "iphone-11-pro-max"
@@ -2175,16 +1615,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:13.452Z",
    "slug": "iphone-11-pro"
@@ -2206,16 +1638,8 @@
    ],
    "conditionOptions": [
     "New",
-    "Good",
-    "Poor",
+    "Working",
     "Broken"
-   ],
-   "networkOptions": [
-    "Unlocked",
-    "EE",
-    "O2",
-    "Vodafone",
-    "Three"
    ],
    "updatedAt": "2026-12-11T19:44:13.680Z",
    "slug": "iphone-11"
@@ -2240,7 +1664,7 @@
    "featured": true,
    "readTime": 6,
    "publishedAt": "2026-12-19T10:08:10.116Z",
-   "updatedAt": "2026-12-19T10:08:10.297Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578c7669a9905ffb6d28",
@@ -2260,7 +1684,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T10:07:10.116Z",
-   "updatedAt": "2026-12-19T10:08:12.434Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578b7669a9905ffb6d1c",
@@ -2286,7 +1710,7 @@
    "_id": "6b26578a7669a9905ffb6cf8",
    "title": "Can You Sell a Locked Phone? Network vs Account Locks",
    "slug": "sell-a-locked-phone",
-   "excerpt": "A network lock and an account lock are very different. One may lower your offer, the other stops the sale. Here is how to deal with both.",
+   "excerpt": "A network lock and an account lock are very different. One is best removed before you sell, the other stops the sale. Here is how to deal with both.",
    "image": "https://www.recyclemydevice.co.uk/images/guides/unlock-phone.webp",
    "imageAlt": "SIM ejector tools, a SIM card, a micro SD card and a SIM tray lying next to an Android phone.",
    "category": "Selling Tips",
@@ -2300,7 +1724,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T10:05:10.116Z",
-   "updatedAt": "2026-12-19T10:08:10.644Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578c7669a9905ffb6d25",
@@ -2320,7 +1744,7 @@
    "featured": false,
    "readTime": 6,
    "publishedAt": "2026-12-19T10:04:10.116Z",
-   "updatedAt": "2026-12-19T10:08:12.320Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578b7669a9905ffb6d13",
@@ -2359,7 +1783,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T10:02:10.116Z",
-   "updatedAt": "2026-12-19T10:08:11.140Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578b7669a9905ffb6d19",
@@ -2379,7 +1803,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T10:01:10.116Z",
-   "updatedAt": "2026-12-19T10:08:11.881Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578a7669a9905ffb6cfe",
@@ -2399,7 +1823,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T10:00:10.116Z",
-   "updatedAt": "2026-12-19T10:08:10.864Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578b7669a9905ffb6d10",
@@ -2419,13 +1843,13 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T09:59:10.116Z",
-   "updatedAt": "2026-12-19T10:08:11.607Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578a7669a9905ffb6cf5",
    "title": "Phone Condition Grades Explained: Pick the Right One",
    "slug": "phone-condition-grades-explained",
-   "excerpt": "New, Good, Poor or Broken? Here is what each grade means, how to check your phone properly and why an honest grade protects your price.",
+   "excerpt": "New, Working or Broken? Here is what each grade means, how to check your phone properly and why an honest grade protects your price.",
    "image": "https://www.recyclemydevice.co.uk/images/home/phone-repair.webp",
    "imageAlt": "A technician in blue gloves opening an iPhone, with its parts laid out neatly beside it.",
    "category": "Selling Tips",
@@ -2439,7 +1863,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T09:58:10.116Z",
-   "updatedAt": "2026-12-19T10:08:10.517Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578b7669a9905ffb6d16",
@@ -2465,7 +1889,7 @@
    "_id": "6b26578b7669a9905ffb6d07",
    "title": "How Much Is My iPhone Worth? A Simple UK Guide",
    "slug": "how-much-is-my-iphone-worth",
-   "excerpt": "Model, storage, network and condition decide what your iPhone is worth. Here is how to check each one and compare live UK offers.",
+   "excerpt": "Model, storage and condition decide what your iPhone is worth. Here is how to check each one and compare live UK offers.",
    "image": "https://www.recyclemydevice.co.uk/images/guides/icloud-removal.webp",
    "imageAlt": "An iPhone with a green wave wallpaper on a white background.",
    "category": "Selling Tips",
@@ -2479,7 +1903,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T09:56:10.116Z",
-   "updatedAt": "2026-12-19T10:08:11.276Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578b7669a9905ffb6d0d",
@@ -2505,7 +1929,7 @@
    "_id": "6b26578b7669a9905ffb6d0a",
    "title": "How Much Is My Samsung Worth? What Sets the Price",
    "slug": "how-much-is-my-samsung-worth",
-   "excerpt": "Model, storage, network and condition decide what your Galaxy is worth. Here is how to check each one, plus the Samsung checks that matter.",
+   "excerpt": "Model, storage and condition decide what your Galaxy is worth. Here is how to check each one, plus the Samsung checks that matter.",
    "image": "https://www.recyclemydevice.co.uk/images/guides/unlock-phone.webp",
    "imageAlt": "SIM ejector tools, a SIM card, a micro SD card and a SIM tray lying next to an Android phone.",
    "category": "Selling Tips",
@@ -2519,7 +1943,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T09:54:10.116Z",
-   "updatedAt": "2026-12-19T10:08:11.412Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578a7669a9905ffb6cf2",
@@ -2539,7 +1963,7 @@
    "featured": false,
    "readTime": 6,
    "publishedAt": "2026-12-19T09:53:10.116Z",
-   "updatedAt": "2026-12-19T10:08:10.408Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578c7669a9905ffb6d22",
@@ -2579,7 +2003,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T09:51:10.116Z",
-   "updatedAt": "2026-12-19T10:08:10.768Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   },
   {
    "_id": "6b26578c7669a9905ffb6d1f",
@@ -2619,7 +2043,7 @@
    "featured": false,
    "readTime": 6,
    "publishedAt": "2026-12-19T09:49:10.116Z",
-   "updatedAt": "2026-12-19T10:08:10.988Z"
+   "updatedAt": "2026-12-23T14:34:20.640Z"
   }
  ],
  "faqs": [
@@ -2645,7 +2069,7 @@
   },
   {
    "question": "How do I determine my device's condition?",
-   "answer": "We have 4 condition grades: New (like new, no signs of use), Good (minor scratches, fully working), Poor (visible wear, still fully working) and Broken (cracked or damaged, but still turns on). Be honest - if your device doesn't match the condition you selected, the buyer may revise the price or return it.",
+   "answer": "We have 3 conditions. New: like new, with no signs of use. Working: it works perfectly, with no chips, dents or cracks, and signs of use are fine. Broken: it’s chipped, dented or cracked, or something doesn’t work, but it still turns on. Be honest - if your device doesn't match the condition you selected, the buyer may revise the price or return it.",
    "category": "Device Condition"
   },
   {
@@ -2782,31 +2206,25 @@
      "storagePricing": [
       {
        "storage": "64GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 58,
-        "good": 53,
-        "poor": 42,
+        "working": 53,
         "broken": 29
        }
       },
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 66,
-        "good": 60,
-        "poor": 48,
+        "working": 60,
         "broken": 33
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 73,
-        "good": 66,
-        "poor": 53,
+        "working": 66,
         "broken": 37
        }
       }
@@ -2841,31 +2259,25 @@
      "storagePricing": [
       {
        "storage": "64GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 60,
-        "good": 55,
-        "poor": 45,
+        "working": 55,
         "broken": 29
        }
       },
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 67,
-        "good": 62,
-        "poor": 51,
+        "working": 62,
         "broken": 32
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 75,
-        "good": 69,
-        "poor": 57,
+        "working": 69,
         "broken": 36
        }
       }
@@ -2899,31 +2311,25 @@
      "storagePricing": [
       {
        "storage": "64GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 90,
-        "good": 82,
-        "poor": 66,
+        "working": 82,
         "broken": 45
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 100,
-        "good": 92,
-        "poor": 73,
+        "working": 92,
         "broken": 50
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 110,
-        "good": 100,
-        "poor": 81,
+        "working": 100,
         "broken": 56
        }
       }
@@ -2958,31 +2364,25 @@
      "storagePricing": [
       {
        "storage": "64GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 92,
-        "good": 86,
-        "poor": 70,
+        "working": 86,
         "broken": 45
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 105,
-        "good": 96,
-        "poor": 78,
+        "working": 96,
         "broken": 50
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 115,
-        "good": 105,
-        "poor": 87,
+        "working": 105,
         "broken": 55
        }
       }
@@ -3016,31 +2416,25 @@
      "storagePricing": [
       {
        "storage": "64GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 115,
-        "good": 105,
-        "poor": 85,
+        "working": 105,
         "broken": 59
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 130,
-        "good": 115,
-        "poor": 93,
+        "working": 115,
         "broken": 64
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 140,
-        "good": 125,
-        "poor": 100,
+        "working": 125,
         "broken": 69
        }
       }
@@ -3075,31 +2469,25 @@
      "storagePricing": [
       {
        "storage": "64GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 125,
-        "good": 115,
-        "poor": 93,
+        "working": 115,
         "broken": 59
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 135,
-        "good": 125,
-        "poor": 100,
+        "working": 125,
         "broken": 65
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 145,
-        "good": 135,
-        "poor": 110,
+        "working": 135,
         "broken": 70
        }
       }
@@ -3133,11 +2521,9 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 48,
-        "good": 44,
-        "poor": 35,
+        "working": 44,
         "broken": 24
        }
       }
@@ -3172,11 +2558,9 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 47,
-        "good": 44,
-        "poor": 36,
+        "working": 44,
         "broken": 23
        }
       }
@@ -3210,31 +2594,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 76,
-        "good": 69,
-        "poor": 55,
+        "working": 69,
         "broken": 38
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 87,
-        "good": 79,
-        "poor": 63,
+        "working": 79,
         "broken": 43
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 97,
-        "good": 89,
-        "poor": 71,
+        "working": 89,
         "broken": 49
        }
       }
@@ -3269,31 +2647,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 76,
-        "good": 70,
-        "poor": 57,
+        "working": 70,
         "broken": 36
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 86,
-        "good": 80,
-        "poor": 66,
+        "working": 80,
         "broken": 42
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 97,
-        "good": 90,
-        "poor": 74,
+        "working": 90,
         "broken": 47
        }
       }
@@ -3327,21 +2699,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 54,
-        "good": 49,
-        "poor": 39,
+        "working": 49,
         "broken": 27
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 62,
-        "good": 57,
-        "poor": 45,
+        "working": 57,
         "broken": 31
        }
       }
@@ -3376,21 +2744,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 53,
-        "good": 49,
-        "poor": 40,
+        "working": 49,
         "broken": 26
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 62,
-        "good": 57,
-        "poor": 47,
+        "working": 57,
         "broken": 30
        }
       }
@@ -3424,31 +2788,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 93,
-        "good": 84,
-        "poor": 67,
+        "working": 84,
         "broken": 46
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 105,
-        "good": 94,
-        "poor": 75,
+        "working": 94,
         "broken": 52
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 115,
-        "good": 105,
-        "poor": 83,
+        "working": 105,
         "broken": 57
        }
       }
@@ -3483,31 +2841,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 94,
-        "good": 87,
-        "poor": 72,
+        "working": 87,
         "broken": 45
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 105,
-        "good": 97,
-        "poor": 80,
+        "working": 97,
         "broken": 51
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 115,
-        "good": 110,
-        "poor": 88,
+        "working": 110,
         "broken": 56
        }
       }
@@ -3541,31 +2893,25 @@
      "storagePricing": [
       {
        "storage": "64GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 87,
-        "good": 79,
-        "poor": 63,
+        "working": 79,
         "broken": 43
        }
       },
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 96,
-        "good": 87,
-        "poor": 69,
+        "working": 87,
         "broken": 48
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 105,
-        "good": 95,
-        "poor": 76,
+        "working": 95,
         "broken": 52
        }
       }
@@ -3600,31 +2946,25 @@
      "storagePricing": [
       {
        "storage": "64GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 86,
-        "good": 80,
-        "poor": 65,
+        "working": 80,
         "broken": 41
        }
       },
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 95,
-        "good": 88,
-        "poor": 72,
+        "working": 88,
         "broken": 46
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 105,
-        "good": 96,
-        "poor": 78,
+        "working": 96,
         "broken": 50
        }
       }
@@ -3658,31 +2998,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 165,
-        "good": 150,
-        "poor": 120,
+        "working": 150,
         "broken": 83
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 180,
-        "good": 165,
-        "poor": 130,
+        "working": 165,
         "broken": 90
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 195,
-        "good": 175,
-        "poor": 140,
+        "working": 175,
         "broken": 96
        }
       }
@@ -3717,31 +3051,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 165,
-        "good": 155,
-        "poor": 125,
+        "working": 155,
         "broken": 79
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 180,
-        "good": 165,
-        "poor": 135,
+        "working": 165,
         "broken": 86
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 190,
-        "good": 175,
-        "poor": 145,
+        "working": 175,
         "broken": 92
        }
       }
@@ -3775,31 +3103,25 @@
      "storagePricing": [
       {
        "storage": "64GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 72,
-        "good": 65,
-        "poor": 52,
+        "working": 65,
         "broken": 36
        }
       },
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 80,
-        "good": 73,
-        "poor": 58,
+        "working": 73,
         "broken": 40
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 89,
-        "good": 81,
-        "poor": 65,
+        "working": 81,
         "broken": 45
        }
       }
@@ -3834,31 +3156,25 @@
      "storagePricing": [
       {
        "storage": "64GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 71,
-        "good": 66,
-        "poor": 54,
+        "working": 66,
         "broken": 34
        }
       },
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 80,
-        "good": 74,
-        "poor": 61,
+        "working": 74,
         "broken": 38
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 89,
-        "good": 82,
-        "poor": 67,
+        "working": 82,
         "broken": 43
        }
       }
@@ -3892,31 +3208,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 205,
-        "good": 190,
-        "poor": 150,
+        "working": 190,
         "broken": 105
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 225,
-        "good": 205,
-        "poor": 160,
+        "working": 205,
         "broken": 110
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 240,
-        "good": 220,
-        "poor": 175,
+        "working": 220,
         "broken": 120
        }
       }
@@ -3951,31 +3261,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 205,
-        "good": 190,
-        "poor": 155,
+        "working": 190,
         "broken": 99
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 225,
-        "good": 205,
-        "poor": 170,
+        "working": 205,
         "broken": 105
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 240,
-        "good": 220,
-        "poor": 180,
+        "working": 220,
         "broken": 115
        }
       }
@@ -4009,21 +3313,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 120,
-        "good": 110,
-        "poor": 86,
+        "working": 110,
         "broken": 59
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 130,
-        "good": 120,
-        "poor": 94,
+        "working": 120,
         "broken": 65
        }
       }
@@ -4058,21 +3358,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 125,
-        "good": 115,
-        "poor": 93,
+        "working": 115,
         "broken": 59
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 135,
-        "good": 125,
-        "poor": 100,
+        "working": 125,
         "broken": 65
        }
       }
@@ -4106,21 +3402,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 150,
-        "good": 135,
-        "poor": 110,
+        "working": 135,
         "broken": 75
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 160,
-        "good": 145,
-        "poor": 115,
+        "working": 145,
         "broken": 80
        }
       }
@@ -4155,21 +3447,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 145,
-        "good": 135,
-        "poor": 110,
+        "working": 135,
         "broken": 69
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 155,
-        "good": 145,
-        "poor": 120,
+        "working": 145,
         "broken": 75
        }
       }
@@ -4203,31 +3491,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 185,
-        "good": 170,
-        "poor": 135,
+        "working": 170,
         "broken": 93
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 200,
-        "good": 180,
-        "poor": 145,
+        "working": 180,
         "broken": 100
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 215,
-        "good": 195,
-        "poor": 155,
+        "working": 195,
         "broken": 105
        }
       }
@@ -4262,31 +3544,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 170,
-        "good": 160,
-        "poor": 130,
+        "working": 160,
         "broken": 83
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 185,
-        "good": 170,
-        "poor": 140,
+        "working": 170,
         "broken": 89
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 195,
-        "good": 180,
-        "poor": 150,
+        "working": 180,
         "broken": 95
        }
       }
@@ -4320,31 +3596,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 185,
-        "good": 165,
-        "poor": 135,
+        "working": 165,
         "broken": 92
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 200,
-        "good": 180,
-        "poor": 145,
+        "working": 180,
         "broken": 100
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 215,
-        "good": 195,
-        "poor": 155,
+        "working": 195,
         "broken": 110
        }
       }
@@ -4379,31 +3649,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 180,
-        "good": 170,
-        "poor": 140,
+        "working": 170,
         "broken": 87
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 200,
-        "good": 185,
-        "poor": 150,
+        "working": 185,
         "broken": 95
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 215,
-        "good": 200,
-        "poor": 160,
+        "working": 200,
         "broken": 105
        }
       }
@@ -4437,31 +3701,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 125,
-        "good": 115,
-        "poor": 91,
+        "working": 115,
         "broken": 63
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 140,
-        "good": 125,
-        "poor": 100,
+        "working": 125,
         "broken": 69
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 155,
-        "good": 140,
-        "poor": 110,
+        "working": 140,
         "broken": 76
        }
       }
@@ -4496,31 +3754,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 115,
-        "good": 105,
-        "poor": 88,
+        "working": 105,
         "broken": 56
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 130,
-        "good": 120,
-        "poor": 98,
+        "working": 120,
         "broken": 62
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 140,
-        "good": 130,
-        "poor": 105,
+        "working": 130,
         "broken": 68
        }
       }
@@ -4554,41 +3806,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 230,
-        "good": 210,
-        "poor": 165,
+        "working": 210,
         "broken": 115
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 250,
-        "good": 225,
-        "poor": 180,
+        "working": 225,
         "broken": 125
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 270,
-        "good": 245,
-        "poor": 200,
+        "working": 245,
         "broken": 135
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 305,
-        "good": 275,
-        "poor": 220,
+        "working": 275,
         "broken": 150
        }
       }
@@ -4623,41 +3867,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 220,
-        "good": 205,
-        "poor": 170,
+        "working": 205,
         "broken": 105
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 245,
-        "good": 225,
-        "poor": 185,
+        "working": 225,
         "broken": 115
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 265,
-        "good": 245,
-        "poor": 200,
+        "working": 245,
         "broken": 130
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 295,
-        "good": 275,
-        "poor": 225,
+        "working": 275,
         "broken": 145
        }
       }
@@ -4691,41 +3927,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 275,
-        "good": 250,
-        "poor": 200,
+        "working": 250,
         "broken": 135
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 295,
-        "good": 270,
-        "poor": 215,
+        "working": 270,
         "broken": 150
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 320,
-        "good": 290,
-        "poor": 230,
+        "working": 290,
         "broken": 160
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 350,
-        "good": 320,
-        "poor": 255,
+        "working": 320,
         "broken": 175
        }
       }
@@ -4760,41 +3988,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 265,
-        "good": 245,
-        "poor": 200,
+        "working": 245,
         "broken": 130
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 285,
-        "good": 265,
-        "poor": 215,
+        "working": 265,
         "broken": 140
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 305,
-        "good": 285,
-        "poor": 235,
+        "working": 285,
         "broken": 150
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 340,
-        "good": 315,
-        "poor": 255,
+        "working": 315,
         "broken": 165
        }
       }
@@ -4828,21 +4048,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 99,
-        "good": 90,
-        "poor": 72,
+        "working": 90,
         "broken": 50
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 110,
-        "good": 100,
-        "poor": 80,
+        "working": 100,
         "broken": 55
        }
       }
@@ -4877,21 +4093,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 95,
-        "good": 88,
-        "poor": 72,
+        "working": 88,
         "broken": 46
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 105,
-        "good": 98,
-        "poor": 80,
+        "working": 98,
         "broken": 51
        }
       }
@@ -4925,21 +4137,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 175,
-        "good": 160,
-        "poor": 125,
+        "working": 160,
         "broken": 87
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 185,
-        "good": 170,
-        "poor": 135,
+        "working": 170,
         "broken": 93
        }
       }
@@ -4974,21 +4182,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 165,
-        "good": 155,
-        "poor": 125,
+        "working": 155,
         "broken": 80
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 180,
-        "good": 165,
-        "poor": 135,
+        "working": 165,
         "broken": 86
        }
       }
@@ -5022,21 +4226,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 200,
-        "good": 180,
-        "poor": 145,
+        "working": 180,
         "broken": 99
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 210,
-        "good": 195,
-        "poor": 155,
+        "working": 195,
         "broken": 105
        }
       }
@@ -5071,21 +4271,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 200,
-        "good": 185,
-        "poor": 150,
+        "working": 185,
         "broken": 96
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 210,
-        "good": 195,
-        "poor": 160,
+        "working": 195,
         "broken": 100
        }
       }
@@ -5119,41 +4315,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 220,
-        "good": 200,
-        "poor": 160,
+        "working": 200,
         "broken": 110
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 235,
-        "good": 215,
-        "poor": 170,
+        "working": 215,
         "broken": 120
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 250,
-        "good": 230,
-        "poor": 185,
+        "working": 230,
         "broken": 125
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 275,
-        "good": 250,
-        "poor": 200,
+        "working": 250,
         "broken": 140
        }
       }
@@ -5188,41 +4376,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 210,
-        "good": 195,
-        "poor": 160,
+        "working": 195,
         "broken": 100
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 225,
-        "good": 210,
-        "poor": 170,
+        "working": 210,
         "broken": 110
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 245,
-        "good": 225,
-        "poor": 185,
+        "working": 225,
         "broken": 115
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 265,
-        "good": 245,
-        "poor": 200,
+        "working": 245,
         "broken": 130
        }
       }
@@ -5256,31 +4436,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 125,
-        "good": 115,
-        "poor": 90,
+        "working": 115,
         "broken": 62
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 135,
-        "good": 125,
-        "poor": 99,
+        "working": 125,
         "broken": 68
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 145,
-        "good": 135,
-        "poor": 105,
+        "working": 135,
         "broken": 73
        }
       }
@@ -5315,31 +4489,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 120,
-        "good": 115,
-        "poor": 93,
+        "working": 115,
         "broken": 59
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 135,
-        "good": 125,
-        "poor": 100,
+        "working": 125,
         "broken": 64
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 145,
-        "good": 135,
-        "poor": 110,
+        "working": 135,
         "broken": 70
        }
       }
@@ -5373,31 +4541,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 240,
-        "good": 215,
-        "poor": 175,
+        "working": 215,
         "broken": 120
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 260,
-        "good": 235,
-        "poor": 190,
+        "working": 235,
         "broken": 130
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 290,
-        "good": 265,
-        "poor": 210,
+        "working": 265,
         "broken": 145
        }
       }
@@ -5432,31 +4594,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 235,
-        "good": 215,
-        "poor": 180,
+        "working": 215,
         "broken": 115
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 255,
-        "good": 235,
-        "poor": 195,
+        "working": 235,
         "broken": 125
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 290,
-        "good": 265,
-        "poor": 220,
+        "working": 265,
         "broken": 140
        }
       }
@@ -5490,31 +4646,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 230,
-        "good": 210,
-        "poor": 170,
+        "working": 210,
         "broken": 115
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 250,
-        "good": 225,
-        "poor": 180,
+        "working": 225,
         "broken": 125
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 265,
-        "good": 240,
-        "poor": 195,
+        "working": 240,
         "broken": 130
        }
       }
@@ -5549,31 +4699,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 220,
-        "good": 200,
-        "poor": 165,
+        "working": 200,
         "broken": 105
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 235,
-        "good": 215,
-        "poor": 180,
+        "working": 215,
         "broken": 115
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 250,
-        "good": 230,
-        "poor": 190,
+        "working": 230,
         "broken": 120
        }
       }
@@ -5607,41 +4751,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 315,
-        "good": 285,
-        "poor": 230,
+        "working": 285,
         "broken": 155
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 335,
-        "good": 305,
-        "poor": 245,
+        "working": 305,
         "broken": 170
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 360,
-        "good": 325,
-        "poor": 260,
+        "working": 325,
         "broken": 180
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 390,
-        "good": 355,
-        "poor": 285,
+        "working": 355,
         "broken": 195
        }
       }
@@ -5676,41 +4812,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 305,
-        "good": 285,
-        "poor": 230,
+        "working": 285,
         "broken": 145
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 330,
-        "good": 305,
-        "poor": 250,
+        "working": 305,
         "broken": 160
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 350,
-        "good": 325,
-        "poor": 265,
+        "working": 325,
         "broken": 170
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 385,
-        "good": 355,
-        "poor": 290,
+        "working": 355,
         "broken": 185
        }
       }
@@ -5744,41 +4872,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 345,
-        "good": 315,
-        "poor": 250,
+        "working": 315,
         "broken": 175
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 370,
-        "good": 335,
-        "poor": 270,
+        "working": 335,
         "broken": 185
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 390,
-        "good": 355,
-        "poor": 285,
+        "working": 355,
         "broken": 195
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 425,
-        "good": 385,
-        "poor": 305,
+        "working": 385,
         "broken": 210
        }
       }
@@ -5813,41 +4933,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 340,
-        "good": 315,
-        "poor": 255,
+        "working": 315,
         "broken": 165
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 360,
-        "good": 335,
-        "poor": 275,
+        "working": 335,
         "broken": 175
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 380,
-        "good": 350,
-        "poor": 290,
+        "working": 350,
         "broken": 185
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 410,
-        "good": 380,
-        "poor": 315,
+        "working": 380,
         "broken": 200
        }
       }
@@ -5881,31 +4993,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 245,
-        "good": 225,
-        "poor": 180,
+        "working": 225,
         "broken": 125
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 265,
-        "good": 240,
-        "poor": 190,
+        "working": 240,
         "broken": 130
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 280,
-        "good": 255,
-        "poor": 205,
+        "working": 255,
         "broken": 140
        }
       }
@@ -5940,31 +5046,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 240,
-        "good": 220,
-        "poor": 180,
+        "working": 220,
         "broken": 115
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 255,
-        "good": 235,
-        "poor": 195,
+        "working": 235,
         "broken": 125
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 270,
-        "good": 250,
-        "poor": 205,
+        "working": 250,
         "broken": 130
        }
       }
@@ -5998,21 +5098,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 220,
-        "good": 200,
-        "poor": 160,
+        "working": 200,
         "broken": 110
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 230,
-        "good": 210,
-        "poor": 170,
+        "working": 210,
         "broken": 115
        }
       }
@@ -6047,21 +5143,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 210,
-        "good": 195,
-        "poor": 160,
+        "working": 195,
         "broken": 100
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 220,
-        "good": 205,
-        "poor": 170,
+        "working": 205,
         "broken": 105
        }
       }
@@ -6095,21 +5187,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 250,
-        "good": 230,
-        "poor": 185,
+        "working": 230,
         "broken": 125
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 265,
-        "good": 245,
-        "poor": 195,
+        "working": 245,
         "broken": 135
        }
       }
@@ -6144,21 +5232,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 255,
-        "good": 235,
-        "poor": 195,
+        "working": 235,
         "broken": 125
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 270,
-        "good": 250,
-        "poor": 205,
+        "working": 250,
         "broken": 130
        }
       }
@@ -6192,31 +5276,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 360,
-        "good": 330,
-        "poor": 265,
+        "working": 330,
         "broken": 180
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 385,
-        "good": 350,
-        "poor": 280,
+        "working": 350,
         "broken": 190
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 420,
-        "good": 380,
-        "poor": 305,
+        "working": 380,
         "broken": 210
        }
       }
@@ -6251,31 +5329,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 340,
-        "good": 315,
-        "poor": 260,
+        "working": 315,
         "broken": 165
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 360,
-        "good": 335,
-        "poor": 275,
+        "working": 335,
         "broken": 175
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 395,
-        "good": 365,
-        "poor": 300,
+        "working": 365,
         "broken": 190
        }
       }
@@ -6309,21 +5381,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 195,
-        "good": 175,
-        "poor": 140,
+        "working": 175,
         "broken": 97
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 210,
-        "good": 190,
-        "poor": 155,
+        "working": 190,
         "broken": 105
        }
       }
@@ -6358,21 +5426,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 190,
-        "good": 175,
-        "poor": 145,
+        "working": 175,
         "broken": 92
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 205,
-        "good": 190,
-        "poor": 155,
+        "working": 190,
         "broken": 100
        }
       }
@@ -6406,31 +5470,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 340,
-        "good": 305,
-        "poor": 245,
+        "working": 305,
         "broken": 170
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 365,
-        "good": 330,
-        "poor": 265,
+        "working": 330,
         "broken": 180
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 405,
-        "good": 370,
-        "poor": 295,
+        "working": 370,
         "broken": 205
        }
       }
@@ -6465,31 +5523,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 335,
-        "good": 310,
-        "poor": 255,
+        "working": 310,
         "broken": 160
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 360,
-        "good": 335,
-        "poor": 275,
+        "working": 335,
         "broken": 175
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 400,
-        "good": 370,
-        "poor": 305,
+        "working": 370,
         "broken": 195
        }
       }
@@ -6523,31 +5575,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 315,
-        "good": 290,
-        "poor": 230,
+        "working": 290,
         "broken": 160
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 340,
-        "good": 310,
-        "poor": 245,
+        "working": 310,
         "broken": 170
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 360,
-        "good": 330,
-        "poor": 265,
+        "working": 330,
         "broken": 180
        }
       }
@@ -6582,31 +5628,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 325,
-        "good": 300,
-        "poor": 245,
+        "working": 300,
         "broken": 155
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 345,
-        "good": 320,
-        "poor": 265,
+        "working": 320,
         "broken": 165
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 370,
-        "good": 340,
-        "poor": 280,
+        "working": 340,
         "broken": 180
        }
       }
@@ -6640,31 +5680,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 335,
-        "good": 305,
-        "poor": 245,
+        "working": 305,
         "broken": 170
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 360,
-        "good": 325,
-        "poor": 260,
+        "working": 325,
         "broken": 180
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 380,
-        "good": 345,
-        "poor": 275,
+        "working": 345,
         "broken": 190
        }
       }
@@ -6699,31 +5733,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 320,
-        "good": 295,
-        "poor": 240,
+        "working": 295,
         "broken": 155
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 340,
-        "good": 315,
-        "poor": 260,
+        "working": 315,
         "broken": 165
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 360,
-        "good": 335,
-        "poor": 275,
+        "working": 335,
         "broken": 175
        }
       }
@@ -6757,41 +5785,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 420,
-        "good": 380,
-        "poor": 305,
+        "working": 380,
         "broken": 210
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 450,
-        "good": 405,
-        "poor": 325,
+        "working": 405,
         "broken": 225
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 475,
-        "good": 435,
-        "poor": 345,
+        "working": 435,
         "broken": 240
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 520,
-        "good": 470,
-        "poor": 375,
+        "working": 470,
         "broken": 260
        }
       }
@@ -6826,41 +5846,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 415,
-        "good": 385,
-        "poor": 315,
+        "working": 385,
         "broken": 200
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 445,
-        "good": 410,
-        "poor": 335,
+        "working": 410,
         "broken": 215
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 470,
-        "good": 435,
-        "poor": 360,
+        "working": 435,
         "broken": 225
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 515,
-        "good": 475,
-        "poor": 390,
+        "working": 475,
         "broken": 245
        }
       }
@@ -6894,31 +5906,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 485,
-        "good": 440,
-        "poor": 350,
+        "working": 440,
         "broken": 240
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 515,
-        "good": 470,
-        "poor": 375,
+        "working": 470,
         "broken": 260
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 565,
-        "good": 515,
-        "poor": 410,
+        "working": 515,
         "broken": 280
        }
       }
@@ -6953,31 +5959,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 480,
-        "good": 445,
-        "poor": 365,
+        "working": 445,
         "broken": 230
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 510,
-        "good": 475,
-        "poor": 390,
+        "working": 475,
         "broken": 245
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 560,
-        "good": 520,
-        "poor": 425,
+        "working": 520,
         "broken": 270
        }
       }
@@ -7011,21 +6011,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 150,
-        "good": 140,
-        "poor": 110,
+        "working": 140,
         "broken": 76
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 165,
-        "good": 150,
-        "poor": 120,
+        "working": 150,
         "broken": 81
        }
       }
@@ -7060,21 +6056,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 150,
-        "good": 140,
-        "poor": 115,
+        "working": 140,
         "broken": 72
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 160,
-        "good": 150,
-        "poor": 120,
+        "working": 150,
         "broken": 77
        }
       }
@@ -7108,21 +6100,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 280,
-        "good": 255,
-        "poor": 205,
+        "working": 255,
         "broken": 140
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 300,
-        "good": 275,
-        "poor": 220,
+        "working": 275,
         "broken": 150
        }
       }
@@ -7157,21 +6145,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 275,
-        "good": 255,
-        "poor": 210,
+        "working": 255,
         "broken": 135
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 300,
-        "good": 275,
-        "poor": 225,
+        "working": 275,
         "broken": 145
        }
       }
@@ -7205,21 +6189,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 355,
-        "good": 320,
-        "poor": 260,
+        "working": 320,
         "broken": 175
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 385,
-        "good": 350,
-        "poor": 280,
+        "working": 350,
         "broken": 190
        }
       }
@@ -7254,21 +6234,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 325,
-        "good": 300,
-        "poor": 245,
+        "working": 300,
         "broken": 155
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 350,
-        "good": 325,
-        "poor": 265,
+        "working": 325,
         "broken": 170
        }
       }
@@ -7302,31 +6278,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 455,
-        "good": 415,
-        "poor": 330,
+        "working": 415,
         "broken": 230
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 490,
-        "good": 445,
-        "poor": 355,
+        "working": 445,
         "broken": 245
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 540,
-        "good": 490,
-        "poor": 390,
+        "working": 490,
         "broken": 270
        }
       }
@@ -7361,31 +6331,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 460,
-        "good": 425,
-        "poor": 350,
+        "working": 425,
         "broken": 220
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 495,
-        "good": 455,
-        "poor": 375,
+        "working": 455,
         "broken": 235
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 545,
-        "good": 505,
-        "poor": 415,
+        "working": 505,
         "broken": 260
        }
       }
@@ -7419,21 +6383,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 275,
-        "good": 250,
-        "poor": 200,
+        "working": 250,
         "broken": 140
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 295,
-        "good": 270,
-        "poor": 215,
+        "working": 270,
         "broken": 150
        }
       }
@@ -7468,21 +6428,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 285,
-        "good": 265,
-        "poor": 215,
+        "working": 265,
         "broken": 135
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 305,
-        "good": 285,
-        "poor": 235,
+        "working": 285,
         "broken": 150
        }
       }
@@ -7516,31 +6472,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 440,
-        "good": 400,
-        "poor": 320,
+        "working": 400,
         "broken": 220
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 470,
-        "good": 430,
-        "poor": 345,
+        "working": 430,
         "broken": 235
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 520,
-        "good": 475,
-        "poor": 380,
+        "working": 475,
         "broken": 260
        }
       }
@@ -7575,31 +6525,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 420,
-        "good": 390,
-        "poor": 320,
+        "working": 390,
         "broken": 200
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 450,
-        "good": 415,
-        "poor": 340,
+        "working": 415,
         "broken": 215
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 500,
-        "good": 460,
-        "poor": 380,
+        "working": 460,
         "broken": 240
        }
       }
@@ -7633,31 +6577,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 425,
-        "good": 385,
-        "poor": 310,
+        "working": 385,
         "broken": 215
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 455,
-        "good": 415,
-        "poor": 330,
+        "working": 415,
         "broken": 225
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 480,
-        "good": 440,
-        "poor": 350,
+        "working": 440,
         "broken": 240
        }
       }
@@ -7692,31 +6630,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 420,
-        "good": 390,
-        "poor": 320,
+        "working": 390,
         "broken": 205
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 450,
-        "good": 415,
-        "poor": 340,
+        "working": 415,
         "broken": 215
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 480,
-        "good": 440,
-        "poor": 365,
+        "working": 440,
         "broken": 230
        }
       }
@@ -7750,31 +6682,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 465,
-        "good": 420,
-        "poor": 335,
+        "working": 420,
         "broken": 230
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 490,
-        "good": 445,
-        "poor": 355,
+        "working": 445,
         "broken": 245
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 520,
-        "good": 470,
-        "poor": 380,
+        "working": 470,
         "broken": 260
        }
       }
@@ -7809,31 +6735,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 450,
-        "good": 415,
-        "poor": 340,
+        "working": 415,
         "broken": 215
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 475,
-        "good": 440,
-        "poor": 360,
+        "working": 440,
         "broken": 230
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 505,
-        "good": 465,
-        "poor": 380,
+        "working": 465,
         "broken": 240
        }
       }
@@ -7867,41 +6787,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 520,
-        "good": 475,
-        "poor": 380,
+        "working": 475,
         "broken": 260
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 555,
-        "good": 500,
-        "poor": 400,
+        "working": 500,
         "broken": 275
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 585,
-        "good": 530,
-        "poor": 425,
+        "working": 530,
         "broken": 295
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 635,
-        "good": 575,
-        "poor": 460,
+        "working": 575,
         "broken": 315
        }
       }
@@ -7936,41 +6848,33 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
-        "good": 495,
-        "poor": 405,
-        "broken": 260,
-        "new": 550
+        "new": 550,
+        "working": 495,
+        "broken": 260
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 570,
-        "good": 530,
-        "poor": 435,
+        "working": 530,
         "broken": 275
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 605,
-        "good": 560,
-        "poor": 460,
+        "working": 560,
         "broken": 290
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 655,
-        "good": 605,
-        "poor": 495,
+        "working": 605,
         "broken": 315
        }
       }
@@ -8004,31 +6908,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 650,
-        "good": 595,
-        "poor": 475,
+        "working": 595,
         "broken": 325
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 690,
-        "good": 625,
-        "poor": 500,
+        "working": 625,
         "broken": 345
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 745,
-        "good": 680,
-        "poor": 545,
+        "working": 680,
         "broken": 375
        }
       }
@@ -8063,31 +6961,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 625,
-        "good": 575,
-        "poor": 475,
+        "working": 575,
         "broken": 300
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 660,
-        "good": 610,
-        "poor": 500,
+        "working": 610,
         "broken": 320
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 715,
-        "good": 660,
-        "poor": 540,
+        "working": 660,
         "broken": 345
        }
       }
@@ -8121,21 +7013,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 210,
-        "good": 190,
-        "poor": 150,
+        "working": 190,
         "broken": 105
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 225,
-        "good": 205,
-        "poor": 165,
+        "working": 205,
         "broken": 110
        }
       }
@@ -8170,21 +7058,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 205,
-        "good": 190,
-        "poor": 155,
+        "working": 190,
         "broken": 99
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 220,
-        "good": 205,
-        "poor": 170,
+        "working": 205,
         "broken": 105
        }
       }
@@ -8218,31 +7102,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 295,
-        "good": 270,
-        "poor": 215,
+        "working": 270,
         "broken": 150
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 325,
-        "good": 295,
-        "poor": 235,
+        "working": 295,
         "broken": 160
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 355,
-        "good": 320,
-        "poor": 255,
+        "working": 320,
         "broken": 175
        }
       }
@@ -8277,31 +7155,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 275,
-        "good": 255,
-        "poor": 210,
+        "working": 255,
         "broken": 130
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 300,
-        "good": 280,
-        "poor": 230,
+        "working": 280,
         "broken": 145
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 325,
-        "good": 305,
-        "poor": 250,
+        "working": 305,
         "broken": 155
        }
       }
@@ -8335,31 +7207,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 350,
-        "good": 320,
-        "poor": 255,
+        "working": 320,
         "broken": 175
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 380,
-        "good": 345,
-        "poor": 275,
+        "working": 345,
         "broken": 190
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 405,
-        "good": 370,
-        "poor": 295,
+        "working": 370,
         "broken": 205
        }
       }
@@ -8394,31 +7260,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 345,
-        "good": 320,
-        "poor": 265,
+        "working": 320,
         "broken": 165
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 375,
-        "good": 345,
-        "poor": 285,
+        "working": 345,
         "broken": 180
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 400,
-        "good": 370,
-        "poor": 305,
+        "working": 370,
         "broken": 195
        }
       }
@@ -8452,21 +7312,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 420,
-        "good": 385,
-        "poor": 305,
+        "working": 385,
         "broken": 210
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 455,
-        "good": 410,
-        "poor": 330,
+        "working": 410,
         "broken": 225
        }
       }
@@ -8501,21 +7357,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 435,
-        "good": 405,
-        "poor": 330,
+        "working": 405,
         "broken": 210
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 470,
-        "good": 435,
-        "poor": 355,
+        "working": 435,
         "broken": 225
        }
       }
@@ -8549,31 +7401,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 550,
-        "good": 500,
-        "poor": 400,
+        "working": 500,
         "broken": 275
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 585,
-        "good": 535,
-        "poor": 425,
+        "working": 535,
         "broken": 295
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 645,
-        "good": 585,
-        "poor": 470,
+        "working": 585,
         "broken": 325
        }
       }
@@ -8608,31 +7454,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 535,
-        "good": 495,
-        "poor": 405,
+        "working": 495,
         "broken": 260
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 575,
-        "good": 530,
-        "poor": 435,
+        "working": 530,
         "broken": 275
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 630,
-        "good": 585,
-        "poor": 480,
+        "working": 585,
         "broken": 305
        }
       }
@@ -8666,21 +7506,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 355,
-        "good": 325,
-        "poor": 260,
+        "working": 325,
         "broken": 180
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 380,
-        "good": 350,
-        "poor": 280,
+        "working": 350,
         "broken": 190
        }
       }
@@ -8715,21 +7551,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 355,
-        "good": 330,
-        "poor": 270,
+        "working": 330,
         "broken": 170
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 380,
-        "good": 355,
-        "poor": 290,
+        "working": 355,
         "broken": 185
        }
       }
@@ -8763,21 +7595,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 295,
-        "good": 265,
-        "poor": 215,
+        "working": 265,
         "broken": 145
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 320,
-        "good": 290,
-        "poor": 235,
+        "working": 290,
         "broken": 160
        }
       }
@@ -8812,21 +7640,17 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 285,
-        "good": 265,
-        "poor": 215,
+        "working": 265,
         "broken": 135
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 315,
-        "good": 290,
-        "poor": 235,
+        "working": 290,
         "broken": 150
        }
       }
@@ -8860,21 +7684,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 385,
-        "good": 350,
-        "poor": 280,
+        "working": 350,
         "broken": 190
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 415,
-        "good": 380,
-        "poor": 305,
+        "working": 380,
         "broken": 210
        }
       }
@@ -8909,21 +7729,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 395,
-        "good": 370,
-        "poor": 300,
+        "working": 370,
         "broken": 190
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 430,
-        "good": 400,
-        "poor": 325,
+        "working": 400,
         "broken": 205
        }
       }
@@ -8957,31 +7773,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 555,
-        "good": 505,
-        "poor": 400,
+        "working": 505,
         "broken": 275
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 585,
-        "good": 535,
-        "poor": 425,
+        "working": 535,
         "broken": 295
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 635,
-        "good": 580,
-        "poor": 465,
+        "working": 580,
         "broken": 320
        }
       }
@@ -9016,31 +7826,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 530,
-        "good": 490,
-        "poor": 400,
+        "working": 490,
         "broken": 255
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 560,
-        "good": 520,
-        "poor": 425,
+        "working": 520,
         "broken": 270
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 605,
-        "good": 560,
-        "poor": 460,
+        "working": 560,
         "broken": 290
        }
       }
@@ -9074,21 +7878,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 500,
-        "good": 455,
-        "poor": 365,
+        "working": 455,
         "broken": 250
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 545,
-        "good": 495,
-        "poor": 395,
+        "working": 495,
         "broken": 270
        }
       }
@@ -9123,21 +7923,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 495,
-        "good": 460,
-        "poor": 375,
+        "working": 460,
         "broken": 240
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 540,
-        "good": 500,
-        "poor": 410,
+        "working": 500,
         "broken": 260
        }
       }
@@ -9171,31 +7967,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 550,
-        "good": 500,
-        "poor": 400,
+        "working": 500,
         "broken": 275
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 595,
-        "good": 540,
-        "poor": 430,
+        "working": 540,
         "broken": 295
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 660,
-        "good": 600,
-        "poor": 480,
+        "working": 600,
         "broken": 330
        }
       }
@@ -9230,31 +8020,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 540,
-        "good": 500,
-        "poor": 410,
+        "working": 500,
         "broken": 260
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 580,
-        "good": 540,
-        "poor": 440,
+        "working": 540,
         "broken": 280
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 645,
-        "good": 600,
-        "poor": 490,
+        "working": 600,
         "broken": 310
        }
       }
@@ -9288,31 +8072,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 705,
-        "good": 640,
-        "poor": 510,
+        "working": 640,
         "broken": 350
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 755,
-        "good": 685,
-        "poor": 550,
+        "working": 685,
         "broken": 375
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 830,
-        "good": 755,
-        "poor": 605,
+        "working": 755,
         "broken": 415
        }
       }
@@ -9347,31 +8125,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 685,
-        "good": 635,
-        "poor": 520,
+        "working": 635,
         "broken": 330
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 735,
-        "good": 680,
-        "poor": 555,
+        "working": 680,
         "broken": 355
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 810,
-        "good": 750,
-        "poor": 615,
+        "working": 750,
         "broken": 390
        }
       }
@@ -9405,41 +8177,33 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 755,
-        "good": 685,
-        "poor": 550,
+        "working": 685,
         "broken": 380
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 805,
-        "good": 730,
-        "poor": 585,
+        "working": 730,
         "broken": 400
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 875,
-        "good": 795,
-        "poor": 640,
+        "working": 795,
         "broken": 440
        }
       },
       {
        "storage": "2TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 975,
-        "good": 885,
-        "poor": 710,
+        "working": 885,
         "broken": 485
        }
       }
@@ -9474,41 +8238,33 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 765,
-        "good": 710,
-        "poor": 585,
+        "working": 710,
         "broken": 370
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 815,
-        "good": 755,
-        "poor": 620,
+        "working": 755,
         "broken": 395
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 890,
-        "good": 825,
-        "poor": 675,
+        "working": 825,
         "broken": 430
        }
       },
       {
        "storage": "2TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 990,
-        "good": 915,
-        "poor": 750,
+        "working": 915,
         "broken": 475
        }
       }
@@ -9542,31 +8298,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 240,
-        "good": 215,
-        "poor": 175,
+        "working": 215,
         "broken": 120
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 260,
-        "good": 240,
-        "poor": 190,
+        "working": 240,
         "broken": 130
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 285,
-        "good": 260,
-        "poor": 205,
+        "working": 260,
         "broken": 140
        }
       }
@@ -9601,31 +8351,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 225,
-        "good": 205,
-        "poor": 170,
+        "working": 205,
         "broken": 105
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 245,
-        "good": 225,
-        "poor": 185,
+        "working": 225,
         "broken": 120
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 265,
-        "good": 245,
-        "poor": 200,
+        "working": 245,
         "broken": 130
        }
       }
@@ -9659,21 +8403,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 430,
-        "good": 390,
-        "poor": 310,
+        "working": 390,
         "broken": 215
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 470,
-        "good": 430,
-        "poor": 345,
+        "working": 430,
         "broken": 235
        }
       }
@@ -9708,21 +8448,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 450,
-        "good": 415,
-        "poor": 340,
+        "working": 415,
         "broken": 215
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 495,
-        "good": 460,
-        "poor": 375,
+        "working": 460,
         "broken": 240
        }
       }
@@ -9756,31 +8492,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 430,
-        "good": 395,
-        "poor": 315,
+        "working": 395,
         "broken": 215
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 465,
-        "good": 425,
-        "poor": 340,
+        "working": 425,
         "broken": 235
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 500,
-        "good": 455,
-        "poor": 365,
+        "working": 455,
         "broken": 250
        }
       }
@@ -9815,31 +8545,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 415,
-        "good": 385,
-        "poor": 315,
+        "working": 385,
         "broken": 200
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 445,
-        "good": 415,
-        "poor": 340,
+        "working": 415,
         "broken": 215
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 480,
-        "good": 445,
-        "poor": 365,
+        "working": 445,
         "broken": 230
        }
       }
@@ -9873,21 +8597,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 520,
-        "good": 475,
-        "poor": 380,
+        "working": 475,
         "broken": 260
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 560,
-        "good": 510,
-        "poor": 405,
+        "working": 510,
         "broken": 280
        }
       }
@@ -9922,21 +8642,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 525,
-        "good": 490,
-        "poor": 400,
+        "working": 490,
         "broken": 255
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 565,
-        "good": 525,
-        "poor": 430,
+        "working": 525,
         "broken": 270
        }
       }
@@ -9970,31 +8686,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 635,
-        "good": 580,
-        "poor": 460,
+        "working": 580,
         "broken": 320
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 680,
-        "good": 615,
-        "poor": 495,
+        "working": 615,
         "broken": 340
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 740,
-        "good": 675,
-        "poor": 540,
+        "working": 675,
         "broken": 370
        }
       }
@@ -10029,31 +8739,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 650,
-        "good": 605,
-        "poor": 495,
+        "working": 605,
         "broken": 315
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 695,
-        "good": 645,
-        "poor": 525,
+        "working": 645,
         "broken": 335
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 760,
-        "good": 705,
-        "poor": 575,
+        "working": 705,
         "broken": 365
        }
       }
@@ -10087,21 +8791,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 560,
-        "good": 510,
-        "poor": 410,
+        "working": 510,
         "broken": 280
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 600,
-        "good": 545,
-        "poor": 435,
+        "working": 545,
         "broken": 300
        }
       }
@@ -10136,21 +8836,17 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 525,
-        "good": 485,
-        "poor": 400,
+        "working": 485,
         "broken": 255
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 560,
-        "good": 520,
-        "poor": 425,
+        "working": 520,
         "broken": 270
        }
       }
@@ -10184,31 +8880,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 745,
-        "good": 675,
-        "poor": 540,
+        "working": 675,
         "broken": 370
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 790,
-        "good": 720,
-        "poor": 575,
+        "working": 720,
         "broken": 395
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 865,
-        "good": 785,
-        "poor": 630,
+        "working": 785,
         "broken": 430
        }
       }
@@ -10243,31 +8933,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 770,
-        "good": 715,
-        "poor": 585,
+        "working": 715,
         "broken": 370
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 820,
-        "good": 760,
-        "poor": 620,
+        "working": 760,
         "broken": 395
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 895,
-        "good": 825,
-        "poor": 680,
+        "working": 825,
         "broken": 430
        }
       }
@@ -10301,31 +8985,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 970,
-        "good": 885,
-        "poor": 705,
+        "working": 885,
         "broken": 485
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1030,
-        "good": 935,
-        "poor": 750,
+        "working": 935,
         "broken": 515
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1115,
-        "good": 1015,
-        "poor": 810,
+        "working": 1015,
         "broken": 555
        }
       }
@@ -10360,31 +9038,25 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 890,
-        "good": 825,
-        "poor": 675,
+        "working": 825,
         "broken": 430
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 940,
-        "good": 870,
-        "poor": 715,
+        "working": 870,
         "broken": 455
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1020,
-        "good": 945,
-        "poor": 775,
+        "working": 945,
         "broken": 490
        }
       }
@@ -10418,41 +9090,33 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 820,
-        "good": 745,
-        "poor": 595,
+        "working": 745,
         "broken": 410
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 870,
-        "good": 795,
-        "poor": 635,
+        "working": 795,
         "broken": 435
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 950,
-        "good": 865,
-        "poor": 690,
+        "working": 865,
         "broken": 475
        }
       },
       {
        "storage": "2TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1055,
-        "good": 960,
-        "poor": 770,
+        "working": 960,
         "broken": 530
        }
       }
@@ -10487,41 +9151,33 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 850,
-        "good": 785,
-        "poor": 645,
+        "working": 785,
         "broken": 410
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 905,
-        "good": 835,
-        "poor": 685,
+        "working": 835,
         "broken": 435
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 985,
-        "good": 915,
-        "poor": 750,
+        "working": 915,
         "broken": 475
        }
       },
       {
        "storage": "2TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1095,
-        "good": 1015,
-        "poor": 830,
+        "working": 1015,
         "broken": 525
        }
       }
@@ -10555,41 +9211,33 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 935,
-        "good": 850,
-        "poor": 680,
+        "working": 850,
         "broken": 465
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 990,
-        "good": 900,
-        "poor": 720,
+        "working": 900,
         "broken": 495
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1080,
-        "good": 980,
-        "poor": 785,
+        "working": 980,
         "broken": 540
        }
       },
       {
        "storage": "2TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1195,
-        "good": 1090,
-        "poor": 870,
+        "working": 1090,
         "broken": 600
        }
       }
@@ -10624,41 +9272,33 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 940,
-        "good": 870,
-        "poor": 715,
+        "working": 870,
         "broken": 455
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1000,
-        "good": 925,
-        "poor": 760,
+        "working": 925,
         "broken": 480
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1090,
-        "good": 1010,
-        "poor": 825,
+        "working": 1010,
         "broken": 525
        }
       },
       {
        "storage": "2TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1205,
-        "good": 1120,
-        "poor": 915,
+        "working": 1120,
         "broken": 580
        }
       }
@@ -10692,31 +9332,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 360,
-        "good": 325,
-        "poor": 260,
+        "working": 325,
         "broken": 180
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 395,
-        "good": 355,
-        "poor": 285,
+        "working": 355,
         "broken": 195
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 425,
-        "good": 390,
-        "poor": 310,
+        "working": 390,
         "broken": 215
        }
       }
@@ -10751,31 +9385,25 @@
      "storagePricing": [
       {
        "storage": "128GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 340,
-        "good": 315,
-        "poor": 260,
+        "working": 315,
         "broken": 165
        }
       },
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 375,
-        "good": 345,
-        "poor": 285,
+        "working": 345,
         "broken": 180
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 405,
-        "good": 375,
-        "poor": 310,
+        "working": 375,
         "broken": 195
        }
       }
@@ -10809,41 +9437,33 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1005,
-        "good": 915,
-        "poor": 730,
+        "working": 915,
         "broken": 505
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1105,
-        "good": 1005,
-        "poor": 805,
+        "working": 1005,
         "broken": 550
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1235,
-        "good": 1125,
-        "poor": 900,
+        "working": 1125,
         "broken": 620
        }
       },
       {
        "storage": "2TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1420,
-        "good": 1290,
-        "poor": 1035,
+        "working": 1290,
         "broken": 710
        }
       }
@@ -10878,41 +9498,33 @@
      "storagePricing": [
       {
        "storage": "256GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 970,
-        "good": 900,
-        "poor": 735,
+        "working": 900,
         "broken": 465
        }
       },
       {
        "storage": "512GB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1065,
-        "good": 985,
-        "poor": 810,
+        "working": 985,
         "broken": 515
        }
       },
       {
        "storage": "1TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1190,
-        "good": 1105,
-        "poor": 905,
+        "working": 1105,
         "broken": 575
        }
       },
       {
        "storage": "2TB",
-       "network": "Unlocked",
        "conditions": {
         "new": 1370,
-        "good": 1270,
-        "poor": 1040,
+        "working": 1270,
         "broken": 660
        }
       }

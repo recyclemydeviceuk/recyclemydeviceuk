@@ -56,7 +56,7 @@ const sections: TermsSection[] = [
         <ul className={listClass}>
           <li>The condition of your device matching your selection</li>
           <li>The device being fully functional as described</li>
-          <li>The device not being locked to a network (unless stated)</li>
+          <li>The device not being locked to a network</li>
           <li>The device not being reported lost or stolen</li>
           <li>Prices may change without notice based on market conditions</li>
         </ul>
@@ -71,9 +71,8 @@ const sections: TermsSection[] = [
         <p>When selling your device, you must accurately describe its condition:</p>
         <ul className={listClass}>
           <li><strong>New:</strong> Like new, with no signs of use</li>
-          <li><strong>Good:</strong> Minor scratches, fully working</li>
-          <li><strong>Poor:</strong> Visible wear, still fully working</li>
-          <li><strong>Broken:</strong> Cracked or damaged, but still turns on</li>
+          <li><strong>Working:</strong> Your device must work perfectly, with no chips, dents or cracks. Signs of use are acceptable.</li>
+          <li><strong>Broken:</strong> Chipped, dented, cracked or not fully working, but it still turns on</li>
         </ul>
         <p>
           If your device condition differs from your description, the Buyer may revise the offer or return the device at your expense.

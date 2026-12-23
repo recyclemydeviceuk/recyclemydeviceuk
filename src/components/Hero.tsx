@@ -7,7 +7,7 @@ import { ApiResult } from '../services/apiTypes';
 import { deviceImage, FALLBACK_DEVICE_IMAGE, onDeviceImageError } from '../data/deviceImages';
 import { phonePath } from '../seo/phones';
 import { payText } from '../data/offer';
-import { offersFor } from '../seo/prices';
+import { offersFor, USUAL_CONDITION } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices } from '../services/livePrices';
 import { ChristmasTag, Snowflakes, SnowyHill } from './Christmas';
@@ -112,7 +112,7 @@ export default function Hero({ devices, prices }: HeroProps) {
 
   const featuredDevice = devices ? pickFeaturedDevice(devices) : undefined;
   const [bestOffer, nextOffer] = featuredDevice
-    ? offersFor(prices[featuredDevice._id], featuredDevice.storageOptions?.[0], 'Good')
+    ? offersFor(prices[featuredDevice._id], featuredDevice.storageOptions?.[0], USUAL_CONDITION)
     : [];
   const isLoadingPrices = devices === null || (Boolean(featuredDevice) && Object.keys(prices).length === 0);
   // Short placeholder from a real catalogue name so it never gets cut off.
@@ -237,7 +237,7 @@ export default function Hero({ devices, prices }: HeroProps) {
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-700" />
                 Best offer today
               </span>
-              <span className="text-xs text-ink-500">Good condition</span>
+              <span className="text-xs text-ink-500">{USUAL_CONDITION} condition</span>
             </div>
             <p className="mt-3 truncate text-sm font-semibold text-ink-1000">
               {featuredDevice

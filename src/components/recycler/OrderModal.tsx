@@ -1,5 +1,6 @@
 import { Download, Loader2, PoundSterling } from 'lucide-react';
 import { ReactNode, useState } from 'react';
+import { ACTION_REQUIRED, CLOSED, emailsCustomer, REVALUED, StatusOption } from '../../data/orderStatuses';
 import { useLoad } from '../../hooks/useLoad';
 import { counterOfferAPI, recyclerAPI } from '../../services/api';
 import { ApiResult } from '../../services/apiTypes';
@@ -14,14 +15,13 @@ import {
   CounterOffer,
   fullAddress,
   OFFER_LABELS,
-  OFFER_PENDING,
   phoneDetails,
   phoneName,
   postage,
   RecyclerOrder,
+  remindersText,
   saveInvoice,
   statusLabel,
-  StatusOption,
 } from './orders';
 
 interface OrderModalProps {
@@ -68,9 +68,10 @@ export default function OrderModal({ id, statuses, payments, onClose, onChanged 
   }
 
   const { order, offers } = data;
-  const done = order.status === 'completed' || order.status === 'cancelled';
+  const canOffer = !CLOSED.includes(order.status) && offers[0]?.status !== 'pending';
   const chosen = status || order.status;
   const currentLabel = statusLabel(statuses, order.status);
+  const needsMessage = chosen === ACTION_REQUIRED && !message.trim();
 
   const refresh = async () => {
     onChanged();
@@ -117,7 +118,7 @@ export default function OrderModal({ id, statuses, payments, onClose, onChanged 
             <Download aria-hidden="true" className="h-4 w-4" />
             Invoice
           </button>
-          {!done && offers[0]?.status !== 'pending' && (
+          {canOffer && (
             <button type="button" onClick={() => setOffering(true)} className="panel-btn panel-btn-outline">
               <PoundSterling aria-hidden="true" className="h-4 w-4" />
               Change the price
@@ -144,25 +145,37 @@ export default function OrderModal({ id, statuses, payments, onClose, onChanged 
           <h3 className="mb-3 font-semibold text-ink-1000">Change the status</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Status">
-              <select value={chosen} onChange={(event) => setStatus(event.target.value)} className="panel-input w-full">
+              <select
+                value={chosen}
+                onChange={({ target: { value } }) => (value === REVALUED && canOffer ? setOffering(true) : setStatus(value))}
+                className="panel-input w-full"
+              >
                 {statuses
-                  ?.filter(({ name }) => name !== OFFER_PENDING || name === order.status)
+                  ?.filter(({ name }) => name !== REVALUED || name === order.status || canOffer)
                   .map(({ _id, name }) => (
                     <option key={_id} value={name}>
                       {statusLabel(statuses, name)}
+                      {name === REVALUED && name !== order.status && ' (send a new price)'}
                     </option>
                   ))}
               </select>
             </Field>
-            <Field label="Message to the customer" optional>
-              <input type="text" value={message} onChange={(event) => setMessage(event.target.value)} className="panel-input w-full" />
+            <Field label={chosen === ACTION_REQUIRED ? 'What the customer needs to do' : 'Message to the customer'} optional={chosen !== ACTION_REQUIRED}>
+              <input
+                type="text"
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                placeholder={chosen === ACTION_REQUIRED ? 'Sign out of iCloud so we can check your phone' : undefined}
+                maxLength={500}
+                className="panel-input w-full"
+              />
             </Field>
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-ink-500">
-              {chosen === 'pending' && chosen !== order.status ? 'The customer isn’t emailed about this status.' : 'The customer gets an email. A completed order is marked as paid.'}
+              {emailsCustomer(statuses, chosen) ? 'The customer gets an email.' : 'The customer isn’t emailed about this status.'} A completed order is marked as paid.
             </p>
-            <button type="button" onClick={saveStatus} disabled={saving || chosen === order.status} className="panel-btn panel-btn-primary">
+            <button type="button" onClick={saveStatus} disabled={saving || needsMessage || chosen === order.status} className="panel-btn panel-btn-primary">
               {saving && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
               Save status
             </button>
@@ -189,6 +202,7 @@ export default function OrderModal({ id, statuses, payments, onClose, onChanged 
               {order.customerSent?.answeredAt && <span className="text-xs font-normal text-ink-500">{dateTime(order.customerSent.answeredAt)}</span>}
             </span>
           </Detail>
+          {Boolean(order.reminders?.length) && <Detail label="Reminders we’ve emailed">{remindersText(order.reminders)}</Detail>}
           <Detail label="Tracking number">{order.trackingNumber || 'Not given'}</Detail>
           {order.deviceNotes && <Detail label="Notes from the customer">{order.deviceNotes}</Detail>}
         </dl>
@@ -224,7 +238,7 @@ export default function OrderModal({ id, statuses, payments, onClose, onChanged 
           <ul className="space-y-1.5 text-sm text-ink-700">
             <li>Order placed, {dateTime(order.createdAt)}</li>
             {order.statusHistory
-              ?.filter(({ status: name }, index) => index > 0 || name !== 'pending')
+              ?.slice(1) // the first is the order being placed
               .map(({ status: name, at }) => (
                 <li key={`${name} ${at}`}>
                   {statusLabel(statuses, name)}, {dateTime(at)}

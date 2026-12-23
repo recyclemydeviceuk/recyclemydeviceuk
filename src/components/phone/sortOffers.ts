@@ -17,8 +17,11 @@ const paySpeed = ({ recycler }: Offer) => {
   return index < 0 ? PAY_ORDER.length : index;
 };
 
-/** Recyclers without reviews go last. */
-const rating = ({ recycler }: Offer) => -(recycler.score ? recycler.score.average * 1e6 + recycler.score.count : -1);
+/** Judged on whichever score comes from more reviews. Recyclers without any go last. */
+const rating = ({ recycler: { score, outsideRating } }: Offer) => {
+  const best = outsideRating && outsideRating.count > (score?.count || 0) ? outsideRating : score;
+  return best ? -(best.average * 1e6 + best.count) : 1;
+};
 
 /** The offers in the chosen order. Offers start highest price first, and ties stay that way. */
 export function sortOffers(offers: Offer[], sort: OfferSort): Offer[] {

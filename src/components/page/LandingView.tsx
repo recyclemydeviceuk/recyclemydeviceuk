@@ -101,7 +101,7 @@ export default function LandingView({ page, phones, prices, recyclers = [], post
               Today’s prices, side by side
             </h2>
             <p className="mt-3 text-ink-600 sm:text-lg">
-              What each recycler pays for the smallest storage size in good condition. The highest is in green.
+              What each recycler pays for the smallest storage size in working condition. The highest is in green.
             </p>
           </div>
           <RecyclerPrices phones={priced.slice(0, ROWS)} prices={prices} />
@@ -115,7 +115,7 @@ export default function LandingView({ page, phones, prices, recyclers = [], post
               The recyclers compared
             </h2>
             <p className="mt-3 text-ink-600 sm:text-lg">
-              Worked out from today’s prices for the smallest storage size in good condition, and from reviews by people who sold a phone here.
+              Worked out from today’s prices for the smallest storage size in working condition, and from reviews by people who sold a phone here.
             </p>
           </div>
           <RecyclerComparison recyclers={recyclers} />

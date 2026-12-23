@@ -31,7 +31,6 @@ export interface TrackedPhone {
   category?: string;
   storage: string;
   condition: string;
-  network: string;
 }
 
 const send = (event: string, params: Record<string, unknown>) => {
@@ -53,7 +52,7 @@ const toItem = (phone: TrackedPhone, offer: { recycler?: string; price?: number;
     item_name: shortName(phone.name),
     item_brand: phone.brand,
     item_category: phone.category,
-    item_variant: [phone.storage, phone.condition, phone.network].filter(Boolean).join(', '),
+    item_variant: [phone.storage, phone.condition].filter(Boolean).join(', '),
     affiliation: offer.recycler,
     price: offer.price,
     index: offer.index,

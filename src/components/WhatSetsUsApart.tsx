@@ -10,7 +10,7 @@ const POINTS = [
     icon: Scale,
     title: 'Fair, transparent quotes',
     description:
-      'Prices match the storage, network and condition you choose. If anything changes after inspection, you decide whether to accept the new offer.',
+      'Prices match the storage and condition you choose. If anything changes after inspection, you decide whether to accept the new offer.',
   },
   {
     icon: Package,

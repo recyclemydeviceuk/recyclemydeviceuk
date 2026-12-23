@@ -10,7 +10,7 @@ import AboutPhone from '../components/phone/AboutPhone';
 import ConditionNote from '../components/phone/ConditionNote';
 import OffersTable from '../components/phone/OffersTable';
 import OptionGroup from '../components/phone/OptionGroup';
-import { conditionIcon, networkIcon, storageIcon } from '../components/phone/OptionIcons';
+import { conditionIcon, storageIcon } from '../components/phone/OptionIcons';
 import RollingPrice from '../components/phone/RollingPrice';
 import { OFFER_SORTS, OfferSort, sortOffers } from '../components/phone/sortOffers';
 import PhoneTile from '../components/PhoneTile';
@@ -24,7 +24,7 @@ import { guidesFor } from '../seo/guides';
 import { faqSchema, PhoneDetails } from '../seo/managed';
 import Seo, { Crumb } from '../seo/Seo';
 import { brandPath, PhoneGroup, phonePath, phoneTitle, shortName, withArticle } from '../seo/phones';
-import { bestPrice, CONDITIONS, Offer, offersFor, topPrice, UNLOCKED } from '../seo/prices';
+import { bestPrice, CONDITIONS, Offer, offersFor, topPrice, USUAL_CONDITION } from '../seo/prices';
 import { OfferList } from '../services/analytics';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices, getLivePrices } from '../services/livePrices';
@@ -56,11 +56,9 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
   const list = prices[device._id] || [];
   const storageOptions = device.storageOptions || [];
   const conditionOptions = orElse(device.conditionOptions, CONDITIONS);
-  const networkOptions = orElse(device.networkOptions, [UNLOCKED]);
 
   const [storage, setStorage] = useState(storageOptions[0] || '');
-  const [network, setNetwork] = useState(networkOptions.includes(UNLOCKED) ? UNLOCKED : networkOptions[0]);
-  const [condition, setCondition] = useState(conditionOptions.includes('Good') ? 'Good' : conditionOptions[0]);
+  const [condition, setCondition] = useState(conditionOptions.includes(USUAL_CONDITION) ? USUAL_CONDITION : conditionOptions[0]);
   const [checking, setChecking] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [sellInView, setSellInView] = useState(true);
@@ -76,12 +74,12 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
     };
   }, []);
 
-  const offers = offersFor(list, storage, condition, network);
+  const offers = offersFor(list, storage, condition);
   const best = offers[0];
   const name = shortName(device.name);
   const shown = sortOffers(offers, sort);
   const trackSell = useOfferTracking(
-    { name: device.name, brand: device.brand?.name, category: device.category, storage, condition, network },
+    { name: device.name, brand: device.brand?.name, category: device.category, storage, condition },
     shown,
     best?.price,
     table,
@@ -115,7 +113,7 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
     try {
       const live = await getLivePrices();
       if (!mounted.current) return;
-      const current = offersFor(live[device._id], storage, condition, network).find(({ recycler }) => recycler.id === offer.recycler.id);
+      const current = offersFor(live[device._id], storage, condition).find(({ recycler }) => recycler.id === offer.recycler.id);
       if (!current) {
         setNotice(`${offer.recycler.name} isn’t buying this one right now. Please pick another offer.`);
         return;
@@ -138,7 +136,6 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
         price: current.price,
         storage,
         condition,
-        network,
       });
       navigate('/checkout');
     } catch {
@@ -180,7 +177,7 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
         image={device.image ? deviceImage(device.image) : undefined}
         schema={[faqSchema([...written, ...(worthText.length > 0 ? [{ question: worth, answer: worthText.join(' ') }] : []), ...faqs])]}
       />
-      <Header />
+      <Header sticky={false} />
 
       <main className="site-container pt-4 sm:pt-6">
         <Breadcrumbs crumbs={crumbs} />
@@ -209,7 +206,7 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
 
         {/* The phone and its options: one centred card on phones, three columns on wide screens */}
         <div className="mt-5 rounded-2xl border border-ink-200 bg-ink-50 px-4 py-6 sm:px-6 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,10rem),minmax(0,1fr),minmax(0,1.2fr)] lg:items-start lg:gap-8 lg:p-8 xl:grid-cols-[minmax(0,13rem),minmax(0,1fr),minmax(0,1.2fr)] xl:gap-12">
-          <div className="mx-auto h-40 w-full max-w-[12rem] lg:h-72 lg:max-w-none">
+          <div className="mx-auto h-40 w-full max-w-[12rem] lg:h-56 lg:max-w-none">
             <img
               src={deviceImage(device.image)}
               alt={device.imageAlt || device.name}
@@ -232,28 +229,6 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
                 icon={storageIcon}
               />
             )}
-            <OptionGroup
-              title="Network"
-              control="select"
-              options={networkOptions}
-              value={network}
-              onChange={choose(setNetwork)}
-              icon={networkIcon}
-              note={
-                <p className="mt-2 text-xs text-ink-600 lg:text-sm">
-                  {network === UNLOCKED ? (
-                    'Unlocked phones work with any SIM.'
-                  ) : (
-                    <>
-                      Locked to {network}.{' '}
-                      <Link to="/guides/unlock-your-phone" className="font-semibold text-brand-700 underline underline-offset-2">
-                        How to unlock
-                      </Link>
-                    </>
-                  )}
-                </p>
-              }
-            />
           </div>
 
           <div className="mt-6 lg:mt-0">
@@ -278,7 +253,7 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
               </h2>
               <p className="mt-1 flex items-center gap-2 text-sm text-ink-600">
                 <span className="h-2 w-2 flex-shrink-0 rounded-full bg-brand motion-safe:animate-pulse" />
-                Live prices for {[storage, network, `${condition.toLowerCase()} condition`].filter(Boolean).join(', ')}
+                Live prices for {[storage, `${condition.toLowerCase()} condition`].filter(Boolean).join(', ')}
               </p>
             </div>
             {offers.length > 1 && (
@@ -344,7 +319,7 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
           </h2>
           <div className="space-y-3">
             {written.length > 0 && <FaqList faqs={written} />}
-            {!isWritten(worth) && storageOptions.some((option) => bestPrice(list, option, 'Good')) && (
+            {!isWritten(worth) && storageOptions.some((option) => bestPrice(list, option, USUAL_CONDITION)) && (
               <FaqItem question={worth}>
                 <PhoneValue device={device} list={list} />
               </FaqItem>

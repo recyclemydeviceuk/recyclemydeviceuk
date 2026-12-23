@@ -11,14 +11,13 @@ import SearchBox from '../../components/panel/SearchBox';
 import OrderModal from '../../components/recycler/OrderModal';
 import {
   OFFER_LABELS,
-  OFFER_PENDING,
   orderCsv,
   phoneDetails,
   phoneName,
   RecyclerOrder,
   statusLabel,
-  StatusOption,
 } from '../../components/recycler/orders';
+import { emailsCustomer, ONE_AT_A_TIME, StatusOption } from '../../data/orderStatuses';
 import { useLoad } from '../../hooks/useLoad';
 import { usePagedList } from '../../hooks/usePagedList';
 import { recyclerAPI } from '../../services/api';
@@ -139,7 +138,10 @@ export default function RecyclerOrders() {
   const countOf = (name: string) => counts?.find(({ _id }) => _id === name)?.count || 0;
   const tabs = [
     { name: 'all', label: 'All', count: counts?.reduce((sum, { count }) => sum + count, 0) || 0 },
-    ...(statuses || []).map(({ name }) => ({ name, label: statusLabel(statuses, name), count: countOf(name) })),
+    // Only the steps that have orders, so the row stays short
+    ...(statuses || [])
+      .map(({ name }) => ({ name, label: statusLabel(statuses, name), count: countOf(name) }))
+      .filter(({ name, count }) => count > 0 || name === status),
   ];
 
   return (
@@ -177,7 +179,7 @@ export default function RecyclerOrders() {
             <select aria-label="New status" value={newStatus} onChange={(event) => setNewStatus(event.target.value)} className="panel-input">
               <option value="">Change status to…</option>
               {statuses
-                ?.filter(({ name }) => name !== OFFER_PENDING)
+                ?.filter(({ name }) => !ONE_AT_A_TIME.includes(name))
                 .map(({ _id, name }) => (
                   <option key={_id} value={name}>
                     {statusLabel(statuses, name)}
@@ -211,7 +213,7 @@ export default function RecyclerOrders() {
           onConfirm={updatePicked}
           onClose={() => setConfirming(false)}
         >
-          The new status will be <strong>{statusLabel(statuses, newStatus)}</strong>.{newStatus !== 'pending' && ' Each customer gets an email about it.'}
+          The new status will be <strong>{statusLabel(statuses, newStatus)}</strong>.{emailsCustomer(statuses, newStatus) && ' Each customer gets an email about it.'}
         </ConfirmModal>
       )}
       {openId && <OrderModal id={openId} statuses={statuses} payments={payments} onClose={() => setParams({})} onChanged={refresh} />}

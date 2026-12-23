@@ -25,7 +25,6 @@ export interface Device {
   description?: string;
   storageOptions: string[];
   conditionOptions: string[];
-  networkOptions: string[];
   status: string;
   createdAt: string;
 }
@@ -42,7 +41,6 @@ const CSV: CsvColumn<Device>[] = [
   ['Category', (row) => row.category],
   ['Storage', (row) => row.storageOptions],
   ['Conditions', (row) => row.conditionOptions],
-  ['Networks', (row) => row.networkOptions],
   ['Status', (row) => DEVICE_STATUSES[row.status]?.label || row.status],
   ['Added', (row) => shortDate(row.createdAt)],
 ];
@@ -91,7 +89,7 @@ export default function Devices() {
     },
     { heading: 'Category', render: (row) => categories?.find(({ value }) => value === row.category)?.label || titleCase(row.category) },
     { heading: 'Storage', render: (row) => row.storageOptions.join(', ') },
-    { heading: 'Networks', render: (row) => row.networkOptions.join(', ') },
+    { heading: 'Conditions', render: (row) => row.conditionOptions.join(', ') },
     { heading: 'Status', render: (row) => <Badge tone={DEVICE_STATUSES[row.status]?.tone}>{DEVICE_STATUSES[row.status]?.label || row.status}</Badge> },
     {
       heading: 'Actions',

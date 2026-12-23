@@ -24,7 +24,7 @@ export interface RecyclerOffer {
   conditions?: Partial<Record<ConditionKey, string>>;
 }
 
-export const CONDITION_KEYS = ['new', 'good', 'poor', 'broken'] as const;
+export const CONDITION_KEYS = ['new', 'working', 'broken'] as const;
 export type ConditionKey = (typeof CONDITION_KEYS)[number];
 export const MAX_CONDITION_TEXT = 500;
 
@@ -40,9 +40,8 @@ export const wordCount = (text = '') =>
 /** Our standard wording for each condition, shown when a recycler has not written its own. */
 export const CONDITION_DETAIL: Record<ConditionKey, string> = {
   new: 'No scratches or marks at all, as if just out of the box. Everything works.',
-  good: 'Light scratches only and no cracks. It turns on and everything works.',
-  poor: 'Clear scratches or small dents, but no cracked glass. Everything still works.',
-  broken: 'A cracked screen or back, or something that does not work. It must still turn on.',
+  working: 'Your device must work perfectly, with no chips, dents or cracks. Signs of use are acceptable.',
+  broken: 'Any chip, dent or crack, or something that does not work. It must still turn on.',
 };
 
 /** What a condition means to a recycler: its own words when it wrote some, otherwise ours. */

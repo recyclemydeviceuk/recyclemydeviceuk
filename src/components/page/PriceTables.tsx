@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { payText, returnLabel } from '../../data/offer';
 import { phonePath, shortName } from '../../seo/phones';
-import { bestPrice, CONDITIONS, offersFor, pounds } from '../../seo/prices';
+import { bestPrice, CONDITIONS, offersFor, pounds, USUAL_CONDITION } from '../../seo/prices';
 import { RecyclerSummary } from '../../seo/recyclers';
 import { CatalogueDevice } from '../../services/catalogue';
 import { AllPrices } from '../../services/livePrices';
@@ -62,10 +62,10 @@ export function ConditionPrices({ phones, prices, caption }: { phones: Catalogue
   );
 }
 
-/** What each recycler pays for each phone, smallest size in good condition. The highest is green. */
+/** What each recycler pays for each phone, smallest size in working condition. The highest is green. */
 export function RecyclerPrices({ phones, prices }: { phones: CatalogueDevice[]; prices: AllPrices }) {
   const rows = phones
-    .map((phone) => ({ phone, offers: offersFor(prices[phone._id], phone.storageOptions?.[0], 'Good') }))
+    .map((phone) => ({ phone, offers: offersFor(prices[phone._id], phone.storageOptions?.[0], USUAL_CONDITION) }))
     .filter(({ offers }) => offers.length > 0);
   const recyclers = [...new Map(rows.flatMap(({ offers }) => offers.map(({ recycler }) => [recycler.id, recycler.name] as const)))].sort((a, b) => a[1].localeCompare(b[1]));
   if (rows.length === 0) return null;
@@ -73,7 +73,7 @@ export function RecyclerPrices({ phones, prices }: { phones: CatalogueDevice[]; 
   return (
     <div className={FRAME}>
       <table className="w-full text-left" style={{ minWidth: 220 + recyclers.length * 140 }}>
-        <caption className="sr-only">What each recycler pays today, for the smallest storage size in good condition</caption>
+        <caption className="sr-only">What each recycler pays today, for the smallest storage size in working condition</caption>
         <thead>
           <tr className={HEAD_ROW}>
             <th scope="col" className="px-5 py-4 font-semibold">

@@ -18,7 +18,6 @@ export interface CartItem {
   price: number;
   storage: string;
   condition: string;
-  network: string;
 }
 
 interface CartContextType {
@@ -34,9 +33,7 @@ function readSavedCart(): CartItem | null {
   try {
     const savedCart = localStorage.getItem(CART_STORAGE_KEY);
     if (!savedCart) return null;
-    const parsed = JSON.parse(savedCart);
-    // Ensure network field exists for carts saved before this field was added
-    return { network: 'Unlocked', ...parsed };
+    return JSON.parse(savedCart);
   } catch (error) {
     console.error('Error loading cart from localStorage:', error);
     return null;

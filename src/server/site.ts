@@ -76,7 +76,7 @@ const POST_KEYS: (keyof SitePost)[] = ['_id', 'title', 'slug', 'excerpt', 'categ
 const listed = (posts: SitePost[]) => posts.map((post) => keep(post, POST_KEYS) as BlogPost);
 
 function toCatalogue(device: SiteDevice): CatalogueDevice {
-  const { slug, ...rest } = keep(device, ['_id', 'name', 'slug', 'heading', 'image', 'imageAlt', 'category', 'storageOptions', 'conditionOptions', 'networkOptions']);
+  const { slug, ...rest } = keep(device, ['_id', 'name', 'slug', 'heading', 'image', 'imageAlt', 'category', 'storageOptions', 'conditionOptions']);
   return {
     ...rest,
     ...(slug && slug !== slugify(device.name) && { slug }),

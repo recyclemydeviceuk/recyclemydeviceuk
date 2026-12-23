@@ -5,9 +5,6 @@ export interface Phone {
   image?: string;
   storageOptions?: string[];
   conditionOptions?: string[];
-  networkOptions?: string[];
 }
 
-export const networksOf = (phone: Phone) => (phone.networkOptions?.length ? phone.networkOptions : ['Unlocked']);
-
-export const priceKey = (storage: string, network: string, condition: string) => `${storage}|${network}|${condition}`;
+export const priceKey = (storage: string, condition: string) => `${storage}|${condition}`;

@@ -21,12 +21,13 @@ interface Item {
   logo?: string;
   isDefault?: boolean;
   phoneReceived?: boolean;
+  emailCustomer?: boolean;
   emailMessage?: string;
   nextSteps?: string;
 }
 
 interface ExtraField {
-  key: 'description' | 'nextSteps' | 'emailMessage' | 'phoneReceived';
+  key: 'description' | 'nextSteps' | 'emailMessage' | 'phoneReceived' | 'emailCustomer';
   label: string;
   hint?: string;
   type: 'text' | 'tick';
@@ -73,14 +74,6 @@ const SECTIONS: Section[] = [
     placeholder: '256GB',
   },
   {
-    id: 'network-options',
-    title: 'Networks',
-    one: 'network',
-    about: 'The networks a phone can be locked to.',
-    nameKey: 'name',
-    placeholder: 'Tesco Mobile',
-  },
-  {
     id: 'conditions',
     title: 'Conditions',
     one: 'condition',
@@ -93,13 +86,15 @@ const SECTIONS: Section[] = [
     id: 'order-statuses',
     title: 'Order statuses',
     one: 'status',
-    about: 'The steps an order goes through. Customers get an email at each one.',
+    about: 'The steps an order goes through.',
     nameKey: 'label',
     placeholder: 'Phone being checked',
     extra: [
+      { key: 'emailCustomer', label: 'Email the customer when their order gets here', type: 'tick' },
       { key: 'nextSteps', label: 'What happens next', hint: 'Shown on the tracking page.', type: 'text' },
       { key: 'emailMessage', label: 'Message in the email', hint: 'Leave it empty to use the standard message.', type: 'text' },
       { key: 'phoneReceived', label: 'The recycler has the phone by this step, so it counts as received in Accounts', type: 'tick' },
+      { key: 'description', label: 'What it means', hint: 'Shown on the tracking page.', type: 'text' },
     ],
   },
   {
@@ -140,7 +135,7 @@ function ItemEditor({ section, item, nextOrder, onClose, onSaved }: EditorProps)
   const notify = useNotice();
   const [name, setName] = useState(item?.[section.nameKey] || '');
   const [extra, setExtra] = useState<Record<string, string | boolean>>(() =>
-    Object.fromEntries((section.extra || []).map(({ key, type }) => [key, item?.[key] ?? (type === 'tick' ? false : '')])),
+    Object.fromEntries((section.extra || []).map(({ key, type }) => [key, item?.[key] ?? (type === 'tick' ? key === 'emailCustomer' : '')])),
   );
   const [logo, setLogo] = useState<{ file?: File; url: string }>({ url: item?.logo || '' });
   const [saving, setSaving] = useState(false);
@@ -342,6 +337,7 @@ function ListSection({ section }: { section: Section }) {
                 <p className="flex flex-wrap items-center gap-2 font-semibold text-ink-1000">
                   {nameOf(item)}
                   {item.phoneReceived && <Badge tone="green">Phone received</Badge>}
+                  {item.emailCustomer === false && <Badge>No email</Badge>}
                 </p>
                 {(item.nextSteps || item.description) && <p className="mt-0.5 line-clamp-2 text-sm text-ink-600">{item.nextSteps || item.description}</p>}
               </div>

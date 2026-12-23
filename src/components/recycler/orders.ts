@@ -1,3 +1,4 @@
+import type { StatusOption } from '../../data/orderStatuses';
 import { CsvColumn } from '../../utils/csv';
 import { money, shortDate, titleCase } from '../../utils/format';
 
@@ -21,7 +22,6 @@ export interface RecyclerOrder {
   deviceName?: string;
   deviceCondition: string;
   storage?: string;
-  network?: string;
   deviceNotes?: string;
   customerName: string;
   customerEmail: string;
@@ -32,6 +32,8 @@ export interface RecyclerOrder {
   postageOption?: 'print_label' | 'send_pack';
   customerSent?: { answer?: 'yes' | 'no'; answeredAt?: string };
   trackingNumber?: string;
+  /** Emails asking the customer to post the phone. */
+  reminders?: { day: number; sentAt: string }[];
   amount: number;
   status: string;
   statusHistory?: { status: string; at: string; by?: string }[];
@@ -44,27 +46,22 @@ export interface RecyclerOrder {
   counterOffer?: CounterOffer;
 }
 
-export interface StatusOption {
-  _id: string;
-  name: string;
-  label?: string;
-  description?: string;
-}
-
-export const OFFER_PENDING = 'counter_offer_pending';
-
 /** The wording an admin chose for a status, or a readable version of its name. */
 export const statusLabel = (options: StatusOption[] | null, name: string) =>
   options?.find((option) => option.name === name)?.label || titleCase(name.replace(/_/g, ' '));
 
 export const phoneName = (order: Pick<RecyclerOrder, 'deviceId' | 'deviceName'>) => order.deviceId?.name || order.deviceName || 'Phone';
 
-export const phoneDetails = (order: Pick<RecyclerOrder, 'storage' | 'deviceCondition' | 'network'>) =>
-  [order.storage, titleCase(order.deviceCondition), order.network].filter(Boolean).join(', ');
+export const phoneDetails = (order: Pick<RecyclerOrder, 'storage' | 'deviceCondition'>) =>
+  [order.storage, titleCase(order.deviceCondition)].filter(Boolean).join(', ');
 
 export const fullAddress = (order: RecyclerOrder) => [order.address, order.city, order.postcode].filter(Boolean).join(', ');
 
 export const postage = (order: RecyclerOrder) => (order.postageOption === 'send_pack' ? 'Send the customer a postage pack' : 'Customer prints a free label');
+
+/** "Day 1 on 24 Dec 2026, day 3 on 26 Dec 2026" */
+export const remindersText = (reminders: RecyclerOrder['reminders'] = []) =>
+  reminders.map(({ day, sentAt }, index) => `${index ? 'day' : 'Day'} ${day} on ${shortDate(sentAt)}`).join(', ');
 
 export const OFFER_LABELS: Record<CounterOffer['status'], string> = {
   pending: 'Waiting for the customer',
@@ -80,7 +77,6 @@ export const orderCsv = (statuses: StatusOption[] | null, payments: StatusOption
   ['Payment', (order) => statusLabel(payments, order.paymentStatus)],
   ['Phone', phoneName],
   ['Storage', (order) => order.storage],
-  ['Network', (order) => order.network],
   ['Condition', (order) => titleCase(order.deviceCondition)],
   ['Price (£)', (order) => order.amount.toFixed(2)],
   ['Customer', (order) => order.customerName],
@@ -147,15 +143,14 @@ export function saveInvoice(order: RecyclerOrder, status: string, payment: strin
   </div>
 </div>
 <table>
-  <tr><th>Phone</th><th>Storage</th><th>Condition</th><th>Network</th><th class="amount">Price</th></tr>
+  <tr><th>Phone</th><th>Storage</th><th>Condition</th><th class="amount">Price</th></tr>
   <tr>
     <td>${escapeHtml(phoneName(order))}</td>
     <td>${escapeHtml(order.storage || '')}</td>
     <td>${escapeHtml(titleCase(order.deviceCondition))}</td>
-    <td>${escapeHtml(order.network || '')}</td>
     <td class="amount">${money(order.amount)}</td>
   </tr>
-  <tr class="total"><td colspan="4" class="amount">Total</td><td class="amount">${money(order.amount)}</td></tr>
+  <tr class="total"><td colspan="3" class="amount">Total</td><td class="amount">${money(order.amount)}</td></tr>
 </table>
 </body>
 </html>`;

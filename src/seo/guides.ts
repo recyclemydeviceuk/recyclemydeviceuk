@@ -187,7 +187,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: 'Does an unlocked phone sell for more?',
-        text: 'It can. A recycler can sell an unlocked phone to anyone, while a locked one has to be unlocked first or sold to someone on the same network. On Recycle My Device each recycler sets its own price for each network. Some pay less for a locked phone and some pay the same, so choose your network on your phone’s page and you’ll see every price for it.',
+        text: 'It can. A recycler can sell an unlocked phone to anyone, while a locked one has to be unlocked first or sold to someone on the same network. The prices on Recycle My Device are for unlocked phones, so unlock yours before you send it to be paid the price you were quoted.',
       },
       {
         heading: 'Locked isn’t the same as blocked',
@@ -221,7 +221,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Can I sell my phone if it’s still locked?',
         answer:
-          'Yes. Choose the network it’s locked to on your phone’s page and you’ll see what each recycler pays for it. Pick the right one, because the recycler checks the phone when it arrives and may offer a different price if the network doesn’t match.',
+          'It’s best to unlock it first, because our prices are for unlocked phones. If you send a locked one, the recycler may offer you a lower price once it has checked it. You can say no and ask for your phone back.',
       },
       {
         question: 'Will unlocking delete anything on my phone?',
@@ -230,7 +230,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     links: [
-      { to: '/sell-your-phone', label: 'See your phone’s price for each network' },
+      { to: '/sell-your-phone', label: 'See what your phone is worth' },
       { to: '/guides/find-imei-number', label: 'How to find your IMEI' },
     ],
   },
@@ -334,21 +334,20 @@ export const GUIDES: Guide[] = [
   {
     slug: 'check-phone-condition',
     title: 'What condition is your phone in?',
-    seoTitle: 'Phone Condition Guide: New, Good, Poor or Broken?',
+    seoTitle: 'Phone Condition Guide: New, Working or Broken?',
     description:
-      'What recyclers mean by New, Good, Poor and Broken, plus a five-minute check to pick the right one and avoid a lower offer later.',
+      'What recyclers mean by New, Working and Broken, plus a five-minute check to pick the right one and avoid a lower offer later.',
     intro:
       'Getting this right is the best way to be paid the price you were quoted. Clean the phone, take the case and screen protector off, and look at it under a bright light.',
     image: '/images/home/postage-label.webp',
     imageAlt: 'Laptop and phone on a tidy white desk',
     sections: [
       {
-        heading: 'The four conditions',
+        heading: 'The three conditions',
         points: [
           'New: like new, with no signs of use. If you can find a mark, it isn’t this one.',
-          'Good: minor scratches and fully working. Most phones that have lived in a case are Good.',
-          'Poor: visible wear, but everything still works. Think scuffed corners and scratches you can feel.',
-          'Broken: cracked or damaged, such as a smashed screen or back, but it still turns on.',
+          'Working: it works perfectly, with no chips, dents or cracks. Signs of use, such as light scratches, are fine.',
+          'Broken: it’s chipped, dented or cracked, or something doesn’t work, but it still turns on.',
         ],
       },
       {

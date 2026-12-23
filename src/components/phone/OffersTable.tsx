@@ -1,8 +1,7 @@
 import { Check, HelpCircle, Landmark, Loader2, ShieldCheck, Trophy, Truck } from 'lucide-react';
 import { conditionText, PAY_PERIODS, payText, RecyclerOffer, returnLabel } from '../../data/offer';
 import { Offer, pounds } from '../../seo/prices';
-import { countLabel } from '../../services/reviews';
-import Stars from '../Stars';
+import RecyclerRating from './RecyclerRating';
 
 interface OffersTableProps {
   /** The phone's name, when no recycler has a price for it in any form. */
@@ -57,7 +56,7 @@ export default function OffersTable({ unpriced, offers, bestId, checking, onSell
       <div className="rounded-3xl bg-ink-100 px-6 py-14 text-center">
         <p className="text-lg font-semibold text-ink-1000">{unpriced ? 'No offers yet' : 'No offers for this one right now'}</p>
         <p className="mt-1 text-sm text-ink-600">
-          {unpriced ? `Recyclers haven’t priced the ${unpriced} yet. Please check back soon.` : 'Try another storage size, network or condition.'}
+          {unpriced ? `Recyclers haven’t priced the ${unpriced} yet. Please check back soon.` : 'Try another storage size or condition.'}
         </p>
       </div>
     );
@@ -125,18 +124,8 @@ export default function OffersTable({ unpriced, offers, bestId, checking, onSell
                       )}
                     </div>
                   </div>
-                  <div className="lg:order-2">
-                    {recycler.score ? (
-                      <>
-                        <Stars rating={recycler.score.average} size="h-3.5 w-3.5 lg:h-4 lg:w-4" />
-                        <p className="mt-1 text-[11px] text-ink-600 lg:text-sm">
-                          <span className="font-semibold text-ink-1000">{recycler.score.average.toFixed(1)}</span> ·{' '}
-                          {countLabel(recycler.score.count)}
-                        </p>
-                      </>
-                    ) : (
-                      <p className="text-[11px] text-ink-500 lg:text-sm">No reviews yet</p>
-                    )}
+                  <div className="lg:order-2 lg:text-left">
+                    <RecyclerRating recycler={recycler} />
                   </div>
                 </div>
 
@@ -146,7 +135,7 @@ export default function OffersTable({ unpriced, offers, bestId, checking, onSell
                     {pounds(offer.price)}
                   </p>
                   <p className="mt-1 text-[11px] font-medium leading-tight text-ink-600 lg:hidden">{payText(recycler.offer)}</p>
-                  <div className="hidden lg:order-4 lg:block">
+                  <div className="hidden lg:order-4 lg:block lg:text-left">
                     <p className="font-semibold text-ink-1000">{getPaid(recycler.offer)}</p>
                     {held ? <p className="mt-0.5 text-xs text-ink-600">Price held {held} days</p> : null}
                   </div>

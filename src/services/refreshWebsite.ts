@@ -6,7 +6,7 @@ import type { InternalAxiosRequestConfig } from 'axios';
  */
 
 // What the public pages are made from
-const SHOWN = /^\/admin\/(content|devices|pages|reviews|utilities)(\/|$)/;
+const SHOWN = /^\/admin\/(content|devices|pages|recyclers|reviews|utilities)(\/|$)/;
 
 interface Saved {
   slug?: string;

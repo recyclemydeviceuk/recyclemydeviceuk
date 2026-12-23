@@ -10,17 +10,12 @@ import PanelPage from '../../components/panel/PanelPage';
 import SearchBox from '../../components/panel/SearchBox';
 import StatCard from '../../components/panel/StatCard';
 import Pagination from '../../components/Pagination';
+import { emailsCustomer, ONE_AT_A_TIME, StatusOption } from '../../data/orderStatuses';
 import { useLoad } from '../../hooks/useLoad';
 import { usePagedList } from '../../hooks/usePagedList';
 import { adminAPI } from '../../services/api';
 import { CsvColumn } from '../../utils/csv';
 import { errorText, money, shortDate, titleCase } from '../../utils/format';
-
-export interface StatusOption {
-  _id: string;
-  name: string;
-  label: string;
-}
 
 interface AdminOrder {
   _id: string;
@@ -37,7 +32,6 @@ interface AdminOrder {
   recyclerName?: string;
   deviceCondition: string;
   storage?: string;
-  network?: string;
   postageOption?: string;
   amount: number;
   status: string;
@@ -53,7 +47,9 @@ interface AdminOrder {
 const phoneName = (order: AdminOrder) => order.deviceId?.name || order.deviceName || '';
 const recyclerName = (order: AdminOrder) => order.recyclerId?.companyName || order.recyclerName || '';
 
-const CSV: CsvColumn<AdminOrder>[] = [
+const label = (options: StatusOption[] | null, name: string) => options?.find((option) => option.name === name)?.label || titleCase(name.replace(/_/g, ' '));
+
+const csv = (statuses: StatusOption[] | null, payments: StatusOption[] | null): CsvColumn<AdminOrder>[] => [
   ['Order number', (order) => order.orderNumber],
   ['Placed', (order) => shortDate(order.createdAt)],
   ['Customer', (order) => order.customerName],
@@ -62,12 +58,11 @@ const CSV: CsvColumn<AdminOrder>[] = [
   ['Address', (order) => [order.address, order.city, order.postcode].filter(Boolean).join(', ')],
   ['Phone', phoneName],
   ['Storage', (order) => order.storage],
-  ['Network', (order) => order.network],
   ['Condition', (order) => titleCase(order.deviceCondition)],
   ['Recycler', recyclerName],
   ['Price (£)', (order) => order.amount.toFixed(2)],
-  ['Status', (order) => order.status],
-  ['Payment', (order) => order.paymentStatus],
+  ['Status', (order) => label(statuses, order.status)],
+  ['Payment', (order) => label(payments, order.paymentStatus)],
   ['Postage', (order) => (order.postageOption === 'send_pack' ? 'Pack sent' : 'Print label')],
   ['Customer posted it', (order) => order.customerSent?.answer],
   ['Tracking number', (order) => order.trackingNumber],
@@ -88,7 +83,6 @@ export default function Orders() {
   const [busy, setBusy] = useState(false);
 
   const stats = (list.body as { stats?: { totalOrders: number; pendingOrders: number; totalRevenue: number } } | null)?.stats;
-  const label = (options: StatusOption[] | null, name: string) => options?.find((option) => option.name === name)?.label || titleCase(name);
   const picked = selected.filter((id) => list.items.some((order) => order._id === id));
 
   const run = async (work: () => Promise<unknown>, done: string) => {
@@ -173,7 +167,7 @@ export default function Orders() {
     <PanelPage
       title="Orders"
       subtitle="Every order customers have placed"
-      actions={<CsvButton name="orders" columns={CSV} load={list.loadAll} />}
+      actions={<CsvButton name="orders" columns={csv(statuses, payments)} load={list.loadAll} />}
     >
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label="All orders" value={stats?.totalOrders ?? '…'} />
@@ -208,16 +202,18 @@ export default function Orders() {
           </p>
           <select aria-label="New status" value={bulkStatus} onChange={(event) => setBulkStatus(event.target.value)} className="panel-input pr-8">
             <option value="">Change status to…</option>
-            {statuses?.map((option) => (
-              <option key={option._id} value={option.name}>
-                {option.label}
-              </option>
-            ))}
+            {statuses
+              ?.filter(({ name }) => !ONE_AT_A_TIME.includes(name))
+              .map((option) => (
+                <option key={option._id} value={option.name}>
+                  {option.label}
+                </option>
+              ))}
           </select>
           <button
             type="button"
             disabled={!bulkStatus || busy}
-            onClick={() => run(() => adminAPI.orders.bulkUpdate(picked, bulkStatus), 'Orders updated. Their customers have been emailed.')}
+            onClick={() => run(() => adminAPI.orders.bulkUpdate(picked, bulkStatus), `Orders updated.${emailsCustomer(statuses, bulkStatus) ? ' Their customers have been emailed.' : ''}`)}
             className="panel-btn panel-btn-primary"
           >
             Apply

@@ -258,6 +258,10 @@ export const adminAPI = {
     
     updateStatus: (id: string, status: string) => 
       api.patch(`/admin/recyclers/${id}/status`, { status }),
+
+    /** Its score on a public review site. Null removes it. */
+    setRating: (id: string, rating: { source: string; average: number; count: number; url: string } | null) =>
+      api.put(`/admin/recyclers/${id}/rating`, rating || {}),
     
     toggleActiveStatus: (id: string, isActive: boolean) => 
       api.patch(`/admin/recyclers/${id}/toggle-active`, { isActive }),
@@ -537,7 +541,6 @@ export const adminAPI = {
 export type UtilityList =
   | 'brands'
   | 'storage-options'
-  | 'network-options'
   | 'device-categories'
   | 'conditions'
   | 'blog-categories'
@@ -707,11 +710,10 @@ export const brandAPI = {
 };
 
 export const pricingAPI = {
-  getDevicePrices: (deviceId: string, storage?: string | null, condition?: string | null, network?: string | null) => {
+  getDevicePrices: (deviceId: string, storage?: string | null, condition?: string | null) => {
     const params: any = {};
     if (storage) params.storage = storage;
     if (condition) params.condition = condition;
-    if (network) params.network = network;
     
     return api.get(`/customer/pricing/device/${deviceId}`, { params });
   },

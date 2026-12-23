@@ -49,7 +49,7 @@ export const STANDARD_FAQS: FAQCategory[] = [
     faqs: [
       {
         question: "How do I determine my device's condition?",
-        answer: "We have 4 condition grades: New (like new, no signs of use), Good (minor scratches, fully working), Poor (visible wear, still fully working) and Broken (cracked or damaged, but still turns on). Be honest - if your device doesn't match the condition you selected, the buyer may revise the price or return it.",
+        answer: "We have 3 conditions. New: like new, with no signs of use. Working: it works perfectly, with no chips, dents or cracks, and signs of use are fine. Broken: it’s chipped, dented or cracked, or something doesn’t work, but it still turns on. Be honest - if your device doesn't match the condition you selected, the buyer may revise the price or return it.",
       },
       {
         question: 'What if my phone has a cracked screen?',

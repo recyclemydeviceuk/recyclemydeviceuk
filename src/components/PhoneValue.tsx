@@ -1,31 +1,31 @@
 import { Link } from 'react-router-dom';
 import { shortName, withArticle } from '../seo/phones';
-import { bestPrice, CONDITIONS, pounds, PriceList } from '../seo/prices';
+import { bestPrice, CONDITIONS, pounds, PriceList, USUAL_CONDITION } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
 import { Faq } from './FaqList';
 
-/** "A 256GB iPhone 15 in good condition is worth up to £310 today..." written from the real prices. */
+/** "A 256GB iPhone 15 in working condition is worth up to £310 today..." written from the real prices. */
 export function phoneValueText(device: CatalogueDevice, list: PriceList): string[] {
   const name = shortName(device.name);
   const storages = device.storageOptions || [];
   const [smallest] = storages;
   const largest = storages[storages.length - 1];
-  const good = bestPrice(list, smallest, 'Good');
+  const working = bestPrice(list, smallest, USUAL_CONDITION);
   const broken = bestPrice(list, smallest, 'Broken');
   const asNew = bestPrice(list, smallest, 'New');
   const text: string[] = [];
 
-  if (good && broken && asNew) {
+  if (working && broken && asNew) {
     const kept = Math.round((broken.price / asNew.price) * 100);
     text.push(
-      `The best offer today for a ${smallest} ${name} in good condition is ${pounds(good.price)}. Like new, it rises to ${pounds(asNew.price)}, and a broken one that still turns on fetches ${pounds(broken.price)}, which is ${kept}% of the top price.`,
+      `The best offer today for a ${smallest} ${name} in working condition is ${pounds(working.price)}. Like new, it rises to ${pounds(asNew.price)}, and a broken one that still turns on fetches ${pounds(broken.price)}, which is ${kept}% of the top price.`,
     );
   }
 
-  const bigGood = largest !== smallest ? bestPrice(list, largest, 'Good') : null;
-  if (good && bigGood && bigGood.price > good.price) {
+  const bigger = largest !== smallest ? bestPrice(list, largest, USUAL_CONDITION) : null;
+  if (working && bigger && bigger.price > working.price) {
     text.push(
-      `Storage matters too. Going from ${smallest} to ${largest} adds ${pounds(bigGood.price - good.price)} in good condition, so check Settings before you pick an option.`,
+      `Storage matters too. Going from ${smallest} to ${largest} adds ${pounds(bigger.price - working.price)} in working condition, so check Settings before you pick an option.`,
     );
   }
 
@@ -85,7 +85,7 @@ export function phoneFaqs(device: CatalogueDevice, list: PriceList): Faq[] {
 
 /** Best price for every storage size and condition, with a plain-English summary. */
 export default function PhoneValue({ device, list }: { device: CatalogueDevice; list: PriceList }) {
-  const storages = (device.storageOptions || []).filter((storage) => bestPrice(list, storage, 'Good'));
+  const storages = (device.storageOptions || []).filter((storage) => bestPrice(list, storage, USUAL_CONDITION));
   if (storages.length === 0) return null;
   const guide =
     device.brand?.name === 'Apple'
@@ -98,7 +98,7 @@ export default function PhoneValue({ device, list }: { device: CatalogueDevice; 
     <>
       <div className="overflow-x-auto rounded-2xl bg-white">
         <table className="w-full min-w-[420px] text-left text-sm">
-          <caption className="sr-only">Best price today for each storage size and condition, unlocked</caption>
+          <caption className="sr-only">Best price today for each storage size and condition</caption>
           <thead>
             <tr className="border-b border-ink-200 text-ink-600">
               <th scope="col" className="px-4 py-3 font-medium">

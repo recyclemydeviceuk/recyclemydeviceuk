@@ -39,7 +39,6 @@ const EMPTY = {
   status: 'active',
   storageOptions: [] as string[],
   conditionOptions: [] as string[],
-  networkOptions: [] as string[],
   heading: '',
   description: '',
   content: '',
@@ -105,7 +104,6 @@ export default function DeviceEditor() {
   const { data: categories } = useLoad<{ _id: string; value: string; label: string }[]>(() => adminAPI.utilities.list('device-categories'));
   const { data: sizes } = useLoad<Named[]>(() => adminAPI.utilities.list('storage-options'));
   const { data: conditions } = useLoad<Named[]>(() => adminAPI.utilities.list('conditions'));
-  const { data: networks } = useLoad<Named[]>(() => adminAPI.utilities.list('network-options'));
   const { phones, pages } = useSitePages();
   const [form, setForm] = useState<Form>(EMPTY);
   const [before, setBefore] = useState('');
@@ -119,14 +117,10 @@ export default function DeviceEditor() {
     setBefore(JSON.stringify(loaded));
   }, [device]);
 
-  // A new phone starts with every condition and network, which is what customers are asked about
+  // A new phone starts with every condition, which is what customers are asked about
   useEffect(() => {
     if (!id && conditions) setForm((current) => (current.conditionOptions.length ? current : { ...current, conditionOptions: conditions.map(({ name }) => name) }));
   }, [id, conditions]);
-
-  useEffect(() => {
-    if (!id && networks) setForm((current) => (current.networkOptions.length ? current : { ...current, networkOptions: networks.map(({ name }) => name) }));
-  }, [id, networks]);
 
   useEffect(() => {
     if (!id && categories?.length === 1) setForm((current) => ({ ...current, category: current.category || categories[0].value }));
@@ -144,7 +138,6 @@ export default function DeviceEditor() {
     category: form.category ? '' : 'Choose a category',
     storageOptions: form.storageOptions.length ? '' : 'Choose at least one size',
     conditionOptions: form.conditionOptions.length ? '' : 'Choose at least one condition',
-    networkOptions: form.networkOptions.length ? '' : 'Choose at least one network',
   };
   const problem = (key: keyof typeof missing) => (checked && missing[key]) || undefined;
 
@@ -153,8 +146,8 @@ export default function DeviceEditor() {
     try {
       const { data } = (await adminAPI.devices.getById(source._id)) as unknown as ApiResult<SavedDevice>;
       if (!data) return;
-      const { brand, category, storageOptions, conditionOptions, networkOptions, specs, links } = toForm(data);
-      setForm((current) => ({ ...current, brand, category, storageOptions, conditionOptions, networkOptions, specs, links, related: [source._id] }));
+      const { brand, category, storageOptions, conditionOptions, specs, links } = toForm(data);
+      setForm((current) => ({ ...current, brand, category, storageOptions, conditionOptions, specs, links, related: [source._id] }));
       notify(`Copied from ${source.name}. Check the storage and specifications.`);
     } catch (failure) {
       notify(errorText(failure), 'error');
@@ -229,7 +222,7 @@ export default function DeviceEditor() {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr,360px] xl:items-start">
         <div className="min-w-0 space-y-6">
           {!id && (
-            <Card title="Start from a similar phone" hint="Optional. Copies its brand, storage, networks, specifications and links, but not its text, because Google wants every page to be different.">
+            <Card title="Start from a similar phone" hint="Optional. Copies its brand, storage, specifications and links, but not its text, because Google wants every page to be different.">
               <PhonePicker phones={others} value={[]} onChange={([source]) => copyFrom(others.find(({ _id }) => _id === source) as PanelPhone)} label="Copy from a phone" />
             </Card>
           )}
@@ -262,9 +255,8 @@ export default function DeviceEditor() {
             </div>
             <Choices label="Storage" options={names(sizes)} value={form.storageOptions} error={problem('storageOptions')} onChange={(value) => set('storageOptions', value)} />
             <Choices label="Conditions" options={names(conditions)} value={form.conditionOptions} error={problem('conditionOptions')} onChange={(value) => set('conditionOptions', value)} />
-            <Choices label="Networks" options={names(networks)} value={form.networkOptions} error={problem('networkOptions')} onChange={(value) => set('networkOptions', value)} />
             <p className="text-xs text-ink-500">
-              Need another size, brand or network? Add it in{' '}
+              Need another size or brand? Add it in{' '}
               <Link to="/panel/utilities" target="_blank" className="panel-link">
                 Utilities
               </Link>

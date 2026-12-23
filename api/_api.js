@@ -29,10 +29,9 @@ export async function fetchSite(timeout) {
     // Only public details are kept: no recycler emails or phone numbers
     pricing: pricing.map(({ deviceId, pricing: list }) => ({
       deviceId,
-      pricing: list.map(({ recycler, storagePricing, networksOff }) => ({
-        recycler: pick(recycler, ['id', 'name', 'city', 'logo', 'usps', 'score', 'offer', 'hasTerms']),
+      pricing: list.map(({ recycler, storagePricing }) => ({
+        recycler: pick(recycler, ['id', 'name', 'city', 'logo', 'usps', 'score', 'outsideRating', 'offer', 'hasTerms']),
         storagePricing,
-        ...(networksOff?.length && { networksOff }),
       })),
     })),
     reviews,

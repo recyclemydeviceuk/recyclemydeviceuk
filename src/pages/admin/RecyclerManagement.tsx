@@ -10,6 +10,7 @@ import Modal from '../../components/panel/Modal';
 import PartnerTerms from '../../components/panel/PartnerTerms';
 import { useNotice } from '../../components/panel/Notice';
 import PanelPage from '../../components/panel/PanelPage';
+import { OutsideRatingModal, ScoredRecycler, ScoreText } from '../../components/panel/RecyclerScores';
 import SearchBox from '../../components/panel/SearchBox';
 import Tabs from '../../components/panel/Tabs';
 import Pagination from '../../components/Pagination';
@@ -19,9 +20,7 @@ import { adminAPI } from '../../services/api';
 import { CsvColumn } from '../../utils/csv';
 import { errorText, shortDate, titleCase } from '../../utils/format';
 
-interface Partner {
-  _id: string;
-  companyName: string;
+interface Partner extends ScoredRecycler {
   name: string;
   email: string;
   phone: string;
@@ -69,6 +68,11 @@ const PARTNER_CSV: CsvColumn<Partner>[] = [
   ['Phone number', (row) => row.phone],
   ['Website', (row) => row.website],
   ['Address', address],
+  ['Recycle Score', (row) => row.score?.average],
+  ['Reviews', (row) => row.score?.count],
+  ['Review site', (row) => row.outsideRating?.source],
+  ['Review site score', (row) => row.outsideRating?.average],
+  ['Review site reviews', (row) => row.outsideRating?.count],
   ['Status', (row) => row.status],
   ['Joined', (row) => shortDate(row.createdAt)],
   ['Last signed in', (row) => shortDate(row.lastLogin)],
@@ -93,6 +97,7 @@ function Partners() {
   const list = usePagedList<Partner>({ load: adminAPI.recyclers.getAll, filters: { status } });
   const [open, setOpen] = useState<Partner | null>(null);
   const [changing, setChanging] = useState<Partner | null>(null);
+  const [scoring, setScoring] = useState<Partner | null>(null);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const suspended = changing?.status === 'suspended';
@@ -132,6 +137,22 @@ function Partners() {
         <>
           <span className="font-medium text-ink-1000">{row.name}</span>
           <span className="block text-xs text-ink-500">{row.email}</span>
+        </>
+      ),
+    },
+    {
+      heading: 'Reviews',
+      render: (row) => (
+        <>
+          <ScoreText score={row.score} none="No reviews yet" />
+          {row.outsideRating && (
+            <span className="mt-2 block">
+              <ScoreText score={row.outsideRating} source={row.outsideRating.source} url={row.outsideRating.url} none="" />
+            </span>
+          )}
+          <button type="button" onClick={() => setScoring(row)} className="panel-link mt-1 whitespace-nowrap text-xs">
+            {row.outsideRating ? 'Change score' : 'Add Google or Trustpilot score'}
+          </button>
         </>
       ),
     },
@@ -206,6 +227,17 @@ function Partners() {
             <PartnerTerms id={open._id} name={open.companyName} />
           </div>
         </Modal>
+      )}
+
+      {scoring && (
+        <OutsideRatingModal
+          recycler={scoring}
+          onClose={() => setScoring(null)}
+          onSaved={() => {
+            setScoring(null);
+            list.reload();
+          }}
+        />
       )}
 
       {changing && (

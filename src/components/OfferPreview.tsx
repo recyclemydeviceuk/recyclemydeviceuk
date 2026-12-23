@@ -2,13 +2,12 @@ import { Link } from 'react-router-dom';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import { payText } from '../data/offer';
 import { phonePath } from '../seo/phones';
-import { offersFor } from '../seo/prices';
+import { offersFor, USUAL_CONDITION } from '../seo/prices';
 import { CatalogueDevice, pickDevices } from '../services/catalogue';
 import { AllPrices } from '../services/livePrices';
 
 // The hero shows an iPhone, so this card uses a Samsung: newest Ultra first.
 const PREFERRED = [/s26 ultra/i, /s25 ultra/i, /s24 ultra/i];
-const CONDITION = 'Good';
 
 export interface OfferPreviewProps {
   /** Null while the phone list is loading. */
@@ -19,7 +18,7 @@ export interface OfferPreviewProps {
 /** A real phone with its live recycler offers, side by side. */
 export default function OfferPreview({ devices, prices }: OfferPreviewProps) {
   const device = devices ? pickDevices(devices, PREFERRED)[0] || devices[0] : undefined;
-  const offers = device ? offersFor(prices[device._id], device.storageOptions?.[0], CONDITION).slice(0, 3) : [];
+  const offers = device ? offersFor(prices[device._id], device.storageOptions?.[0], USUAL_CONDITION).slice(0, 3) : [];
   const loading = devices === null || (Boolean(device) && Object.keys(prices).length === 0);
 
   if (!loading && !device) {
@@ -55,7 +54,7 @@ export default function OfferPreview({ devices, prices }: OfferPreviewProps) {
           <>
             <h3 className="text-lg font-bold text-ink-1000">{device.name}</h3>
             <p className="mt-0.5 text-sm text-ink-600">
-              {[device.storageOptions?.[0], `${CONDITION} condition`].filter(Boolean).join(' · ')}
+              {[device.storageOptions?.[0], `${USUAL_CONDITION} condition`].filter(Boolean).join(' · ')}
             </p>
           </>
         ) : (

@@ -7,7 +7,7 @@ import { useNotice } from '../../components/panel/Notice';
 import PanelPage from '../../components/panel/PanelPage';
 import SearchBox from '../../components/panel/SearchBox';
 import PhonePrices from '../../components/recycler/PhonePrices';
-import { networksOf, Phone, priceKey } from '../../components/recycler/phones';
+import { Phone, priceKey } from '../../components/recycler/phones';
 import { useLoad } from '../../hooks/useLoad';
 import { usePages } from '../../hooks/usePages';
 import { recyclerAPI } from '../../services/api';
@@ -22,10 +22,9 @@ interface Config {
   preferences: {
     enabledStorage?: Switches;
     enabledConditions?: Switches;
-    enabledNetworks?: Switches;
     selectedDevices: { _id: string }[];
   };
-  pricingByDevice: Record<string, { storage: string; network: string; condition: string; price: number }[]>;
+  pricingByDevice: Record<string, { storage: string; condition: string; price: number }[]>;
 }
 
 interface Saved {
@@ -39,7 +38,6 @@ interface Saved {
 interface Options {
   sizes: Switches;
   conditions: Switches;
-  networks: Switches;
 }
 
 /** What has been changed on this page but not saved yet. */
@@ -49,7 +47,7 @@ interface Draft {
   options: Options;
 }
 
-const NO_CHANGES: Draft = { accepted: {}, prices: {}, options: { sizes: {}, conditions: {}, networks: {} } };
+const NO_CHANGES: Draft = { accepted: {}, prices: {}, options: { sizes: {}, conditions: {} } };
 
 /** Everything is loaded at once, so a search or a page change never loses a price that isn't saved yet. */
 const loadPrices = async (): Promise<{ data: Saved }> => {
@@ -65,13 +63,12 @@ const loadPrices = async (): Promise<{ data: Saved }> => {
       prices: Object.fromEntries(
         Object.entries(pricingByDevice).map(([id, rows]) => [
           id,
-          Object.fromEntries(rows.filter(({ price }) => price > 0).map((row) => [priceKey(row.storage, row.network, row.condition), String(row.price)])),
+          Object.fromEntries(rows.filter(({ price }) => price > 0).map((row) => [priceKey(row.storage, row.condition), String(row.price)])),
         ]),
       ),
       options: {
         sizes: preferences.enabledStorage || {},
         conditions: preferences.enabledConditions || {},
-        networks: preferences.enabledNetworks || {},
       },
     },
   };
@@ -83,7 +80,6 @@ const bytes = (size: string) => parseFloat(size) * (/tb/i.test(size) ? 1024 : 1)
 const OPTION_GROUPS: { group: keyof Options; heading: string }[] = [
   { group: 'sizes', heading: 'Storage sizes' },
   { group: 'conditions', heading: 'Conditions' },
-  { group: 'networks', heading: 'Networks' },
 ];
 
 export default function RecyclerDevicesAccepted() {
@@ -137,7 +133,6 @@ export default function RecyclerDevicesAccepted() {
   const options: Record<keyof Options, string[]> = {
     sizes: unique(saved.phones.flatMap((phone) => phone.storageOptions || [])).sort((a, b) => bytes(a) - bytes(b)),
     conditions: unique(saved.phones.flatMap((phone) => phone.conditionOptions || [])),
-    networks: unique(saved.phones.flatMap(networksOf)),
   };
   const acceptedCount = saved.phones.filter(({ _id }) => isAccepted(_id)).length;
 
@@ -154,20 +149,16 @@ export default function RecyclerDevicesAccepted() {
           .map((phone) => ({
             deviceId: phone._id,
             pricing: (phone.storageOptions || []).flatMap((storage) =>
-              networksOf(phone).flatMap((network) =>
-                (phone.conditionOptions || []).map((condition) => ({
-                  storage,
-                  network,
-                  condition,
-                  price: Number(priceOf(phone._id, priceKey(storage, network, condition))) || 0,
-                })),
-              ),
+              (phone.conditionOptions || []).map((condition) => ({
+                storage,
+                condition,
+                price: Number(priceOf(phone._id, priceKey(storage, condition))) || 0,
+              })),
             ),
           })),
         removedDevices: changed.filter(({ _id }) => !isAccepted(_id)).map(({ _id }) => _id),
         enabledStorage: { ...saved.options.sizes, ...draft.options.sizes },
         enabledConditions: { ...saved.options.conditions, ...draft.options.conditions },
-        enabledNetworks: { ...saved.options.networks, ...draft.options.networks },
       });
       await reload();
       setDraft(NO_CHANGES);
@@ -184,16 +175,13 @@ export default function RecyclerDevicesAccepted() {
       .filter(({ _id }) => saved.accepted.has(_id))
       .flatMap((phone) =>
         (phone.storageOptions || []).flatMap((storage) =>
-          networksOf(phone).flatMap((network) =>
-            (phone.conditionOptions || []).map((condition) => ({
-              brand: phone.brand?.name || '',
-              phone: phone.name,
-              storage,
-              network,
-              condition,
-              price: saved.prices[phone._id]?.[priceKey(storage, network, condition)] || '',
-            })),
-          ),
+          (phone.conditionOptions || []).map((condition) => ({
+            brand: phone.brand?.name || '',
+            phone: phone.name,
+            storage,
+            condition,
+            price: saved.prices[phone._id]?.[priceKey(storage, condition)] || '',
+          })),
         ),
       );
 
@@ -211,7 +199,6 @@ export default function RecyclerDevicesAccepted() {
             ['Brand', (row) => row.brand],
             ['Phone', (row) => row.phone],
             ['Storage', (row) => row.storage],
-            ['Network', (row) => row.network],
             ['Condition', (row) => row.condition],
             ['Price (£)', (row) => row.price],
           ]}
@@ -221,7 +208,7 @@ export default function RecyclerDevicesAccepted() {
     >
       <fieldset disabled={saving} className="min-w-0 space-y-6">
         <details className="card group">
-          <summary className="cursor-pointer px-5 py-4 font-semibold text-ink-1000">Sizes, conditions and networks you buy</summary>
+          <summary className="cursor-pointer px-5 py-4 font-semibold text-ink-1000">Sizes and conditions you buy</summary>
           <div className="space-y-5 border-t border-ink-200 p-5">
             <p className="text-sm text-ink-600">Switch off anything you never buy. Its prices are kept, but customers won’t see them.</p>
             {OPTION_GROUPS.map(({ group, heading }) => (
@@ -283,7 +270,6 @@ export default function RecyclerDevicesAccepted() {
                 onOpen={() => setOpenId(openId === phone._id ? '' : phone._id)}
                 sizes={(phone.storageOptions || []).filter((name) => isOn('sizes', name))}
                 conditions={(phone.conditionOptions || []).filter((name) => isOn('conditions', name))}
-                networks={networksOf(phone).filter((name) => isOn('networks', name))}
                 priceOf={(key) => priceOf(phone._id, key)}
                 onPrice={(key, price) =>
                   setDraft({ ...draft, prices: { ...draft.prices, [phone._id]: { ...draft.prices[phone._id], [key]: price } } })

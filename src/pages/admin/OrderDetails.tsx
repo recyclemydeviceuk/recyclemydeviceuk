@@ -8,9 +8,10 @@ import { useNotice } from '../../components/panel/Notice';
 import PanelPage from '../../components/panel/PanelPage';
 import { useLoad } from '../../hooks/useLoad';
 import { adminAPI } from '../../services/api';
+import { remindersText } from '../../components/recycler/orders';
 import { offerFacts, PayPeriod } from '../../data/offer';
+import { ACTION_REQUIRED, emailsCustomer, REVALUED, StatusOption } from '../../data/orderStatuses';
 import { dateTime, errorText, money, titleCase } from '../../utils/format';
-import { StatusOption } from './Orders';
 
 interface Option {
   _id: string;
@@ -32,13 +33,13 @@ interface OrderDetail {
   recyclerName?: string;
   deviceCondition: string;
   storage?: string;
-  network?: string;
   postageOption?: string;
   amount: number;
   status: string;
   paymentStatus: string;
   customerSent?: { answer?: 'yes' | 'no'; answeredAt?: string };
   trackingNumber?: string;
+  reminders?: { day: number; sentAt: string }[];
   statusHistory?: { status: string; at: string; by?: string }[];
   notes?: { _id: string; text: string; createdAt: string }[];
   createdAt: string;
@@ -61,7 +62,6 @@ const toForm = (order: OrderDetail) => ({
   recyclerId: order.recyclerId?._id || '',
   deviceCondition: order.deviceCondition || '',
   storage: order.storage || '',
-  network: order.network || '',
   postageOption: order.postageOption || 'print_label',
   amount: String(order.amount),
   trackingNumber: order.trackingNumber || '',
@@ -80,9 +80,9 @@ export default function OrderDetails() {
   const { data: devices } = useLoad<Option[]>(() => adminAPI.devices.getAll({ limit: 1000 }));
   const { data: conditions } = useLoad<Option[]>(() => adminAPI.utilities.list('conditions'));
   const { data: sizes } = useLoad<Option[]>(() => adminAPI.utilities.list('storage-options'));
-  const { data: networks } = useLoad<Option[]>(() => adminAPI.utilities.list('network-options'));
   const [form, setForm] = useState<Form | null>(null);
   const [status, setStatus] = useState('');
+  const [message, setMessage] = useState('');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState('');
 
@@ -90,6 +90,7 @@ export default function OrderDetails() {
     if (!order) return;
     setForm(toForm(order));
     setStatus(order.status);
+    setMessage('');
   }, [order]);
 
   const back = { to: '/panel/orders', label: 'All orders' };
@@ -101,7 +102,7 @@ export default function OrderDetails() {
     );
   }
 
-  const statusLabel = (name: string) => statuses?.find((option) => option.name === name)?.label || titleCase(name);
+  const statusLabel = (name: string) => statuses?.find((option) => option.name === name)?.label || titleCase(name.replace(/_/g, ' '));
   const run = async (name: string, work: () => Promise<unknown>, done: string) => {
     setBusy(name);
     try {
@@ -179,7 +180,6 @@ export default function OrderDetails() {
                   titleCase(order.deviceCondition),
                 )}
               </Field>
-              <Field label="Network">{choice('network', named(networks), order.network || '')}</Field>
               <Field label="Price (£)">{input('amount', { type: 'number', min: 0, step: '0.01', required: true })}</Field>
               <Field label="Recycler">
                 {choice(
@@ -240,7 +240,20 @@ export default function OrderDetails() {
         <div className="space-y-6">
           <section className="card p-5 sm:p-6">
             <h2 className="text-lg font-bold text-ink-1000">Status</h2>
-            <p className="mt-1 text-sm text-ink-600">The customer gets an email when this changes.</p>
+            <p className="mt-1 text-sm text-ink-600">
+              {status === order.status
+                ? 'The customer gets an email at most steps.'
+                : status === REVALUED
+                  ? 'This only changes the label. To send a new price, the recycler presses “Change the price” in its own panel.'
+                  : emailsCustomer(statuses, status)
+                    ? 'The customer gets an email about this one.'
+                    : 'The customer isn’t emailed about this one.'}
+            </p>
+            {status !== order.status && emailsCustomer(statuses, status) && (
+              <Field label={status === ACTION_REQUIRED ? 'What the customer needs to do' : 'Message to the customer'} optional={status !== ACTION_REQUIRED} className="mt-4">
+                <textarea value={message} onChange={(event) => setMessage(event.target.value)} rows={2} maxLength={500} className="panel-input w-full" />
+              </Field>
+            )}
             <div className="mt-4 flex gap-2">
               <select aria-label="Status" value={status} onChange={(event) => setStatus(event.target.value)} className="panel-input min-w-0 flex-1">
                 {statuses?.map((option) => (
@@ -251,8 +264,8 @@ export default function OrderDetails() {
               </select>
               <button
                 type="button"
-                disabled={status === order.status || busy !== ''}
-                onClick={() => run('status', () => adminAPI.orders.updateStatus(id, status), 'Status changed')}
+                disabled={status === order.status || busy !== '' || (status === ACTION_REQUIRED && !message.trim())}
+                onClick={() => run('status', () => adminAPI.orders.updateStatus(id, status, message.trim() || undefined), 'Status changed')}
                 className="panel-btn panel-btn-primary"
               >
                 {busy === 'status' && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
@@ -265,6 +278,7 @@ export default function OrderDetails() {
               <SentBadge answer={order.customerSent?.answer} />
             </div>
             {order.customerSent?.answeredAt && <p className="mt-1 text-right text-xs text-ink-500">{dateTime(order.customerSent.answeredAt)}</p>}
+            {Boolean(order.reminders?.length) && <p className="mt-1 text-xs text-ink-500">Reminders emailed: {remindersText(order.reminders)}</p>}
             <Link to={`/track-order?order=${order.orderNumber}`} target="_blank" className="panel-link mt-3 inline-block text-sm">
               See what the customer sees
             </Link>

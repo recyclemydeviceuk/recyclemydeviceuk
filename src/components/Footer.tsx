@@ -1,4 +1,4 @@
-import { CloudOff, Mail, MapPin, Unlock } from 'lucide-react';
+import { CloudOff, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FOOTER_CITIES, FOOTER_REGIONS } from '../data/footerPlaces';
 import phoneNames from '../data/phoneNames.json';
@@ -20,10 +20,9 @@ const QUICK_LINKS = [
   { to: '/become-a-seller', label: 'Become a Seller' },
 ];
 
-// The checks that stop an order being held up, first and easy to spot
+// The check that stops an order being held up, first and easy to spot
 const BEFORE_YOU_SELL = [
   { to: '/guides/icloud-removal-guide', label: 'iCloud Removal Guide', icon: CloudOff },
-  { to: '/guides/unlock-your-phone', label: 'Unlocking Your Phone', icon: Unlock },
 ];
 const MORE_GUIDES = [
   { to: '/guides/wipe-iphone-before-selling', label: 'Wipe an iPhone' },

@@ -25,6 +25,16 @@
       "source": "/reviews",
       "destination": "/#reviews",
       "permanent": true
+    },
+    {
+      "source": "/guides/unlock-your-phone",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sell-a-locked-phone",
+      "destination": "/blog",
+      "permanent": true
     }
   ],
   "rewrites": [

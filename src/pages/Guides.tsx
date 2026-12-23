@@ -40,7 +40,7 @@ export function GuidesIndex() {
     <div className="min-h-screen bg-white">
       <Seo
         title="Phone Selling Guides | Recycle My Device"
-        description="Short, practical guides to selling an old phone: removing iCloud, unlocking it, wiping it, checking its condition, finding the IMEI and posting it safely."
+        description="Short, practical guides to selling an old phone: removing iCloud, wiping it, checking its condition, finding the IMEI and posting it safely."
         path="/guides"
         crumbs={CRUMBS}
       />

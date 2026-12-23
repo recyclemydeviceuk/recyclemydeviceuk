@@ -30,6 +30,16 @@ export const GUIDES_UPDATED = '2026-12-19';
 
 export const guidePath = (slug: string) => `/guides/${slug}`;
 
+// The guides to read before selling, by maker
+const FOR_MAKER: Record<string, string[]> = {
+  Apple: ['icloud-removal-guide', 'wipe-iphone-before-selling', 'unlock-your-phone', 'check-phone-condition'],
+  Samsung: ['wipe-samsung-galaxy-before-selling', 'unlock-your-phone', 'check-phone-condition', 'find-imei-number'],
+};
+const FOR_ANYONE = ['unlock-your-phone', 'check-phone-condition', 'find-imei-number', 'post-a-phone-safely'];
+
+export const guidesFor = (maker = '') =>
+  (FOR_MAKER[maker] || FOR_ANYONE).map((slug) => GUIDES.find((guide) => guide.slug === slug)).filter((guide): guide is Guide => Boolean(guide));
+
 export const GUIDES: Guide[] = [
   {
     slug: 'icloud-removal-guide',

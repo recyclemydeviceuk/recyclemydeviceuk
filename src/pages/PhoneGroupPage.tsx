@@ -2,12 +2,17 @@ import { Link } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
+import PageExtras from '../components/page/PageExtras';
+import PageHeading from '../components/page/PageHeading';
+import { GuideLinks } from '../components/page/Parts';
+import { ConditionPrices } from '../components/page/PriceTables';
 import PhoneTile from '../components/PhoneTile';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { guidesFor } from '../seo/guides';
 import Seo, { Crumb } from '../seo/Seo';
 import { absoluteUrl } from '../seo/site';
 import { brandPath, PhoneGroup, phonePath, shortName } from '../seo/phones';
-import { bestPrice, CONDITIONS, pounds, topPrice } from '../seo/prices';
+import { pounds, topPrice } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices } from '../services/livePrices';
 
@@ -46,18 +51,19 @@ export default function PhoneGroupPage({ group, groups, devices, prices }: Phone
 
   const crumbs: Crumb[] = [
     { name: 'Home', path: '/' },
-    { name: 'Sell Your Phone', path: '/sell-your-phone' },
-    ...(!isBrand && brand ? [{ name: brand.name, path: brandPath(brand.brand) }] : []),
-    { name, path },
+    ...(!isBrand && brand ? [{ name: brand.brand, path: brandPath(brand.brand) }] : []),
+    { name: isBrand ? group.brand : name, path },
   ];
 
   return (
     <div className="min-h-screen bg-white">
       <Seo
-        title={isBrand ? `Sell My ${group.name} | Compare All ${phones.length} Models` : `Sell ${name.replace('series', 'Series')} Phones | Compare UK Prices`}
+        title={isBrand ? `Sell My ${group.name} | Compare ${phones.length > 1 ? `All ${phones.length} Models` : 'UK Prices'}` : `Sell ${name.replace('series', 'Series')} Phones | Compare UK Prices`}
         description={
           isBrand
-            ? `Sell your ${group.name} for the best price. Compare offers from UK recyclers on ${phones.length} models, from the ${names[names.length - 1]} to the ${names[0]}, with free postage.`
+            ? `Sell your ${group.name} for the best price. Compare offers from UK recyclers on ${
+                phones.length > 1 ? `${phones.length} models, from the ${names[names.length - 1]} to the ${names[0]}` : `the ${names[0]}`
+              }, with free postage.`
             : `Compare what UK recyclers pay for the ${names.slice(0, 4).join(', ').replace(/, ([^,]+)$/, ' and $1')}. Every storage size and condition, with free postage.`
         }
         path={path}
@@ -84,7 +90,7 @@ export default function PhoneGroupPage({ group, groups, devices, prices }: Phone
             <div className="px-6 py-10 sm:px-12 sm:py-14">
               <Breadcrumbs crumbs={crumbs} />
               <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
-                {isBrand ? `Sell your ${group.name}` : `Sell your ${name} phone`}
+                <PageHeading>{isBrand ? `Sell your ${group.name}` : `Sell your ${name} phone`}</PageHeading>
               </h1>
               <p className="mt-4 max-w-xl leading-relaxed text-ink-600 sm:text-lg">
                 {phones.length === 1 ? 'One model' : `${phones.length} models`}, every recycler’s price side by side.{' '}
@@ -98,7 +104,7 @@ export default function PhoneGroupPage({ group, groups, devices, prices }: Phone
               <div className="hidden items-center justify-center p-6 lg:flex">
                 <img
                   src={deviceImage(lead.image)}
-                  alt={lead.name}
+                  alt={lead.imageAlt || lead.name}
                   width={800}
                   height={800}
                   fetchPriority="high"
@@ -130,46 +136,7 @@ export default function PhoneGroupPage({ group, groups, devices, prices }: Phone
               The best offer today for the smallest storage size of each model. Bigger sizes pay more.
             </p>
           </div>
-          <div className="overflow-x-auto rounded-3xl border border-ink-200">
-            <table className="w-full min-w-[640px] text-left">
-              <caption className="sr-only">Best {name} prices by model and condition</caption>
-              <thead>
-                <tr className="border-b border-ink-200 bg-ink-100 text-sm text-ink-1000">
-                  <th scope="col" className="px-5 py-4 font-semibold">
-                    Model
-                  </th>
-                  {CONDITIONS.map((condition) => (
-                    <th key={condition} scope="col" className="px-3 py-4 text-right font-semibold last:pr-5">
-                      {condition}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {phones.map((phone) => {
-                  const storage = phone.storageOptions?.[0];
-                  return (
-                    <tr key={phone._id} className="border-b border-ink-200 last:border-0">
-                      <th scope="row" className="px-5 py-4 font-normal">
-                        <Link to={phonePath(phone)} className="font-bold text-ink-1000 hover:text-brand-700">
-                          {shortName(phone.name)}
-                        </Link>
-                        <span className="ml-2 text-sm text-ink-500">{storage}</span>
-                      </th>
-                      {CONDITIONS.map((condition) => {
-                        const best = bestPrice(prices[phone._id], storage, condition);
-                        return (
-                          <td key={condition} className="px-3 py-4 text-right font-bold text-ink-1000 last:pr-5">
-                            {best ? pounds(best.price) : '–'}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <ConditionPrices phones={phones} prices={prices} caption={`Best ${name} prices by model and condition`} />
         </section>
 
         {otherSeries.length > 0 && (
@@ -191,6 +158,10 @@ export default function PhoneGroupPage({ group, groups, devices, prices }: Phone
             </div>
           </section>
         )}
+        <div className="site-container">
+          <GuideLinks id="group-guides" title={`${shortName(brand?.name || group.name)} guides`} guides={guidesFor(group.brand)} />
+        </div>
+        <PageExtras />
       </main>
 
       <Footer />

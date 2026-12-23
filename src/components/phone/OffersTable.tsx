@@ -5,6 +5,8 @@ import { countLabel } from '../../services/reviews';
 import Stars from '../Stars';
 
 interface OffersTableProps {
+  /** The phone's name, when no recycler has a price for it in any form. */
+  unpriced?: string;
   /** In the order to show them. */
   offers: Offer[];
   /** The recycler paying the most, marked "Highest price" whatever the order. */
@@ -49,12 +51,14 @@ const getPaid = (offer?: RecyclerOffer) => {
  * Every offer for the chosen options. On wide screens it's a table with a heading bar.
  * On phones each offer is a card in three parts, recycler, price and button, with what it includes underneath.
  */
-export default function OffersTable({ offers, bestId, checking, onSell, condition }: OffersTableProps) {
+export default function OffersTable({ unpriced, offers, bestId, checking, onSell, condition }: OffersTableProps) {
   if (!offers.length) {
     return (
       <div className="rounded-3xl bg-ink-100 px-6 py-14 text-center">
-        <p className="text-lg font-semibold text-ink-1000">No offers for this one right now</p>
-        <p className="mt-1 text-sm text-ink-600">Try another storage size, network or condition.</p>
+        <p className="text-lg font-semibold text-ink-1000">{unpriced ? 'No offers yet' : 'No offers for this one right now'}</p>
+        <p className="mt-1 text-sm text-ink-600">
+          {unpriced ? `Recyclers haven’t priced the ${unpriced} yet. Please check back soon.` : 'Try another storage size, network or condition.'}
+        </p>
       </div>
     );
   }

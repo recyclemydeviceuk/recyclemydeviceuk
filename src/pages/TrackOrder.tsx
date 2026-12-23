@@ -4,6 +4,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
+import PageExtras from '../components/page/PageExtras';
+import PageHeading from '../components/page/PageHeading';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
 import { offerFacts } from '../data/offer';
 import Seo, { Crumb } from '../seo/Seo';
@@ -245,7 +247,9 @@ export default function TrackOrder() {
         <section className="site-container pt-6">
           <div className="rounded-4xl bg-brand-100 px-6 py-10 sm:px-12 sm:py-14">
             <Breadcrumbs crumbs={CRUMBS} />
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">Track your order</h1>
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
+              <PageHeading>Track your order</PageHeading>
+            </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
               Enter your order number to see where your phone is. It’s in your order email and looks like{' '}
               <span className="font-mono font-semibold text-ink-1000">A1B2C3</span>.
@@ -407,6 +411,7 @@ export default function TrackOrder() {
             </div>
           </section>
         )}
+        <PageExtras />
       </main>
 
       <Footer />

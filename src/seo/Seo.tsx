@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect } from 'react';
+import { faqSchema, SeoFields, SitePage } from './managed';
+import { useCurrentPage } from './pageData';
 import { absoluteUrl, ORGANIZATION, SITE_NAME, SITE_URL } from './site';
 
 export interface Crumb {
@@ -18,6 +20,10 @@ export interface SeoProps {
   crumbs?: Crumb[];
   /** Extra schema.org items for this page. */
   schema?: object[];
+  /** The address that should get the credit, when it isn't this one. */
+  canonical?: string;
+  /** Picture shown when the page is shared. */
+  image?: string;
 }
 
 /** Filled in while the build renders a page, so its tags end up in the HTML file. */
@@ -29,9 +35,11 @@ export interface HeadTag {
   attributes: Record<string, string>;
 }
 
-export function headTags({ title, description, path, noindex, type = 'website' }: SeoProps): HeadTag[] {
-  const url = absoluteUrl(path);
-  const image = `${SITE_URL}/og-image.png`;
+const fullUrl = (address: string) => (address.startsWith('/') ? absoluteUrl(address) : address);
+
+export function headTags({ title, description, path, noindex, canonical, image: picture, type = 'website' }: SeoProps): HeadTag[] {
+  const url = fullUrl(canonical || path);
+  const image = picture ? fullUrl(picture) : `${SITE_URL}/og-image.png`;
   const meta = (attribute: 'name' | 'property', name: string, content: string): HeadTag => ({
     tag: 'meta',
     key: `meta[${attribute}="${name}"]`,
@@ -73,8 +81,35 @@ export function schemaGraph({ crumbs, schema = [], noindex }: SeoProps) {
   return { '@context': 'https://schema.org', '@graph': items };
 }
 
+/** The page's own details, with anything the team wrote in the panel used instead. */
+export function withPanelChanges(props: SeoProps, own?: SeoFields, page?: SitePage | null): SeoProps {
+  const { title, description, canonical, noindex } = own || page?.seo || {};
+  const { faqs = [], image } = page || {};
+  // Google wants one list of questions per page, so ours join any the page already has
+  const isFaqs = (item: object) => (item as { '@type'?: string })['@type'] === 'FAQPage';
+  const schema = props.schema || [];
+  const questions = schema.find(isFaqs) as ReturnType<typeof faqSchema> | undefined;
+  const added = faqSchema(faqs);
+  return {
+    ...props,
+    title: title || props.title,
+    description: description || props.description,
+    canonical: canonical || props.canonical,
+    noindex: noindex || props.noindex,
+    image: image || props.image,
+    schema:
+      faqs.length === 0
+        ? schema
+        : questions
+          ? schema.map((item) => (item === questions ? { ...questions, mainEntity: [...questions.mainEntity, ...added.mainEntity] } : item))
+          : [...schema, added],
+  };
+}
+
 /** Sets the page title, description, canonical address and structured data. Use once per page. */
-export default function Seo(props: SeoProps) {
+export default function Seo({ own, ...page }: SeoProps & { own?: SeoFields }) {
+  const { data } = useCurrentPage();
+  const props = withPanelChanges(page, own, data?.path === page.path ? data.managed : null);
   const head = useContext(HeadContext);
   if (head) head.current = props;
 

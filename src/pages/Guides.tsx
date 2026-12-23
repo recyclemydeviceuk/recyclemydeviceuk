@@ -4,6 +4,8 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import FaqList from '../components/FaqList';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
+import PageExtras from '../components/page/PageExtras';
+import PageHeading from '../components/page/PageHeading';
 import { Guide, guidePath, GUIDES, GUIDES_UPDATED, GuideSection } from '../seo/guides';
 import Seo, { Crumb } from '../seo/Seo';
 import { absoluteUrl, SITE_URL } from '../seo/site';
@@ -46,7 +48,9 @@ export function GuidesIndex() {
       <main className="site-container pt-6 sm:pt-10">
         <Breadcrumbs crumbs={CRUMBS} />
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
-          Guides to selling your phone
+          <PageHeading>
+            Guides to selling your phone
+          </PageHeading>
         </h1>
         <p className="mt-4 max-w-2xl text-ink-600 sm:text-lg">What to do before you post it, and how to get the price you were quoted.</p>
         <div className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6">
@@ -54,6 +58,7 @@ export function GuidesIndex() {
             <GuideCard key={guide.slug} guide={guide} />
           ))}
         </div>
+        <PageExtras inset={false} />
       </main>
       <Footer />
     </div>
@@ -139,7 +144,7 @@ export default function GuidePage() {
       <main className="site-container pt-6 sm:pt-10">
         <Breadcrumbs crumbs={crumbs} />
         <article className="mx-auto mt-6 max-w-3xl">
-          <h1 className="text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">{guide.title}</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl"><PageHeading>{guide.title}</PageHeading></h1>
           <p className="mt-5 text-lg leading-relaxed text-ink-600 sm:text-xl">{guide.intro}</p>
           {guide.summary && (
             <div className="mt-8 rounded-3xl bg-brand-50 p-6 ring-1 ring-inset ring-brand-200 sm:p-8">
@@ -193,6 +198,7 @@ export default function GuidePage() {
             ))}
           </div>
         </section>
+        <PageExtras inset={false} />
       </main>
       <Footer />
     </div>

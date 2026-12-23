@@ -2,6 +2,15 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "regions": [
+    "lhr1"
+  ],
+  "functions": {
+    "api/{page,sitemap}.js": {
+      "includeFiles": "server-build/**",
+      "maxDuration": 30
+    }
+  },
   "redirects": [
     {
       "source": "/reviews",
@@ -43,25 +52,45 @@
       "destination": "/app"
     },
     {
-      "source": "/sell/:slug",
+      "source": "/phone/:id",
       "destination": "/app"
+    },
+    {
+      "source": "/sitemap-:name.xml",
+      "destination": "/api/sitemap?name=:name"
+    },
+    {
+      "source": "/data/:path(.*).json",
+      "destination": "/api/page?format=json&path=/:path"
+    },
+    {
+      "source": "/",
+      "destination": "/api/page?path=/"
+    },
+    {
+      "source": "/sell/:slug",
+      "destination": "/api/page?path=/sell/:slug"
+    },
+    {
+      "source": "/sell-my-phone/:slug",
+      "destination": "/api/page?path=/sell-my-phone/:slug"
+    },
+    {
+      "source": "/guides/:slug",
+      "destination": "/api/page?path=/guides/:slug"
     },
     {
       "source": "/blog/:slug",
-      "destination": "/api/article?slug=:slug"
+      "destination": "/api/page?path=/blog/:slug"
     },
     {
-      "source": "/sitemap-articles.xml",
-      "destination": "/api/sitemap-articles"
-    },
-    {
-      "source": "/phone/:id",
-      "destination": "/app"
+      "source": "/:slug([a-z0-9-]+)",
+      "destination": "/api/page?path=/:slug"
     }
   ],
   "headers": [
     {
-      "source": "/(checkout|order-confirmation|review|review-recycler|app|article)",
+      "source": "/(checkout|order-confirmation|review|review-recycler|app)",
       "headers": [
         {
           "key": "X-Robots-Tag",

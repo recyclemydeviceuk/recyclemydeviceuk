@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
+import PageExtras from '../components/page/PageExtras';
 import HowItWorks from '../components/HowItWorks';
 import BrandShowcase from '../components/BrandShowcase';
 import PopularDevices from '../components/PopularDevices';
@@ -78,6 +79,7 @@ export default function Home() {
         </div>
       </section>
 
+      <PageExtras />
       <Footer />
     </div>
   );

@@ -9,6 +9,6 @@ export const ARTICLE_STYLE = [
   '[&_blockquote]:bg-brand-50 [&_blockquote]:px-5 [&_blockquote]:py-4 [&_blockquote]:text-ink-800',
   '[&_code]:rounded-md [&_code]:bg-ink-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-sm',
   '[&_code]:text-ink-1000 [&_img]:my-8 [&_img]:rounded-2xl [&_figure]:my-8 [&_figcaption]:mt-2',
-  '[&_figcaption]:text-sm [&_figcaption]:text-ink-500 [&_hr]:my-8 [&_hr]:border-ink-200 [&_table]:my-6',
+  '[&_figcaption]:text-sm [&_figcaption]:text-ink-500 [&_hr]:my-8 [&_hr]:border-ink-200 [&_table]:my-6 [&_td>p]:mb-0 [&_th>p]:mb-0',
   '[&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto',
 ].join(' ');

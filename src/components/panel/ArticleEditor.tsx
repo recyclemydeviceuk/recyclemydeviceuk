@@ -1,5 +1,6 @@
 import Image from '@tiptap/extension-image';
-import { Editor, EditorContent, useEditor, useEditorState } from '@tiptap/react';
+import { TableKit } from '@tiptap/extension-table';
+import { ChainedCommands, Editor, EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import {
   Bold,
@@ -14,14 +15,18 @@ import {
   Minus,
   Quote,
   Redo2,
+  Table as TableIcon,
   Underline,
   Undo2,
 } from 'lucide-react';
 import { FormEvent, useState } from 'react';
+import { PageChoice } from '../../hooks/useSitePages';
 import { ARTICLE_STYLE } from '../articleStyle';
 import Field from './Field';
 import ImagePicker from './ImagePicker';
 import Modal from './Modal';
+
+type PictureFolder = 'blog' | 'devices' | 'pages';
 
 const EXTENSIONS = [
   StarterKit.configure({
@@ -31,9 +36,10 @@ const EXTENSIONS = [
     codeBlock: false,
   }),
   Image,
+  TableKit.configure({ table: { resizable: false } }),
 ];
 
-function LinkForm({ editor, onClose }: { editor: Editor; onClose: () => void }) {
+function LinkForm({ editor, pages, onClose }: { editor: Editor; pages: PageChoice[]; onClose: () => void }) {
   const current: string = editor.getAttributes('link').href || '';
   const [address, setAddress] = useState(current);
   const [text, setText] = useState('');
@@ -83,15 +89,34 @@ function LinkForm({ editor, onClose }: { editor: Editor; onClose: () => void }) 
             <input data-first value={text} onChange={(event) => setText(event.target.value)} required maxLength={200} className="panel-input w-full" />
           </Field>
         )}
-        <Field label="Address" hint="For a page on this website, start with a slash. For example /sell-your-phone">
-          <input data-first value={address} onChange={(event) => setAddress(event.target.value)} required placeholder="/sell-your-phone" className="panel-input w-full" />
+        <Field
+          label="Address"
+          hint={pages.length > 0 ? 'Type a phone or page name to link to it, or paste an address from another website.' : 'For a page on this website, start with a slash. For example /sell-your-phone'}
+        >
+          <input
+            data-first
+            value={address}
+            onChange={(event) => setAddress(event.target.value)}
+            list="link-pages"
+            autoComplete="off"
+            required
+            placeholder="/sell-your-phone"
+            className="panel-input w-full"
+          />
         </Field>
+        <datalist id="link-pages">
+          {pages.map(({ path, name }) => (
+            <option key={path} value={path}>
+              {name}
+            </option>
+          ))}
+        </datalist>
       </form>
     </Modal>
   );
 }
 
-function PictureForm({ editor, onClose }: { editor: Editor; onClose: () => void }) {
+function PictureForm({ editor, folder, onClose }: { editor: Editor; folder: PictureFolder; onClose: () => void }) {
   const selected = editor.isActive('image') ? editor.getAttributes('image') : null;
   const [src, setSrc] = useState<string>(selected?.src || '');
   const [alt, setAlt] = useState<string>(selected?.alt || '');
@@ -114,7 +139,7 @@ function PictureForm({ editor, onClose }: { editor: Editor; onClose: () => void 
       }
     >
       <form id="article-picture" onSubmit={save} className="space-y-4">
-        <ImagePicker value={src} onChange={setSrc} folder="blog" shape="aspect-video" />
+        <ImagePicker value={src} onChange={setSrc} folder={folder} shape="aspect-video" />
         <Field label="What does it show?" hint="Google and people who can’t see the picture read this.">
           <input value={alt} onChange={(event) => setAlt(event.target.value)} required maxLength={200} placeholder="An iPhone 15 packed in a padded envelope" className="panel-input w-full" />
         </Field>
@@ -122,6 +147,15 @@ function PictureForm({ editor, onClose }: { editor: Editor; onClose: () => void 
     </Modal>
   );
 }
+
+// Shown while the cursor is in a table
+const TABLE_TOOLS: { label: string; run: (chain: ChainedCommands) => ChainedCommands }[] = [
+  { label: 'Add row', run: (chain) => chain.addRowAfter() },
+  { label: 'Add column', run: (chain) => chain.addColumnAfter() },
+  { label: 'Delete row', run: (chain) => chain.deleteRow() },
+  { label: 'Delete column', run: (chain) => chain.deleteColumn() },
+  { label: 'Delete table', run: (chain) => chain.deleteTable() },
+];
 
 interface Tool {
   label: string;
@@ -132,20 +166,24 @@ interface Tool {
 }
 
 interface ArticleEditorProps {
+  /** Pages to suggest when adding a link. */
+  pages?: PageChoice[];
+  /** Where its pictures are kept. */
+  folder?: PictureFolder;
   /** Only read when the editor opens. */
   initial: string;
   onChange: (html: string) => void;
 }
 
 /** Writing area for an article. It looks the way the article will on the website. */
-export default function ArticleEditor({ initial, onChange }: ArticleEditorProps) {
+export default function ArticleEditor({ initial, onChange, pages = [], folder = 'blog' }: ArticleEditorProps) {
   const [adding, setAdding] = useState<'' | 'link' | 'picture'>('');
   const editor = useEditor({
     extensions: EXTENSIONS,
     content: initial,
     onUpdate: ({ editor: changed }) => onChange(changed.isEmpty ? '' : changed.getHTML()),
     editorProps: {
-      attributes: { class: `${ARTICLE_STYLE} min-h-[420px] px-5 py-5 focus:outline-none sm:px-6`, 'aria-label': 'Article', role: 'textbox', 'aria-multiline': 'true' },
+      attributes: { class: `${ARTICLE_STYLE} [&_td]:min-w-28 [&_td]:border [&_td]:border-ink-200 [&_th]:min-w-28 [&_th]:border [&_th]:border-ink-200 ${folder === 'blog' ? 'min-h-[420px]' : 'min-h-[220px]'} px-5 py-5 focus:outline-none sm:px-6`, 'aria-label': 'Article', role: 'textbox', 'aria-multiline': 'true' },
     },
   });
   const on = useEditorState({
@@ -161,6 +199,7 @@ export default function ArticleEditor({ initial, onChange }: ArticleEditorProps)
       quote: current.isActive('blockquote'),
       link: current.isActive('link'),
       picture: current.isActive('image'),
+      table: current.isActive('table'),
       undo: current.can().undo(),
       redo: current.can().redo(),
     }),
@@ -186,6 +225,7 @@ export default function ArticleEditor({ initial, onChange }: ArticleEditorProps)
     [
       { label: 'Link', icon: LinkIcon, active: on.link, run: () => setAdding('link') },
       { label: 'Picture', icon: ImagePlus, active: on.picture, run: () => setAdding('picture') },
+      { label: 'Table', icon: TableIcon, active: on.table, disabled: on.table, run: () => chain().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run() },
     ],
     [
       { label: 'Undo', icon: Undo2, disabled: !on.undo, run: () => chain().undo().run() },
@@ -216,9 +256,24 @@ export default function ArticleEditor({ initial, onChange }: ArticleEditorProps)
           </div>
         ))}
       </div>
+      {on.table && (
+        <div role="toolbar" aria-label="Table" className="flex flex-wrap gap-1 border-b border-ink-200 bg-ink-50 p-2">
+          {TABLE_TOOLS.map(({ label, run }) => (
+            <button
+              key={label}
+              type="button"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => run(chain()).run()}
+              className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-ink-700 hover:bg-ink-200"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <EditorContent editor={editor} />
-      {adding === 'link' && <LinkForm editor={editor} onClose={() => setAdding('')} />}
-      {adding === 'picture' && <PictureForm editor={editor} onClose={() => setAdding('')} />}
+      {adding === 'link' && <LinkForm editor={editor} pages={pages} onClose={() => setAdding('')} />}
+      {adding === 'picture' && <PictureForm editor={editor} folder={folder} onClose={() => setAdding('')} />}
     </div>
   );
 }

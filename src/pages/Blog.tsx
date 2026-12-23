@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Calendar, Clock, ArrowUpRight, ChevronRight, Loader } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
+import PageExtras from '../components/page/PageExtras';
+import PageHeading from '../components/page/PageHeading';
 import ArticleImage from '../components/ArticleImage';
 import Footer from '../components/Footer';
 import { BlogPost, blogPath } from '../data/blog';
@@ -128,7 +130,9 @@ export default function Blog() {
             </nav>
 
             <h1 className="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
-              Recycle My Device <span className="text-ink-800">Blog</span>
+              <PageHeading>
+                Recycle My Device <span className="text-ink-800">Blog</span>
+              </PageHeading>
             </h1>
             <p className="mt-4 max-w-2xl text-base text-ink-600 sm:text-lg">
               Tips, guides, and insights on phone recycling, selling your devices, and sustainability.
@@ -315,6 +319,7 @@ export default function Blog() {
             </div>
           </div>
         </section>
+        <PageExtras />
       </main>
 
       <Footer />

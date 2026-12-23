@@ -5,6 +5,8 @@ const CART_STORAGE_KEY = 'recyclemydevice_cart';
 export interface CartItem {
   deviceId: string;
   deviceName: string;
+  /** Its page's address, when that isn't simply its name. */
+  deviceSlug?: string;
   deviceImage: string;
   /** Maker and type, sent with the checkout's GA4 event. Missing from baskets saved before they were added. */
   brand?: string;

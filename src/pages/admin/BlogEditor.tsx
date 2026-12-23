@@ -9,8 +9,14 @@ import ImagePicker from '../../components/panel/ImagePicker';
 import Loading from '../../components/panel/Loading';
 import Modal from '../../components/panel/Modal';
 import { useNotice } from '../../components/panel/Notice';
+import { Card, FaqsCard, PAGE_LIST, PageSuggestions } from '../../components/panel/page/Cards';
+import PhonePicker from '../../components/panel/page/PhonePicker';
+import { GooglePreview, IndexSwitch } from '../../components/panel/page/SeoCard';
 import PanelPage from '../../components/panel/PanelPage';
+import type { Faq } from '../../components/FaqList';
 import { useLoad } from '../../hooks/useLoad';
+import { useSitePages } from '../../hooks/useSitePages';
+import { useUnsaved } from '../../hooks/useUnsaved';
 import { adminAPI } from '../../services/api';
 import { ApiResult } from '../../services/apiTypes';
 import { ArticleDraft, checkArticle, toSlug } from '../../utils/articleChecks';
@@ -25,6 +31,10 @@ interface Article extends ArticleDraft {
   author: string;
   status: ArticleStatus;
   featured: boolean;
+  canonical: string;
+  noindex: boolean;
+  phones: string[];
+  faqs: Faq[];
 }
 
 interface SavedArticle extends Partial<Article> {
@@ -48,26 +58,14 @@ const EMPTY: Article = {
   author: '',
   status: 'draft',
   featured: false,
+  canonical: '',
+  noindex: false,
+  phones: [],
+  faqs: [],
 };
 
 const toForm = (saved: SavedArticle): Article =>
   Object.fromEntries(Object.entries(EMPTY).map(([key, empty]) => [key, saved[key as keyof Article] ?? empty])) as unknown as Article;
-
-/** How the article will look in Google's results. */
-function GooglePreview({ article }: { article: Article }) {
-  const title = article.metaTitle || article.title || 'Your title';
-  const description = article.metaDescription || article.excerpt || 'Your description shows here.';
-  const cut = (text: string, length: number) => (text.length > length ? `${text.slice(0, length).trimEnd()}…` : text);
-  return (
-    <div className="rounded-xl border border-ink-200 p-4">
-      <p className="truncate text-xs text-ink-600">
-        {SITE} › blog › {toSlug(article.slug || article.title) || 'your-title'}
-      </p>
-      <p className="mt-1 break-words text-lg leading-snug font-semibold text-brand-700">{cut(title, 60)}</p>
-      <p className="mt-1 break-words text-sm leading-relaxed text-ink-700">{cut(description, 160)}</p>
-    </div>
-  );
-}
 
 /** Writes a new article, or changes one that is already there. */
 export default function BlogEditor() {
@@ -76,6 +74,7 @@ export default function BlogEditor() {
   const notify = useNotice();
   const { data: saved, setData: setSaved, error, reload } = useLoad<SavedArticle>(() => (id ? adminAPI.blogs.getById(id) : Promise.resolve({})), id);
   const { data: categories } = useLoad<{ _id: string; name: string }[]>(() => adminAPI.utilities.list('blog-categories'));
+  const { phones, pages } = useSitePages();
   const [form, setForm] = useState(EMPTY);
   const [before, setBefore] = useState(EMPTY);
   const [opened, setOpened] = useState(!id);
@@ -93,19 +92,14 @@ export default function BlogEditor() {
   }, [saved]);
 
   const changed = JSON.stringify(form) !== JSON.stringify(before);
-  useEffect(() => {
-    if (!changed) return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [changed]);
+  useUnsaved(changed);
 
   const checks = useMemo(() => checkArticle(form), [form]);
   const passed = checks.filter(({ ok }) => ok).length;
   const live = Boolean(saved?.publishedAt);
 
   const set = <K extends keyof Article>(key: K, value: Article[K]) => setForm((current) => ({ ...current, [key]: value }));
-  const text = (key: 'title' | 'excerpt' | 'imageAlt' | 'metaTitle' | 'metaDescription' | 'focusKeyword' | 'author') => ({
+  const text = (key: 'title' | 'excerpt' | 'imageAlt' | 'metaTitle' | 'metaDescription' | 'focusKeyword' | 'author' | 'canonical') => ({
     value: form[key],
     onChange: (event: { target: { value: string } }) => set(key, event.target.value),
     className: 'panel-input w-full',
@@ -185,7 +179,8 @@ export default function BlogEditor() {
         </>
       }
     >
-      <div className="grid gap-6 xl:grid-cols-[1fr,360px] xl:items-start">
+      <PageSuggestions pages={pages} />
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr,360px] xl:items-start">
         <div className="min-w-0 space-y-6">
           <section className="card space-y-4 p-5 sm:p-6">
             <Field label="Title">
@@ -196,7 +191,12 @@ export default function BlogEditor() {
             </Field>
           </section>
 
-          <ArticleEditor key={saved?._id || 'new'} initial={form.content} onChange={(html) => set('content', html)} />
+          <ArticleEditor key={saved?._id || 'new'} initial={form.content} onChange={(html) => set('content', html)} pages={pages} />
+
+          <FaqsCard value={form.faqs} onChange={(faqs) => set('faqs', faqs)} hint="Optional. Shown after the article, and sent to Google as FAQ schema." />
+          <Card title="Phones to link to" hint="Shown under the article with today’s prices. Left empty, the phones it mentions are used.">
+            <PhonePicker phones={phones || []} value={form.phones} onChange={(ids) => set('phones', ids)} label="Choose phones to link to" max={8} />
+          </Card>
         </div>
 
         <div className="space-y-6">
@@ -211,27 +211,38 @@ export default function BlogEditor() {
               <Field label="Main keyword" hint="The search you want this article to show up for.">
                 <input {...text('focusKeyword')} maxLength={80} placeholder="sell my iphone" />
               </Field>
-              <Field label="Google title" optional hint={`${(form.metaTitle || form.title).length} of 60 characters. Left empty, the title is used.`}>
+              <Field label="SEO title" optional hint={`${(form.metaTitle || form.title).length} of 60 characters. Left empty, the title is used.`}>
                 <input {...text('metaTitle')} maxLength={120} placeholder={form.title} />
               </Field>
-              <Field label="Google description" optional hint={`${(form.metaDescription || form.excerpt).length} of 160 characters. Left empty, the summary is used.`}>
+              <Field label="Meta description" optional hint={`${(form.metaDescription || form.excerpt).length} of 160 characters. Left empty, the summary is used.`}>
                 <textarea {...text('metaDescription')} rows={3} maxLength={320} />
               </Field>
               <Field
-                label="Web address"
-                hint={live ? 'It can’t change now the article has been live, because Google and shared links use it.' : `${SITE}/blog/${toSlug(form.slug || form.title) || 'your-title'}`}
+                label="URL slug"
+                hint={
+                  live && saved?.slug && toSlug(form.slug) !== saved.slug
+                    ? `/blog/${saved.slug} will send people to the new address.`
+                    : `${SITE}/blog/${toSlug(form.slug || form.title) || 'your-title'}`
+                }
               >
                 <input
                   value={form.slug}
                   onChange={(event) => set('slug', event.target.value)}
                   onBlur={() => set('slug', toSlug(form.slug))}
-                  disabled={live}
                   maxLength={100}
                   placeholder={toSlug(form.title)}
                   className="panel-input w-full"
                 />
               </Field>
-              <GooglePreview article={form} />
+              <GooglePreview
+                address={`/blog/${toSlug(form.slug || form.title) || 'your-title'}`}
+                title={form.metaTitle || form.title || 'Your title'}
+                description={form.metaDescription || form.excerpt || 'Your description shows here.'}
+              />
+              <IndexSwitch noindex={form.noindex} onChange={(noindex) => set('noindex', noindex)} />
+              <Field label="Canonical URL" optional hint="Leave this empty. Only fill it in when another page says the same thing and should get the credit.">
+                <input {...text('canonical')} list={PAGE_LIST} maxLength={300} />
+              </Field>
               <ul className="space-y-2.5">
                 {checks.map(({ ok, text: line }) => (
                   <li key={line} className="flex gap-2.5 text-sm">

@@ -1,6 +1,7 @@
 import { Check, Loader2, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import PageHeading from './page/PageHeading';
 import { deviceAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
 import { deviceImage, FALLBACK_DEVICE_IMAGE, onDeviceImageError } from '../data/deviceImages';
@@ -126,10 +127,12 @@ export default function Hero({ devices, prices }: HeroProps) {
         <div className="order-2 lg:order-1">
           <ChristmasTag />
           <h1 className="text-[34px] font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[58px]">
-            <span className="text-ink-700">Get the </span>
-            <span className="text-ink-1000">Best Price </span>
-            <span className="text-ink-700">for Your </span>
-            <span className="text-ink-1000">Old Phone</span>
+            <PageHeading>
+              <span className="text-ink-700">Get the </span>
+              <span className="text-ink-1000">Best Price </span>
+              <span className="text-ink-700">for Your </span>
+              <span className="text-ink-1000">Old Phone</span>
+            </PageHeading>
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-600 sm:mt-5 sm:text-lg">
             Compare offers from trusted UK recyclers and get paid fast. Free postage, quick payment and eco-friendly

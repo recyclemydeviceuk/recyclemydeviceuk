@@ -1,5 +1,6 @@
 import axios, { AxiosInstance, AxiosError } from 'axios';
 import { API_BASE_URL } from './config';
+import { refreshAfterSave } from './refreshWebsite';
 
 // Create axios instance
 const api: AxiosInstance = axios.create({
@@ -35,7 +36,10 @@ api.interceptors.request.use((config) => {
 });
 
 api.interceptors.response.use(
-  (response) => response.data,
+  (response) => {
+    refreshAfterSave(response.config, response.data?.data);
+    return response.data;
+  },
   (error: AxiosError<any>) => {
     const message =
       error.response?.data?.message ||
@@ -346,6 +350,30 @@ export const adminAPI = {
       api.get('/admin/newsletters/export', { params, responseType: 'blob' }),
   },
 
+  // Landing pages, and search details for the website's own pages
+  pages: {
+    list: (params?: { kind?: string; status?: string; search?: string }) =>
+      api.get('/admin/pages', { params }),
+
+    getById: (id: string) =>
+      api.get(`/admin/pages/${id}`),
+
+    create: (data: object) =>
+      api.post('/admin/pages', data),
+
+    update: (id: string, data: object) =>
+      api.put(`/admin/pages/${id}`, data),
+
+    remove: (id: string) =>
+      api.delete(`/admin/pages/${id}`),
+
+    getExisting: (path: string) =>
+      api.get('/admin/pages/existing', { params: { path } }),
+
+    saveExisting: (data: object) =>
+      api.put('/admin/pages/existing', data),
+  },
+
   // Content Management - Blogs
   blogs: {
     getAll: (params?: { status?: string; category?: string; search?: string; page?: number; limit?: number }) => 
@@ -495,7 +523,7 @@ export const adminAPI = {
         headers: { 'Content-Type': 'multipart/form-data' },
       }),
 
-    uploadImage: (file: File, folder: 'devices' | 'blog' = 'devices') => {
+    uploadImage: (file: File, folder: 'devices' | 'blog' | 'pages' = 'devices') => {
       const formData = new FormData();
       formData.append('folder', folder);
       formData.append('image', file);

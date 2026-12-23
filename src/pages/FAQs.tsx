@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Plus, MessageCircle, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
+import PageExtras from '../components/page/PageExtras';
+import PageHeading from '../components/page/PageHeading';
 import Footer from '../components/Footer';
 import { ApiFaq, FAQCategory, groupFaqs, STANDARD_FAQS } from '../data/faqs';
 import Seo from '../seo/Seo';
@@ -36,7 +38,9 @@ function FAQIntro() {
         </nav>
 
         <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
-          Frequently asked <span className="text-ink-800">questions</span>
+          <PageHeading>
+            Frequently asked <span className="text-ink-800">questions</span>
+          </PageHeading>
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
           Everything you need to know about selling your phone with Recycle My Device.
@@ -202,6 +206,7 @@ export default function FAQs() {
             </div>
           </div>
         </section>
+        <PageExtras />
       </main>
 
       <Footer />

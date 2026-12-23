@@ -2,7 +2,8 @@ import { CloudOff, Mail, MapPin, Unlock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FOOTER_CITIES, FOOTER_REGIONS } from '../data/footerPlaces';
 import phoneNames from '../data/phoneNames.json';
-import { brandPath, phoneGroups, shortName } from '../seo/phones';
+import { useCurrentPage } from '../seo/pageData';
+import { phoneMenu } from '../seo/phones';
 import { placePath, PLACES_PATH } from '../seo/places';
 import Logo from './Logo';
 import { ADDRESS_TEXT } from '../seo/site';
@@ -31,18 +32,8 @@ const MORE_GUIDES = [
   { to: '/guides', label: 'All guides' },
 ];
 
-// One column per maker: the full list first, then each series
-const GROUPS = phoneGroups(phoneNames);
-const PHONE_COLUMNS = GROUPS.filter((group) => group.kind === 'brand').map((brand) => ({
-  title: `Sell ${shortName(brand.name)}`,
-  links: [
-    { to: brandPath(brand.brand), label: 'All models' },
-    ...GROUPS.filter((group) => group.kind === 'series' && group.brand === brand.brand).map((series) => ({
-      to: `/sell/${series.slug}`,
-      label: shortName(series.name).replace(/ series$/, ''),
-    })),
-  ],
-}));
+// Used when a page comes without its own menu, such as the basket
+const USUAL_MENU = phoneMenu(phoneNames);
 
 const linkClass = 'inline-flex min-h-8 items-center text-sm text-ink-600 transition-colors hover:text-brand-700';
 
@@ -66,6 +57,9 @@ function LinkGrid({ title, links, className }: { title: string; links: { to: str
 const placeLinks = (places: [string, string][]) => places.map(([label, slug]) => ({ to: placePath(slug), label }));
 
 export default function Footer() {
+  const { site } = useCurrentPage();
+  const menu = site?.menu || USUAL_MENU;
+  const pages = site?.pages || [];
   return (
     <footer className="mt-16 px-3 pb-0 sm:mt-24 sm:px-4">
       <div className="mx-auto max-w-site">
@@ -144,7 +138,7 @@ export default function Footer() {
 
           {/* Phones and places: every series, region and major city is one click from any page */}
           <div className="mt-10 grid gap-10 border-t border-ink-200 pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {PHONE_COLUMNS.map((column) => (
+            {menu.map((column) => (
               <LinkGrid key={column.title} title={column.title} links={column.links} className="grid-cols-2" />
             ))}
             <LinkGrid
@@ -153,6 +147,7 @@ export default function Footer() {
               className="grid-cols-2"
             />
             <LinkGrid title="Sell by city" links={placeLinks(FOOTER_CITIES)} className="grid-cols-2" />
+            {pages.length > 0 && <LinkGrid title="Sell and compare" links={pages} className="grid-cols-1" />}
           </div>
 
           <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-ink-200 pt-6 text-sm text-ink-600 sm:flex-row">

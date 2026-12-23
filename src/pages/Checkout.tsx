@@ -269,7 +269,7 @@ export default function Checkout() {
           </div>
           <button
             type="button"
-            onClick={() => navigate(phonePath({ name: cartItem.deviceName }))}
+            onClick={() => navigate(phonePath({ name: cartItem.deviceName, slug: cartItem.deviceSlug }))}
             className="link-underline text-sm"
           >
             ← Back to offers

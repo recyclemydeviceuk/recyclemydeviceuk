@@ -5,7 +5,13 @@ import { ApiResult } from './apiTypes';
 export interface CatalogueDevice {
   _id: string;
   name: string;
+  /** Its page's address. Left out when it's simply the name. */
+  slug?: string;
+  /** The page's main heading, when the panel has its own. */
+  heading?: string;
   image: string;
+  /** What the picture shows. Left out when it's simply the phone's name. */
+  imageAlt?: string;
   brand: { _id: string; name: string };
   category?: string;
   storageOptions?: string[];

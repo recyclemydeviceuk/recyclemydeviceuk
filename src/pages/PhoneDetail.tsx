@@ -1,10 +1,12 @@
-import { ChevronDown, ChevronLeft, Loader2, Search } from 'lucide-react';
+import { ChevronDown, Loader2, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Breadcrumbs from '../components/Breadcrumbs';
 import FaqList, { FaqItem } from '../components/FaqList';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
+import { Articles, GuideLinks, LinkPills } from '../components/page/Parts';
+import AboutPhone from '../components/phone/AboutPhone';
 import ConditionNote from '../components/phone/ConditionNote';
 import OffersTable from '../components/phone/OffersTable';
 import OptionGroup from '../components/phone/OptionGroup';
@@ -12,13 +14,16 @@ import { conditionIcon, networkIcon, storageIcon } from '../components/phone/Opt
 import RollingPrice from '../components/phone/RollingPrice';
 import { OFFER_SORTS, OfferSort, sortOffers } from '../components/phone/sortOffers';
 import PhoneTile from '../components/PhoneTile';
-import PhoneValue, { phoneFaqs } from '../components/PhoneValue';
+import PhoneValue, { phoneFaqs, phoneValueText } from '../components/PhoneValue';
 import ReviewsWidget from '../components/ReviewsWidget';
 import { useCart } from '../contexts/CartContext';
 import { useOfferTracking } from '../hooks/useOfferTracking';
+import { BlogPost } from '../data/blog';
 import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { guidesFor } from '../seo/guides';
+import { faqSchema, PhoneDetails } from '../seo/managed';
 import Seo, { Crumb } from '../seo/Seo';
-import { brandPath, PhoneGroup, phonePath, shortName, withArticle } from '../seo/phones';
+import { brandPath, PhoneGroup, phonePath, phoneTitle, shortName, withArticle } from '../seo/phones';
 import { bestPrice, CONDITIONS, Offer, offersFor, topPrice, UNLOCKED } from '../seo/prices';
 import { OfferList } from '../services/analytics';
 import { CatalogueDevice } from '../services/catalogue';
@@ -30,6 +35,10 @@ interface PhoneDetailProps {
   related: CatalogueDevice[];
   series: PhoneGroup | null;
   brand: PhoneGroup | null;
+  /** What the panel says about this phone, once it has loaded. */
+  details?: PhoneDetails;
+  /** Articles about it. */
+  posts?: BlogPost[];
 }
 
 const orElse = (options: string[] | undefined, fallback: readonly string[]) => (options?.length ? options : [...fallback]);
@@ -38,8 +47,10 @@ const orElse = (options: string[] | undefined, fallback: readonly string[]) => (
 const storageHelp = (brand = '') =>
   /apple/i.test(brand) ? 'How to find it: Settings > General > About > Capacity' : 'How to find it: open Settings and search for “Storage”';
 
+const plain = (question: string) => question.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
 /** One phone: describe yours at the top, see what each recycler pays, and sell. */
-export default function PhoneDetail({ device, prices, related, series, brand }: PhoneDetailProps) {
+export default function PhoneDetail({ device, prices, related, series, brand, details, posts }: PhoneDetailProps) {
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const list = prices[device._id] || [];
@@ -116,6 +127,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
       addToCart({
         deviceId: device._id,
         deviceName: device.name,
+        deviceSlug: device.slug,
         deviceImage: device.image,
         brand: device.brand?.name,
         category: device.category,
@@ -138,13 +150,16 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
 
   const crumbs: Crumb[] = [
     { name: 'Home', path: '/' },
-    { name: 'Sell Your Phone', path: '/sell-your-phone' },
-    ...(brand ? [{ name: brand.name, path: brandPath(brand.brand) }] : []),
-    ...(series ? [{ name: shortName(series.name), path: `/sell/${series.slug}` }] : []),
+    ...(brand ? [{ name: brand.brand, path: brandPath(brand.brand) }] : []),
     { name, path: phonePath(device) },
   ];
 
-  const parent = crumbs[crumbs.length - 2];
+  // Questions written in the panel come first, and replace ours when they ask the same thing
+  const written = details?.faqs || [];
+  const worth = `How much is ${withArticle(name)} worth?`;
+  const isWritten = (question: string) => written.some((faq) => plain(faq.question) === plain(question));
+  const worthText = isWritten(worth) ? [] : phoneValueText(device, list);
+  const faqs = phoneFaqs(device, list).filter(({ question }) => !isWritten(question));
 
   const recyclerNames = list.map((recycler) => recycler.name);
   const storageRange =
@@ -155,23 +170,20 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
   return (
     <div className="min-h-screen bg-white">
       <Seo
-        title={`Sell My ${name} | Compare UK Offers`}
+        title={phoneTitle(device.name)}
         description={`See what your ${device.name} is worth today. Compare offers${
           recyclerNames.length > 1 ? ` from ${recyclerNames.slice(0, 2).join(' and ')}` : ''
         } for ${storageRange}, in any condition, with free postage.`}
         path={phonePath(device)}
         crumbs={crumbs}
+        own={details?.seo}
+        image={device.image ? deviceImage(device.image) : undefined}
+        schema={[faqSchema([...written, ...(worthText.length > 0 ? [{ question: worth, answer: worthText.join(' ') }] : []), ...faqs])]}
       />
       <Header />
 
       <main className="site-container pt-4 sm:pt-6">
-        <div className="hidden sm:block">
-          <Breadcrumbs crumbs={crumbs} />
-        </div>
-        <Link to={parent.path} className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-ink-600 sm:hidden">
-          <ChevronLeft aria-hidden="true" className="h-4 w-4" />
-          {parent.name}
-        </Link>
+        <Breadcrumbs crumbs={crumbs} />
 
         {/* On phones, a quick way to find another phone */}
         <form onSubmit={search} role="search" className="mt-2 flex gap-2 lg:hidden">
@@ -192,7 +204,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
         </form>
 
         <h1 className="mt-5 text-[1.75rem] font-bold leading-tight tracking-tight text-ink-1000 sm:text-4xl lg:mt-4 lg:text-[2.75rem]">
-          Sell your {name}
+          {details?.heading || device.heading || `Sell your ${name}`}
         </h1>
 
         {/* The phone and its options: one centred card on phones, three columns on wide screens */}
@@ -200,7 +212,7 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
           <div className="mx-auto h-40 w-full max-w-[12rem] lg:h-72 lg:max-w-none">
             <img
               src={deviceImage(device.image)}
-              alt={device.name}
+              alt={device.imageAlt || device.name}
               width={800}
               height={800}
               fetchPriority="high"
@@ -296,16 +308,18 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
             </p>
           )}
 
-          <OffersTable offers={shown} bestId={best?.recycler.id} checking={checking} onSell={(offer) => sell(offer)} condition={condition} />
+          <OffersTable unpriced={topPrice(list) > 0 ? undefined : name} offers={shown} bestId={best?.recycler.id} checking={checking} onSell={(offer) => sell(offer)} condition={condition} />
         </section>
 
         <ReviewsWidget className="mt-16 sm:mt-24" />
+
+        <AboutPhone name={name} details={details} />
 
         {related.length > 0 && (
           <section className="mt-16 sm:mt-24" aria-labelledby="related-phones">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
               <h2 id="related-phones" className="section-title">
-                Not your phone?
+                Similar phones to sell
               </h2>
               {series && (
                 <Link to={`/sell/${series.slug}`} className="link-underline text-sm">
@@ -314,26 +328,32 @@ export default function PhoneDetail({ device, prices, related, series, brand }: 
               )}
             </div>
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              {related.slice(0, 4).map((phone) => (
+              {related.map((phone) => (
                 <PhoneTile key={phone._id} device={phone} price={topPrice(prices[phone._id])} />
               ))}
             </div>
           </section>
         )}
 
+        <GuideLinks id="phone-guides" title={`${brand ? shortName(brand.name) : 'Phone'} guides`} guides={guidesFor(device.brand?.name)} />
+        <Articles id="phone-articles" title="Helpful articles" posts={posts} />
+
         <section className="mt-16 sm:mt-24" aria-labelledby="phone-faqs">
           <h2 id="phone-faqs" className="section-title mb-6">
             Questions
           </h2>
           <div className="space-y-3">
-            {storageOptions.some((option) => bestPrice(list, option, 'Good')) && (
-              <FaqItem question={`How much is ${withArticle(name)} worth?`}>
+            {written.length > 0 && <FaqList faqs={written} />}
+            {!isWritten(worth) && storageOptions.some((option) => bestPrice(list, option, 'Good')) && (
+              <FaqItem question={worth}>
                 <PhoneValue device={device} list={list} />
               </FaqItem>
             )}
-            <FaqList faqs={phoneFaqs(device, list)} />
+            <FaqList faqs={faqs} />
           </div>
         </section>
+
+        <LinkPills id="phone-links" title="Useful links" links={details?.links} />
       </main>
 
       <Footer />

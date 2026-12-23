@@ -13,7 +13,7 @@ export default function PhoneTile({ device, price }: { device: CatalogueDevice; 
     >
       <img
         src={deviceImage(device.image)}
-        alt={device.name}
+        alt={device.imageAlt || device.name}
         width={800}
         height={800}
         loading="lazy"

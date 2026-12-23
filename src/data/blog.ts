@@ -17,6 +17,9 @@ export interface BlogArticle extends BlogPost {
   tags?: string[];
   metaTitle?: string;
   metaDescription?: string;
+  canonical?: string;
+  noindex?: boolean;
+  faqs?: { question: string; answer: string }[];
   updatedAt?: string;
 }
 

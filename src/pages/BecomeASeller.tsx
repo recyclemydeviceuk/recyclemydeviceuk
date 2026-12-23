@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Users, TrendingUp, Shield, Headphones, CheckCircle, Mail, Loader, ArrowRight, ChevronRight } from 'lucide-react';
 import Header from '../components/Header';
+import PageExtras from '../components/page/PageExtras';
+import PageHeading from '../components/page/PageHeading';
 import Footer from '../components/Footer';
 import { recyclerApplicationAPI } from '../services/api';
 import Seo from '../seo/Seo';
@@ -166,7 +168,9 @@ export default function BecomeASeller() {
                 </nav>
 
                 <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
-                  Partner with <span className="text-ink-800">Recycle My Device</span>
+                  <PageHeading>
+                    Partner with <span className="text-ink-800">Recycle My Device</span>
+                  </PageHeading>
                 </h1>
                 <p className="mt-4 max-w-xl text-base text-ink-600 sm:text-lg">
                   Join the UK's leading phone recycling comparison platform and connect with thousands of customers looking to sell their devices.
@@ -408,6 +412,7 @@ export default function BecomeASeller() {
             </a>
           </div>
         </section>
+        <PageExtras />
       </main>
 
       <Footer />

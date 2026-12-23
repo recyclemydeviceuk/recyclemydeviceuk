@@ -1,20 +1,28 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { Calendar, Clock, ArrowLeft, ArrowUpRight, ChevronRight, Share2, Loader, User } from 'lucide-react';
+import { Calendar, Clock, ArrowLeft, ArrowUpRight, Share2, Loader, User } from 'lucide-react';
 import Header from '../components/Header';
-import ArticleImage from '../components/ArticleImage';
+import Breadcrumbs from '../components/Breadcrumbs';
+import { Articles, Questions } from '../components/page/Parts';
+import PhoneTile from '../components/PhoneTile';
 import { ARTICLE_STYLE } from '../components/articleStyle';
 import Footer from '../components/Footer';
 import { BlogArticle, BlogPost, blogPath } from '../data/blog';
 import Seo from '../seo/Seo';
-import { useBuiltPageData } from '../seo/pageData';
-import { SITE_URL } from '../seo/site';
+import { articleFaqs, articleSchema } from '../seo/articleSchema';
+import { faqSchema } from '../seo/managed';
+import { useBuiltPageData, useCurrentPage } from '../seo/pageData';
+import { topPrice } from '../seo/prices';
 import { blogAPI } from '../services/api';
+import { useLivePrices } from '../services/livePrices';
 
 export default function BlogDetail() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const built = useBuiltPageData(`/blog/${slug}`)?.article;
+  const { data: page } = useCurrentPage();
+  const phones = page?.phones || [];
+  const prices = useLivePrices(page?.prices);
   const [blog, setBlog] = useState<BlogArticle | null>(built || null);
   const [relatedBlogs, setRelatedBlogs] = useState<BlogPost[]>([]);
   const [isLoading, setIsLoading] = useState(!built);
@@ -110,6 +118,11 @@ export default function BlogDetail() {
 
   const prettyDate = formatDate(blog.publishedAt);
   const path = blogPath(blog);
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    { name: blog.title, path },
+  ];
 
   return (
     <div className="min-h-screen bg-white">
@@ -118,23 +131,11 @@ export default function BlogDetail() {
         description={blog.metaDescription || blog.excerpt}
         path={path}
         type="article"
-        crumbs={[
-          { name: 'Home', path: '/' },
-          { name: 'Blog', path: '/blog' },
-          { name: blog.title, path },
-        ]}
-        schema={[
-          {
-            '@type': 'BlogPosting',
-            headline: blog.title,
-            description: blog.excerpt,
-            ...(blog.image && { image: blog.image }),
-            datePublished: blog.publishedAt,
-            dateModified: blog.updatedAt || blog.publishedAt,
-            author: blog.author ? { '@type': 'Person', name: blog.author } : { '@id': `${SITE_URL}/#organization` },
-            publisher: { '@id': `${SITE_URL}/#organization` },
-          },
-        ]}
+        crumbs={crumbs}
+        canonical={blog.canonical || undefined}
+        noindex={blog.noindex}
+        image={blog.image}
+        schema={[articleSchema(blog), ...(articleFaqs(blog).length > 0 ? [faqSchema(articleFaqs(blog))] : [])]}
       />
       <Header />
 
@@ -142,29 +143,7 @@ export default function BlogDetail() {
         {/* Intro */}
         <section className="site-container pt-6">
           <div className="rounded-4xl bg-brand-100 px-6 py-12 sm:px-12 sm:py-16">
-            <nav aria-label="Breadcrumb" className="text-sm text-ink-600">
-              <ol className="flex min-w-0 flex-wrap items-center gap-1">
-                <li>
-                  <Link to="/" className="inline-flex min-h-10 items-center transition-colors hover:text-brand-700">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true">
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </li>
-                <li>
-                  <Link to="/blog" className="inline-flex min-h-10 items-center transition-colors hover:text-brand-700">
-                    Blog
-                  </Link>
-                </li>
-                <li aria-hidden="true" className="hidden sm:block">
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </li>
-                <li aria-current="page" className="hidden min-w-0 max-w-xs truncate font-medium text-ink-1000 sm:block">
-                  {blog.title}
-                </li>
-              </ol>
-            </nav>
+            <Breadcrumbs crumbs={crumbs} />
 
             <div className="mt-4 max-w-4xl">
               <span className="tag bg-white">{blog.category}</span>
@@ -251,42 +230,27 @@ export default function BlogDetail() {
           </article>
         </section>
 
-        {/* Related Posts */}
-        {relatedBlogs.length > 0 && (
-          <section className="site-container pb-12 sm:pb-16">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="section-title">Related articles</h2>
-              <Link to="/blog" className="link-underline inline-flex min-h-10 items-center text-sm">
-                View all articles
-              </Link>
-            </div>
-
-            <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedBlogs.map((post) => (
-                <Link
-                  key={post._id}
-                  to={blogPath(post)}
-                  className="group flex flex-col rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 focus-visible:ring-offset-4"
-                >
-                  <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-soft">
-                    <ArticleImage post={post} lazy />
-                  </div>
-
-                  <div className="mt-4 flex flex-1 flex-col">
-                    <span className="tag self-start">{post.category}</span>
-
-                    <h3 className="mt-3 flex items-start justify-between gap-3 text-lg font-bold leading-snug tracking-tight text-ink-1000">
-                      <span className="line-clamp-2">{post.title}</span>
-                      <ArrowUpRight className="mt-0.5 h-5 w-5 flex-shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </h3>
-
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-600">{post.excerpt}</p>
-                  </div>
+        <div className="site-container pb-12 sm:pb-16">
+          <Questions id="article-questions" title="Questions" faqs={blog.faqs} className="mx-auto mb-16 max-w-3xl" />
+          {phones.length > 0 && (
+            <section className="mb-16" aria-labelledby="article-phones">
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+                <h2 id="article-phones" className="section-title">
+                  What is yours worth?
+                </h2>
+                <Link to="/sell-your-phone" className="link-underline inline-flex min-h-10 items-center text-sm">
+                  See every phone
                 </Link>
-              ))}
-            </div>
-          </section>
-        )}
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                {phones.map((phone) => (
+                  <PhoneTile key={phone._id} device={phone} price={topPrice(prices[phone._id])} />
+                ))}
+              </div>
+            </section>
+          )}
+          <Articles id="related-articles" title="Related articles" posts={page?.posts || relatedBlogs} className="" />
+        </div>
 
         {/* Call to Action */}
         <section className="site-container pb-12 sm:pb-16">

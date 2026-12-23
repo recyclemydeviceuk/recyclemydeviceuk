@@ -18,7 +18,7 @@ export function imageProblem(file: File): string {
 interface ImagePickerProps {
   value: string;
   onChange: (url: string) => void;
-  folder: 'devices' | 'blog';
+  folder: 'devices' | 'blog' | 'pages';
   /** Shape of the preview, for example "aspect-video". */
   shape?: string;
 }

@@ -5,7 +5,9 @@ import { phonePath } from '../seo/phones';
 export interface DeviceCardData {
   _id: string;
   name: string;
+  slug?: string;
   image?: string;
+  imageAlt?: string;
   brand?: { name?: string };
   storageOptions?: string[];
 }
@@ -26,7 +28,7 @@ export default function DeviceCard({ device }: DeviceCardProps) {
       <div className="aspect-square overflow-hidden bg-ink-100 p-1.5 sm:p-2">
         <img
           src={deviceImage(device.image)}
-          alt={device.name}
+          alt={device.imageAlt || device.name}
           width={800}
           height={800}
           loading="lazy"

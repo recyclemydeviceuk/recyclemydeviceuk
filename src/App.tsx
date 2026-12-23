@@ -15,7 +15,9 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
 import Blog from './pages/Blog';
 import BlogDetail from './pages/BlogDetail';
+import LandingPage from './pages/LandingPage';
 import ScrollToTop from './components/ScrollToTop';
+import { CurrentPageProvider } from './seo/pageData';
 
 // Not needed by shoppers reading the public pages, so these load when opened
 const Checkout = lazy(() => import('./pages/Checkout'));
@@ -55,11 +57,13 @@ const RecyclerDevicesAccepted = lazy(() => import('./pages/recycler/RecyclerDevi
 const RecyclerReviews = lazy(() => import('./pages/recycler/RecyclerReviews'));
 const AdminReviews = lazy(() => import('./pages/admin/AdminReviews'));
 const BlogEditor = lazy(() => import('./pages/admin/BlogEditor'));
+const SeoPages = lazy(() => import('./pages/admin/SeoPages'));
+const PageEditor = lazy(() => import('./pages/admin/PageEditor'));
 const CounterOffer = lazy(() => import('./pages/CounterOffer'));
 
 function App() {
   return (
-    <>
+    <CurrentPageProvider>
       <ScrollToTop />
       <Suspense fallback={<div className="min-h-screen bg-white" />}>
       <Routes>
@@ -123,15 +127,21 @@ function App() {
           <Route path="/panel/content" element={<ContentManagement />} />
           <Route path="/panel/blog/add" element={<BlogEditor />} />
           <Route path="/panel/blog/edit/:id" element={<BlogEditor />} />
+          <Route path="/panel/seo" element={<SeoPages />} />
+          <Route path="/panel/seo/pages/add" element={<PageEditor />} />
+          <Route path="/panel/seo/pages/:id" element={<PageEditor />} />
+          <Route path="/panel/seo/website" element={<PageEditor />} />
           <Route path="/panel/contact-submissions" element={<ContactSubmissions />} />
           <Route path="/panel/newsletter-subscriptions" element={<NewsletterSubscriptions />} />
           <Route path="/panel/utilities" element={<UtilitiesManagement />} />
         </Route>
 
+        {/* Pages made in the panel */}
+        <Route path="/:slug" element={<LandingPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
-    </>
+    </CurrentPageProvider>
   );
 }
 

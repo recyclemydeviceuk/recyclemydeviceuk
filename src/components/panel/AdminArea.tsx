@@ -1,6 +1,7 @@
 import {
   BarChart3,
   FileText,
+  Globe,
   Home,
   Mail,
   MessageSquare,
@@ -29,6 +30,7 @@ const LINKS: PanelLink[] = [
   { to: '/panel/customers', label: 'Customers', icon: Users },
   { to: '/panel/reviews', label: 'Reviews', icon: Star },
   { to: '/panel/content', label: 'Content', icon: FileText },
+  { to: '/panel/seo', label: 'SEO', icon: Globe },
   { to: '/panel/contact-submissions', label: 'Contact Forms', icon: MessageSquare },
   { to: '/panel/newsletter-subscriptions', label: 'Newsletter', icon: Mail },
   { to: '/panel/utilities', label: 'Utilities', icon: Wrench },

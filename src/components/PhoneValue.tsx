@@ -51,7 +51,9 @@ export function phoneValueText(device: CatalogueDevice, list: PriceList): string
 
 export function phoneFaqs(device: CatalogueDevice, list: PriceList): Faq[] {
   const name = shortName(device.name);
-  const apple = device.brand?.name === 'Apple';
+  const maker = device.brand?.name;
+  const apple = maker === 'Apple';
+  const samsung = maker === 'Samsung';
   const [smallest] = device.storageOptions || [];
   const broken = bestPrice(list, smallest, 'Broken');
 
@@ -64,13 +66,15 @@ export function phoneFaqs(device: CatalogueDevice, list: PriceList): Faq[] {
       question: `How do I check how much storage my ${name} has?`,
       answer: apple
         ? 'Open Settings, then General, then About, and look for Capacity.'
-        : 'Open Settings, then Battery and device care, then Storage. The total is shown at the top.',
+        : samsung
+          ? 'Open Settings, then Battery and device care, then Storage. The total is shown at the top.'
+          : 'Open Settings, then Storage. The total is shown at the top.',
     },
     {
       question: `What should I do before I post my ${name}?`,
       answer: apple
         ? 'Back it up, sign out of your Apple Account so Find My turns off, erase all content and settings, then take out the SIM if it has one.'
-        : 'Back it up, remove your Google and Samsung accounts, run a factory data reset, then take out the SIM and any memory card.',
+        : `Back it up, remove your ${samsung ? 'Google and Samsung accounts' : 'Google account'}, run a factory data reset, then take out the SIM and any memory card.`,
     },
     {
       question: 'When will I get paid?',
@@ -86,7 +90,9 @@ export default function PhoneValue({ device, list }: { device: CatalogueDevice; 
   const guide =
     device.brand?.name === 'Apple'
       ? { to: '/guides/wipe-iphone-before-selling', label: 'How to wipe your iPhone' }
-      : { to: '/guides/wipe-samsung-galaxy-before-selling', label: 'How to wipe your Galaxy' };
+      : device.brand?.name === 'Samsung'
+        ? { to: '/guides/wipe-samsung-galaxy-before-selling', label: 'How to wipe your Galaxy' }
+        : { to: '/guides/post-a-phone-safely', label: 'How to post it safely' };
 
   return (
     <>

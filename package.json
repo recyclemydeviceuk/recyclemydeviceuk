@@ -7,15 +7,17 @@
     "dev": "vite",
     "build": "node scripts/seo/build.mjs",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "preview": "node scripts/seo/preview.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
     "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extension-table": "^3.35.2",
     "@tiptap/pm": "^3.35.2",
     "@tiptap/react": "^3.35.2",
     "@tiptap/starter-kit": "^3.35.2",
+    "@vercel/functions": "^4.0.7",
     "axios": "^1.13.5",
     "lucide-react": "^0.344.0",
     "react": "^18.3.1",

@@ -5,9 +5,11 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import FaqList, { Faq } from '../components/FaqList';
 import Footer from '../components/Footer';
 import Header from '../components/Header';
+import PageExtras from '../components/page/PageExtras';
+import PageHeading from '../components/page/PageHeading';
 import PhoneTile from '../components/PhoneTile';
 import Seo from '../seo/Seo';
-import { usePageData } from '../seo/pageData';
+import { useCurrentPage } from '../seo/pageData';
 import {
   AreaPage,
   branchSentence,
@@ -44,7 +46,7 @@ function Intro({ place, title, text }: { place: Place; title: string; text: stri
       <div className="grid overflow-hidden rounded-4xl bg-ink-100 lg:grid-cols-[1.25fr,1fr]">
         <div className="px-6 py-10 sm:px-12 sm:py-14">
           <Breadcrumbs crumbs={placeCrumbs(place)} />
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">{title}</h1>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl"><PageHeading>{title}</PageHeading></h1>
           <p className="mt-4 max-w-xl leading-relaxed text-ink-600 sm:text-lg">{text}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link to="/sell-your-phone" className="btn-accent">
@@ -425,7 +427,7 @@ function Hub({ hub }: { hub: HubPage }) {
 export default function PlacePage() {
   const { slug } = useParams<{ slug: string }>();
   const path = slug ? placePath(slug) : PLACES_PATH;
-  const { data, missing } = usePageData(path);
+  const { data, missing } = useCurrentPage();
   const prices = useLivePrices(data?.prices);
 
   if (missing) return <NotFound />;
@@ -473,6 +475,7 @@ export default function PlacePage() {
         {place.kind === 'hub' && <Hub hub={place} />}
         {place.kind === 'town' && <Town town={place} devices={devices} prices={prices} updated={updated} />}
         {(place.kind === 'region' || place.kind === 'county') && <Area area={place} devices={devices} prices={prices} />}
+        <PageExtras />
       </main>
       <Footer />
     </div>

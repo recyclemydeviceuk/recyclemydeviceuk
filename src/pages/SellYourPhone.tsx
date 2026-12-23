@@ -2,6 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import { Search, ChevronDown, Check, Loader2 } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
+import PageExtras from '../components/page/PageExtras';
+import PageHeading from '../components/page/PageHeading';
 import Footer from '../components/Footer';
 import DeviceCard from '../components/DeviceCard';
 import Seo from '../seo/Seo';
@@ -94,7 +96,9 @@ export default function SellYourPhone() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-ink-1000 sm:text-4xl lg:text-5xl">
-              Sell Your Phone
+              <PageHeading>
+                Sell Your Phone
+              </PageHeading>
             </h1>
             <p className="mt-3 max-w-xl text-ink-600">
               Choose your model to compare live offers from trusted UK recyclers.
@@ -254,6 +258,7 @@ export default function SellYourPhone() {
             </section>
           </>
         )}
+        <PageExtras inset={false} />
       </main>
 
       <Footer />

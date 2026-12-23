@@ -1,3 +1,4 @@
+import type { ConditionMeanings } from '../data/offer';
 import type { Faq } from '../components/FaqList';
 
 /** What the panel lets the team change on a page. Everything is optional: pages write their own when it's empty. */
@@ -68,6 +69,8 @@ export interface SiteInfo {
   pages: { to: string; label: string }[];
   /** Headings the team changed, by address, so they are right the moment someone moves to that page. */
   headings: Record<string, string>;
+  /** What New, Working and Broken mean, from the panel. */
+  conditions?: ConditionMeanings;
 }
 
 export const faqSchema = (faqs: Faq[]) => ({

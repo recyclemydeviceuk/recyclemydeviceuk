@@ -20,7 +20,7 @@ export default function TermsModal({ recyclerId, name, onClose, version, offer }
   return (
     <Modal title={`${name}’s terms`} onClose={onClose} wide>
       {data ? (
-        <RecyclerTermsView name={data.recycler.name} offer={offer ? { ...data.offer, ...offer } : data.offer} terms={data.terms} />
+        <RecyclerTermsView name={data.recycler.name} offer={offer ? { ...data.offer, ...offer } : data.offer} terms={data.terms} conditions={data.conditions} />
       ) : failed ? (
         <p className="text-sm text-ink-700">We couldn’t load these terms. Please try again in a moment.</p>
       ) : (

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { RecyclerOffer, RecyclerTerms } from '../data/offer';
+import { ConditionMeanings, RecyclerOffer, RecyclerTerms } from '../data/offer';
 import { pricingAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
 
@@ -7,6 +7,8 @@ export interface PublicTerms {
   recycler: { id: string; name: string; logo: string };
   offer: RecyclerOffer;
   terms: RecyclerTerms | null;
+  /** What each condition means to us, for the ones the recycler hasn't described. */
+  conditions?: ConditionMeanings;
 }
 
 /** Loads one recycler's promises and terms: the newest, or the version a customer agreed to. */

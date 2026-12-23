@@ -1,6 +1,7 @@
 import { BlogArticle, BlogPost, blogPath } from '../data/blog';
 import { deviceImage } from '../data/deviceImages';
 import { ApiFaq, groupFaqs } from '../data/faqs';
+import { ConditionMeanings } from '../data/offer';
 import { FIXED_PAGES } from '../seo/fixedPages';
 import { guidePath, GUIDES, GUIDES_UPDATED } from '../seo/guides';
 import { PhoneDetails, SiteInfo, SitePage } from '../seo/managed';
@@ -29,6 +30,7 @@ export interface ApiSite {
   faqs: ApiFaq[];
   reviews: ReviewsData;
   pages?: SitePage[];
+  conditions?: ConditionMeanings;
 }
 
 export interface Places {
@@ -100,6 +102,7 @@ export function readSite(api: ApiSite, places: Places): Site {
     pages,
     places,
     info: {
+      ...(api.conditions && { conditions: api.conditions }),
       menu: phoneMenu(catalogue),
       pages: pages.filter(({ kind, path, seo }) => kind === 'landing' && !isHidden(path, seo)).map(({ path, name }) => ({ to: path, label: name })),
       headings: Object.fromEntries(pages.filter(({ heading, kind }) => heading && kind === 'existing').map(({ path, heading }) => [path, heading as string])),

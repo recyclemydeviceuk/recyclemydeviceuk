@@ -482,10 +482,10 @@ export default function Checkout() {
                     </div>
                   ))}
                 </dl>
-                {recyclerTerms && conditionText(offer, cartItem.condition).text && (
+                {recyclerTerms && conditionText(offer, cartItem.condition, recyclerTerms.conditions).text && (
                   <div className="mt-4 rounded-xl bg-white p-3 text-xs leading-relaxed text-ink-700">
                     <p className="font-semibold text-ink-1000">What counts as {cartItem.condition.toLowerCase()}?</p>
-                    <p className="mt-1 whitespace-pre-line">{conditionText(offer, cartItem.condition).text}</p>
+                    <p className="mt-1 whitespace-pre-line">{conditionText(offer, cartItem.condition, recyclerTerms.conditions).text}</p>
                   </div>
                 )}
 

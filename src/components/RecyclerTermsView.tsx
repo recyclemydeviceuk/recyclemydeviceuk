@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom';
-import { CONDITION_KEYS, conditionText, offerFacts, postageText, RecyclerOffer, RecyclerTerms } from '../data/offer';
+import { CONDITION_KEYS, ConditionMeanings, conditionText, offerFacts, postageText, RecyclerOffer, RecyclerTerms } from '../data/offer';
 import TermsText from './TermsText';
 
 interface RecyclerTermsViewProps {
   name: string;
   offer?: RecyclerOffer;
   terms: RecyclerTerms | null;
+  /** Our wording, for the conditions the recycler hasn't described. */
+  conditions?: ConditionMeanings;
 }
 
 /** A recycler's promises and terms, as customers read them. */
-export default function RecyclerTermsView({ name, offer, terms }: RecyclerTermsViewProps) {
+export default function RecyclerTermsView({ name, offer, terms, conditions }: RecyclerTermsViewProps) {
   const facts = [...offerFacts(offer), ['Postage', postageText(offer)] as [string, string]];
   return (
     <div className="space-y-6">
@@ -29,7 +31,7 @@ export default function RecyclerTermsView({ name, offer, terms }: RecyclerTermsV
             {CONDITION_KEYS.map((key) => (
               <div key={key}>
                 <dt className="font-semibold capitalize text-ink-1000">{key}</dt>
-                <dd className="whitespace-pre-line text-ink-700">{conditionText(offer, key).text}</dd>
+                <dd className="whitespace-pre-line text-ink-700">{conditionText(offer, key, conditions).text}</dd>
               </div>
             ))}
           </dl>

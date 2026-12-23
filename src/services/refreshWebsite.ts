@@ -1,12 +1,15 @@
 import type { InternalAxiosRequestConfig } from 'axios';
 
 /**
- * The website keeps copies of its pages for a few minutes. After a save in the panel this asks for new ones, so the
- * change is live straight away. If it fails, the change still shows once the copies are a few minutes old.
+ * The website keeps copies of its pages for a few minutes. After a save in either panel this asks for new ones, so
+ * the change is live straight away. If it fails, the change still shows once the copies are a few minutes old.
  */
 
 // What the public pages are made from
-const SHOWN = /^\/admin\/(content|devices|pages|recyclers|reviews|utilities)(\/|$)/;
+const SHOWN = /^\/admin\/(content|devices|pages|recyclers|reviews|utilities)(\/|$)|^\/recycler\/(device-config|profile|terms)(\/|$)/;
+
+// Prices, a recycler's details and what a condition means are on nearly every page
+const EVERYWHERE = /^\/(recycler|admin\/(recyclers|utilities\/conditions))\//;
 
 interface Saved {
   slug?: string;
@@ -29,6 +32,6 @@ export function refreshAfterSave({ method = 'get', url = '', headers }: Internal
     method: 'POST',
     keepalive: true, // still sent if they leave the page
     headers: { 'Content-Type': 'application/json', Authorization: String(headers.Authorization || '') },
-    body: JSON.stringify({ paths: pathsOf(url, saved) }),
+    body: JSON.stringify(EVERYWHERE.test(url) ? { all: true } : { paths: pathsOf(url, saved) }),
   }).catch(() => undefined);
 }

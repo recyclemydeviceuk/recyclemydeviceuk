@@ -89,7 +89,6 @@ export const TEMPLATES: PageTemplate[] = [
     faqs: [{ question: 'Which Samsung phones can I sell?', answer: 'All the Galaxy models listed on this page. Choose yours to see today’s offers for its storage size and condition.' }, CRACKED, PAID, REVISED],
     links: [
       { label: 'Wipe a Samsung Galaxy', url: '/guides/wipe-samsung-galaxy-before-selling' },
-      { label: 'Unlock your phone', url: '/guides/unlock-your-phone' },
       { label: 'Sell an iPhone', url: '/sell/iphone' },
     ],
     warning: sameTopic('/sell/samsung-galaxy', 'Samsung Galaxy'),
@@ -110,7 +109,6 @@ export const TEMPLATES: PageTemplate[] = [
     content: `<h2>What your Pixel is worth</h2><p>The price depends on the model, its storage and its condition, and it differs from one recycler to the next. Choose your Pixel above to see the offers side by side.</p><h2>Before you send it</h2><p>Back up your phone, remove your Google account in Settings, then reset it. Leaving the account on locks the phone when it’s reset, and the recycler can’t test it.</p>`,
     faqs: [CRACKED, PAID, REVISED],
     links: [
-      { label: 'Unlock your phone', url: '/guides/unlock-your-phone' },
       { label: 'Check its condition', url: '/guides/check-phone-condition' },
     ],
   },

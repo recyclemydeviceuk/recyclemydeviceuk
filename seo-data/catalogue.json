@@ -1664,7 +1664,7 @@
    "featured": true,
    "readTime": 6,
    "publishedAt": "2026-12-19T10:08:10.116Z",
-   "updatedAt": "2026-12-23T14:34:20.640Z"
+   "updatedAt": "2026-12-23T14:44:23.224Z"
   },
   {
    "_id": "6b26578c7669a9905ffb6d28",
@@ -1684,7 +1684,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T10:07:10.116Z",
-   "updatedAt": "2026-12-23T14:34:20.640Z"
+   "updatedAt": "2026-12-23T14:44:23.668Z"
   },
   {
    "_id": "6b26578b7669a9905ffb6d1c",
@@ -1724,7 +1724,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T10:05:10.116Z",
-   "updatedAt": "2026-12-23T14:34:20.640Z"
+   "updatedAt": "2026-12-23T14:44:23.729Z"
   },
   {
    "_id": "6b26578c7669a9905ffb6d25",
@@ -1823,7 +1823,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T10:00:10.116Z",
-   "updatedAt": "2026-12-23T14:34:20.640Z"
+   "updatedAt": "2026-12-23T14:44:23.361Z"
   },
   {
    "_id": "6b26578b7669a9905ffb6d10",
@@ -1903,7 +1903,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T09:56:10.116Z",
-   "updatedAt": "2026-12-23T14:34:20.640Z"
+   "updatedAt": "2026-12-23T14:44:23.478Z"
   },
   {
    "_id": "6b26578b7669a9905ffb6d0d",
@@ -1943,7 +1943,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T09:54:10.116Z",
-   "updatedAt": "2026-12-23T14:34:20.640Z"
+   "updatedAt": "2026-12-23T14:44:23.530Z"
   },
   {
    "_id": "6b26578a7669a9905ffb6cf2",
@@ -2003,7 +2003,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T09:51:10.116Z",
-   "updatedAt": "2026-12-23T14:34:20.640Z"
+   "updatedAt": "2026-12-23T14:44:23.274Z"
   },
   {
    "_id": "6b26578c7669a9905ffb6d1f",
@@ -2023,7 +2023,7 @@
    "featured": false,
    "readTime": 6,
    "publishedAt": "2026-12-19T09:50:10.116Z",
-   "updatedAt": "2026-12-19T10:08:12.096Z"
+   "updatedAt": "2026-12-23T14:44:23.612Z"
   },
   {
    "_id": "6b26578a7669a9905ffb6d01",
@@ -2043,7 +2043,7 @@
    "featured": false,
    "readTime": 6,
    "publishedAt": "2026-12-19T09:49:10.116Z",
-   "updatedAt": "2026-12-23T14:34:20.640Z"
+   "updatedAt": "2026-12-23T14:44:23.413Z"
   }
  ],
  "faqs": [
@@ -2178,6 +2178,11 @@
    "category": "Problems & Returns"
   }
  ],
+ "conditions": {
+  "new": "No scratches or marks at all, as if just out of the box. Everything works.",
+  "working": "Your device must work perfectly, with no chips, dents or cracks. Signs of use are acceptable.",
+  "broken": "Any chip, dent or crack, or something that does not work. It must still turn on."
+ },
  "pages": [],
  "pricing": [
   {

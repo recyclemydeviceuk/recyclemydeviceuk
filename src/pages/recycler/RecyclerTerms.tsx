@@ -8,9 +8,10 @@ import PanelPage from '../../components/panel/PanelPage';
 import RecyclerTermsView from '../../components/RecyclerTermsView';
 import { useRecycler } from '../../contexts/RecyclerContext';
 import {
-  CONDITION_DETAIL,
   CONDITION_KEYS,
   ConditionKey,
+  conditionMeaning,
+  ConditionMeanings,
   MAX_CONDITION_TEXT,
   MAX_WORDS,
   PAY_PERIODS,
@@ -31,6 +32,8 @@ import { errorText, shortDate } from '../../utils/format';
 interface Saved {
   offer: RecyclerOffer;
   terms: RecyclerTerms | null;
+  /** Our wording for each condition, from the admin. */
+  conditions?: ConditionMeanings;
   history: { version: number; publishedAt: string }[];
 }
 
@@ -57,7 +60,7 @@ function Words({ text }: { text: string }) {
 
 const hintFor = (heading: string) => SUGGESTED.find((item) => item.heading === heading)?.hint || 'Write what customers need to know.';
 
-function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: RecyclerOffer) => void }) {
+function OfferForm({ saved, meanings, onSaved }: { saved: RecyclerOffer; meanings?: ConditionMeanings; onSaved: (offer: RecyclerOffer) => void }) {
   const notify = useNotice();
   const [offer, setOffer] = useState<RecyclerOffer>({
     payPeriod: saved.payPeriod,
@@ -181,7 +184,7 @@ function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: 
                   rows={4}
                   maxLength={MAX_CONDITION_TEXT}
                   value={conditions[key]}
-                  placeholder={CONDITION_DETAIL[key]}
+                  placeholder={conditionMeaning(meanings, key)}
                   onChange={(event) => setConditions({ ...conditions, [key]: event.target.value })}
                   className="panel-input w-full resize-y leading-relaxed"
                 />
@@ -205,7 +208,7 @@ function OfferForm({ saved, onSaved }: { saved: RecyclerOffer; onSaved: (offer: 
   );
 }
 
-function TermsEditor({ saved, offer, history, onPublished }: { saved: RecyclerTerms | null; offer: RecyclerOffer; history: Saved['history']; onPublished: (terms: RecyclerTerms) => void }) {
+function TermsEditor({ saved, offer, meanings, history, onPublished }: { saved: RecyclerTerms | null; offer: RecyclerOffer; meanings?: ConditionMeanings; history: Saved['history']; onPublished: (terms: RecyclerTerms) => void }) {
   const notify = useNotice();
   const { profile } = useRecycler();
   const [sections, setSections] = useState<TermsSection[]>(saved?.sections || []);
@@ -339,6 +342,7 @@ function TermsEditor({ saved, offer, history, onPublished }: { saved: RecyclerTe
           <RecyclerTermsView
             name={name}
             offer={offer}
+            conditions={meanings}
             terms={{ version: (saved?.version || 0) + (changed ? 1 : 0), publishedAt: new Date().toISOString(), sections: sections.filter(({ heading, body }) => heading || body) }}
           />
         </Modal>
@@ -365,10 +369,11 @@ export default function RecyclerTermsPage() {
               Set your pay period and price hold below. Customers look for these when they choose who to sell to.
             </p>
           )}
-          <OfferForm saved={data.offer} onSaved={(offer) => setData({ ...data, offer })} />
+          <OfferForm saved={data.offer} meanings={data.conditions} onSaved={(offer) => setData({ ...data, offer })} />
           <TermsEditor
             saved={data.terms}
             offer={data.offer}
+            meanings={data.conditions}
             history={data.history}
             onPublished={(terms) => setData({ ...data, terms, history: [{ version: terms.version, publishedAt: terms.publishedAt }, ...data.history.filter(({ version }) => version !== terms.version)] })}
           />

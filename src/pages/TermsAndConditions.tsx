@@ -56,7 +56,6 @@ const sections: TermsSection[] = [
         <ul className={listClass}>
           <li>The condition of your device matching your selection</li>
           <li>The device being fully functional as described</li>
-          <li>The device not being locked to a network</li>
           <li>The device not being reported lost or stolen</li>
           <li>Prices may change without notice based on market conditions</li>
         </ul>

@@ -32,10 +32,10 @@ export const guidePath = (slug: string) => `/guides/${slug}`;
 
 // The guides to read before selling, by maker
 const FOR_MAKER: Record<string, string[]> = {
-  Apple: ['icloud-removal-guide', 'wipe-iphone-before-selling', 'unlock-your-phone', 'check-phone-condition'],
-  Samsung: ['wipe-samsung-galaxy-before-selling', 'unlock-your-phone', 'check-phone-condition', 'find-imei-number'],
+  Apple: ['icloud-removal-guide', 'wipe-iphone-before-selling', 'check-phone-condition', 'find-imei-number'],
+  Samsung: ['wipe-samsung-galaxy-before-selling', 'check-phone-condition', 'find-imei-number', 'post-a-phone-safely'],
 };
-const FOR_ANYONE = ['unlock-your-phone', 'check-phone-condition', 'find-imei-number', 'post-a-phone-safely'];
+const FOR_ANYONE = ['check-phone-condition', 'find-imei-number', 'post-a-phone-safely', 'sell-or-recycle-old-phone'];
 
 export const guidesFor = (maker = '') =>
   (FOR_MAKER[maker] || FOR_ANYONE).map((slug) => GUIDES.find((guide) => guide.slug === slug)).filter((guide): guide is Guide => Boolean(guide));
@@ -187,7 +187,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: 'Does an unlocked phone sell for more?',
-        text: 'It can. A recycler can sell an unlocked phone to anyone, while a locked one has to be unlocked first or sold to someone on the same network. The prices on Recycle My Device are for unlocked phones, so unlock yours before you send it to be paid the price you were quoted.',
+        text: 'It can. A recycler can sell an unlocked phone to anyone, while a locked one has to be unlocked first or sold to someone on the same network. Unlocking is usually free, so it’s worth doing before you send your phone.',
       },
       {
         heading: 'Locked isn’t the same as blocked',
@@ -221,7 +221,7 @@ export const GUIDES: Guide[] = [
       {
         question: 'Can I sell my phone if it’s still locked?',
         answer:
-          'It’s best to unlock it first, because our prices are for unlocked phones. If you send a locked one, the recycler may offer you a lower price once it has checked it. You can say no and ask for your phone back.',
+          'It’s best to unlock it first. If a recycler changes its offer once it has checked your phone, you can say no and ask for it back.',
       },
       {
         question: 'Will unlocking delete anything on my phone?',

@@ -1,9 +1,10 @@
 import { Info } from 'lucide-react';
-import { conditionText } from '../../data/offer';
+import { conditionMeaning } from '../../data/offer';
+import { useCurrentPage } from '../../seo/pageData';
 
-/** "What counts as good?" under the condition choice, in our standard wording. Each offer row shows a recycler's own wording. */
+/** "What counts as working?" under the condition choice, in the wording from the panel. Each offer row shows a recycler's own wording. */
 export default function ConditionNote({ condition }: { condition: string }) {
-  const { text } = conditionText(undefined, condition);
+  const text = conditionMeaning(useCurrentPage().site?.conditions, condition);
   if (!text) return null;
   return (
     <div

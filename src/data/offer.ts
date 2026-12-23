@@ -20,7 +20,7 @@ export interface RecyclerOffer {
   returnFee?: number;
   postageLabel?: boolean;
   postagePack?: boolean;
-  /** What each condition means to this recycler, in its own words. Missing ones use CONDITION_DETAIL. */
+  /** What each condition means to this recycler, in its own words. Missing ones use the admin's wording. */
   conditions?: Partial<Record<ConditionKey, string>>;
 }
 
@@ -37,18 +37,27 @@ export const wordCount = (text = '') =>
     .split(/\s+/)
     .filter(Boolean).length;
 
-/** Our standard wording for each condition, shown when a recycler has not written its own. */
-export const CONDITION_DETAIL: Record<ConditionKey, string> = {
+/** What each condition means, as the admin wrote it. Comes with the site, a recycler's terms and an order. */
+export type ConditionMeanings = Partial<Record<ConditionKey, string>>;
+
+/** Only used if that wording hasn't loaded. The server starts with the same text in config/conditions.js. */
+const CONDITION_DETAIL: Record<ConditionKey, string> = {
   new: 'No scratches or marks at all, as if just out of the box. Everything works.',
   working: 'Your device must work perfectly, with no chips, dents or cracks. Signs of use are acceptable.',
   broken: 'Any chip, dent or crack, or something that does not work. It must still turn on.',
 };
 
+/** What a condition means to us. */
+export const conditionMeaning = (meanings: ConditionMeanings | undefined, condition: string) => {
+  const key = condition.trim().toLowerCase() as ConditionKey;
+  return meanings?.[key] || CONDITION_DETAIL[key] || '';
+};
+
 /** What a condition means to a recycler: its own words when it wrote some, otherwise ours. */
-export function conditionText(offer: RecyclerOffer | undefined, condition: string) {
+export function conditionText(offer: RecyclerOffer | undefined, condition: string, meanings?: ConditionMeanings) {
   const key = condition.trim().toLowerCase() as ConditionKey;
   const own = offer?.conditions?.[key]?.trim() || '';
-  return { own: Boolean(own), text: own || CONDITION_DETAIL[key] || '' };
+  return { own: Boolean(own), text: own || conditionMeaning(meanings, condition) };
 }
 
 export interface TermsSection {

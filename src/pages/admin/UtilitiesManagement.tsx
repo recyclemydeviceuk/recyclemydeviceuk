@@ -31,6 +31,7 @@ interface ExtraField {
   label: string;
   hint?: string;
   type: 'text' | 'tick';
+  required?: boolean;
 }
 
 interface Section {
@@ -45,6 +46,8 @@ interface Section {
   extra?: ExtraField[];
   /** Brands are always listed A to Z. */
   fixedOrder?: boolean;
+  /** Nothing can be added, renamed or deleted, only described. */
+  fixedItems?: boolean;
 }
 
 const SECTIONS: Section[] = [
@@ -77,10 +80,12 @@ const SECTIONS: Section[] = [
     id: 'conditions',
     title: 'Conditions',
     one: 'condition',
-    about: 'What customers choose from when they say how their phone looks. Renaming one updates every phone, price and order.',
+    about: 'New, Working and Broken are shared by customers, recyclers and you. Change what one means here and it changes on every phone page, at checkout, in the recycler portal and on new orders.',
     nameKey: 'name',
     placeholder: 'New',
-    extra: [{ key: 'description', label: 'What it means', hint: 'Customers see this under the name.', type: 'text' }],
+    fixedOrder: true,
+    fixedItems: true,
+    extra: [{ key: 'description', label: 'What it means', hint: 'Up to 50 words. A recycler can still add its own wording next to its price.', type: 'text', required: true }],
   },
   {
     id: 'order-statuses',
@@ -160,7 +165,7 @@ function ItemEditor({ section, item, nextOrder, onClose, onSaved }: EditorProps)
         else if (item?.logo && !logo.url) form.append('deleteLogo', 'true');
         await adminAPI.utilities.saveBrand(form, item?._id);
       } else {
-        const details = { [section.nameKey]: name.trim(), ...extra };
+        const details = section.fixedItems ? extra : { [section.nameKey]: name.trim(), ...extra };
         if (item) await adminAPI.utilities.update(section.id, item._id, details);
         else await adminAPI.utilities.create(section.id, { ...details, order: nextOrder, ...(section.id === 'storage-options' && { category: 'smartphone' }) });
       }
@@ -189,9 +194,11 @@ function ItemEditor({ section, item, nextOrder, onClose, onSaved }: EditorProps)
       }
     >
       <form id="utility" onSubmit={save} className="space-y-5">
-        <Field label="Name">
-          <input data-first value={name} onChange={(event) => setName(event.target.value)} required maxLength={60} placeholder={section.placeholder} className="panel-input w-full" />
-        </Field>
+        {!section.fixedItems && (
+          <Field label="Name">
+            <input data-first value={name} onChange={(event) => setName(event.target.value)} required maxLength={60} placeholder={section.placeholder} className="panel-input w-full" />
+          </Field>
+        )}
         {isBrand && (
           <div>
             <p className="mb-1.5 text-sm font-medium text-ink-800">
@@ -215,7 +222,7 @@ function ItemEditor({ section, item, nextOrder, onClose, onSaved }: EditorProps)
             </div>
           </div>
         )}
-        {section.extra?.map(({ key, label, hint, type }) =>
+        {section.extra?.map(({ key, label, hint, type, required }) =>
           type === 'tick' ? (
             <label key={key} className="flex cursor-pointer items-start gap-3 text-sm text-ink-800">
               <input
@@ -227,10 +234,11 @@ function ItemEditor({ section, item, nextOrder, onClose, onSaved }: EditorProps)
               {label}
             </label>
           ) : (
-            <Field key={key} label={label} hint={hint} optional>
+            <Field key={key} label={label} hint={hint} optional={!required}>
               <textarea
                 value={String(extra[key])}
                 onChange={(event) => setExtra({ ...extra, [key]: event.target.value })}
+                required={required}
                 rows={3}
                 maxLength={600}
                 className="panel-input w-full"
@@ -293,9 +301,11 @@ function ListSection({ section }: { section: Section }) {
           <h2 className="text-lg font-bold text-ink-1000">{section.title}</h2>
           <p className="mt-0.5 text-sm text-ink-600">{section.about}</p>
         </div>
-        <button type="button" onClick={() => setEditing('new')} className="panel-btn panel-btn-primary">
-          <Plus aria-hidden="true" className="h-4 w-4" /> Add a {section.one}
-        </button>
+        {!section.fixedItems && (
+          <button type="button" onClick={() => setEditing('new')} className="panel-btn panel-btn-primary">
+            <Plus aria-hidden="true" className="h-4 w-4" /> Add a {section.one}
+          </button>
+        )}
       </div>
 
       {!items ? (
@@ -345,7 +355,7 @@ function ListSection({ section }: { section: Section }) {
                 <button type="button" onClick={() => setEditing(item)} className="panel-link">
                   Edit
                 </button>
-                {!item.isDefault && (
+                {!item.isDefault && !section.fixedItems && (
                   <button type="button" onClick={() => setDeleting(item)} className="font-semibold text-ink-600 hover:text-red-600">
                     Delete
                   </button>

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { CartProvider } from './contexts/CartContext';
+import { publicPageAt } from './pages/publicPages';
 import { PageDataProvider, readBuiltPageData } from './seo/pageData';
 import App from './App.tsx';
 import './index.css';
@@ -35,7 +36,17 @@ const app = (
 );
 
 if (isBuiltPage) {
-  hydrateRoot(container, app);
+  // The page is already on screen. Its code has to be here before React can take it over as it is.
+  const start = () => hydrateRoot(container, app);
+  (publicPageAt(path)?.ready() ?? Promise.resolve()).then(start, start);
 } else {
   createRoot(container).render(app);
 }
+
+// Pointing at a link or touching it fetches the code for its page, so the page opens straight away
+const prepare = (event: Event) => {
+  const link = (event.target as Element).closest?.('a');
+  if (link?.origin === window.location.origin) publicPageAt(link.pathname)?.ready().catch(() => undefined);
+};
+document.addEventListener('pointerover', prepare, { passive: true });
+document.addEventListener('touchstart', prepare, { passive: true });

@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { brandPath } from '../seo/phones';
 import { CatalogueDevice, pickDevices } from '../services/catalogue';
 
@@ -55,10 +55,8 @@ export default function BrandShowcase({ brands, devices }: BrandShowcaseProps) {
                 {artwork.map((device, index) => (
                   <img
                     key={device._id}
-                    src={deviceImage(device.image)}
+                    {...devicePicture(device.image, '(min-width: 1024px) 256px, 208px')}
                     alt=""
-                    width={800}
-                    height={800}
                     loading="lazy"
                     className={`h-48 w-48 object-contain sm:h-52 sm:w-52 lg:h-64 lg:w-64 ${
                       index < artwork.length - 1 ? 'hidden lg:block' : artwork.length > 1 ? 'lg:-ml-[100px]' : ''

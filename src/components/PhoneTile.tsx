@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { phonePath, shortName } from '../seo/phones';
 import { pounds } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
@@ -12,10 +12,8 @@ export default function PhoneTile({ device, price }: { device: CatalogueDevice; 
       className="group flex h-full flex-col overflow-hidden rounded-3xl border border-transparent bg-ink-100 p-4 transition-colors hover:border-brand sm:p-5"
     >
       <img
-        src={deviceImage(device.image)}
+        {...devicePicture(device.image, '(min-width: 1024px) 250px, 40vw')}
         alt={device.imageAlt || device.name}
-        width={800}
-        height={800}
         loading="lazy"
         className="aspect-square w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
         onError={onDeviceImageError}

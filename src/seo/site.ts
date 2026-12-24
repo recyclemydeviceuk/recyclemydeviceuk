@@ -17,7 +17,7 @@ export const ORGANIZATION = {
   '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/logo.png`,
+  logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png`, width: 919, height: 364 },
   email: SUPPORT_EMAIL,
   address: {
     '@type': 'PostalAddress',
@@ -27,4 +27,5 @@ export const ORGANIZATION = {
     postalCode: ADDRESS.postcode,
     addressCountry: 'GB',
   },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SUPPORT_EMAIL, areaServed: 'GB', availableLanguage: 'en' },
 };

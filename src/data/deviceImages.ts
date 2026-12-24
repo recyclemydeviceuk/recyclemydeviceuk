@@ -1,3 +1,5 @@
+import { picture } from './pictures';
+
 /**
  * Catalogue photos come from two makers in very different shapes and sizes. Each one has a matching copy in
  * /public/devices: one back-and-front shot, same height, centred on the same square canvas.
@@ -150,6 +152,15 @@ const STANDARD_IMAGES: Record<string, string> = {
     '/devices/iphone-11.webp',
 };
 
+/** The large photo at the top of the home page shows the phone in all its colours. */
+const COLOURS = 'https://cdsassets.apple.com/live/7WUAS350/images/iphone/';
+const HERO_IMAGES: Record<string, string> = {
+  [`${COLOURS}iphone-17-pro-max-colors.png`]: '/images/phones/iphone-17-pro-max-colours.webp',
+  [`${COLOURS}iphone-17-pro-colors.png`]: '/images/phones/iphone-17-pro-colours.webp',
+  [`${COLOURS}iphone-16-pro-max-colors.png`]: '/images/phones/iphone-16-pro-max-colours.webp',
+  [`${COLOURS}iphone-16-pro-colors.png`]: '/images/phones/iphone-16-pro-colours.webp',
+};
+
 export const FALLBACK_DEVICE_IMAGE = '/devices/placeholder.svg';
 
 export function deviceImage(image?: string | null): string {
@@ -157,7 +168,14 @@ export function deviceImage(image?: string | null): string {
   return STANDARD_IMAGES[image] || image;
 }
 
+const square = { width: 800, height: 800 };
+/** A phone's photo for an <img>, see picture(). */
+export const devicePicture = (image: string | null | undefined, space: string) => ({ ...square, ...picture(deviceImage(image), space) });
+export const heroPicture = (image: string | null | undefined, space: string) => ({ ...square, ...picture(HERO_IMAGES[image || ''] || deviceImage(image), space) });
+
 export function onDeviceImageError(event: { currentTarget: HTMLImageElement }) {
   const image = event.currentTarget;
-  if (!image.src.endsWith(FALLBACK_DEVICE_IMAGE)) image.src = FALLBACK_DEVICE_IMAGE;
+  if (image.src.endsWith(FALLBACK_DEVICE_IMAGE)) return;
+  image.removeAttribute('srcset');
+  image.src = FALLBACK_DEVICE_IMAGE;
 }

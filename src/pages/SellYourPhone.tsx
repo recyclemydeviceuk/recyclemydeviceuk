@@ -233,8 +233,8 @@ export default function SellYourPhone() {
           <>
             {phones.length > 0 ? (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-                {phones.map((phone) => (
-                  <DeviceCard key={phone._id} device={phone} />
+                {phones.map((phone, index) => (
+                  <DeviceCard key={phone._id} device={phone} first={index < 4} />
                 ))}
               </div>
             ) : (

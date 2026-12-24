@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { topPrice } from '../seo/prices';
 import { CatalogueDevice, pickDevices } from '../services/catalogue';
 import { AllPrices } from '../services/livePrices';
@@ -17,6 +17,8 @@ const RANGES: Range[] = [
   { title: 'Galaxy Ultra', search: 'Ultra', phones: [/galaxy s26 ultra$/i, /galaxy s25 ultra$/i] },
   { title: 'Galaxy Z', search: 'Galaxy Z', phones: [/galaxy z fold 8 ultra$/i] },
 ];
+
+const PRO_SPACE = '(min-width: 640px) 480px, 270px';
 
 interface RangeTile extends Range {
   devices: CatalogueDevice[];
@@ -52,13 +54,11 @@ export default function PhoneRanges({ devices, prices }: { devices: CatalogueDev
     </div>
   );
 
-  const renderPhone = (device: CatalogueDevice, className: string) => (
+  const renderPhone = (device: CatalogueDevice, className: string, space = '(min-width: 640px) 280px, 240px') => (
     <img
       key={device._id}
-      src={deviceImage(device.image)}
+      {...devicePicture(device.image, space)}
       alt={device.name}
-      width={800}
-      height={800}
       loading="lazy"
       className={`object-contain ${className}`}
       onError={onDeviceImageError}
@@ -82,9 +82,9 @@ export default function PhoneRanges({ devices, prices }: { devices: CatalogueDev
         <Link to={linkTo(pro)} className={`${tileClass} min-h-[400px] lg:col-span-2 lg:row-span-2`}>
           {renderText(pro)}
           <div className="pointer-events-none mx-auto my-auto flex w-full max-w-[540px] items-center justify-center">
-            {pro.devices[2] && renderPhone(pro.devices[2], 'w-[60%] shrink-0')}
-            {renderPhone(pro.devices[0], 'relative z-10 -mx-[55%] w-[90%] shrink-0')}
-            {pro.devices[1] && renderPhone(pro.devices[1], 'w-[60%] shrink-0')}
+            {pro.devices[2] && renderPhone(pro.devices[2], 'w-[60%] shrink-0', PRO_SPACE)}
+            {renderPhone(pro.devices[0], 'relative z-10 -mx-[55%] w-[90%] shrink-0', PRO_SPACE)}
+            {pro.devices[1] && renderPhone(pro.devices[1], 'w-[60%] shrink-0', PRO_SPACE)}
           </div>
         </Link>
 
@@ -99,7 +99,7 @@ export default function PhoneRanges({ devices, prices }: { devices: CatalogueDev
         <Link to={linkTo(fold)} className={`${tileClass} min-h-[340px]`}>
           {renderText(fold)}
           <div className="pointer-events-none mt-auto flex justify-center">
-            {renderPhone(fold.devices[0], 'h-48 w-48')}
+            {renderPhone(fold.devices[0], 'h-48 w-48', '192px')}
           </div>
         </Link>
 

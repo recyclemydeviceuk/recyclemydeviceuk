@@ -1,4 +1,5 @@
 import type { RecyclerOffer } from '../data/offer';
+import { recyclerLogo } from '../data/recyclerLogos';
 
 export const CONDITIONS = ['New', 'Working', 'Broken'] as const;
 export type Condition = (typeof CONDITIONS)[number];
@@ -78,7 +79,7 @@ export function toPriceList(pricing: ApiPricing[]): PriceList {
       id: recycler.id,
       name: recycler.name.trim(),
       city: recycler.city?.trim() || '',
-      logo: recycler.logo || '',
+      logo: recyclerLogo(recycler.logo),
       usps: recycler.usps || [],
       score: recycler.score || null,
       ...(recycler.outsideRating && { outsideRating: recycler.outsideRating }),

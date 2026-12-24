@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/seo/build.mjs",
+    "pictures": "node scripts/pictures.mjs",
     "lint": "eslint .",
     "preview": "node scripts/seo/preview.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"

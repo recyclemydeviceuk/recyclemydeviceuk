@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "devices": [
   {
    "_id": "6b19aaedf219dd5ca67b5741",
@@ -2163,7 +2163,32 @@
   "working": "Your device must work perfectly, with no chips, dents or cracks. Signs of use are acceptable.",
   "broken": "Any chip, dent or crack, or something that does not work. It must still turn on."
  },
- "pages": [],
+ "pages": [
+  {
+   "kind": "existing",
+   "path": "/sell-my-phone/ayrshire",
+   "oldPaths": [],
+   "name": "/sell-my-phone/ayrshire",
+   "template": "existing",
+   "heading": "",
+   "intro": "",
+   "content": "",
+   "image": "",
+   "imageAlt": "",
+   "blocks": [],
+   "phones": [],
+   "faqs": [],
+   "links": [],
+   "seo": {
+    "title": "",
+    "description": "",
+    "canonical": "",
+    "noindex": false
+   },
+   "publishedAt": "2026-12-23T21:10:45.996Z",
+   "updatedAt": "2026-12-23T21:11:39.178Z"
+  }
+ ],
  "pricing": [
   {
    "deviceId": "6b19aaedf219dd5ca67b56fa",
@@ -2228,10 +2253,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -2333,10 +2355,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -2438,10 +2457,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -2527,10 +2543,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -2616,10 +2629,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -2713,10 +2723,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -2810,10 +2817,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -2915,10 +2919,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -3020,10 +3021,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -3125,10 +3123,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -3230,10 +3225,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -3327,10 +3319,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -3416,10 +3405,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -3513,10 +3499,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -3618,10 +3601,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -3723,10 +3703,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -3836,10 +3813,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -3957,10 +3931,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -4062,10 +4033,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -4151,10 +4119,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -4240,10 +4205,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -4345,10 +4307,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -4458,10 +4417,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -4563,10 +4519,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -4668,10 +4621,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -4781,10 +4731,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -4902,10 +4849,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -5015,10 +4959,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -5112,10 +5053,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -5201,10 +5139,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -5298,10 +5233,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -5395,10 +5327,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -5492,10 +5421,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -5597,10 +5523,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -5702,10 +5625,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -5815,10 +5735,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -5928,10 +5845,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -6025,10 +5939,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -6114,10 +6025,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -6203,10 +6111,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -6300,10 +6205,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -6397,10 +6299,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -6494,10 +6393,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -6599,10 +6495,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -6704,10 +6597,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -6817,10 +6707,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -6930,10 +6817,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7027,10 +6911,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7124,10 +7005,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7229,10 +7107,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7326,10 +7201,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7423,10 +7295,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7520,10 +7389,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7609,10 +7475,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7698,10 +7561,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7795,10 +7655,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7892,10 +7749,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -7989,10 +7843,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -8094,10 +7945,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -8207,10 +8055,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -8320,10 +8165,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -8417,10 +8259,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -8514,10 +8353,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -8611,10 +8447,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -8708,10 +8541,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -8805,10 +8635,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -8902,10 +8729,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -9007,10 +8831,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -9120,10 +8941,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -9241,10 +9059,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -9354,10 +9169,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -9467,10 +9279,7 @@
        "Fast payments",
        "UK based"
       ],
-      "score": {
-       "average": 5,
-       "count": 1
-      },
+      "score": null,
       "offer": {
        "payPeriod": "same_day",
        "priceHeldDays": 14,
@@ -9520,12 +9329,12 @@
  ],
  "reviews": {
   "score": {
-   "average": 5,
-   "count": 1,
+   "average": null,
+   "count": 0,
    "stars": [
     {
      "rating": 5,
-     "count": 1
+     "count": 0
     },
     {
      "rating": 4,
@@ -9545,25 +9354,6 @@
     }
    ]
   },
-  "reviews": [
-   {
-    "id": "6b2ae6f1fab0cbe310fe0acd",
-    "name": "Adil P.",
-    "rating": 5,
-    "comment": "Very good",
-    "date": "2026-12-22T21:09:05.059Z",
-    "soldOn": null,
-    "phone": "",
-    "phoneImage": "",
-    "storage": "",
-    "condition": "",
-    "recycler": {
-     "id": "6b1c55fa447fbb33e55992b7",
-     "name": "Sell Your Fone",
-     "logo": "https://sellyourfone.co.uk/wp-content/uploads/2024/08/Sell-Your-Phone-Favicon-600x600.png"
-    },
-    "reply": ""
-   }
-  ]
+  "reviews": []
  }
 }

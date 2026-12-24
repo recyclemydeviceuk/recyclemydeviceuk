@@ -34,7 +34,7 @@ export default function AboutPhone({ name, details }: { name: string; details?: 
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {gallery.map(({ url, alt }) => (
             <li key={url} className="aspect-square overflow-hidden rounded-2xl bg-ink-100">
-              <img src={url} alt={alt || name} loading="lazy" className="h-full w-full object-contain p-3" />
+              <img src={url} alt={alt || name} width={800} height={800} loading="lazy" className="h-full w-full object-contain p-3" />
             </li>
           ))}
         </ul>

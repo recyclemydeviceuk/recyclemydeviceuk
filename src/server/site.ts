@@ -68,6 +68,11 @@ const keep = <T extends object, K extends keyof T>(item: T, keys: K[]) =>
   Object.fromEntries(keys.filter((key) => item[key] !== undefined && item[key] !== '').map((key) => [key, item[key]])) as Pick<T, K>;
 
 const day = (date?: string) => date?.slice(0, 10);
+/** The newest day anything in these lists changed. */
+const latest = (...lists: { updatedAt?: string; publishedAt?: string }[][]) =>
+  day(lists.flat().map(({ updatedAt, publishedAt }) => updatedAt || publishedAt || '').sort().pop()) || undefined;
+/** The day our own words on a page last changed. */
+const ownWords = (path: string) => FIXED_PAGES.find((page) => page.path === path)?.updated;
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');
 const longDate = (iso: string) => {
   const [year, month, date] = iso.split('-').map(Number);
@@ -118,17 +123,19 @@ function ownPage(path: string, site: Site): Page | null {
   const { catalogue: devices, posts } = site;
   const page = (sitemap: SitemapName, data: Omit<PageData, 'path'> = {}, more: Partial<Page> = {}): Page => ({ path, sitemap, data: { path, ...data }, ...more });
 
-  if (path === '/') return page('pages', { devices, reviews: { ...site.reviews, reviews: site.reviews.reviews.slice(0, 30) } });
-  if (path === '/sell-your-phone') return page('pages', { devices });
-  if (path === '/faqs') return page('pages', site.faqs.length > 0 ? { faqs: groupFaqs(site.faqs) } : {});
-  if (path === '/blog') return page('articles', { posts: listed(posts) }, { hidden: posts.length === 0 });
+  if (path === '/') return page('pages', { devices, reviews: { ...site.reviews, reviews: site.reviews.reviews.slice(0, 30) } }, { lastmod: latest(site.devices, posts) });
+  if (path === '/sell-your-phone') return page('pages', { devices }, { lastmod: latest(site.devices) });
+  if (path === '/faqs') return page('pages', site.faqs.length > 0 ? { faqs: groupFaqs(site.faqs) } : {}, { lastmod: ownWords(path) });
+  if (path === '/blog') return page('articles', { posts: listed(posts) }, { hidden: posts.length === 0, lastmod: latest(posts) });
   if (path === '/guides' || GUIDE_PATHS.includes(path)) return page('pages', {}, { lastmod: GUIDES_UPDATED });
-  if (FIXED_PATHS.includes(path)) return page('pages');
+  if (FIXED_PATHS.includes(path)) return page('pages', {}, { lastmod: ownWords(path) });
 
   if (path.startsWith('/sell/')) {
     const slug = path.slice(6);
-    if (!phoneGroups(devices).some((group) => group.slug === slug)) return null;
-    return page('phones', { devices }, { lastmod: day(site.devices.map(({ updatedAt }) => updatedAt || '').sort().pop()) });
+    const group = phoneGroups(devices).find((candidate) => candidate.slug === slug);
+    if (!group) return null;
+    const inGroup = devices.filter(group.matches).map(({ _id }) => _id);
+    return page('phones', { devices }, { lastmod: latest(site.devices.filter(({ _id }) => inGroup.includes(_id))) });
   }
 
   if (path.startsWith('/sell-my-phone')) {
@@ -193,6 +200,11 @@ export function findPage(path: string, site: Site): Page | { moved: string } | n
     if (device) return phonePage(device, site);
     const before = site.devices.find((phone) => phone.oldSlugs?.includes(slug));
     if (before) return { moved: phonePath(before) };
+  }
+  if (path.startsWith('/phone/')) {
+    // Phones' first addresses used their database id
+    const device = site.devices.find(({ _id }) => _id === path.slice(7));
+    return device ? { moved: phonePath(device) } : null;
   }
   const landing = site.pages.find((page) => page.kind === 'landing' && page.path === path);
   if (landing) return landingPage(landing, site);

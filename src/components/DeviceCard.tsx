@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { phonePath } from '../seo/phones';
 
 export interface DeviceCardData {
@@ -14,10 +14,12 @@ export interface DeviceCardData {
 
 interface DeviceCardProps {
   device: DeviceCardData;
+  /** On screen as soon as the page opens, so its photo shouldn't wait. */
+  first?: boolean;
 }
 
 /** Listing card: phone on a soft grey square, details underneath. Every photo sits at the same height. */
-export default function DeviceCard({ device }: DeviceCardProps) {
+export default function DeviceCard({ device, first }: DeviceCardProps) {
   const storage = device.storageOptions?.filter(Boolean) ?? [];
 
   return (
@@ -27,11 +29,9 @@ export default function DeviceCard({ device }: DeviceCardProps) {
     >
       <div className="aspect-square overflow-hidden bg-ink-100 p-1.5 sm:p-2">
         <img
-          src={deviceImage(device.image)}
+          {...devicePicture(device.image, '(min-width: 1024px) 230px, (min-width: 640px) 30vw, 45vw')}
           alt={device.imageAlt || device.name}
-          width={800}
-          height={800}
-          loading="lazy"
+          loading={first ? undefined : 'lazy'}
           className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
           onError={onDeviceImageError}
         />

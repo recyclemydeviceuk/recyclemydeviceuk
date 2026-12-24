@@ -185,7 +185,7 @@ export default function Blog() {
                 className="card group mb-12 grid gap-6 p-4 transition-colors hover:border-ink-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 sm:mb-16 sm:p-5 md:grid-cols-2 md:gap-10"
               >
                 <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100 md:aspect-auto md:min-h-[360px]">
-                  <ArticleImage post={featuredPost} className="transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <ArticleImage post={featuredPost} space="(min-width: 1024px) 600px, 100vw" className="transition-transform duration-500 group-hover:scale-[1.03]" />
                 </div>
 
                 <div className="flex flex-col justify-center px-1 pb-2 sm:px-2 md:py-6 md:pr-6">

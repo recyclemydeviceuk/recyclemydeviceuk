@@ -1,4 +1,5 @@
 import { Crumb } from './Seo';
+import { firstThatFits } from './text';
 
 /** [name, street address, postcode, miles from the centre] */
 export type LocalSpot = [string, string, string, number];
@@ -129,13 +130,18 @@ export function placeSeo(place: PlacePage): { title: string; description: string
   }
   if (place.kind === 'town') {
     const [nearest] = place.branches;
+    const about = (offices: string) => `Sell your old phone in ${place.label}. Compare UK recyclers, post it free from ${offices} and get paid by bank transfer.`;
+    const offices = `${place.branchCount} nearby Post Offices`;
     return {
       title: `Sell My Phone in ${place.label} | Compare Offers`,
-      description: `Sell your old phone in ${place.label}. Compare UK recyclers, post it free from ${place.branchCount} nearby Post Offices, including ${branchName(nearest, place)}, and get paid by bank transfer.`,
+      description: firstThatFits(about(`${offices}, including ${branchName(nearest, place)},`), about(offices)),
     };
   }
   return {
     title: `Sell My Phone in ${inArea(place.name)} | Compare Offers`,
-    description: `Sell your old phone anywhere in ${inArea(place.name)}. Compare UK recyclers, post it free and find local branches in ${place.towns.length} places, from ${place.towns[0].name} to ${place.towns[place.towns.length - 1].name}.`,
+    description: firstThatFits(
+      `Sell your old phone anywhere in ${inArea(place.name)}. Compare UK recyclers, post it free and find local branches in ${place.towns.length} places, from ${place.towns[0].name} to ${place.towns[place.towns.length - 1].name}.`,
+      `Sell your old phone anywhere in ${inArea(place.name)}. Compare UK recyclers, post it free and find local branches in ${place.towns.length} places.`,
+    ),
   };
 }

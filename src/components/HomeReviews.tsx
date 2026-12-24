@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, MailCheck, PackageCheck, ShieldCheck } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { countLabel, getReviews, ReviewsData, scoreWord } from '../services/reviews';
 import ReviewCard from './ReviewCard';
 import Stars from './Stars';
@@ -174,7 +174,7 @@ export default function HomeReviews({ built }: { built?: ReviewsData }) {
                     {review.name} gave {review.rating} out of 5 for selling their {review.phone}. Show their review.
                   </span>
                   <img
-                    src={deviceImage(review.phoneImage)}
+                    {...devicePicture(review.phoneImage, '145px')}
                     alt=""
                     loading="lazy"
                     onError={onDeviceImageError}

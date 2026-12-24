@@ -1,8 +1,8 @@
 import { Loader2 } from 'lucide-react';
-import { Navigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import Header from '../components/Header';
 import { useCurrentPage } from '../seo/pageData';
-import { phoneGroups, phonePath, phoneSlug, relatedPhones, seriesOf } from '../seo/phones';
+import { phoneGroups, phoneSlug, relatedPhones, seriesOf } from '../seo/phones';
 import { useCatalogue } from '../services/catalogue';
 import { useLivePrices } from '../services/livePrices';
 import NotFound from './NotFound';
@@ -49,14 +49,4 @@ export default function SellPage() {
   const group = groups.find((candidate) => candidate.slug === slug);
   if (group) return <PhoneGroupPage group={group} groups={groups} devices={devices} prices={prices} />;
   return missing ? <NotFound /> : <Loading />; // it may have moved, which the page's data will say
-}
-
-/** Old addresses used the phone's database id. Send them to the readable one. */
-export function OldPhoneAddress() {
-  const { id } = useParams<{ id: string }>();
-  const { devices, failed } = useCatalogue();
-  if (!devices) return failed ? <NotFound /> : <Loading />;
-
-  const device = devices.find((phone) => phone._id === id);
-  return device ? <Navigate to={phonePath(device)} replace /> : <NotFound />;
 }

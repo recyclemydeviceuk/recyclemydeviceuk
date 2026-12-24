@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { payText } from '../data/offer';
 import { phonePath } from '../seo/phones';
 import { offersFor, USUAL_CONDITION } from '../seo/prices';
@@ -38,10 +38,8 @@ export default function OfferPreview({ devices, prices }: OfferPreviewProps) {
       <div className="flex h-64 items-center justify-center overflow-hidden bg-ink-100 sm:h-80">
         {device && (
           <img
-            src={deviceImage(device.image)}
+            {...devicePicture(device.image, '320px')}
             alt={device.name}
-            width={800}
-            height={800}
             loading="lazy"
             className="h-full w-full object-contain"
             onError={onDeviceImageError}
@@ -79,7 +77,7 @@ export default function OfferPreview({ devices, prices }: OfferPreviewProps) {
                 >
                   <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink-200 bg-white text-xs font-bold text-ink-1000">
                     {offer.recycler.logo ? (
-                      <img src={offer.recycler.logo} alt="" className="h-full w-full object-contain" />
+                      <img src={offer.recycler.logo} alt="" width={36} height={36} loading="lazy" className="h-full w-full object-contain" />
                     ) : (
                       offer.recycler.name.substring(0, 2).toUpperCase()
                     )}

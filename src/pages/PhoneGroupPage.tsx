@@ -7,11 +7,12 @@ import PageHeading from '../components/page/PageHeading';
 import { GuideLinks } from '../components/page/Parts';
 import { ConditionPrices } from '../components/page/PriceTables';
 import PhoneTile from '../components/PhoneTile';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { guidesFor } from '../seo/guides';
 import Seo, { Crumb } from '../seo/Seo';
 import { absoluteUrl } from '../seo/site';
 import { brandPath, PhoneGroup, phonePath, shortName } from '../seo/phones';
+import { firstThatFits } from '../seo/text';
 import { pounds, topPrice } from '../seo/prices';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices } from '../services/livePrices';
@@ -64,7 +65,7 @@ export default function PhoneGroupPage({ group, groups, devices, prices }: Phone
             ? `Sell your ${group.name} for the best price. Compare offers from UK recyclers on ${
                 phones.length > 1 ? `${phones.length} models, from the ${names[names.length - 1]} to the ${names[0]}` : `the ${names[0]}`
               }, with free postage.`
-            : `Compare what UK recyclers pay for the ${names.slice(0, 4).join(', ').replace(/, ([^,]+)$/, ' and $1')}. Every storage size and condition, with free postage.`
+            : firstThatFits(...[4, 3, 2].map((count) => `Compare what UK recyclers pay for the ${names.slice(0, count).join(', ').replace(/, ([^,]+)$/, names.length > count ? ', $1 and more' : ' and $1')}. Every storage size and condition, with free postage.`))
         }
         path={path}
         crumbs={crumbs}
@@ -103,10 +104,8 @@ export default function PhoneGroupPage({ group, groups, devices, prices }: Phone
             {lead && (
               <div className="hidden items-center justify-center p-6 lg:flex">
                 <img
-                  src={deviceImage(lead.image)}
+                  {...devicePicture(lead.image, '(min-width: 1024px) 320px, 1px')}
                   alt={lead.imageAlt || lead.name}
-                  width={800}
-                  height={800}
                   fetchPriority="high"
                   className="h-80 w-80 object-contain"
                   onError={onDeviceImageError}

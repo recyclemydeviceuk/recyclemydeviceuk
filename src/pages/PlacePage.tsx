@@ -34,6 +34,7 @@ import { absoluteUrl, SITE_URL } from '../seo/site';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices, useLivePrices } from '../services/livePrices';
 import NotFound from './NotFound';
+import { picture } from '../data/pictures';
 
 const mapLink = (spot: LocalSpot, kind: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([kind, spot[0], spotAddress(spot)].filter(Boolean).join(', '))}`;
@@ -58,10 +59,8 @@ function Intro({ place, title, text }: { place: Place; title: string; text: stri
           </div>
         </div>
         <img
-          src="/images/home/postage-drop-off.webp"
+          {...picture('/images/home/postage-drop-off.webp', '(min-width: 1024px) 540px, 100vw')}
           alt="Red post box on a British street"
-          width={1000}
-          height={750}
           fetchPriority="high"
           className="h-56 w-full object-cover sm:h-72 lg:h-full"
         />

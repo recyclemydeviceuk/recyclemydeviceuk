@@ -1,6 +1,6 @@
 import { BadgeCheck } from 'lucide-react';
 import { useState } from 'react';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { SiteReview } from '../services/reviews';
 import Stars from './Stars';
 
@@ -60,7 +60,7 @@ export default function ReviewCard({ review, className = '' }: { review: SiteRev
       <div className="mt-auto pt-5">
         <div className="flex items-center gap-3 rounded-2xl border border-ink-200 p-3">
           <span className="flex h-16 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-ink-100 p-1.5">
-            <img src={deviceImage(phoneImage)} alt="" loading="lazy" className="h-full w-full object-contain" onError={onDeviceImageError} />
+            <img {...devicePicture(phoneImage, '56px')} alt="" loading="lazy" className="h-full w-full object-contain" onError={onDeviceImageError} />
           </span>
           <dl className="min-w-0 text-xs leading-5 text-ink-500">
             <div>

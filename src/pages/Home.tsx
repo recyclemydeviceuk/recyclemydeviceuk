@@ -46,40 +46,42 @@ export default function Home() {
         ]}
       />
       <Header />
-      <Hero devices={devices} prices={prices} />
-      <HowItWorks />
-      <HomeReviews built={built?.reviews} />
-      <BrandShowcase brands={brands} devices={phones} />
-      <PopularDevices brands={brands} devices={phones} />
-      <WhySellWithUs devices={devices} prices={prices} />
-      <PhoneRanges devices={phones} prices={prices} />
-      <FreePostage />
-      <PreparePhone />
-      <WhatSetsUsApart />
-      <SecondLife />
-      <LatestArticles />
+      <main>
+        <Hero devices={devices} prices={prices} />
+        <HowItWorks />
+        <HomeReviews built={built?.reviews} />
+        <BrandShowcase brands={brands} devices={phones} />
+        <PopularDevices brands={brands} devices={phones} />
+        <WhySellWithUs devices={devices} prices={prices} />
+        <PhoneRanges devices={phones} prices={prices} />
+        <FreePostage />
+        <PreparePhone />
+        <WhatSetsUsApart />
+        <SecondLife />
+        <LatestArticles />
 
-      {/* Closing call to action */}
-      <section className="site-container pt-6">
-        <div className="relative overflow-hidden rounded-4xl bg-brand px-6 py-12 text-center sm:px-12 sm:py-16">
-          <h2 className="relative text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Ready to sell your old phone?
-          </h2>
-          <p className="relative mx-auto mt-3 max-w-xl font-medium text-white sm:text-lg">
-            Find your model, compare offers and send it off for free today.
-          </p>
-          <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link to="/sell-your-phone" className="btn-white">
-              Get my quote
-            </Link>
-            <Link to="/how-it-works" className="btn-outline border-white bg-transparent text-white hover:border-white hover:bg-white hover:text-brand-700">
-              How it works
-            </Link>
+        {/* Closing call to action */}
+        <section className="site-container pt-6">
+          <div className="relative overflow-hidden rounded-4xl bg-brand px-6 py-12 text-center sm:px-12 sm:py-16">
+            <h2 className="relative text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Ready to sell your old phone?
+            </h2>
+            <p className="relative mx-auto mt-3 max-w-xl font-medium text-white sm:text-lg">
+              Find your model, compare offers and send it off for free today.
+            </p>
+            <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Link to="/sell-your-phone" className="btn-white">
+                Get my quote
+              </Link>
+              <Link to="/how-it-works" className="btn-outline border-white bg-transparent text-white hover:border-white hover:bg-white hover:text-brand-700">
+                How it works
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <PageExtras />
+        <PageExtras />
+      </main>
       <Footer />
     </div>
   );

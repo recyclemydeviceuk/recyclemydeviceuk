@@ -19,12 +19,14 @@ import ReviewsWidget from '../components/ReviewsWidget';
 import { useCart } from '../contexts/CartContext';
 import { useOfferTracking } from '../hooks/useOfferTracking';
 import { BlogPost } from '../data/blog';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { deviceImage, devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { guidesFor } from '../seo/guides';
 import { faqSchema, PhoneDetails } from '../seo/managed';
+import { phoneSchema } from '../seo/phoneSchema';
 import Seo, { Crumb } from '../seo/Seo';
 import { brandPath, PhoneGroup, phonePath, phoneTitle, shortName, withArticle } from '../seo/phones';
 import { bestPrice, CONDITIONS, Offer, offersFor, topPrice, USUAL_CONDITION } from '../seo/prices';
+import { firstThatFits } from '../seo/text';
 import { OfferList } from '../services/analytics';
 import { CatalogueDevice } from '../services/catalogue';
 import { AllPrices, getLivePrices } from '../services/livePrices';
@@ -164,18 +166,25 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
       ? `${storageOptions[0]} to ${storageOptions[storageOptions.length - 1]}`
       : storageOptions[0] || 'every size';
 
+  const about = (ending: string) =>
+    `See what your ${device.name} is worth today. Compare offers${
+      recyclerNames.length > 1 ? ` from ${recyclerNames.slice(0, 2).join(' and ')}` : ''
+    } for ${storageRange}${ending}`;
+  const description = firstThatFits(about(', in any condition, with free postage.'), about(', with free postage.'), about('.'));
+
   return (
     <div className="min-h-screen bg-white">
       <Seo
         title={phoneTitle(device.name)}
-        description={`See what your ${device.name} is worth today. Compare offers${
-          recyclerNames.length > 1 ? ` from ${recyclerNames.slice(0, 2).join(' and ')}` : ''
-        } for ${storageRange}, in any condition, with free postage.`}
+        description={description}
         path={phonePath(device)}
         crumbs={crumbs}
         own={details?.seo}
         image={device.image ? deviceImage(device.image) : undefined}
-        schema={[faqSchema([...written, ...(worthText.length > 0 ? [{ question: worth, answer: worthText.join(' ') }] : []), ...faqs])]}
+        schema={[
+          ...phoneSchema(device, list, description),
+          faqSchema([...written, ...(worthText.length > 0 ? [{ question: worth, answer: worthText.join(' ') }] : []), ...faqs]),
+        ]}
       />
       <Header sticky={false} />
 
@@ -208,10 +217,8 @@ export default function PhoneDetail({ device, prices, related, series, brand, de
         <div className="mt-5 rounded-2xl border border-ink-200 bg-ink-50 px-4 py-6 sm:px-6 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,10rem),minmax(0,1fr),minmax(0,1.2fr)] lg:items-start lg:gap-8 lg:p-8 xl:grid-cols-[minmax(0,13rem),minmax(0,1fr),minmax(0,1.2fr)] xl:gap-12">
           <div className="mx-auto h-40 w-full max-w-[12rem] lg:h-56 lg:max-w-none">
             <img
-              src={deviceImage(device.image)}
+              {...devicePicture(device.image, '(min-width: 1024px) 224px, 160px')}
               alt={device.imageAlt || device.name}
-              width={800}
-              height={800}
               fetchPriority="high"
               className="h-full w-full object-contain"
               onError={onDeviceImageError}

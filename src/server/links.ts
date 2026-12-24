@@ -67,6 +67,9 @@ function subjectOf(post: LinkedPost, devices: CatalogueDevice[]): Subject {
   return subject;
 }
 
+/** The same list, starting somewhere else. Lists that show a few of many use it so that each one gets its turn. */
+const startingAt = <T>(index: number, list: T[]) => (list.length > 0 ? [...list.slice(index % list.length), ...list.slice(0, index % list.length)] : list);
+
 /** Articles worth reading next to a phone: ones that chose it, then ones that name it, then ones about its maker. */
 export function articlesForPhone(device: CatalogueDevice, posts: LinkedPost[], devices: CatalogueDevice[]): LinkedPost[] {
   const family = familyOf(device.brand.name);
@@ -77,16 +80,16 @@ export function articlesForPhone(device: CatalogueDevice, posts: LinkedPost[], d
     if (named.has(device)) return 2;
     return family.test(about) ? 1 : 0;
   };
-  return posts
-    .map((post) => ({ post, points: post.noindex ? 0 : score(post) }))
-    .filter(({ points }) => points > 0)
+  const scored = posts.map((post) => ({ post, points: post.noindex ? 0 : score(post) })).filter(({ points }) => points > 0);
+  return startingAt(devices.indexOf(device), scored)
     .sort((a, b) => b.points - a.points)
     .slice(0, 3)
     .map(({ post }) => post);
 }
 
-/** Articles to read after this one: same category first, then the newest. */
+/** Articles to read after this one: the next ones in its category, then the next of the others. */
 export function articlesAfter(article: { _id: string; category: string }, posts: LinkedPost[]): LinkedPost[] {
-  const others = posts.filter((post) => post._id !== article._id && !post.noindex);
+  const at = posts.findIndex((post) => post._id === article._id);
+  const others = startingAt(at + 1, posts).filter((post) => post._id !== article._id && !post.noindex);
   return [...others.filter((post) => post.category === article.category), ...others.filter((post) => post.category !== article.category)].slice(0, 3);
 }

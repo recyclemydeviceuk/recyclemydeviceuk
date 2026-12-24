@@ -10,6 +10,7 @@ import { Guide, guidePath, GUIDES, GUIDES_UPDATED, GuideSection } from '../seo/g
 import Seo, { Crumb } from '../seo/Seo';
 import { absoluteUrl, SITE_URL } from '../seo/site';
 import NotFound from './NotFound';
+import { picture } from '../data/pictures';
 
 const CRUMBS: Crumb[] = [
   { name: 'Home', path: '/' },
@@ -20,10 +21,8 @@ function GuideCard({ guide }: { guide: Guide }) {
   return (
     <Link to={guidePath(guide.slug)} className="group block">
       <img
-        src={guide.image}
+        {...picture(guide.image, '(min-width: 1024px) 390px, (min-width: 640px) 50vw, 100vw')}
         alt=""
-        width={1000}
-        height={750}
         loading="lazy"
         className="aspect-[4/3] w-full rounded-3xl object-cover"
       />
@@ -162,10 +161,8 @@ export default function GuidePage() {
             </div>
           )}
           <img
-            src={guide.image}
+            {...picture(guide.image, '(min-width: 1024px) 800px, 100vw')}
             alt={guide.imageAlt}
-            width={1200}
-            height={800}
             fetchPriority="high"
             className="mt-8 aspect-[3/2] w-full rounded-4xl object-cover"
           />

@@ -22,6 +22,11 @@
   ],
   "redirects": [
     {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/reviews",
       "destination": "/#reviews",
       "permanent": true
@@ -71,10 +76,6 @@
       "destination": "/app"
     },
     {
-      "source": "/phone/:id",
-      "destination": "/app"
-    },
-    {
       "source": "/sitemap-:name.xml",
       "destination": "/api/sitemap?name=:name"
     },
@@ -89,6 +90,10 @@
     {
       "source": "/sell/:slug",
       "destination": "/api/page?path=/sell/:slug"
+    },
+    {
+      "source": "/phone/:id",
+      "destination": "/api/page?path=/phone/:id"
     },
     {
       "source": "/sell-my-phone/:slug",
@@ -151,7 +156,16 @@
       ]
     },
     {
-      "source": "/(devices|images)/(.*)",
+      "source": "/(devices|fonts|images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(logo|favicon|apple-touch-icon|og-image).png",
       "headers": [
         {
           "key": "Cache-Control",

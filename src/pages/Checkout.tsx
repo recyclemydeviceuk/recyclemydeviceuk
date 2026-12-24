@@ -6,7 +6,7 @@ import Header from '../components/Header';
 import { phonePath } from '../seo/phones';
 import Footer from '../components/Footer';
 import CheckoutEmail from '../components/CheckoutEmail';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { useCart } from '../contexts/CartContext';
 import { orderAPI } from '../services/api';
 import { trackCheckoutStart } from '../services/analytics';
@@ -461,7 +461,7 @@ export default function Checkout() {
                 <div className="mt-4 flex items-center gap-4">
                   <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-2xl bg-white">
                     <img
-                      src={deviceImage(cartItem.deviceImage)}
+                      {...devicePicture(cartItem.deviceImage, '96px')}
                       alt={cartItem.deviceName}
                       className="h-full w-full object-contain"
                       onError={onDeviceImageError}
@@ -494,7 +494,7 @@ export default function Checkout() {
                   <span className="flex min-w-0 items-center gap-2">
                     {cartItem.recyclerLogo && (
                       <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink-200 bg-white">
-                        <img src={cartItem.recyclerLogo} alt="" className="h-full w-full object-contain" />
+                        <img src={cartItem.recyclerLogo} alt="" width={40} height={40} className="h-full w-full object-contain" />
                       </span>
                     )}
                     <span className="truncate font-semibold text-ink-1000">{cartItem.recyclerName}</span>

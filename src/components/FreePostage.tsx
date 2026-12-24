@@ -1,3 +1,4 @@
+import { picture } from '../data/pictures';
 const OPTIONS = [
   {
     image: '/images/home/postage-label.webp',
@@ -34,10 +35,8 @@ export default function FreePostage() {
         {OPTIONS.map(({ image, alt, title, description }) => (
           <div key={title}>
             <img
-              src={image}
+              {...picture(image, '(min-width: 768px) 390px, 100vw')}
               alt={alt}
-              width={1000}
-              height={750}
               loading="lazy"
               className="aspect-[4/3] w-full rounded-3xl object-cover"
             />

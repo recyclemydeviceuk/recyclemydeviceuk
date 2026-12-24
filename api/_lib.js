@@ -13,8 +13,12 @@ const once = (work) => {
 };
 
 /** The React site as code that runs here (src/entry-server.tsx). */
-export const siteCode = once(() => import('../server-build/entry-server.js'));
-export const pageTemplate = once(() => readBuild('template.html'));
+export const siteCode = once(async () => {
+  const code = await import('../server-build/entry-server.js');
+  await code.ready;
+  return code;
+});
+export const pageTemplate = once(async () => JSON.parse(await readBuild('template.json')));
 /** An empty page that the browser fills in by itself. Only needs a file, so it works when nothing else does. */
 export const emptyPage = once(() => readBuild('app.html'));
 const places = once(async () => JSON.parse(await readBuild('places.json')));

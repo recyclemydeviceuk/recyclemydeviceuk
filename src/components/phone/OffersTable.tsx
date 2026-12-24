@@ -109,7 +109,7 @@ export default function OffersTable({ unpriced, offers, bestId, checking, onSell
                   <div className="flex flex-col items-center gap-2 lg:order-1 lg:flex-row lg:gap-3 lg:text-left">
                     <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-ink-200 bg-white lg:h-16 lg:w-16">
                       {recycler.logo ? (
-                        <img src={recycler.logo} alt="" loading="lazy" className="h-full w-full object-contain" />
+                        <img src={recycler.logo} alt="" width={64} height={64} loading="lazy" className="h-full w-full object-contain" />
                       ) : (
                         <span className="text-base font-bold text-ink-1000">{initials(recycler.name)}</span>
                       )}

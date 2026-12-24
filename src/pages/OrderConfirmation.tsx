@@ -4,7 +4,7 @@ import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { Check, Mail, Loader2, AlertCircle, Package, Printer, ArrowRight } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { orderAPI } from '../services/api';
 import Seo from '../seo/Seo';
 
@@ -216,7 +216,7 @@ export default function OrderConfirmation() {
             <div className="mt-6 flex items-center gap-4">
               <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-xl bg-white sm:h-24 sm:w-24">
                 <img
-                  src={deviceImage(device?.image)}
+                  {...devicePicture(device?.image, '96px')}
                   alt={device?.name || 'Device'}
                   className="h-full w-full object-contain"
                   onError={onDeviceImageError}

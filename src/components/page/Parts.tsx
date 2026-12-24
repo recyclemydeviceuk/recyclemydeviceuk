@@ -6,6 +6,7 @@ import { LinkItem } from '../../seo/managed';
 import ArticleImage from '../ArticleImage';
 import { ARTICLE_STYLE } from '../articleStyle';
 import FaqList, { Faq } from '../FaqList';
+import { picture } from '../../data/pictures';
 
 /** Sections that pages share. None of them draw anything when they have nothing to show. */
 
@@ -25,7 +26,7 @@ export function WrittenText({ html, image, imageAlt = '', className = SPACE }: {
   return (
     <section className={`${className} grid grid-cols-1 gap-8 ${html ? 'lg:grid-cols-[1.4fr,1fr] lg:gap-12' : ''}`}>
       {text}
-      <img src={image} alt={imageAlt} loading="lazy" className="w-full self-start rounded-3xl bg-ink-100 object-cover lg:sticky lg:top-28" />
+      <img width={1200} height={800} {...picture(image, '(min-width: 1024px) 500px, 100vw')} alt={imageAlt} loading="lazy" className="w-full self-start rounded-3xl bg-ink-100 object-cover lg:sticky lg:top-28" />
     </section>
   );
 }
@@ -126,7 +127,7 @@ export function GuideLinks({ id, title, guides, className = SPACE }: TitledProps
         {guides.map((guide) => (
           <li key={guide.slug}>
             <Link to={guidePath(guide.slug)} className="group card flex h-full items-center gap-4 p-3 transition-colors hover:border-brand lg:flex-col lg:items-stretch lg:gap-0">
-              <img src={guide.image} alt="" loading="lazy" width={400} height={300} className="h-16 w-20 flex-shrink-0 rounded-xl object-cover lg:aspect-[4/3] lg:h-auto lg:w-full" />
+              <img {...picture(guide.image, '(min-width: 1024px) 280px, 80px')} alt="" loading="lazy" className="h-16 w-20 flex-shrink-0 rounded-xl object-cover lg:aspect-[4/3] lg:h-auto lg:w-full" />
               <span className="text-sm font-semibold leading-snug text-ink-1000 group-hover:text-brand-700 lg:px-1 lg:pb-1 lg:pt-3">{guide.title}</span>
             </Link>
           </li>

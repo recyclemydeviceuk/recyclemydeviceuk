@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 import Header from '../components/Header';
 import PageExtras from '../components/page/PageExtras';
 import PageHeading from '../components/page/PageHeading';
-import { deviceImage, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { offerFacts } from '../data/offer';
 import { COMPLETED, REVALUED } from '../data/orderStatuses';
 import Seo, { Crumb } from '../seo/Seo';
@@ -335,7 +335,7 @@ export default function TrackOrder() {
                 <div className="flex items-center gap-4">
                   <span className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-2xl bg-ink-100">
                     <img
-                      src={deviceImage(order.device.image)}
+                      {...devicePicture(order.device.image, '80px')}
                       alt=""
                       className="h-full w-full object-contain"
                       onError={onDeviceImageError}

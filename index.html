@@ -1,21 +1,35 @@
 <!doctype html>
 <html lang="en-GB">
   <head>
-    <!-- Google tag (Google Tag Manager container GTM-MSZH8VBG) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MSZH8VBG"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#00bf63" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Google tag (Google Tag Manager container GTM-MSZH8VBG). It waits until the page is on screen, or for the first
+         tap or scroll, so it doesn't slow the page down. Anything reported before then is kept and sent. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      (function () {
+        var signs = ['pointerdown', 'keydown', 'scroll'];
+        var started = false;
+        function start() {
+          if (started) return;
+          started = true;
+          signs.forEach(function (sign) { removeEventListener(sign, start); });
+          var tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MSZH8VBG';
+          document.head.appendChild(tag);
+        }
+        signs.forEach(function (sign) { addEventListener(sign, start, { passive: true }); });
+        addEventListener('load', function () { setTimeout(start, 1500); });
+        setTimeout(start, 5000);
+      })();
+    </script>
     <script>
       // The Christmas look on the home page, up to and including 5 January
       if (Date.now() < Date.UTC(2027, 0, 6)) document.documentElement.classList.add('festive');

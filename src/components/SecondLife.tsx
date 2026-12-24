@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { picture } from '../data/pictures';
 
 /** What happens to a phone after it is sold: large photo, smaller photo and a solid green tile. */
 export default function SecondLife() {
@@ -7,10 +8,8 @@ export default function SecondLife() {
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-3 lg:grid-rows-[300px,300px]">
         <div className="relative flex min-h-[520px] items-end overflow-hidden rounded-4xl lg:col-span-2 lg:row-span-2 lg:min-h-0">
           <img
-            src="/images/home/forest.webp"
+            {...picture('/images/home/forest.webp', '(min-width: 1024px) 800px, 200vw')}
             alt="Path winding through a green woodland"
-            width={1800}
-            height={1200}
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -27,10 +26,8 @@ export default function SecondLife() {
 
         <div className="relative min-h-[260px] overflow-hidden rounded-4xl lg:min-h-0">
           <img
-            src="/images/home/phone-repair.webp"
+            {...picture('/images/home/phone-repair.webp', '(min-width: 1024px) 450px, 100vw')}
             alt="Technician repairing an opened phone"
-            width={1200}
-            height={800}
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
           />

@@ -58,7 +58,7 @@ interface CurrentPage {
 const CurrentPageContext = createContext<CurrentPage>({ path: '/', data: null, missing: false, site: null });
 
 // Pages with nothing for search engines, so there is nothing to load for them
-const PRIVATE = /^\/(checkout|counter-offer|order-confirmation|panel|phone|recycler|review|review-recycler)(\/|$)/;
+const PRIVATE = /^\/(checkout|counter-offer|order-confirmation|panel|recycler|review|review-recycler)(\/|$)/;
 const loaded = new Map<string, PageData>();
 const plainPath = (pathname: string) => pathname.replace(/\/+$/, '') || '/';
 

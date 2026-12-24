@@ -13,6 +13,7 @@ export const devData = () => ({
         const name = decodeURIComponent(request.url.split('?')[0]).replace(/\.json$/, '');
         const path = name === '/home' ? '/' : name;
         const [code, api] = await Promise.all([server.ssrLoadModule('/src/entry-server.tsx'), fetchSite(75_000)]);
+        await code.ready;
         const raw = JSON.parse(readFileSync(new URL('../../seo-data/places.json', import.meta.url), 'utf8'));
         const pages = placePages(raw, api.pricing.flatMap(({ pricing }) => pricing.map(({ recycler }) => recycler)).filter((item, at, all) => all.findIndex(({ id }) => id === item.id) === at));
         const site = code.readSite(api, {
@@ -25,7 +26,7 @@ export const devData = () => ({
           response.statusCode = 404;
           return response.end('{}');
         }
-        return response.end(JSON.stringify(page.moved ? { path, moved: page.moved } : code.draw(page, site, '').data));
+        return response.end(JSON.stringify(page.moved ? { path, moved: page.moved } : code.draw(page, site).data));
       } catch (error) {
         console.error(error);
         response.statusCode = 503;

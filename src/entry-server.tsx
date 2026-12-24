@@ -3,9 +3,11 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
 import { CartProvider } from './contexts/CartContext';
+import { PUBLIC_PAGES, publicPageAt } from './pages/publicPages';
 import { HeadContext, headTags, schemaGraph, SeoProps } from './seo/Seo';
 import { PageData, PageDataProvider } from './seo/pageData';
 import { absoluteUrl } from './seo/site';
+import { pageStyles, StyleRule } from './server/pageStyles';
 import { Page, Site, SitemapName, sitemapPages } from './server/site';
 
 // Turns a public page into a finished HTML file. Used by api/page.js for every visit the CDN has no copy for, and by
@@ -15,6 +17,9 @@ export { FOOTER_CITIES, FOOTER_REGIONS } from './data/footerPlaces';
 export { placePath, PLACES_PATH } from './seo/places';
 export { SITE_URL } from './seo/site';
 export { allPaths, articlePage, findPage, readSite } from './server/site';
+
+/** Browsers load each page's code when it is opened. Here they are all needed first, so wait for this before drawing. */
+export const ready = Promise.all(PUBLIC_PAGES.map((page) => page.ready()));
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -54,6 +59,28 @@ function render(path: string, data: PageData | null) {
   return { html, head: tags.join('\n    '), seo };
 }
 
+/** The site's index.html, and its stylesheet in pieces. */
+export interface Template {
+  html: string;
+  styles: StyleRule[];
+  /** The script files each page's code is in, by the page's file name. */
+  scripts: Record<string, string[]>;
+}
+
+/** The rules this page uses go inside it. The stylesheet itself then loads without holding the page up. */
+const withStyles = ({ html, styles }: Template, root: string) =>
+  html.replace(/<link rel="stylesheet"[^>]*>/, (link) =>
+    [
+      `<style>${pageStyles(root, styles)}</style>`,
+      link.replace('>', ` media="print" onload="this.media='all'">`),
+      `<noscript>${link}</noscript>`,
+    ].join('\n    '),
+  );
+
+/** Tells the browser about the page's own code now, instead of when the main script asks for it. */
+const scriptLinks = ({ scripts }: Template, path: string) =>
+  (scripts[publicPageAt(path)?.file || ''] || []).map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`).join('\n    ');
+
 /** Puts a page into the site's index.html. */
 const fill = (template: string, head: string, root: string, data?: PageData) =>
   template
@@ -64,7 +91,7 @@ const fill = (template: string, head: string, root: string, data?: PageData) =>
     );
 
 /** Draws a page. The data saved with it only has the price lists it really shows. */
-export function draw(page: Page, site: Site, template: string) {
+export function draw(page: Page, site: Site, template?: Template) {
   const used = new Set<string>();
   const prices = new Proxy(site.prices, {
     get: (all, id: string) => {
@@ -78,17 +105,18 @@ export function draw(page: Page, site: Site, template: string) {
   const data: PageData = showsPrices
     ? { ...facts, prices: Object.fromEntries([...used].filter((id) => site.prices[id]).map((id) => [id, site.prices[id]])) }
     : facts;
-  return { html: fill(template, head, `<div id="root" data-path="${page.path}">${html}</div>`, data), data, seo, body: html };
+  const finished = template ? fill(withStyles(template, html), [head, scriptLinks(template, page.path)].filter(Boolean).join('\n    '), `<div id="root" data-path="${page.path}">${html}</div>`, data) : '';
+  return { html: finished, data, seo, body: html };
 }
 
 /** The page for an address that doesn't exist. */
-export function drawMissing(template: string, site?: Site) {
+export function drawMissing(template: Template, site?: Site) {
   const { html, head } = render('/404', site ? { path: '/404', site: site.info } : null);
-  return fill(template, head, `<div id="root">${html}</div>`);
+  return fill(withStyles(template, html), head, `<div id="root">${html}</div>`);
 }
 
 /** An empty page that the browser fills in. Used by the basket and the panels. */
-export const drawEmpty = (template: string) => fill(template, '<title>Recycle My Device</title>', '<div id="root"></div>');
+export const drawEmpty = ({ html }: Template) => fill(html, '<title>Recycle My Device</title>', '<div id="root"></div>');
 
 export function sitemapXml(name: SitemapName, site: Site) {
   const rows = sitemapPages(name, site).map(({ path, lastmod, image }) => {

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { deviceImage, onDeviceImageError } from '../../data/deviceImages';
+import { picture } from '../../data/pictures';
 import { BlogPost } from '../../data/blog';
 import { SitePage } from '../../seo/managed';
 import { brandPath } from '../../seo/phones';
@@ -63,10 +64,10 @@ export default function LandingView({ page, phones, prices, recyclers = [], post
           {lead && (
             <div className={page.image ? 'min-h-56' : 'hidden items-center justify-center p-6 lg:flex'}>
               <img
-                src={lead}
                 alt={page.image ? page.imageAlt || '' : phones[0].imageAlt || phones[0].name}
                 width={800}
                 height={800}
+                {...picture(lead, page.image ? '(min-width: 1024px) 540px, 100vw' : '(min-width: 1024px) 320px, 1px')}
                 fetchPriority="high"
                 className={page.image ? 'h-full max-h-80 w-full object-cover lg:max-h-none' : 'h-80 w-80 object-contain'}
                 onError={page.image ? undefined : onDeviceImageError}

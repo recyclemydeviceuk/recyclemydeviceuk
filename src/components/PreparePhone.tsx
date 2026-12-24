@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { picture } from '../data/pictures';
 
 const GUIDES = {
   iPhone: [
@@ -26,10 +27,8 @@ export default function PreparePhone() {
     <section className="bg-ink-100 py-16 sm:py-24" aria-labelledby="prepare-phone">
       <div className="site-container grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <img
-          src="/images/home/phone-reset.webp"
+          {...picture('/images/home/phone-reset.webp', '(min-width: 1024px) 560px, 100vw')}
           alt="A freshly reset phone showing the Hello screen"
-          width={1200}
-          height={1300}
           loading="lazy"
           className="aspect-[4/3] w-full rounded-4xl object-cover lg:aspect-[12/13]"
         />

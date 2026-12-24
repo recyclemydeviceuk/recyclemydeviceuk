@@ -181,6 +181,14 @@ def council_name(admin):
     return name
 
 
+def tidy(name):
+    """Without the "(" or "&" left behind when "Post Office" is taken out of "Kams Newsagent (Post Office counter)"."""
+    name = name.strip(' -,()')
+    if name.count('(') > name.count(')'):
+        name = name[:name.rindex('(')]
+    return re.sub(r'\s+', ' ', name).strip(' -,&(')
+
+
 def load_branches(cache):
     out = []
     for e in json.loads(cached(cache / 'po.json', lambda: overpass('["amenity"="post_office"]')))['elements']:
@@ -193,7 +201,7 @@ def load_branches(cache):
         name = t.get('name') or t.get('branch') or t.get('addr:city') or ''
         if not name or re.search(r'enquiry|sorting|delivery office|mail boxes|\bdhl\b|fedex', name, re.I):
             continue
-        name = re.sub(r'\s*\b(?:sub[ -])?post[ -]office\b\s*', ' ', name, flags=re.I).strip(' -,()') or street
+        name = tidy(re.sub(r'\s*\b(?:sub[ -])?post[ -]office\b\s*', ' ', name, flags=re.I)) or street
         if not name:
             continue
         number = (t.get('addr:housenumber') or '').replace(';', '-')

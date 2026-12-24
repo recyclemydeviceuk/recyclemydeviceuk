@@ -1,21 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import Home from './pages/Home';
-import SellYourPhone from './pages/SellYourPhone';
-import HowItWorks from './pages/HowItWorks';
-import ContactUs from './pages/ContactUs';
-import FAQs from './pages/FAQs';
-import TrackOrder from './pages/TrackOrder';
-import BecomeASeller from './pages/BecomeASeller';
-import SellPage, { OldPhoneAddress } from './pages/SellPage';
-import PlacePage from './pages/PlacePage';
-import GuidePage, { GuidesIndex } from './pages/Guides';
 import NotFound from './pages/NotFound';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsAndConditions from './pages/TermsAndConditions';
-import Blog from './pages/Blog';
-import BlogDetail from './pages/BlogDetail';
-import LandingPage from './pages/LandingPage';
+import { PUBLIC_PAGES } from './pages/publicPages';
 import ScrollToTop from './components/ScrollToTop';
 import { CurrentPageProvider } from './seo/pageData';
 
@@ -67,27 +53,13 @@ function App() {
       <ScrollToTop />
       <Suspense fallback={<div className="min-h-screen bg-white" />}>
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/sell-your-phone" element={<SellYourPhone />} />
-        <Route path="/sell/:slug" element={<SellPage />} />
-        <Route path="/sell-my-phone" element={<PlacePage />} />
-        <Route path="/sell-my-phone/:slug" element={<PlacePage />} />
-        <Route path="/guides" element={<GuidesIndex />} />
-        <Route path="/guides/:slug" element={<GuidePage />} />
-        <Route path="/phone/:id" element={<OldPhoneAddress />} />
+        {PUBLIC_PAGES.map(({ path, Page }) => (
+          <Route key={path} path={path} element={<Page />} />
+        ))}
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/order-confirmation" element={<OrderConfirmation />} />
         <Route path="/review" element={<ReviewRecycler />} />
         <Route path="/review-recycler" element={<ReviewRecycler />} />
-        <Route path="/how-it-works" element={<HowItWorks />} />
-        <Route path="/contact" element={<ContactUs />} />
-        <Route path="/faqs" element={<FAQs />} />
-        <Route path="/track-order" element={<TrackOrder />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogDetail />} />
-        <Route path="/become-a-seller" element={<BecomeASeller />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         <Route path="/counter-offer/:token" element={<CounterOffer />} />
         
         {/* Recycler Routes */}
@@ -136,8 +108,6 @@ function App() {
           <Route path="/panel/utilities" element={<UtilitiesManagement />} />
         </Route>
 
-        {/* Pages made in the panel */}
-        <Route path="/:slug" element={<LandingPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>

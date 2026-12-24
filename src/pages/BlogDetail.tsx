@@ -13,6 +13,7 @@ import { articleFaqs, articleSchema } from '../seo/articleSchema';
 import { faqSchema } from '../seo/managed';
 import { useBuiltPageData, useCurrentPage } from '../seo/pageData';
 import { topPrice } from '../seo/prices';
+import { picture } from '../data/pictures';
 import { blogAPI } from '../services/api';
 import { useLivePrices } from '../services/livePrices';
 
@@ -183,7 +184,9 @@ export default function BlogDetail() {
           <div className="site-container pt-6">
             <div className="overflow-hidden rounded-4xl bg-ink-100">
               <img
-                src={blog.image}
+                width={1200}
+                height={800}
+                {...picture(blog.image, '(min-width: 1240px) 1176px, 100vw')}
                 alt={blog.imageAlt || blog.title}
                 fetchPriority="high"
                 className="h-56 w-full object-cover sm:h-80 md:h-96 lg:h-[28rem]"

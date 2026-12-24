@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import PageHeading from './page/PageHeading';
 import { deviceAPI } from '../services/api';
 import { ApiResult } from '../services/apiTypes';
-import { deviceImage, FALLBACK_DEVICE_IMAGE, onDeviceImageError } from '../data/deviceImages';
+import { devicePicture, heroPicture, onDeviceImageError } from '../data/deviceImages';
 import { phonePath } from '../seo/phones';
 import { payText } from '../data/offer';
 import { offersFor, USUAL_CONDITION } from '../seo/prices';
@@ -175,7 +175,7 @@ export default function Hero({ devices, prices }: HeroProps) {
                   >
                     <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-ink-100">
                       <img
-                        src={deviceImage(device.image)}
+                        {...devicePicture(device.image, '48px')}
                         alt=""
                         className="h-full w-full object-contain"
                         onError={onDeviceImageError}
@@ -219,7 +219,7 @@ export default function Hero({ devices, prices }: HeroProps) {
           <div className="relative flex h-56 w-full items-center justify-center sm:h-80 sm:justify-end lg:h-[500px] lg:items-start lg:pl-24 lg:pt-4">
             {featuredDevice ? (
               <img
-                src={featuredDevice.image || FALLBACK_DEVICE_IMAGE}
+                {...heroPicture(featuredDevice.image, '(min-width: 1024px) 600px, (min-width: 640px) 370px, 305px')}
                 alt={featuredDevice.name}
                 fetchPriority="high"
                 className="h-full w-auto max-w-full object-contain mix-blend-multiply drop-shadow-xl sm:h-[85%] lg:h-[88%]"
@@ -251,7 +251,7 @@ export default function Hero({ devices, prices }: HeroProps) {
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink-200 bg-white">
                       {bestOffer.recycler.logo ? (
-                        <img src={bestOffer.recycler.logo} alt="" className="h-full w-full object-contain" />
+                        <img src={bestOffer.recycler.logo} alt="" width={36} height={36} loading="lazy" className="h-full w-full object-contain" />
                       ) : (
                         <span className="text-xs font-bold text-ink-1000">
                           {bestOffer.recycler.name.substring(0, 2).toUpperCase()}

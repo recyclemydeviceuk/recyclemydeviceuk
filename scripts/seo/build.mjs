@@ -8,12 +8,13 @@
  * Pages aren't saved as files. api/page.js draws them from live data when they are asked for and Vercel's CDN keeps
  * copies, so what is changed in the panel is on the website without another build.
  */
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import { fetchSite } from '../../api/_api.js';
 import { placePages } from './places.mjs';
+import { splitStyles } from './styles.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = join(ROOT, 'dist');
@@ -47,11 +48,20 @@ writeFileSync(
 
 // ---------------------------------------------------------------- 2. Bundles
 
-await build({ root: ROOT, logLevel: 'warn' });
+// Each public page's code is its own file (src/pages/publicPages.tsx). What two or more of them use goes together in one
+// more file, instead of dozens of tiny ones. The panels are left out, because shoppers never open them.
+const forPanels = /\/src\/(pages\/(admin|recycler|Admin)|components\/(panel|recycler)\/)/;
+const shared = (id, { getModuleInfo }) => {
+  if (/\/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) return 'react'; // stays the same between releases
+  if (/\/node_modules\/(lucide-react|axios)\//.test(id)) return 'shared';
+  if (!/\/src\/(components|data|hooks|seo|services)\//.test(id) || forPanels.test(id)) return undefined;
+  return getModuleInfo(id).importers.filter((user) => !forPanels.test(user)).length > 1 ? 'shared' : undefined;
+};
+await build({ root: ROOT, logLevel: 'warn', build: { manifest: 'manifest.json', rollupOptions: { output: { manualChunks: shared } } } });
 await build({
   root: ROOT,
   logLevel: 'warn',
-  build: { ssr: 'src/entry-server.tsx', outDir: SERVER, emptyOutDir: true, copyPublicDir: false },
+  build: { ssr: 'src/entry-server.tsx', outDir: SERVER, emptyOutDir: true, copyPublicDir: false, rollupOptions: { output: { inlineDynamicImports: true } } },
   ssr: { noExternal: true }, // everything in one place, so the function needs no node_modules
   define: { 'process.env.NODE_ENV': '"production"' },
 });
@@ -59,6 +69,7 @@ await build({
 const places = readJson(join(ROOT, 'seo-data/places.json'));
 const recyclers = [...new Map(api.pricing.flatMap(({ pricing }) => pricing.map(({ recycler }) => [recycler.id, recycler]))).values()];
 const code = await import(pathToFileURL(join(SERVER, 'entry-server.js')).href);
+await code.ready;
 const { SITE_URL } = code;
 const placeData = {
   updated: places.updated,
@@ -67,8 +78,27 @@ const placeData = {
 
 const saveForServer = (file, content) => writeFileSync(join(SERVER, file), content);
 // There must be no index.html in dist/: Vercel would send it instead of asking api/page.js for the home page
-renameSync(join(DIST, 'index.html'), join(SERVER, 'template.html'));
-const template = readFileSync(join(SERVER, 'template.html'), 'utf8');
+const html = readFileSync(join(DIST, 'index.html'), 'utf8');
+rmSync(join(DIST, 'index.html'));
+const [, stylesheet] = html.match(/<link rel="stylesheet"[^>]*href="([^"]+)"/);
+
+/** The files a page's code is in, without the ones every page has. */
+const manifest = readJson(join(DIST, 'manifest.json'));
+rmSync(join(DIST, 'manifest.json'));
+const filesOf = (name, seen = new Set()) => {
+  if (seen.has(name)) return seen;
+  seen.add(name);
+  (manifest[name].imports || []).forEach((each) => filesOf(each, seen));
+  return seen;
+};
+const everywhere = filesOf('index.html');
+const scripts = Object.fromEntries(
+  Object.keys(manifest)
+    .filter((name) => /^src\/pages\/\w+\.tsx$/.test(name))
+    .map((name) => [name, [...filesOf(name)].filter((each) => !everywhere.has(each)).map((each) => manifest[each].file)]),
+);
+const template = { html, scripts, styles: splitStyles(readFileSync(join(DIST, stylesheet), 'utf8')) };
+saveForServer('template.json', JSON.stringify(template));
 saveForServer('places.json', JSON.stringify(placeData));
 saveForServer('site.json', JSON.stringify(api));
 saveForServer('app.html', code.drawEmpty(template));

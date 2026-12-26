@@ -85,12 +85,6 @@ export const recyclerAuthService = {
     return response.data;
   },
 
-  // Update profile
-  updateProfile: async (profileData: any) => {
-    const response = await recyclerAuthAPI.put('/auth/recycler/profile', profileData);
-    return response.data;
-  },
-
   // Change password
   changePassword: async (currentPassword: string, newPassword: string) => {
     const response = await recyclerAuthAPI.put('/auth/recycler/change-password', {

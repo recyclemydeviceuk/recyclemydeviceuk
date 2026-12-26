@@ -4,10 +4,8 @@ import { Link } from 'react-router-dom';
 import Badge, { Tone } from '../../components/panel/Badge';
 import CsvButton from '../../components/panel/CsvButton';
 import DataTable, { Column } from '../../components/panel/DataTable';
-import Facts from '../../components/panel/Facts';
 import Field from '../../components/panel/Field';
 import Modal from '../../components/panel/Modal';
-import PartnerTerms from '../../components/panel/PartnerTerms';
 import { useNotice } from '../../components/panel/Notice';
 import PanelPage from '../../components/panel/PanelPage';
 import { OutsideRatingModal, ScoredRecycler, ScoreText } from '../../components/panel/RecyclerScores';
@@ -20,7 +18,7 @@ import { adminAPI } from '../../services/api';
 import { CsvColumn } from '../../utils/csv';
 import { errorText, shortDate, titleCase } from '../../utils/format';
 
-interface Partner extends ScoredRecycler {
+export interface Partner extends ScoredRecycler {
   name: string;
   email: string;
   phone: string;
@@ -95,7 +93,6 @@ function Partners() {
   const notify = useNotice();
   const [status, setStatus] = useState('all');
   const list = usePagedList<Partner>({ load: adminAPI.recyclers.getAll, filters: { status } });
-  const [open, setOpen] = useState<Partner | null>(null);
   const [changing, setChanging] = useState<Partner | null>(null);
   const [scoring, setScoring] = useState<Partner | null>(null);
   const [reason, setReason] = useState('');
@@ -125,9 +122,9 @@ function Partners() {
       render: (row) => (
         <span className="flex items-center gap-3">
           {row.logo && <img src={row.logo} alt="" className="h-10 w-10 flex-shrink-0 rounded-lg border border-ink-200 object-contain" />}
-          <button type="button" onClick={() => setOpen(row)} className="panel-link text-left">
+          <Link to={`/panel/recyclers/edit/${row._id}`} className="panel-link">
             {row.companyName}
-          </button>
+          </Link>
         </span>
       ),
     },
@@ -162,12 +159,18 @@ function Partners() {
     { heading: 'Status', render: (row) => <Badge tone={recyclerTone(row.status)}>{titleCase(row.status)}</Badge> },
     {
       heading: 'Actions',
-      render: (row) =>
-        ['approved', 'suspended'].includes(row.status) && (
-          <button type="button" onClick={() => setChanging(row)} className="panel-link">
-            {row.status === 'suspended' ? 'Reactivate' : 'Suspend'}
-          </button>
-        ),
+      render: (row) => (
+        <span className="flex items-center gap-4">
+          <Link to={`/panel/recyclers/edit/${row._id}`} aria-label={`Edit ${row.companyName}`} className="panel-link">
+            Edit
+          </Link>
+          {['approved', 'suspended'].includes(row.status) && (
+            <button type="button" onClick={() => setChanging(row)} className="panel-link">
+              {row.status === 'suspended' ? 'Reactivate' : 'Suspend'}
+            </button>
+          )}
+        </span>
+      ),
     },
   ];
 
@@ -192,42 +195,6 @@ function Partners() {
         empty={list.search || status !== 'all' ? 'No recyclers match.' : 'No recyclers yet. Approve an application to add one.'}
       />
       <Pagination currentPage={list.page} totalPages={list.pages} totalItems={list.total} itemsPerPage={list.pageSize} onPageChange={list.setPage} />
-
-      {open && (
-        <Modal title={open.companyName} onClose={() => setOpen(null)} wide>
-          <div className="space-y-6">
-            {open.logo && <img src={open.logo} alt={`${open.companyName} logo`} className="h-20 max-w-[220px] object-contain" />}
-            <Facts
-              items={[
-                ['Contact', open.name],
-                ['Email', <a href={`mailto:${open.email}`} className="panel-link">{open.email}</a>],
-                ['Phone number', <a href={`tel:${open.phone}`} className="panel-link">{open.phone}</a>],
-                [
-                  'Website',
-                  open.website && (
-                    <a href={webAddress(open.website)} target="_blank" rel="noopener noreferrer" className="panel-link">
-                      {open.website}
-                    </a>
-                  ),
-                ],
-                ['Address', address(open)],
-                ['Joined', shortDate(open.createdAt)],
-              ]}
-            />
-            {open.businessDescription && <p className="whitespace-pre-line text-sm leading-relaxed text-ink-700">{open.businessDescription}</p>}
-            {open.usps && open.usps.length > 0 && (
-              <ul className="flex flex-wrap gap-2">
-                {open.usps.map((point) => (
-                  <li key={point}>
-                    <Badge tone="green">{point}</Badge>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <PartnerTerms id={open._id} name={open.companyName} />
-          </div>
-        </Modal>
-      )}
 
       {scoring && (
         <OutsideRatingModal

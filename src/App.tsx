@@ -23,6 +23,7 @@ const OrderDetails = lazy(() => import('./pages/admin/OrderDetails'));
 const UtilitiesManagement = lazy(() => import('./pages/admin/UtilitiesManagement'));
 const RecyclerManagement = lazy(() => import('./pages/admin/RecyclerManagement'));
 const RecyclerDetails = lazy(() => import('./pages/admin/RecyclerDetails'));
+const RecyclerEditor = lazy(() => import('./pages/admin/RecyclerEditor'));
 const RecyclerMetrics = lazy(() => import('./pages/admin/RecyclerMetrics'));
 const CustomerManagement = lazy(() => import('./pages/admin/CustomerManagement'));
 const CustomerDetails = lazy(() => import('./pages/admin/CustomerDetails'));
@@ -34,6 +35,7 @@ const RecyclerOTP = lazy(() => import('./pages/recycler/RecyclerOTP'));
 const RecyclerVerifyEmail = lazy(() => import('./pages/recycler/RecyclerVerifyEmail'));
 const RecyclerDashboard = lazy(() => import('./pages/recycler/RecyclerDashboard'));
 const RecyclerOrders = lazy(() => import('./pages/recycler/RecyclerOrders'));
+const RecyclerOrder = lazy(() => import('./pages/recycler/RecyclerOrder'));
 const RecyclerAccounts = lazy(() => import('./pages/recycler/RecyclerAccounts'));
 const RecyclerInvoice = lazy(() => import('./pages/recycler/RecyclerInvoice'));
 const RecyclerTermsPage = lazy(() => import('./pages/recycler/RecyclerTerms'));
@@ -69,6 +71,7 @@ function App() {
         <Route element={<RecyclerArea />}>
           <Route path="/recycler/dashboard" element={<RecyclerDashboard />} />
           <Route path="/recycler/orders" element={<RecyclerOrders />} />
+          <Route path="/recycler/orders/:id" element={<RecyclerOrder />} />
           <Route path="/recycler/accounts" element={<RecyclerAccounts />} />
           <Route path="/recycler/accounts/invoices/:id" element={<RecyclerInvoice />} />
           <Route path="/recycler/terms" element={<RecyclerTermsPage />} />
@@ -92,6 +95,7 @@ function App() {
           <Route path="/panel/devices/edit/:id" element={<DeviceEditor />} />
           <Route path="/panel/recyclers" element={<RecyclerManagement />} />
           <Route path="/panel/recyclers/:id" element={<RecyclerDetails />} />
+          <Route path="/panel/recyclers/edit/:id" element={<RecyclerEditor />} />
           <Route path="/panel/recycler-metrics" element={<RecyclerMetrics />} />
           <Route path="/panel/customers" element={<CustomerManagement />} />
           <Route path="/panel/customers/:id" element={<CustomerDetails />} />

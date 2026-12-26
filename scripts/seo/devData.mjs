@@ -6,6 +6,8 @@ import { placePages } from './places.mjs';
 export const devData = () => ({
   name: 'dev-page-data',
   apply: 'serve',
+  // The router's plain-JavaScript build hides StaticRouter from Vite, so let Vite read the modern one
+  config: () => ({ ssr: { noExternal: ['react-router-dom', 'react-router'], resolve: { conditions: ['module-sync'] } } }),
   configureServer(server) {
     server.middlewares.use('/data', async (request, response) => {
       response.setHeader('Content-Type', 'application/json');

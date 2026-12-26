@@ -1,8 +1,9 @@
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import Badge, { statusTone } from '../../components/panel/Badge';
 import DataTable, { Column } from '../../components/panel/DataTable';
 import Facts from '../../components/panel/Facts';
 import Loading from '../../components/panel/Loading';
+import OrderLink from '../../components/panel/OrderLink';
 import PanelPage from '../../components/panel/PanelPage';
 import StatCard from '../../components/panel/StatCard';
 import { useLoad } from '../../hooks/useLoad';
@@ -29,9 +30,7 @@ const COLUMNS: Column<CustomerOrder>[] = [
   {
     heading: 'Order',
     render: (order) => (
-      <Link to={`/panel/orders/${order.id}`} className="panel-link font-mono">
-        {order.orderNumber}
-      </Link>
+      <OrderLink to={`/panel/orders/${order.id}`} number={order.orderNumber} />
     ),
   },
   { heading: 'Placed', render: (order) => shortDate(order.createdAt), className: 'whitespace-nowrap' },

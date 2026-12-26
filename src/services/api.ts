@@ -244,6 +244,12 @@ export const adminAPI = {
     update: (id: string, recyclerData: any) => 
       api.put(`/admin/recyclers/${id}`, recyclerData),
     
+    saveOffer: (id: string, offer: unknown) => 
+      api.put(`/admin/recyclers/${id}/offer`, offer),
+    
+    publishTerms: (id: string, sections: { heading: string; body: string }[]) => 
+      api.put(`/admin/recyclers/${id}/terms`, { sections }),
+    
     approve: (id: string, notes?: string) => 
       api.put(`/admin/recyclers/${id}/approve`, { notes }),
     
@@ -594,8 +600,9 @@ export const recyclerAPI = {
     get: () => 
       api.get('/recycler/profile'),
     
-    update: (profileData: any) => 
-      api.put('/recycler/profile', profileData),
+    /** The only thing a recycler can change by itself. */
+    setTakingOrders: (isActive: boolean) => 
+      api.put('/recycler/profile', { isActive }),
   },
 
   // Devices
@@ -632,8 +639,6 @@ export const recyclerAPI = {
   // Promises to customers and the recycler's own terms
   terms: {
     get: () => api.get('/recycler/terms'),
-    saveOffer: (offer: unknown) => api.put('/recycler/terms/offer', offer),
-    publish: (sections: { heading: string; body: string }[]) => api.put('/recycler/terms', { sections }),
   },
 
   // Reviews

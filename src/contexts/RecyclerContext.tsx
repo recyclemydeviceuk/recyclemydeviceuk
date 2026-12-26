@@ -24,7 +24,7 @@ interface RecyclerContextType {
   isLoading: boolean;
   error: string | null;
   fetchProfile: () => Promise<void>;
-  updateProfile: (data: Partial<RecyclerProfile>) => Promise<void>;
+  setTakingOrders: (isActive: boolean) => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
 
@@ -72,21 +72,9 @@ export const RecyclerProvider: React.FC<RecyclerProviderProps> = ({ children }) 
     await fetchProfile();
   };
 
-  const updateProfile = async (data: Partial<RecyclerProfile>) => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const response = await recyclerAPI.profile.update(data);
-      if (response?.data) {
-        setProfile(response.data);
-      }
-    } catch (err: any) {
-      console.error('Error updating recycler profile:', err);
-      setError(err.message || 'Failed to update profile');
-      throw err;
-    } finally {
-      setIsLoading(false);
-    }
+  const setTakingOrders = async (isActive: boolean) => {
+    await recyclerAPI.profile.setTakingOrders(isActive);
+    setProfile((current) => current && { ...current, isActive });
   };
 
   useEffect(() => {
@@ -110,7 +98,7 @@ export const RecyclerProvider: React.FC<RecyclerProviderProps> = ({ children }) 
         isLoading,
         error,
         fetchProfile,
-        updateProfile,
+        setTakingOrders,
         refreshProfile,
       }}
     >

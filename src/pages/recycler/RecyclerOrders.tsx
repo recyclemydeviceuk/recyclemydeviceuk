@@ -1,14 +1,15 @@
+import { ExternalLink } from 'lucide-react';
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import Pagination from '../../components/Pagination';
 import Badge, { SentBadge, statusTone } from '../../components/panel/Badge';
 import CsvButton from '../../components/panel/CsvButton';
 import DataTable, { Column } from '../../components/panel/DataTable';
 import { ConfirmModal } from '../../components/panel/Modal';
 import { useNotice } from '../../components/panel/Notice';
+import OrderLink from '../../components/panel/OrderLink';
 import PanelPage from '../../components/panel/PanelPage';
 import SearchBox from '../../components/panel/SearchBox';
-import OrderModal from '../../components/recycler/OrderModal';
 import {
   OFFER_LABELS,
   orderCsv,
@@ -18,6 +19,7 @@ import {
   statusLabel,
 } from '../../components/recycler/orders';
 import { emailsCustomer, ONE_AT_A_TIME, StatusOption } from '../../data/orderStatuses';
+import { useComeBack } from '../../hooks/useComeBack';
 import { useLoad } from '../../hooks/useLoad';
 import { usePagedList } from '../../hooks/usePagedList';
 import { recyclerAPI } from '../../services/api';
@@ -25,7 +27,7 @@ import { errorText, money, shortDate } from '../../utils/format';
 
 export default function RecyclerOrders() {
   const notify = useNotice();
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const [status, setStatus] = useState('all');
   const [payment, setPayment] = useState('all');
   const [selected, setSelected] = useState<string[]>([]);
@@ -40,13 +42,12 @@ export default function RecyclerOrders() {
 
   // Only orders still on screen can be changed together
   const picked = selected.filter((id) => list.items.some((order) => order._id === id));
-  const openId = params.get('order');
-  const open = (id: string) => setParams({ order: id });
 
   const refresh = () => {
     list.reload();
     reloadCounts();
   };
+  useComeBack(refresh);
 
   const updatePicked = async () => {
     setSaving(true);
@@ -70,9 +71,7 @@ export default function RecyclerOrders() {
       className: 'whitespace-nowrap',
       render: (order) => (
         <>
-          <button type="button" onClick={() => open(order._id)} className="panel-link font-mono">
-            {order.orderNumber}
-          </button>
+          <OrderLink to={`/recycler/orders/${order._id}`} number={order.orderNumber} />
           <span className="block text-xs text-ink-500">{shortDate(order.createdAt)}</span>
         </>
       ),
@@ -128,9 +127,10 @@ export default function RecyclerOrders() {
       heading: 'Details',
       right: true,
       render: (order) => (
-        <button type="button" onClick={() => open(order._id)} aria-label={`Open order ${order.orderNumber}`} className="panel-btn panel-btn-outline">
+        <OrderLink to={`/recycler/orders/${order._id}`} number={order.orderNumber} className="panel-btn panel-btn-outline">
           Open
-        </button>
+          <ExternalLink aria-hidden="true" className="h-4 w-4" />
+        </OrderLink>
       ),
     },
   ];
@@ -143,6 +143,10 @@ export default function RecyclerOrders() {
       .map(({ name }) => ({ name, label: statusLabel(statuses, name), count: countOf(name) }))
       .filter(({ name, count }) => count > 0 || name === status),
   ];
+
+  // Orders used to open on top of this list
+  const oldLink = params.get('order');
+  if (oldLink) return <Navigate to={`/recycler/orders/${encodeURIComponent(oldLink)}`} replace />;
 
   return (
     <>
@@ -216,7 +220,6 @@ export default function RecyclerOrders() {
           The new status will be <strong>{statusLabel(statuses, newStatus)}</strong>.{emailsCustomer(statuses, newStatus) && ' Each customer gets an email about it.'}
         </ConfirmModal>
       )}
-      {openId && <OrderModal id={openId} statuses={statuses} payments={payments} onClose={() => setParams({})} onChanged={refresh} />}
     </>
   );
 }

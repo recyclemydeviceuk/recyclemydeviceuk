@@ -8,10 +8,12 @@ interface RecyclerTermsViewProps {
   terms: RecyclerTerms | null;
   /** Our wording, for the conditions the recycler hasn't described. */
   conditions?: ConditionMeanings;
+  /** Also show the conditions when the recycler uses our wording for all of them. */
+  everyCondition?: boolean;
 }
 
 /** A recycler's promises and terms, as customers read them. */
-export default function RecyclerTermsView({ name, offer, terms, conditions }: RecyclerTermsViewProps) {
+export default function RecyclerTermsView({ name, offer, terms, conditions, everyCondition = false }: RecyclerTermsViewProps) {
   const facts = [...offerFacts(offer), ['Postage', postageText(offer)] as [string, string]];
   return (
     <div className="space-y-6">
@@ -24,7 +26,7 @@ export default function RecyclerTermsView({ name, offer, terms, conditions }: Re
         ))}
       </dl>
 
-      {offer?.conditions && Object.keys(offer.conditions).length > 0 && (
+      {(everyCondition || Object.values(offer?.conditions || {}).some(Boolean)) && (
         <section>
           <h3 className="font-bold text-ink-1000">How {name} grades phones</h3>
           <dl className="mt-2 space-y-3 text-sm leading-relaxed">
@@ -50,7 +52,7 @@ export default function RecyclerTermsView({ name, offer, terms, conditions }: Re
           ))}
           <p className="border-t border-ink-200 pt-4 text-xs text-ink-500">
             {name}’s terms, version {terms.version}, updated{' '}
-            {new Date(terms.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. {name} buys your phone, not
+            {new Date(terms.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })}. {name} buys your phone, not
             Recycle My Device. Our{' '}
             <Link to="/terms-and-conditions" className="underline underline-offset-2">
               terms of use

@@ -1,16 +1,14 @@
-import { Banknote, PackageCheck, PoundSterling, Send, ShoppingBag } from 'lucide-react';
+import { Banknote, PackageCheck, PoundSterling, ShoppingBag } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ApiResult } from '../../services/apiTypes';
 import { CsvColumn } from '../../utils/csv';
 import { errorText, money, monthName, shortDate, titleCase } from '../../utils/format';
-import { SentBadge } from './Badge';
 import CsvButton from './CsvButton';
 import DataTable, { Column } from './DataTable';
 import StatCard from './StatCard';
 
 export interface Totals {
   ordersReceived: number;
-  customersSent: number;
   phonesReceived: number;
   completed: number;
   paidOut: number;
@@ -41,7 +39,6 @@ export interface AccountOrder {
   condition: string;
   status: string;
   amount: number;
-  customerSent: '' | 'yes' | 'no';
   placedAt: string;
   receivedAt: string | null;
   completedAt: string | null;
@@ -50,7 +47,6 @@ export interface AccountOrder {
 
 const TOTAL_COLUMNS: CsvColumn<Totals>[] = [
   ['Orders received', (row) => row.ordersReceived],
-  ['Customers who said they posted', (row) => row.customersSent],
   ['Phones received', (row) => row.phonesReceived],
   ['Completed', (row) => row.completed],
   ['Paid to customers (£)', (row) => row.paidOut.toFixed(2)],
@@ -66,7 +62,6 @@ const orderColumns = (admin: boolean, showFees: boolean): CsvColumn<AccountOrder
   ['Condition', (order) => titleCase(order.condition)],
   ['Status', (order) => order.status],
   ['Price (£)', (order) => order.amount.toFixed(2)],
-  ['Customer posted it', (order) => order.customerSent],
   ['Order placed', (order) => shortDate(order.placedAt)],
   ['Phone received', (order) => shortDate(order.receivedAt)],
   ['Completed', (order) => shortDate(order.completedAt)],
@@ -122,7 +117,6 @@ export default function Accounts({ months, admin = false, showFees, loadOrders }
       ),
     },
     { heading: 'Orders received', render: (row) => row.ordersReceived, right: true },
-    { heading: 'Customer posted', render: (row) => row.customersSent, right: true },
     { heading: 'Phones received', render: (row) => row.phonesReceived, right: true },
     { heading: 'Completed', render: (row) => row.completed, right: true },
     { heading: 'Paid to customers', render: (row) => money(row.paidOut), right: true },
@@ -143,7 +137,6 @@ export default function Accounts({ months, admin = false, showFees, loadOrders }
       ),
     },
     { heading: 'Placed', render: (order) => shortDate(order.placedAt), className: 'whitespace-nowrap' },
-    { heading: 'Customer posted', render: (order) => <SentBadge answer={order.customerSent || undefined} /> },
     { heading: 'Received', render: (order) => shortDate(order.receivedAt) || 'Not yet', className: 'whitespace-nowrap' },
     { heading: 'Completed', render: (order) => shortDate(order.completedAt) || 'Not yet', className: 'whitespace-nowrap' },
     { heading: 'Price', render: (order) => money(order.amount), right: true },
@@ -188,9 +181,8 @@ export default function Accounts({ months, admin = false, showFees, loadOrders }
         </div>
       </div>
 
-      <div className={`grid gap-4 sm:grid-cols-2 ${showFees ? 'xl:grid-cols-5' : 'xl:grid-cols-4'}`}>
+      <div className={`grid gap-4 sm:grid-cols-2 ${showFees ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}`}>
         <StatCard icon={ShoppingBag} label="Orders received" value={totals.ordersReceived} hint="Placed this month" />
-        <StatCard icon={Send} label="Customer posted" value={totals.customersSent} hint="Said yes on the tracking page" />
         <StatCard icon={PackageCheck} label="Phones received" value={totals.phonesReceived} hint="Arrived this month" />
         <StatCard icon={Banknote} label="Paid to customers" value={money(totals.paidOut)} hint={`${totals.completed} completed`} />
         {showFees && (

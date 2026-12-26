@@ -2,15 +2,17 @@ interface SwitchProps {
   on: boolean;
   onChange: (on: boolean) => void;
   label: string;
+  disabled?: boolean;
 }
 
-export default function Switch({ on, onChange, label }: SwitchProps) {
+export default function Switch({ on, onChange, label, disabled }: SwitchProps) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={on}
       aria-label={label}
+      disabled={disabled}
       onClick={() => onChange(!on)}
       className={`relative h-7 w-12 flex-shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 disabled:opacity-60 ${
         on ? 'bg-brand' : 'bg-ink-300'

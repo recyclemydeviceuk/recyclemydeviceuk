@@ -71,6 +71,15 @@ export interface RecyclerTerms {
   sections: TermsSection[];
 }
 
+/** Everything both panels load about one recycler's promises and terms. */
+export interface SavedTerms {
+  offer: RecyclerOffer;
+  terms: RecyclerTerms | null;
+  /** Our wording for each condition, from the admin. */
+  conditions?: ConditionMeanings;
+  history: { version: number; publishedAt: string }[];
+}
+
 /** "Paid same day", "Paid in 3 days" */
 export const paidLabel = (period?: PayPeriod) => {
   if (!period || !PAY_PERIODS[period]) return '';

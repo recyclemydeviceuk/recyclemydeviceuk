@@ -1,12 +1,12 @@
 import { Check, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import Badge, { Tone } from '../../components/panel/Badge';
 import CsvButton from '../../components/panel/CsvButton';
 import Loading from '../../components/panel/Loading';
 import DataTable, { Column } from '../../components/panel/DataTable';
 import { ConfirmModal } from '../../components/panel/Modal';
 import { useNotice } from '../../components/panel/Notice';
+import OrderLink from '../../components/panel/OrderLink';
 import PanelPage from '../../components/panel/PanelPage';
 import { OutsideRatingModal, ScoredRecycler, ScoreText } from '../../components/panel/RecyclerScores';
 import SearchBox from '../../components/panel/SearchBox';
@@ -211,9 +211,7 @@ export default function AdminReviews() {
                   <p className="text-sm text-ink-600">
                     {order ? (
                       <>
-                        <Link to={`/panel/orders/${order._id}`} className="panel-link font-mono">
-                          {order.orderNumber}
-                        </Link>{' '}
+                        <OrderLink to={`/panel/orders/${order._id}`} number={order.orderNumber} />{' '}
                         {[order.deviceName, order.storage, titleCase(order.deviceCondition), order.amount && money(order.amount)].filter(Boolean).join(', ')}
                       </>
                     ) : (

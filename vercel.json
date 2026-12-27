@@ -20,6 +20,66 @@
       "schedule": "15 9 * * *"
     }
   ],
+  "routes": [
+    {
+      "src": "/robot-check-test",
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "/robot-check-test",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(sqlmap|[Nn]ikto|[Nn]uclei|[Ww][Pp][Ss]can|zgrab|masscan|gobuster|[Dd]ir[Bb]uster|[Aa]cunetix).*"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "/robot-check-test",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(HeadlessChrome|PhantomJS|[Ss]elenium|[Ss]crapy|python-requests|Python-urllib|python-httpx|aiohttp|libwww-perl|Go-http-client).*"
+        }
+      ],
+      "mitigate": {
+        "action": "challenge"
+      }
+    },
+    {
+      "src": "/robot-check-test",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "IN"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*([Gg]oogle|[Bb]ing|BingPreview|msnbot|AdIdxBot|DuckDuck|[Aa]pplebot|Slurp|Yandex).*"
+        }
+      ],
+      "mitigate": {
+        "action": "challenge"
+      }
+    }
+  ],
   "redirects": [
     {
       "source": "/home",
@@ -113,6 +173,23 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
     {
       "source": "/(checkout|order-confirmation|review|review-recycler|app)",
       "headers": [

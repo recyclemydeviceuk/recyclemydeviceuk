@@ -17,7 +17,7 @@
         var signs = ['pointerdown', 'keydown', 'scroll'];
         var started = false;
         function start() {
-          if (started) return;
+          if (started || navigator.webdriver) return; // robots driving a browser are not visitors
           started = true;
           signs.forEach(function (sign) { removeEventListener(sign, start); });
           var tag = document.createElement('script');

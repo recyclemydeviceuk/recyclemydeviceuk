@@ -22,7 +22,7 @@
   ],
   "routes": [
     {
-      "src": "/robot-check-test",
+      "src": "/(?!robots\\.txt|sitemap)(.*)",
       "missing": [
         {
           "type": "header",
@@ -34,7 +34,7 @@
       }
     },
     {
-      "src": "/robot-check-test",
+      "src": "/(?!robots\\.txt|sitemap)(.*)",
       "has": [
         {
           "type": "header",
@@ -47,7 +47,7 @@
       }
     },
     {
-      "src": "/robot-check-test",
+      "src": "/(?!robots\\.txt|sitemap)(.*)",
       "has": [
         {
           "type": "header",
@@ -60,12 +60,12 @@
       }
     },
     {
-      "src": "/robot-check-test",
+      "src": "/(?!robots\\.txt|sitemap)(.*)",
       "has": [
         {
           "type": "header",
           "key": "x-vercel-ip-country",
-          "value": "IN"
+          "value": "CN"
         }
       ],
       "missing": [

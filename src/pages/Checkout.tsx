@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import { phonePath } from '../seo/phones';
 import Footer from '../components/Footer';
 import CheckoutEmail from '../components/CheckoutEmail';
+import PostageNotes from '../components/PostageNotes';
 import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { useCart } from '../contexts/CartContext';
 import { orderAPI } from '../services/api';
@@ -230,13 +231,13 @@ export default function Checkout() {
       value: 'print_label' as const,
       icon: Printer,
       title: 'Print our label',
-      text: "We'll email you a free prepaid label to print at home",
+      text: 'We’ll email you a free prepaid label within 24 hours',
     },
     {
       value: 'send_pack' as const,
       icon: Package,
       title: 'Send me a postage pack',
-      text: "We'll post you a free prepaid packaging kit",
+      text: 'We’ll dispatch your free pack the next working day',
     },
   ].filter(({ value }) => (value === 'print_label' ? labelOk : packOk));
   const facts = offerFacts(offer);
@@ -275,7 +276,7 @@ export default function Checkout() {
           </button>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr),400px] lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr),400px] lg:gap-12">
           <div className="order-2 space-y-10 lg:order-1">
             {error && (
               <div ref={errorRef} className="rounded-2xl border border-red-200 bg-red-50 p-4" role="alert">
@@ -416,6 +417,7 @@ export default function Checkout() {
                       );
                     })}
                   </div>
+                  <PostageNotes title="Posting your phone" lines={['dropOff', 'cover', 'moreCover']} className="mt-4" />
                 </section>
 
                 <div className="border-t border-ink-200 pt-8">

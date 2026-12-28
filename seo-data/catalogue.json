@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-28",
  "devices": [
   {
    "_id": "6b19aaedf219dd5ca67b5741",
@@ -615,8 +615,23 @@
     "Working",
     "Broken"
    ],
-   "updatedAt": "2026-12-11T19:44:08.602Z",
-   "slug": "iphone-16-pro"
+   "updatedAt": "2026-12-27T16:32:16.612Z",
+   "slug": "iphone-16-pro",
+   "content": "<h2>Sell your iPhone 16 Pro for the best price</h2><p>Looking to sell your iPhone 16 Pro? Recycle My Device helps you compare offers from verified UK phone recyclers in one place. Choose your storage capacity and phone condition to see available prices and find an offer that suits you.</p><h2>How much is my iPhone 16 Pro worth?</h2><p>The value of your iPhone 16 Pro depends on its storage capacity and condition. A new or fully working phone will generally attract a higher offer than a damaged device. Compare the latest available prices above to see what recyclers are offering.</p><h2>Can I sell my iPhone 16 Pro if it is damaged?</h2><p>Yes. You can compare offers for broken iPhone 16 Pro devices too. Select the broken condition to see the available recycling prices. Always describe your phone's condition accurately before accepting an offer.</p><h2>Why compare iPhone 16 Pro recycling offers?</h2><ul><li><p>Compare offers from verified UK recyclers.</p></li><li><p>Check prices for different storage capacities.</p></li><li><p>Find options for new, working and broken phones.</p></li><li><p>Get free postage with every offer.</p></li><li><p>Choose the recycler and payment option that suit you.</p></li></ul><p></p>",
+   "faqs": [],
+   "gallery": [],
+   "heading": "",
+   "imageAlt": "",
+   "links": [],
+   "oldSlugs": [],
+   "related": [],
+   "seo": {
+    "title": "",
+    "description": "See what your iPhone 16 Pro is worth today. Compare offers for 128GB to 1TB, in any condition, with free postage.",
+    "canonical": "",
+    "noindex": false
+   },
+   "specs": []
   },
   {
    "_id": "6b19aaedf219dd5ca67b5726",
@@ -1763,7 +1778,7 @@
    "featured": false,
    "readTime": 5,
    "publishedAt": "2026-12-19T10:02:10.116Z",
-   "updatedAt": "2026-12-23T14:34:20.640Z"
+   "updatedAt": "2026-12-28T06:36:34.101Z"
   },
   {
    "_id": "6b26578b7669a9905ffb6d19",
@@ -2074,12 +2089,12 @@
   },
   {
    "question": "How do I send my phone?",
-   "answer": "After completing your order, you'll receive a FREE prepaid shipping label by email. Print it out, pack your phone securely (we recommend bubble wrap), attach the label, and drop it off at any Royal Mail location or collection point. Keep your proof of postage!",
+   "answer": "After you order, we'll email you a free prepaid label within 24 hours. If you asked for a postage pack, we'll dispatch it the next working day. Pack your phone securely (we recommend bubble wrap), then take it to your nearest Post Office and get a Proof of Postage receipt. Keep the receipt until you've been paid.",
    "category": "Selling Process"
   },
   {
    "question": "Is postage really free?",
-   "answer": "Yes! All orders include a free prepaid Royal Mail shipping label. You don't pay anything to send your device. Just print the label and drop it off.",
+   "answer": "Yes! Every order includes a free prepaid Royal Mail label or postage pack, sent by Tracked 24 Returns. If you need more than the £150 of cover this comes with, you can use Royal Mail Special Delivery instead. Any additional postage costs will be your responsibility.",
    "category": "Selling Process"
   },
   {
@@ -2144,7 +2159,7 @@
   },
   {
    "question": "What if my phone gets lost in the post?",
-   "answer": "All shipments are tracked. If your device doesn't arrive, contact us with your tracking number and proof of postage. We'll work with Royal Mail and the buyer to resolve the issue. That's why keeping your receipt is important!",
+   "answer": "Contact us with your tracking number and Proof of Postage receipt, and we'll work with Royal Mail and the buyer to resolve it. Your device will be covered for up to £150, subject to Royal Mail's approval of any compensation claim. Devices valued over £750 sent using our free Tracked 24 Returns service are not eligible for compensation in cases of loss, damage or misdelivery. If you need more cover, please use Royal Mail Special Delivery. Any additional postage costs will be your responsibility.",
    "category": "Problems & Returns"
   },
   {
@@ -2187,6 +2202,180 @@
    },
    "publishedAt": "2026-12-23T21:10:45.996Z",
    "updatedAt": "2026-12-23T21:11:39.178Z"
+  },
+  {
+   "kind": "existing",
+   "path": "/sell-your-phone",
+   "oldPaths": [],
+   "name": "Sell Your Phone",
+   "template": "existing",
+   "heading": "Sell Your Phone",
+   "intro": "",
+   "content": "<h2>Sell My Phone Online in the UK</h2><p>Looking to sell your phone? RecycleMyDevice helps you compare available mobile phone recycling offers from participating UK recyclers in one place.</p><p>Whether you have an Apple iPhone or Samsung Galaxy, find your phone model in our catalogue, select its storage capacity and condition, and compare the available offers.</p><h2>How to Sell Your Phone</h2><ol><li><p><strong>Find your phone:</strong> Search for your iPhone or Samsung model in our catalogue.</p></li><li><p><strong>Select the condition:</strong> Choose the correct storage capacity and describe your phone's condition accurately.</p></li><li><p><strong>Compare offers:</strong> Review the available prices from participating recyclers.</p></li><li><p><strong>Choose a recycler:</strong> Check the offer, postage arrangements and payment information.</p></li><li><p><strong>Send your phone:</strong> Follow the selected recycler's instructions.</p></li></ol><h2>Why Compare Phone Recycling Offers?</h2><p>Different recyclers may offer different prices for the same phone. Comparing offers helps you see your available options before deciding where to sell.</p><p>You can compare offers for different phone models, storage capacities and conditions, including selected broken devices.</p><h2>Can I Sell a Broken Phone?</h2><p>Some participating recyclers accept phones with cracked screens, damaged bodies or other faults. Offers and acceptance requirements vary, so select your phone's condition carefully and check the recycler's terms before sending it.</p><h2>How Much Is My Phone Worth?</h2><p>Your phone's value depends on its model, storage capacity, condition and the offers available from participating recyclers. Select your device above to see the latest available prices.</p>",
+   "image": "",
+   "imageAlt": "",
+   "blocks": [],
+   "phones": [],
+   "faqs": [
+    {
+     "question": "Where can I sell my phone in the UK?",
+     "answer": "You can compare available offers from participating UK phone recyclers on RecycleMyDevice. Find your phone model, select its condition and review the available prices."
+    },
+    {
+     "question": "Can I sell a broken phone?",
+     "answer": "Some participating recyclers accept broken phones, including devices with cracked screens or other faults. Check the condition requirements for each offer before choosing a recycler."
+    },
+    {
+     "question": "How much is my old phone worth?",
+     "answer": "The value depends on your phone model, storage capacity, condition and the prices offered by participating recyclers. Select your phone to compare available offers."
+    }
+   ],
+   "links": [
+    {
+     "label": "Sell iPhone",
+     "url": "/sell/iphone"
+    },
+    {
+     "label": "Sell Samsung Galaxy",
+     "url": "/sell/samsung-galaxy"
+    },
+    {
+     "label": "How It Works",
+     "url": "/how-it-works"
+    },
+    {
+     "label": "FAQs",
+     "url": "/faqs"
+    }
+   ],
+   "seo": {
+    "title": "Sell My Phone UK – Compare Phone Recycling Offers",
+    "description": "Compare phone recycling offers in the UK. Find your iPhone or Samsung model, check prices for different conditions and choose a participating recycler.",
+    "canonical": "",
+    "noindex": false
+   },
+   "publishedAt": "2026-12-27T16:04:41.476Z",
+   "updatedAt": "2026-12-27T16:09:23.769Z"
+  },
+  {
+   "kind": "existing",
+   "path": "/sell/samsung-galaxy-s26-series",
+   "oldPaths": [],
+   "name": "Sell Samsung Galaxy S26 series",
+   "template": "existing",
+   "heading": "",
+   "intro": "",
+   "content": "<h2>Which Samsung Galaxy S26 model are you selling?</h2><p>The Galaxy S26 family includes several models, and they don't all have the same resale value. The FE, standard S26, S26 Plus and S26 Ultra appeal to different buyers, so recycling offers can vary considerably between them.</p><p>Start by selecting the exact model you own. If you have the Ultra, for example, don't choose the standard S26 by mistake. The model name makes a real difference when recyclers calculate an offer.</p><h2>Before choosing a recycling offer</h2><p>Take a moment to check three things:</p><ul><li><p><strong>Exact model:</strong> Confirm whether yours is the S26 FE, S26, S26 Plus or S26 Ultra.</p></li><li><p><strong>Storage:</strong> Check the storage capacity in your phone settings.</p></li><li><p><strong>Condition:</strong> Be honest about scratches, screen damage, faults and other problems when selecting an offer.</p></li></ul><p>Giving the correct details helps avoid problems when the recycler receives and checks your phone.</p><h2>Compare the S26 family in one place</h2><p>You don't have to visit several recycling websites individually. Recycle My Device brings participating UK recycler offers together so you can compare the available options for your Galaxy S26 model.</p><p>Choose the offer that suits you, check the recycler's terms and follow the instructions provided for sending your device. Every order comes with free postage.</p>",
+   "image": "",
+   "imageAlt": "",
+   "blocks": [],
+   "phones": [],
+   "faqs": [],
+   "links": [],
+   "seo": {
+    "title": "",
+    "description": "Compare recycling values across the Samsung Galaxy S26 family. See how offers differ between the FE, standard, Plus and Ultra models, and find out which recyclers are interested in your device.",
+    "canonical": "",
+    "noindex": false
+   },
+   "publishedAt": "2026-12-27T16:47:03.580Z",
+   "updatedAt": "2026-12-27T16:51:44.972Z"
+  },
+  {
+   "kind": "existing",
+   "path": "/sell/samsung-galaxy-s25-series",
+   "oldPaths": [],
+   "name": "Sell Samsung Galaxy S25 series",
+   "template": "existing",
+   "heading": "",
+   "intro": "",
+   "content": "<h2>Compare Samsung Galaxy S25 series trade-in prices</h2><p>The Samsung Galaxy S25 range includes five models: Galaxy S25 FE, S25 Edge, S25, S25 Plus and S25 Ultra. Each model can attract a different recycling offer, so it's worth checking the exact phone before choosing a recycler.</p><p>Our comparison brings participating UK recyclers' offers together, helping you compare prices for different storage capacities and phone conditions.</p><h2>Does the condition of my Galaxy S25 affect its value?</h2><p>Yes. Recyclers usually offer different prices depending on whether your phone is new, working or broken.</p><ul><li><p><strong>New:</strong> The phone is unused and in excellent condition.</p></li><li><p><strong>Working:</strong> The phone works properly and has no significant physical damage.</p></li><li><p><strong>Broken:</strong> The phone has damage or a fault but meets the recycler's acceptance requirements.</p></li></ul><p>Always check the individual recycler's condition criteria before sending your device.</p><h2>How do I get the best offer for my Galaxy S25?</h2><ol><li><p>Select your exact Galaxy S25 model.</p></li><li><p>Choose its storage capacity.</p></li><li><p>Select the condition that accurately describes your phone.</p></li><li><p>Compare the available recycler offers.</p></li><li><p>Check the postage, payment and device-checking terms before accepting an offer.</p></li></ol><p>Remember that the final payment may depend on the recycler's inspection of your phone.</p>",
+   "image": "",
+   "imageAlt": "",
+   "blocks": [],
+   "phones": [],
+   "faqs": [],
+   "links": [],
+   "seo": {
+    "title": "",
+    "description": "",
+    "canonical": "",
+    "noindex": false
+   },
+   "publishedAt": "2026-12-27T17:39:44.976Z",
+   "updatedAt": "2026-12-27T17:39:44.977Z"
+  },
+  {
+   "kind": "existing",
+   "path": "/sell/samsung-galaxy-s24-series",
+   "oldPaths": [],
+   "name": "Sell Samsung Galaxy S24 series",
+   "template": "existing",
+   "heading": "",
+   "intro": "",
+   "content": "<h2>Which Galaxy S24 should you select?</h2><p>The Galaxy S24 FE, S24, S24 Plus and S24 Ultra are listed separately because each has its own recycling offers. If you have the S24 Ultra, for example, make sure you select that model rather than the standard S24. The two devices have different offers in the comparison.</p><h2>What if your Galaxy S24 has a fault?</h2><p>A damaged Galaxy S24 may still be eligible for recycling. The available broken-device prices in the comparison give you a starting point, but acceptance depends on the individual recycler's rules.</p><p>Be accurate when describing the fault, whether it affects the screen, battery, buttons or another part of the phone. Check the recycler's conditions before accepting the quote.</p><h2>Check the offer before sending your Galaxy S24</h2><p>Once you've found a suitable price, open the recycler's offer and read its terms. Check how it defines the phone's condition, whether any faults affect the quote and how payment is handled after inspection.</p><p>Taking a little time to check these details helps you choose an offer based on what you can actually expect, rather than the highest headline figure alone.</p>",
+   "image": "",
+   "imageAlt": "",
+   "blocks": [],
+   "phones": [],
+   "faqs": [],
+   "links": [],
+   "seo": {
+    "title": "",
+    "description": "",
+    "canonical": "",
+    "noindex": false
+   },
+   "publishedAt": "2026-12-27T17:44:06.678Z",
+   "updatedAt": "2026-12-27T17:49:40.268Z"
+  },
+  {
+   "kind": "existing",
+   "path": "/sell/samsung-galaxy-s23-series",
+   "oldPaths": [],
+   "name": "Sell Samsung Galaxy S23 series",
+   "template": "existing",
+   "heading": "",
+   "intro": "",
+   "content": "<h2><br />Is your Samsung Galaxy S23 still worth selling?</h2><p>If you're looking to sell your Samsung Galaxy S23, compare current UK phone recycling offers to see what different recyclers may pay for your model.<br /><br />An older phone doesn't automatically become worthless. The Galaxy S23 range includes the S23, S23 Plus, S23 Ultra and S23 FE, and each has its own recycling offers.</p><p>If you've upgraded to a newer Samsung or have an S23 sitting unused at home, comparing current offers can help you decide whether to sell it rather than leave it in a drawer.</p><h2>What happens if your Galaxy S23 is damaged?</h2><p>A damaged phone may still have recycling value. The offers shown for broken devices give you a way to compare potential returns, but each recycler has its own acceptance rules.</p><p>Before choosing an offer, check whether the recycler accepts your particular fault. Be especially clear about screen damage, charging problems, battery faults or a phone that won't switch on. Never describe a damaged device as fully working just to obtain a higher quote.</p><h2>Selling your Galaxy S23 after upgrading</h2><p>If you've moved to a newer Galaxy, remember to prepare your old S23 before sending it away. Back up anything you want to keep, sign out of your Samsung and Google accounts, remove your screen lock and factory-reset the device.</p><p>You can then compare the available recycler offers above and choose the one that best matches your phone's model and condition.</p>",
+   "image": "",
+   "imageAlt": "",
+   "blocks": [],
+   "phones": [],
+   "faqs": [],
+   "links": [],
+   "seo": {
+    "title": "",
+    "description": "",
+    "canonical": "",
+    "noindex": false
+   },
+   "publishedAt": "2026-12-27T17:55:37.004Z",
+   "updatedAt": "2026-12-27T17:58:18.920Z"
+  },
+  {
+   "kind": "existing",
+   "path": "/sell/samsung-galaxy-s22-series",
+   "oldPaths": [],
+   "name": "Sell Samsung Galaxy S22 series",
+   "template": "existing",
+   "heading": "",
+   "intro": "",
+   "content": "<h2>Should you sell your Samsung Galaxy S22 or keep it as a spare?</h2><p>If your Samsung Galaxy S22 is no longer your everyday phone, selling it could be a practical way to get some value back instead of leaving it unused. Before deciding, compare the available recycling offers for your exact model.</p><p>The Galaxy S22, S22 Plus and S22 Ultra are listed separately because their offers are different. Check the model name carefully, particularly if you own an Ultra, before selecting a quote.</p><h2>What should you check before selling an older Galaxy S22?</h2><p>Think about the information and features you may still need from your phone before sending it away.</p><ul><li><p>Save your photos, contacts and important files somewhere safe.</p></li><li><p>Check that you can access your Samsung and Google accounts on another device.</p></li><li><p>Remove your SIM card and any memory card, if fitted.</p></li><li><p>Make sure you have transferred anything you want to keep.</p></li></ul><p>Once you've backed up your information, follow the phone preparation instructions in our Samsung wiping guide before sending the device.</p><h2>Is a Galaxy S22 Ultra worth comparing separately?</h2><p>Yes. The S22 Ultra is a separate model with its own recycling offers, so don't use the standard S22 or S22 Plus quote as an estimate for it. Select the Ultra specifically and compare the available prices for its condition and storage capacity.</p>",
+   "image": "",
+   "imageAlt": "",
+   "blocks": [],
+   "phones": [],
+   "faqs": [],
+   "links": [],
+   "seo": {
+    "title": "",
+    "description": "",
+    "canonical": "",
+    "noindex": false
+   },
+   "publishedAt": "2026-12-27T18:03:38.563Z",
+   "updatedAt": "2026-12-27T18:03:38.563Z"
   }
  ],
  "pricing": [

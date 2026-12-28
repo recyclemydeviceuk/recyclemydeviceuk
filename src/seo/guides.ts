@@ -350,7 +350,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: 'Hand it over and keep the receipt',
-        text: 'Take it to a Post Office counter or another Royal Mail drop-off point and ask for proof of postage. Take a photo of the receipt and the tracking number, and keep both until you’ve been paid.',
+        text: 'Take it to a Post Office counter or another Royal Mail drop-off point and ask for proof of postage. Take a photo of the receipt and the tracking number, and keep both until you’ve been paid. Our free label covers a phone for up to £150, if Royal Mail approves the claim. For more cover, use Special Delivery and pay the extra postage yourself.',
       },
       {
         heading: 'Take two photos first',

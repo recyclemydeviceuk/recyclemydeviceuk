@@ -6,7 +6,6 @@ import Footer from '../components/Footer';
 import Header from '../components/Header';
 import PageExtras from '../components/page/PageExtras';
 import PageHeading from '../components/page/PageHeading';
-import PostageNotes from '../components/PostageNotes';
 import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { offerFacts } from '../data/offer';
 import { COMPLETED, REVALUED } from '../data/orderStatuses';
@@ -320,10 +319,6 @@ export default function TrackOrder() {
 
                 {order.canAnswer && (
                   <SentQuestion key={order.orderNumber} order={order} suggested={params.get('sent')} onChange={setOrder} />
-                )}
-
-                {order.canAnswer && order.sent?.answer !== 'yes' && (
-                  <PostageNotes title="Posting your phone" lines={['dropOff', 'cover', 'moreCover']} />
                 )}
 
                 {!NO_JOURNEY.includes(order.status.name) && (

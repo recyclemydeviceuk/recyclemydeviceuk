@@ -4,9 +4,7 @@ import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { Check, Mail, Loader2, AlertCircle, Package, Printer, ArrowRight } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import PostageNotes from '../components/PostageNotes';
 import { devicePicture, onDeviceImageError } from '../data/deviceImages';
-import { POSTAGE } from '../data/postage';
 import { orderAPI } from '../services/api';
 import Seo from '../seo/Seo';
 
@@ -112,13 +110,15 @@ export default function OrderConfirmation() {
   const steps: { title: ReactNode; detail?: string }[] = [
     {
       title: isSendPack
-        ? 'Wait for your free postage pack to arrive, then pack your device'
-        : 'Print your free label and attach it to your parcel',
-      detail: isSendPack ? POSTAGE.pack : POSTAGE.label,
+        ? 'Wait for your free packaging kit to arrive, then pack your device'
+        : 'Print the label from your email and attach it to your parcel',
+      detail: isSendPack
+        ? 'Check your inbox for order details. Your packaging kit will arrive within 2-3 days.'
+        : 'Check your inbox for order details and your free shipping label.',
     },
     {
-      title: 'Take it to your nearest Post Office, then tell us you’ve sent it',
-      detail: 'Get a Proof of Postage receipt. Then open Track Order and press “Yes, I’ve sent my device” so the recycler knows to look out for it.',
+      title: 'Post it, then tell us you’ve sent it',
+      detail: 'Open Track Order and press “Yes, I’ve sent my device” so the recycler knows to look out for it.',
     },
     {
       title: (
@@ -202,13 +202,11 @@ export default function OrderConfirmation() {
                 </p>
                 <p className="mt-1 text-sm text-ink-600">
                   {isSendPack
-                    ? 'A free prepaid postage pack, dispatched the next working day'
-                    : 'A free prepaid label, emailed to you within 24 hours'}
+                    ? 'A free prepaid packaging kit will be posted to you'
+                    : 'A free prepaid label will be emailed to you'}
                 </p>
               </div>
             </div>
-
-            <PostageNotes title="If it’s lost or damaged in the post" lines={['cover', 'moreCover']} className="mt-4" />
           </section>
 
           {/* Device details */}

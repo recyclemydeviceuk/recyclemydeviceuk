@@ -6,7 +6,6 @@ import Header from '../components/Header';
 import { phonePath } from '../seo/phones';
 import Footer from '../components/Footer';
 import CheckoutEmail from '../components/CheckoutEmail';
-import PostageNotes from '../components/PostageNotes';
 import { devicePicture, onDeviceImageError } from '../data/deviceImages';
 import { useCart } from '../contexts/CartContext';
 import { orderAPI } from '../services/api';
@@ -231,13 +230,13 @@ export default function Checkout() {
       value: 'print_label' as const,
       icon: Printer,
       title: 'Print our label',
-      text: 'We’ll email you a free prepaid label within 24 hours',
+      text: "We'll email you a free prepaid label to print at home",
     },
     {
       value: 'send_pack' as const,
       icon: Package,
       title: 'Send me a postage pack',
-      text: 'We’ll dispatch your free pack the next working day',
+      text: "We'll post you a free prepaid packaging kit",
     },
   ].filter(({ value }) => (value === 'print_label' ? labelOk : packOk));
   const facts = offerFacts(offer);
@@ -417,7 +416,6 @@ export default function Checkout() {
                       );
                     })}
                   </div>
-                  <PostageNotes title="Posting your phone" lines={['dropOff', 'cover', 'moreCover']} className="mt-4" />
                 </section>
 
                 <div className="border-t border-ink-200 pt-8">

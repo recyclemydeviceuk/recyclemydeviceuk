@@ -4,7 +4,6 @@ import Header from '../components/Header';
 import PageExtras from '../components/page/PageExtras';
 import PageHeading from '../components/page/PageHeading';
 import Footer from '../components/Footer';
-import PostageNotes from '../components/PostageNotes';
 import Seo from '../seo/Seo';
 
 export default function HowItWorks() {
@@ -25,7 +24,7 @@ export default function HowItWorks() {
       number: 3,
       icon: Send,
       title: 'Send Your Device',
-      description: 'Complete your order and we’ll email your free label within 24 hours, or dispatch a free postage pack the next working day. Then take it to your nearest Post Office.',
+      description: 'Complete your order and receive a FREE prepaid shipping label. Pack your device securely and drop it off at any Royal Mail location.',
     },
     {
       number: 4,
@@ -54,7 +53,7 @@ export default function HowItWorks() {
     {
       icon: Package,
       title: 'Free Postage',
-      description: 'Every order comes with a free prepaid label or postage pack, using Royal Mail Tracked 24 Returns.',
+      description: 'Every order comes with a FREE prepaid shipping label. No hidden costs, ever.',
     },
   ];
 
@@ -86,8 +85,8 @@ export default function HowItWorks() {
     },
     {
       icon: Receipt,
-      title: 'Keep Your Proof of Postage',
-      description: 'Ask for a receipt at the Post Office and keep it until you’ve been paid. You’ll need it if anything goes wrong.',
+      title: 'Keep Your Tracking Number',
+      description: 'Hold onto your Royal Mail receipt until payment is confirmed. This protects you if anything goes wrong.',
     },
   ];
 
@@ -221,11 +220,6 @@ export default function HowItWorks() {
             </div>
           </div>
         </section>
-
-        {/* Postage */}
-        <div id="postage" className="site-container scroll-mt-28 py-4 sm:py-8">
-          <PostageNotes title="Posting your phone" lines={['label', 'pack', 'dropOff', 'cover', 'moreCover']} />
-        </div>
 
         {/* Final CTA */}
         <section className="site-container pt-12 sm:pt-16">

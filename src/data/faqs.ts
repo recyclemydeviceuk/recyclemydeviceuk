@@ -74,11 +74,11 @@ export const STANDARD_FAQS: FAQCategory[] = [
       },
       {
         question: 'How do I send my phone?',
-        answer: "After you order, we'll email you a free prepaid label within 24 hours. If you asked for a postage pack, we'll dispatch it the next working day. Pack your phone securely (we recommend bubble wrap), then take it to your nearest Post Office and get a Proof of Postage receipt. Keep the receipt until you've been paid.",
+        answer: "After completing your order, you'll receive a FREE prepaid shipping label by email. Print it out, pack your phone securely (we recommend bubble wrap), attach the label, and drop it off at any Royal Mail location or collection point. Keep your proof of postage!",
       },
       {
         question: 'Is postage really free?',
-        answer: "Yes! Every order includes a free prepaid Royal Mail label or postage pack, sent by Tracked 24 Returns. If you need more than the £150 of cover this comes with, you can use Royal Mail Special Delivery instead. Any additional postage costs will be your responsibility.",
+        answer: "Yes! All orders include a free prepaid Royal Mail shipping label. You don't pay anything to send your device. Just print the label and drop it off.",
       },
       {
         question: 'How do I track my order?',
@@ -145,7 +145,7 @@ export const STANDARD_FAQS: FAQCategory[] = [
       },
       {
         question: 'What if my phone gets lost in the post?',
-        answer: "Contact us with your tracking number and Proof of Postage receipt, and we'll work with Royal Mail and the buyer to resolve it. Your device will be covered for up to £150, subject to Royal Mail's approval of any compensation claim. Devices valued over £750 sent using our free Tracked 24 Returns service are not eligible for compensation in cases of loss, damage or misdelivery. If you need more cover, please use Royal Mail Special Delivery. Any additional postage costs will be your responsibility.",
+        answer: "All shipments are tracked. If your device doesn't arrive, contact us with your tracking number and proof of postage. We'll work with Royal Mail and the buyer to resolve the issue. That's why keeping your receipt is important!",
       },
       {
         question: 'The buyer offered a lower price than quoted. What can I do?',

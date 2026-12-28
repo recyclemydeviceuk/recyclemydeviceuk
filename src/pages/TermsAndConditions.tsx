@@ -5,7 +5,6 @@ import Header from '../components/Header';
 import PageExtras from '../components/page/PageExtras';
 import PageHeading from '../components/page/PageHeading';
 import Footer from '../components/Footer';
-import { POSTAGE } from '../data/postage';
 import Seo from '../seo/Seo';
 
 const listClass = 'list-disc space-y-2 pl-5 marker:text-ink-400';
@@ -113,23 +112,8 @@ const sections: TermsSection[] = [
     ),
   },
   {
-    id: 'postage',
-    title: '7. Postage and Compensation',
-    content: (
-      <>
-        <p>We send postage labels by email within 24 hours, and dispatch postage packs the next working day. When you post your device:</p>
-        <ul className={listClass}>
-          <li>{POSTAGE.dropOff}</li>
-          <li>{POSTAGE.cover}</li>
-          <li>{POSTAGE.moreCover}</li>
-          <li>{POSTAGE.important}</li>
-        </ul>
-      </>
-    ),
-  },
-  {
     id: 'limitation-of-liability',
-    title: '8. Limitation of Liability',
+    title: '7. Limitation of Liability',
     content: (
       <>
         <p>While we strive to provide accurate information:</p>
@@ -144,7 +128,7 @@ const sections: TermsSection[] = [
   },
   {
     id: 'intellectual-property',
-    title: '9. Intellectual Property',
+    title: '8. Intellectual Property',
     content: (
       <p>
         All content on this website, including text, graphics, logos, and software, is the property of Recycle My Device and is protected by copyright laws. Unauthorised reproduction or distribution is prohibited.
@@ -153,7 +137,7 @@ const sections: TermsSection[] = [
   },
   {
     id: 'changes-to-terms',
-    title: '10. Changes to Terms',
+    title: '9. Changes to Terms',
     content: (
       <p>
         We reserve the right to modify these Terms and Conditions at any time. Changes will be effective immediately upon posting to this website. Your continued use of our services constitutes acceptance of any changes.
@@ -162,7 +146,7 @@ const sections: TermsSection[] = [
   },
   {
     id: 'governing-law',
-    title: '11. Governing Law',
+    title: '10. Governing Law',
     content: (
       <p>
         These Terms and Conditions are governed by and construed in accordance with the laws of England and Wales. Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales.
@@ -171,7 +155,7 @@ const sections: TermsSection[] = [
   },
   {
     id: 'contact-us',
-    title: '12. Contact Us',
+    title: '11. Contact Us',
     content: (
       <p>
         If you have any questions about these Terms and Conditions, please contact us at{' '}
@@ -226,7 +210,7 @@ export default function TermsAndConditions() {
               Please read these terms carefully before using our comparison and recycling services.
             </p>
             <p className="mt-6 inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink-1000">
-              Last updated: December 2026
+              Last updated: February 2026
             </p>
           </div>
         </section>

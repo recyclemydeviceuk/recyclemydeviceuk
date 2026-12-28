@@ -6,13 +6,13 @@
 export const FIXED_PAGES: { path: string; name: string; updated?: string }[] = [
   { path: '/', name: 'Home' },
   { path: '/sell-your-phone', name: 'Sell Your Phone' },
-  { path: '/how-it-works', name: 'How It Works', updated: '2026-12-28' },
-  { path: '/faqs', name: 'FAQs', updated: '2026-12-28' },
+  { path: '/how-it-works', name: 'How It Works', updated: '2026-12-23' },
+  { path: '/faqs', name: 'FAQs', updated: '2026-12-23' },
   { path: '/blog', name: 'Blog' },
   { path: '/guides', name: 'Guides' },
-  { path: '/track-order', name: 'Track Your Order', updated: '2026-12-28' },
+  { path: '/track-order', name: 'Track Your Order', updated: '2026-12-23' },
   { path: '/contact', name: 'Contact', updated: '2026-12-23' },
   { path: '/become-a-seller', name: 'Become a Seller', updated: '2026-12-23' },
   { path: '/privacy-policy', name: 'Privacy Policy', updated: '2026-12-23' },
-  { path: '/terms-and-conditions', name: 'Terms and Conditions', updated: '2026-12-28' },
+  { path: '/terms-and-conditions', name: 'Terms and Conditions', updated: '2026-12-23' },
 ];

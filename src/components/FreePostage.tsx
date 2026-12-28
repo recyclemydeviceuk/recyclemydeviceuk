@@ -1,24 +1,22 @@
-import { Link } from 'react-router-dom';
 import { picture } from '../data/pictures';
-
 const OPTIONS = [
   {
     image: '/images/home/postage-label.webp',
     alt: 'Laptop and phone on a tidy white desk',
     title: 'Print our label',
-    description: 'We email you a free prepaid label within 24 hours. Print it at home and stick it on any sturdy box.',
+    description: 'We email you a free prepaid label. Print it at home and stick it on any sturdy box.',
   },
   {
     image: '/images/home/postage-pack.webp',
     alt: 'Someone packing a small cardboard box at a table',
     title: 'Or ask for a postage pack',
-    description: 'No printer? Choose the free pack at checkout and we’ll dispatch it the next working day.',
+    description: 'No printer? Choose the free pack at checkout and we’ll post the packaging to you.',
   },
   {
     image: '/images/home/postage-drop-off.webp',
     alt: 'Red post box on a British street',
     title: 'Drop it off',
-    description: 'Take it to your nearest Post Office, get a Proof of Postage receipt and keep it until you’ve been paid.',
+    description: 'Hand it in at any Royal Mail location and keep your receipt until you’ve been paid.',
   },
 ];
 
@@ -30,12 +28,7 @@ export default function FreePostage() {
         <h2 id="free-postage" className="section-title">
           Sending it costs you nothing
         </h2>
-        <p className="mt-3 text-ink-600 sm:text-lg">
-          Every order comes with free, tracked postage, covered for up to £150.{' '}
-          <Link to="/how-it-works#postage" className="link-underline">
-            See what’s covered
-          </Link>
-        </p>
+        <p className="mt-3 text-ink-600 sm:text-lg">Every order comes with free, tracked postage.</p>
       </div>
 
       <div className="grid gap-8 md:grid-cols-3 md:gap-5 lg:gap-6">

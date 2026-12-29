@@ -89,12 +89,61 @@ const APPLICATION_CSV: CsvColumn<RecyclerApplication>[] = [
   ['Answered', (row) => shortDate(row.processedAt)],
 ];
 
+/** Moves a recycler to another sign-in email, for example when it wants its orders to go to a different inbox. */
+function SignInEmailModal({ recycler, onClose, onSaved }: { recycler: Partner; onClose: () => void; onSaved: () => void }) {
+  const notify = useNotice();
+  const [email, setEmail] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const save = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    try {
+      await adminAPI.recyclers.update(recycler._id, { email: email.trim() });
+      notify(`${recycler.companyName} now signs in with ${email.trim().toLowerCase()}`);
+      onSaved();
+    } catch (error) {
+      notify(errorText(error), 'error');
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal
+      title={`${recycler.companyName}’s sign-in email`}
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" onClick={onClose} className="panel-btn panel-btn-outline">
+            Cancel
+          </button>
+          <button type="submit" form="sign-in-email" disabled={busy} className="panel-btn panel-btn-primary">
+            {busy && <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />}
+            Change email
+          </button>
+        </>
+      }
+    >
+      <form id="sign-in-email" onSubmit={save} className="space-y-4">
+        <p className="text-sm text-ink-700">
+          Now: <strong className="break-all font-semibold text-ink-1000">{recycler.email}</strong>
+        </p>
+        <Field label="New email" hint="Sign-in codes, new orders and invoices go here.">
+          <input data-first type="email" required maxLength={200} autoComplete="off" value={email} onChange={(event) => setEmail(event.target.value)} className="panel-input w-full" />
+        </Field>
+        <p className="text-sm text-ink-700">The old email stops working straight away, and anyone signed in with it is signed out.</p>
+      </form>
+    </Modal>
+  );
+}
+
 function Partners() {
   const notify = useNotice();
   const [status, setStatus] = useState('all');
   const list = usePagedList<Partner>({ load: adminAPI.recyclers.getAll, filters: { status } });
   const [changing, setChanging] = useState<Partner | null>(null);
   const [scoring, setScoring] = useState<Partner | null>(null);
+  const [moving, setMoving] = useState<Partner | null>(null);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const suspended = changing?.status === 'suspended';
@@ -134,6 +183,9 @@ function Partners() {
         <>
           <span className="font-medium text-ink-1000">{row.name}</span>
           <span className="block text-xs text-ink-500">{row.email}</span>
+          <button type="button" onClick={() => setMoving(row)} aria-label={`Change ${row.companyName}’s sign-in email`} className="panel-link mt-1 whitespace-nowrap text-xs">
+            Change sign-in email
+          </button>
         </>
       ),
     },
@@ -202,6 +254,17 @@ function Partners() {
           onClose={() => setScoring(null)}
           onSaved={() => {
             setScoring(null);
+            list.reload();
+          }}
+        />
+      )}
+
+      {moving && (
+        <SignInEmailModal
+          recycler={moving}
+          onClose={() => setMoving(null)}
+          onSaved={() => {
+            setMoving(null);
             list.reload();
           }}
         />

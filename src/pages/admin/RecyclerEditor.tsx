@@ -119,7 +119,7 @@ function DetailsForm({ partner, onSaved }: { partner: Partner; onSaved: (partner
         <Field label="Contact name">
           <input required {...box('name')} />
         </Field>
-        <Field label="Email" hint="The recycler signs in with this email, and new orders go to it.">
+        <Field label="Email" hint="The recycler signs in with this email, and new orders go to it. Changing it signs them out.">
           <input type="email" required {...box('email')} />
         </Field>
         <Field label="Phone number">

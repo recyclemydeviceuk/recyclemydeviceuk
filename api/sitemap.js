@@ -8,7 +8,7 @@ export default async function handler(request, response) {
   const name = String(request.query.name || '');
   if (!NAMES.includes(name)) return response.status(404).send('Not found');
   try {
-    const [code, site] = await Promise.all([siteCode(), getSite()]);
+    const [code, { site }] = await Promise.all([siteCode(), getSite()]);
     keepOnCdn(response, ['sitemap'], 600);
     response.setHeader('Content-Type', 'application/xml; charset=utf-8');
     return response.status(200).send(code.sitemapXml(name, site));

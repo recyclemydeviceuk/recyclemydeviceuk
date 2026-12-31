@@ -1,6 +1,6 @@
 // Shared by the functions in this folder.
 import { readFile } from 'node:fs/promises';
-import { getCache } from '@vercel/functions';
+import { getCache, waitUntil } from '@vercel/functions';
 import { fetchSite } from './_api.js';
 
 // ---------------------------------------------------------------- What the build left for us
@@ -23,14 +23,22 @@ export const pageTemplate = once(async () => JSON.parse(await readBuild('templat
 export const emptyPage = once(() => readBuild('app.html'));
 const places = once(async () => JSON.parse(await readBuild('places.json')));
 const savedSite = once(async () => JSON.parse(await readBuild('site.json')));
+/** The articles as they were at the last build, by the last part of their address. */
+export const savedArticles = once(() => readBuild('articles.json').then(JSON.parse, () => ({})));
 
 // ---------------------------------------------------------------- Memory that outlives one visit
+
+/** What was promised, or null when it takes too long. */
+const within = (promise, ms) => {
+  let timer;
+  return Promise.race([promise, new Promise((resolve) => (timer = setTimeout(resolve, ms, null)))]).finally(() => clearTimeout(timer));
+};
 
 // Vercel's shared cache. It is only a safety net, so any trouble with it is ignored.
 const DAY = 86_400;
 export async function recall(key) {
   try {
-    return (await getCache({ namespace: 'rmd1' }).get(key)) ?? null;
+    return (await within(getCache({ namespace: 'rmd1' }).get(key), 1000)) ?? null;
   } catch {
     return null;
   }
@@ -44,40 +52,69 @@ export async function remember(key, value) {
 }
 
 const FRESH = 30_000; // how long one answer is used for
-const RETRY = 20_000; // how long to wait before asking a sleeping API again
+const RETRY = 20_000; // how long to wait before asking an API that didn't answer again
+const GOOD = 2 * DAY * 1000; // how long the last answer will do while waiting for a new one (api/wake.js gets one daily)
+const PATIENCE = 1_500; // the longest a page waits for a new answer when the last one is still good
+const LIMIT = 6_000; // and when it isn't
 let current = null; // { api, site }
+let latest = null; // what the API said last
+let asking = null; // { since, answer } while we wait for it
 let failedAt = 0;
 
-/**
- * Everything the pages are made from. The API sleeps when it is quiet and takes a minute to wake, so when it doesn't
- * answer, the last thing it said is used. Without that either, there is the copy from the last build.
- */
-export async function getSite() {
-  const changedAt = Number(await recall('changed')) || 0; // set by api/refresh.js after a save in the panel
-  const age = current ? Date.now() - current.api.fetchedAt : Infinity;
-  if (current && age < FRESH && current.api.fetchedAt > changedAt) return current.site;
-
-  let api = null;
-  if (Date.now() - failedAt > RETRY) {
-    try {
-      api = await fetchSite();
-      failedAt = 0;
-      await remember('site', api);
-    } catch (error) {
-      failedAt = Date.now();
-      console.warn('The API didn’t answer, so using what it said last:', error.message);
-    }
-  }
-  if (!api) {
-    const known = [current?.api, await recall('site'), await savedSite()].filter(Boolean);
-    api = known.sort((a, b) => b.fetchedAt - a.fetchedAt)[0];
-  }
-  if (current?.api !== api) current = { api, site: (await siteCode()).readSite(api, await places()) };
-  return current.site;
+/** Asks the API for everything. It carries on after the page is sent, so the next page has the answer. */
+function ask(changedAt) {
+  if (asking && asking.since > changedAt) return asking;
+  if (Date.now() - failedAt < RETRY) return null;
+  const mine = { since: Date.now() };
+  mine.answer = fetchSite(25_000)
+    .then(
+      (api) => {
+        failedAt = 0;
+        if (!latest || api.fetchedAt > latest.fetchedAt) {
+          latest = api;
+          waitUntil(remember('site', api));
+        }
+        return api;
+      },
+      (error) => {
+        failedAt = Date.now();
+        console.warn('The API didn’t answer, so using what it said last:', error.message);
+        return null;
+      },
+    )
+    .finally(() => {
+      if (asking === mine) asking = null;
+    });
+  asking = mine;
+  waitUntil(mine.answer);
+  return mine;
 }
 
-/** False while the API is asleep: a page made since its last answer could exist without us knowing. */
-export const knowsEveryPage = () => failedAt === 0;
+/**
+ * Everything the pages are made from. The API sleeps when it is quiet and takes a minute to wake. Google often comes
+ * at such times and visits less when pages are slow, so a page doesn't wait for it: the last answer is used, unless
+ * something was saved in a panel since. Without that there is the copy from the last build.
+ *
+ * `upToDate` is false when the API hasn't confirmed this lately: a page made since then could exist without us knowing.
+ * Ask with `patient` to wait for it.
+ */
+export async function getSite({ patient = false } = {}) {
+  const changedAt = Number(await recall('changed')) || 0; // set by api/refresh.js after a save in the panel
+  const isNew = (api, ms) => api.fetchedAt > changedAt && Date.now() - api.fetchedAt < ms;
+  if (current && isNew(current.api, FRESH)) return { site: current.site, upToDate: true };
+
+  const known = [current?.api, latest, await recall('site'), await savedSite()].filter(Boolean);
+  let api = known.sort((a, b) => b.fetchedAt - a.fetchedAt)[0];
+  if (!isNew(api, FRESH)) {
+    const asked = ask(changedAt);
+    // Counted from when it was asked, so only the first page waits and the ones after it don't
+    const wait = asked ? asked.since + (isNew(api, GOOD) && !patient ? PATIENCE : LIMIT) - Date.now() : 0;
+    const news = wait > 0 ? await within(asked.answer, wait) : null;
+    if (news && news.fetchedAt >= api.fetchedAt) api = news;
+  }
+  if (!current || api.fetchedAt > current.api.fetchedAt) current = { api, site: (await siteCode()).readSite(api, await places()) };
+  return { site: current.site, upToDate: isNew(current.api, 2 * FRESH) };
+}
 
 // ---------------------------------------------------------------- Vercel's CDN
 

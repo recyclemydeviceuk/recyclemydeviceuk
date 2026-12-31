@@ -12,7 +12,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
-import { fetchSite } from '../../api/_api.js';
+import { askApi, fetchSite } from '../../api/_api.js';
 import { placePages } from './places.mjs';
 import { splitStyles } from './styles.mjs';
 
@@ -101,6 +101,13 @@ const template = { html, scripts, styles: splitStyles(readFileSync(join(DIST, st
 saveForServer('template.json', JSON.stringify(template));
 saveForServer('places.json', JSON.stringify(placeData));
 saveForServer('site.json', JSON.stringify(api));
+// Articles are read one by one, so without these an article nobody has opened yet would fail while the API sleeps
+const articles = await Promise.all(
+  api.posts.map(async ({ slug }) => [slug, (await askApi(`/customer/blogs/${encodeURIComponent(slug)}?count=no`, { timeout: 20_000 }).catch(() => null))?.data]),
+);
+const savedArticles = articles.filter(([, article]) => article);
+if (savedArticles.length < articles.length) console.warn(`${articles.length - savedArticles.length} articles couldn't be saved for when the API sleeps`);
+saveForServer('articles.json', JSON.stringify(Object.fromEntries(savedArticles)));
 saveForServer('app.html', code.drawEmpty(template));
 
 // ---------------------------------------------------------------- 3. Checks

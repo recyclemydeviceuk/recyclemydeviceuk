@@ -21,10 +21,11 @@ export async function fetchSite(timeout) {
     if (!data) throw new Error(`${path} answered ${status}`);
     return data;
   };
+  const fetchedAt = Date.now(); // from before asking, so a save made meanwhile counts as newer
   const [site, pricing, reviews] = await Promise.all([get('/customer/site'), get('/customer/pricing'), get('/customer/reviews?limit=30')]);
   if (site.devices.length === 0 || pricing.length === 0) throw new Error('no phones or prices came back');
   return {
-    fetchedAt: Date.now(),
+    fetchedAt,
     ...site,
     // Only public details are kept: no recycler emails or phone numbers
     pricing: pricing.map(({ deviceId, pricing: list }) => ({
